@@ -1,0 +1,792 @@
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) .cr-directory-page {
+    --sub: #21211f;
+  }
+}
+
+.dark .cr-directory-page,
+:root[data-theme="dark"] .cr-directory-page {
+  --sub: #21211f;
+}
+
+.cr-directory-page {
+  width: 100%;
+  color: var(--fg);
+  padding-bottom: 56px;
+}
+
+.cr-directory-page section {
+  padding: 0;
+}
+
+.cr-directory-page .w {
+  width: 100%;
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 18px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 700px) {
+  .cr-directory-page .w {
+    padding: 0 28px;
+  }
+}
+
+.cr-directory-page .i {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cr-directory-page .cd-h {
+  padding-top: 44px;
+}
+
+.cr-directory-page .cd-ey {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--mut);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cr-directory-page .cd-ey .i {
+  width: 19px;
+  height: 19px;
+}
+
+.cr-directory-page .cd-h h1 {
+  font: 800 clamp(46px, 10.5vw, 112px)/0.92 var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.065em;
+  margin: 18px 0 0;
+}
+
+.cr-directory-page .cd-h h1 mark {
+  display: inline-block;
+  background: var(--pri);
+  color: var(--onpri);
+  padding: 0.01em 0.16em 0.06em;
+  border-radius: 0.16em;
+  transform: rotate(-1.5deg);
+}
+
+.cr-directory-page .cd-ld {
+  margin-top: 20px;
+  color: var(--mut);
+  font-size: clamp(16px, 2.2vw, 19px);
+  line-height: 1.5;
+  max-width: 50ch;
+}
+
+.cr-directory-page .cd-ct {
+  display: grid;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.cr-directory-page .cd-sf {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 60px;
+  padding: 0 18px;
+  border-radius: 18px;
+  background: var(--sub);
+  border: 2px solid transparent;
+}
+
+.cr-directory-page .cd-sf:focus-within {
+  border-color: var(--fg);
+}
+
+.cr-directory-page .cd-sf input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 16.5px;
+  outline: none;
+}
+
+.cr-directory-page .cd-sf input::placeholder {
+  color: var(--mut);
+}
+
+.cr-directory-page .cd-sf .i {
+  color: var(--mut);
+  width: 19px;
+  height: 19px;
+}
+
+.cr-directory-page .cd-fl {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cr-directory-page .cd-fl label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mut);
+  margin-bottom: 7px;
+}
+
+.cr-directory-page .cd-sel {
+  position: relative;
+}
+
+.cr-directory-page .cd-sel select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 54px;
+  padding: 0 30px 0 13px;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  background: var(--sub);
+  color: var(--fg);
+  font: 700 14px var(--font-sans), Geist, system-ui, sans-serif;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.cr-directory-page .cd-sel select option {
+  background: var(--card);
+  color: var(--fg);
+}
+
+.cr-directory-page .cd-sel select:focus {
+  outline: none;
+  border-color: var(--fg);
+}
+
+.cr-directory-page .cd-sel svg {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  margin-top: -8px;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  color: var(--mut);
+}
+
+.cr-directory-page .cd-gh {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 38px 2px 14px;
+  scroll-margin-top: 120px;
+}
+
+.cr-directory-page .cd-gh h2 {
+  font: 800 clamp(26px, 4vw, 34px)/1 var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.05em;
+}
+
+.cr-directory-page .cd-gh span {
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cr-directory-page .cd-gh i {
+  flex: 1;
+  height: 1px;
+  background: var(--bd);
+  align-self: center;
+}
+
+.cr-directory-page .cd-gr {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cr-directory-page .cd-c {
+  --dc: #2563eb;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--bd);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+  min-width: 0;
+}
+
+.cr-directory-page .cd-c:hover {
+  border-color: var(--fg);
+  transform: translateY(-2px);
+}
+
+.cr-directory-page .cd-c:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.cr-directory-page .cd-av {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--dc), color-mix(in srgb, var(--dc) 55%, #fff));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 800 21px var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  flex: none;
+  overflow: hidden;
+}
+
+.cr-directory-page .cd-av img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cr-directory-page .cd-bd {
+  flex: 1;
+  min-width: 0;
+}
+
+.cr-directory-page .cd-bd b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 800 16.5px/1.2 var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.cr-directory-page .cd-bd b span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cr-directory-page .cd-bd b .i {
+  width: 16px;
+  height: 16px;
+  color: #16a34a;
+  flex: none;
+}
+
+.cr-directory-page .cd-tg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.cr-directory-page .cd-tg span {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--sub);
+  font: 700 12px var(--font-mono), "Geist Mono", ui-monospace, monospace;
+}
+
+.cr-directory-page .cd-tg span.d {
+  background: color-mix(in srgb, var(--dc) 15%, transparent);
+  color: var(--fg);
+  font-family: var(--font-sans), Geist, sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.cr-directory-page .cd-mr {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.cr-directory-page .cd-mr button {
+  height: 46px;
+  padding: 0 22px;
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--fg);
+  font: 700 14px var(--font-sans), Geist, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.cr-directory-page .cd-mr button:hover {
+  background: var(--sub);
+}
+
+.cr-directory-page .cd-em {
+  margin-top: 26px;
+  padding: 60px 20px;
+  border-radius: 28px;
+  background: var(--sub);
+  text-align: center;
+  color: var(--mut);
+}
+
+.cr-directory-page .cd-em b {
+  display: block;
+  font: 800 24px var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  color: var(--fg);
+  letter-spacing: -0.04em;
+  margin-bottom: 8px;
+}
+
+.cr-directory-page .cd-em button {
+  margin-top: 16px;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--bd);
+  border-radius: 13px;
+  background: var(--card);
+  color: var(--fg);
+  font: 700 14px var(--font-sans), Geist, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.cr-directory-page .cd-em button:hover {
+  border-color: var(--fg);
+}
+
+.cr-directory-page .cd-cta {
+  display: grid;
+  gap: 18px;
+  margin-top: 70px;
+  padding: 30px;
+  border-radius: 30px;
+  background: var(--pri);
+  color: var(--onpri);
+}
+
+.cr-directory-page .cd-cta h2 {
+  font: 800 clamp(26px, 4.5vw, 38px)/1.05 var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.05em;
+}
+
+.cr-directory-page .cd-cta p {
+  opacity: 0.7;
+  margin-top: 10px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  max-width: 46ch;
+}
+
+.cr-directory-page .cd-cta a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 24px;
+  border-radius: 16px;
+  background: var(--onpri);
+  color: var(--pri);
+  font-weight: 800;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+/* Modal & Backdrop */
+.cr-directory-page .mo {
+  position: fixed;
+  z-index: 81;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 92vh;
+  overflow: auto;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-bottom: 0;
+  border-radius: 28px 28px 0 0;
+  padding: 26px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.28s;
+}
+
+.cr-directory-page .mo.on {
+  transform: none;
+  visibility: visible;
+}
+
+.cr-directory-page .msc {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.cr-directory-page .msc.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cr-directory-page .mo .x {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--sub);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--fg);
+}
+
+.cr-directory-page .mo .cd-av {
+  width: 96px;
+  height: 96px;
+  font-size: 34px;
+}
+
+.cr-directory-page .mo h2 {
+  font: 800 clamp(26px, 5vw, 32px)/1.1 var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.05em;
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.cr-directory-page .mo h2 .i {
+  width: 22px;
+  height: 22px;
+  color: #16a34a;
+}
+
+.cr-directory-page .cd-ts {
+  position: fixed;
+  left: 50%;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  transform: translate(-50%, 12px);
+  background: var(--pri);
+  color: var(--onpri);
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.cr-directory-page .cd-ts.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (min-width: 700px) {
+  .cr-directory-page .cd-h {
+    padding-top: 70px;
+  }
+
+  .cr-directory-page .cd-ct {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+    align-items: end;
+  }
+
+  .cr-directory-page .cd-gr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cr-directory-page .cd-cta {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 40px;
+  }
+
+  .cr-directory-page .cd-ts {
+    bottom: 32px;
+  }
+
+  .cr-directory-page .mo {
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    top: 50%;
+    width: 560px;
+    border-bottom: 1px solid var(--bd);
+    border-radius: 28px;
+    padding: 32px;
+    transform: translate(-50%, -46%) scale(0.98);
+    opacity: 0;
+    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s, visibility 0.28s;
+  }
+
+  .cr-directory-page .mo.on {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1100px) {
+  .cr-directory-page .cd-gr {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Contact Modal v2 */
+.cr-directory-page .mo .md {
+  text-align: center;
+}
+
+.cr-directory-page .mo .md .cd-av {
+  width: 84px;
+  height: 84px;
+  font-size: 32px;
+  margin: 0 auto;
+}
+
+.cr-directory-page .mo .md h2 {
+  justify-content: center;
+  margin-top: 16px;
+  font-size: clamp(26px, 5vw, 32px);
+}
+
+.cr-directory-page .mo .bg {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 36px;
+  padding: 0 16px;
+  margin-top: 12px;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  background: var(--sub);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.cr-directory-page .mo .bg .i {
+  width: 16px;
+  height: 16px;
+}
+
+.cr-directory-page .mo .ab {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.cr-directory-page .mo .ab a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 56px;
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  background: var(--sub);
+  color: var(--fg);
+  font-weight: 800;
+  font-size: 15.5px;
+  text-decoration: none;
+}
+
+.cr-directory-page .mo .ab a.p {
+  background: var(--pri);
+  color: var(--onpri);
+  border-color: var(--pri);
+}
+
+.cr-directory-page .mo .ab .i {
+  width: 19px;
+  height: 19px;
+}
+
+.cr-directory-page .mo .ab a:only-child {
+  grid-column: 1 / -1;
+}
+
+.cr-directory-page .mo .tg2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+  text-align: left;
+}
+
+.cr-directory-page .mo .tg2 .full {
+  grid-column: 1 / -1;
+}
+
+.cr-directory-page .mo .tg2-pair {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.cr-directory-page .mo .tg2-pair > :only-child {
+  grid-column: 1 / -1;
+}
+
+.cr-directory-page .mo .tl {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 72px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--bd);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.cr-directory-page .mo .tl:hover {
+  border-color: var(--fg);
+}
+
+.cr-directory-page .mo .tl .ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--sub);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.cr-directory-page .mo .tl .ic .i {
+  width: 20px;
+  height: 20px;
+}
+
+.cr-directory-page .mo .tl div {
+  min-width: 0;
+}
+
+.cr-directory-page .mo .tl b {
+  display: block;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+.cr-directory-page .mo .tl small {
+  display: block;
+  color: var(--mut);
+  font-size: 13.5px;
+  margin-top: 3px;
+}
+
+@media (max-width: 480px) {
+  .cr-directory-page .mo .tg2 {
+    grid-template-columns: 1fr;
+  }
+
+  .cr-directory-page .mo .tg2-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cr-directory-page .mo .tg2-pair .tl {
+    padding: 12px 11px;
+    gap: 10px;
+    min-height: 64px;
+  }
+
+  .cr-directory-page .mo .tg2-pair .tl .ic {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .cr-directory-page .mo .tg2-pair .tl .ic .i {
+    width: 18px;
+    height: 18px;
+  }
+
+  .cr-directory-page .mo .tg2-pair .tl b {
+    font-size: 13.5px;
+  }
+
+  .cr-directory-page .mo .tg2-pair .tl small {
+    font-size: 12px;
+  }
+
+  .cr-directory-page .mo .ab {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@keyframes cdPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.cr-directory-page .cd-skel {
+  pointer-events: none;
+  animation: cdPulse 1.5s ease-in-out infinite;
+}
+
+.cr-directory-page .cd-skel-av {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--sub);
+  flex: none;
+}
+
+.cr-directory-page .cd-skel-line {
+  height: 15px;
+  border-radius: 7px;
+  background: var(--sub);
+}
+
+.cr-directory-page .cd-skel-tags {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.cr-directory-page .cd-skel-pill {
+  height: 24px;
+  width: 64px;
+  border-radius: 8px;
+  background: var(--sub);
+}

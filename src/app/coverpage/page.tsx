@@ -54,6 +54,14 @@ import {
   downloadPdfBytes,
 } from "@/lib/pdf-merger";
 import { AttachedPdfViewer } from "./components/AttachedPdfViewer";
+import { DocxEditorPanel } from "./components/DocxEditorPanel";
+import {
+  DEFAULT_DOC_MARGINS,
+  exportHtmlToDocx,
+  parseDocxToHtml,
+  renderHtmlToPdfBytes,
+  type DocPageMargins,
+} from "./components/docx-utils";
 import "./coverpage.css";
 
 const REPORT_TYPES = [
@@ -97,11 +105,24 @@ function getTodayFormattedDate(): string {
 
 interface AttachedPdfState {
   id: string;
-  file: File;
+  file?: File;
   name: string;
   sizeStr: string;
   pageCount: number;
   bytes: Uint8Array;
+  kind: "pdf" | "docx";
+  htmlContent?: string;
+  margins?: DocPageMargins;
+  originalMargins?: DocPageMargins;
+  defaultFontFamily?: string;
+  defaultFontSizePt?: number;
+  dirty?: boolean;
+}
+
+function formatByteSize(byteLength: number): string {
+  return byteLength / 1024 < 1000
+    ? `${Math.max(0.1, byteLength / 1024).toFixed(1)} KB`
+    : `${(byteLength / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 export default function CoverPageStudio() {
@@ -118,18 +139,24 @@ export default function CoverPageStudio() {
   const [semester, setSemester] = useState(getCurrentSemester());
   const [customSemester, setCustomSemester] = useState("");
 
-  // Attached PDFs for Live Merging & Preview
+  // Attached PDFs & Editable Docs (.docx) for Live Merging & Preview
   const [attachedPdfs, setAttachedPdfs] = useState<AttachedPdfState[]>([]);
   const [activePreviewPdfId, setActivePreviewPdfId] = useState<string>("");
-  const [previewMode, setPreviewMode] = useState<"cover" | "attached" | "merged">("cover");
+  const [previewMode, setPreviewMode] = useState<"cover" | "attached" | "edit-doc" | "merged">("cover");
+  const [syncingDoc, setSyncingDoc] = useState(false);
 
   const totalAttachedPages = useMemo(() => {
     return attachedPdfs.reduce((sum, p) => sum + p.pageCount, 0);
   }, [attachedPdfs]);
 
-  const activeAttachedPdf = useMemo(() => {
-    return attachedPdfs.find((p) => p.id === activePreviewPdfId) || attachedPdfs[0] || null;
-  }, [attachedPdfs, activePreviewPdfId]);
+  const editableDocs = useMemo(() => {
+    return attachedPdfs.filter((p) => p.kind === "docx");
+  }, [attachedPdfs]);
+
+  const activeEditableDoc = useMemo(() => {
+    const selected = attachedPdfs.find((p) => p.id === activePreviewPdfId && p.kind === "docx");
+    return selected || editableDocs[0] || null;
+  }, [attachedPdfs, activePreviewPdfId, editableDocs]);
 
   // Department State
   const [selectedDeptKey, setSelectedDeptKey] = useState("swe");
@@ -200,57 +227,206 @@ export default function CoverPageStudio() {
 
   const handleFilesSelected = async (files: FileList | File[]) => {
     const fileArray = Array.from(files);
-    const pdfFiles = fileArray.filter(
-      (f) => f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf")
-    );
+    const hasLegacyDoc = fileArray.some((f) => f.name.toLowerCase().endsWith(".doc"));
+    const supportedFiles = fileArray.filter((f) => {
+      const lower = f.name.toLowerCase();
+      return (
+        f.type === "application/pdf" ||
+        lower.endsWith(".pdf") ||
+        f.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
+        lower.endsWith(".docx")
+      );
+    });
 
-    if (pdfFiles.length === 0) {
-      toast.error("Please upload valid PDF files");
+    if (supportedFiles.length === 0) {
+      toast.error(
+        hasLegacyDoc
+          ? "Legacy binary .doc files are not supported in browser. Please save as .docx or .pdf."
+          : "Please upload valid PDF or Word (.docx) files"
+      );
       return;
     }
 
+    if (hasLegacyDoc) {
+      toast.warning("Skipped legacy .doc file — please save it as .docx or .pdf first.");
+    }
+
     const toastId = toast.loading(
-      `Processing ${pdfFiles.length} PDF file${pdfFiles.length > 1 ? "s" : ""}...`
+      `Processing ${supportedFiles.length} document${supportedFiles.length > 1 ? "s" : ""}...`
     );
 
     try {
       const newItems: AttachedPdfState[] = [];
-      for (const file of pdfFiles) {
+      for (const file of supportedFiles) {
+        const lower = file.name.toLowerCase();
         const arrayBuffer = await file.arrayBuffer();
-        const bytes = new Uint8Array(arrayBuffer);
-        const pageCount = await getPdfPageCount(bytes);
-        const sizeStr =
-          file.size / 1024 < 1000
-            ? `${(file.size / 1024).toFixed(1)} KB`
-            : `${(file.size / (1024 * 1024)).toFixed(1)} MB`;
 
-        newItems.push({
-          id: `pdf-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`,
-          file,
-          name: file.name,
-          sizeStr,
-          pageCount,
-          bytes,
-        });
+        if (lower.endsWith(".docx")) {
+          const parsed = await parseDocxToHtml(arrayBuffer);
+          const { bytes, pageCount } = await renderHtmlToPdfBytes(parsed.html, parsed.margins, {
+            defaultFontFamily: parsed.defaultFontFamily,
+            defaultFontSizePt: parsed.defaultFontSizePt,
+          });
+          newItems.push({
+            id: `doc-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`,
+            file,
+            name: file.name,
+            sizeStr: formatByteSize(file.size),
+            pageCount,
+            bytes,
+            kind: "docx",
+            htmlContent: parsed.html,
+            margins: parsed.margins,
+            originalMargins: parsed.margins,
+            defaultFontFamily: parsed.defaultFontFamily,
+            defaultFontSizePt: parsed.defaultFontSizePt,
+            dirty: false,
+          });
+        } else {
+          const bytes = new Uint8Array(arrayBuffer);
+          const pageCount = await getPdfPageCount(bytes);
+          newItems.push({
+            id: `pdf-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`,
+            file,
+            name: file.name,
+            sizeStr: formatByteSize(file.size),
+            pageCount,
+            bytes,
+            kind: "pdf",
+          });
+        }
       }
 
       setAttachedPdfs((prev) => [...prev, ...newItems]);
       if (newItems.length > 0) {
-        setActivePreviewPdfId(newItems[0].id);
-        setPreviewMode("attached");
+        const first = newItems[0];
+        setActivePreviewPdfId(first.id);
+        setPreviewMode(first.kind === "docx" ? "edit-doc" : "attached");
       }
 
       const addedPages = newItems.reduce((acc, it) => acc + it.pageCount, 0);
+      const docxCount = newItems.filter((i) => i.kind === "docx").length;
       toast.success(
-        `Attached ${newItems.length} PDF${newItems.length > 1 ? "s" : ""} (${addedPages} pages). Ready to preview & merge!`,
+        docxCount > 0
+          ? `Loaded ${newItems.length} file${newItems.length > 1 ? "s" : ""} (${addedPages} pages). You can edit .docx inline before merging!`
+          : `Attached ${newItems.length} PDF${newItems.length > 1 ? "s" : ""} (${addedPages} pages). Ready to preview & merge!`,
         { id: toastId }
       );
     } catch (err) {
-      console.error("Error reading PDF files:", err);
+      console.error("Error reading uploaded files:", err);
       toast.error(
-        "Could not parse PDF files. Make sure they are not corrupted or password protected.",
+        "Could not parse the uploaded file(s). Make sure they are valid PDF or .docx documents.",
         { id: toastId }
       );
+    }
+  };
+
+  const handleCreateBlankDoc = async () => {
+    const title = courseName || reportTitle || "Assignment Document";
+    const starterHtml = `<h1>${title}</h1><p>Write or paste your assignment content here. When finished, click <strong>Apply &amp; Preview</strong> or <strong>Merged PDF</strong> to attach it behind Page 1 Cover Page.</p>`;
+    const toastId = toast.loading("Creating editable Word document...");
+    try {
+      const { bytes, pageCount } = await renderHtmlToPdfBytes(starterHtml);
+      const cleanBase = (courseCode || "Assignment").replace(/[^a-zA-Z0-9_-]/g, "_");
+      const newDoc: AttachedPdfState = {
+        id: `doc-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`,
+        name: `${cleanBase}_Document.docx`,
+        sizeStr: formatByteSize(bytes.byteLength),
+        pageCount,
+        bytes,
+        kind: "docx",
+        htmlContent: starterHtml,
+        margins: { ...DEFAULT_DOC_MARGINS },
+        originalMargins: { ...DEFAULT_DOC_MARGINS },
+        dirty: false,
+      };
+      setAttachedPdfs((prev) => [...prev, newDoc]);
+      setActivePreviewPdfId(newDoc.id);
+      setPreviewMode("edit-doc");
+      if (mobilePanel === "edit") setMobilePanel("preview");
+      toast.success("Editable document created!", { id: toastId });
+    } catch (err) {
+      console.error("Failed to create blank document:", err);
+      toast.error("Could not create editable document.", { id: toastId });
+    }
+  };
+
+  const handleDocHtmlChange = (id: string, html: string) => {
+    setAttachedPdfs((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, htmlContent: html, dirty: true } : item))
+    );
+  };
+
+  const handleDocMarginsChange = (id: string, nextMargins: DocPageMargins) => {
+    setAttachedPdfs((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, margins: nextMargins, dirty: true } : item
+      )
+    );
+  };
+
+  const handleDocRename = (id: string, nextName: string) => {
+    setAttachedPdfs((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, name: nextName } : item))
+    );
+  };
+
+  const syncDirtyDocs = async (): Promise<AttachedPdfState[]> => {
+    const hasDirty = attachedPdfs.some((d) => d.kind === "docx" && d.dirty);
+    if (!hasDirty) return attachedPdfs;
+
+    setSyncingDoc(true);
+    try {
+      const updated = await Promise.all(
+        attachedPdfs.map(async (item) => {
+          if (item.kind !== "docx" || !item.dirty || item.htmlContent == null) return item;
+          const { bytes, pageCount } = await renderHtmlToPdfBytes(
+            item.htmlContent,
+            item.margins ?? DEFAULT_DOC_MARGINS,
+            {
+              defaultFontFamily: item.defaultFontFamily,
+              defaultFontSizePt: item.defaultFontSizePt,
+            }
+          );
+          return {
+            ...item,
+            bytes,
+            pageCount,
+            sizeStr: formatByteSize(bytes.byteLength),
+            dirty: false,
+          };
+        })
+      );
+      setAttachedPdfs(updated);
+      return updated;
+    } finally {
+      setSyncingDoc(false);
+    }
+  };
+
+  const handleSyncAndPreviewDoc = async (docId: string) => {
+    try {
+      await syncDirtyDocs();
+      setActivePreviewPdfId(docId);
+      setPreviewMode("attached");
+      toast.success("Document changes synced to A4 PDF preview!");
+    } catch (err) {
+      console.error("Failed to render edited document:", err);
+      toast.error("Could not render edited document to PDF");
+    }
+  };
+
+  const handleDownloadEditedDocx = async (docItem: AttachedPdfState) => {
+    try {
+      await exportHtmlToDocx(
+        docItem.htmlContent || "<p></p>",
+        docItem.name,
+        docItem.margins ?? DEFAULT_DOC_MARGINS
+      );
+      toast.success("Edited Word (.docx) downloaded!");
+    } catch (err) {
+      console.error("Failed to download .docx:", err);
+      toast.error("Failed to export edited Word (.docx)");
     }
   };
 
@@ -262,10 +438,13 @@ export default function CoverPageStudio() {
         setActivePreviewPdfId("");
       } else if (activePreviewPdfId === id) {
         setActivePreviewPdfId(next[0].id);
+        if (previewMode === "edit-doc" && next[0].kind !== "docx") {
+          setPreviewMode("attached");
+        }
       }
       return next;
     });
-    toast("Attached PDF removed");
+    toast("Attached document removed");
   };
 
   const handleUpdateCriterion = (idx: number, field: "label" | "maxMark", val: string | number) => {
@@ -613,17 +792,19 @@ export default function CoverPageStudio() {
     if (!paperRef.current || attachedPdfs.length === 0) return;
     setBusyExport("merged");
     try {
-      toast.loading("Generating cover page and merging attached PDFs...", { id: "merge-pdf" });
+      toast.loading("Generating cover page and merging attached documents...", { id: "merge-pdf" });
+      const latestDocs = await syncDirtyDocs();
+      const totalPagesAfterSync = latestDocs.reduce((sum, p) => sum + p.pageCount, 0);
       const coverPdfBytes = await generateCoverPdfBytes(paperRef.current);
       const mergedBytes = await mergeCoverWithPdf({
         coverPdfBytes,
-        attachedPdfBytesList: attachedPdfs.map((p) => p.bytes),
+        attachedPdfBytesList: latestDocs.map((p) => p.bytes),
         watermarkText: "",
       });
       const cleanName = (courseCode || reportTitle).replace(/[^a-zA-Z0-9_-]/g, "_");
       downloadPdfBytes(mergedBytes, `${cleanName}_Merged_Assignment.pdf`);
       toast.success(
-        `Merged ${attachedPdfs.length} PDF${attachedPdfs.length > 1 ? "s" : ""} (${totalAttachedPages + 1} pages total) successfully!`,
+        `Merged ${latestDocs.length} document${latestDocs.length > 1 ? "s" : ""} (${totalPagesAfterSync + 1} pages total) successfully!`,
         { id: "merge-pdf" }
       );
     } catch (err) {
@@ -850,17 +1031,17 @@ export default function CoverPageStudio() {
               </div>
             </div>
 
-            {/* Card 2: Attach Assignment PDF (Live PDF Merger) */}
+            {/* Card 2: Attach Assignment PDF or Word (.docx) */}
             <div className="cp-c">
               <div className="cp-ch">
                 <span className="ic">
                   <Layers className="i" />
                 </span>
-                <h2>Attach assignment PDF</h2>
-                <span className="cp-bd r">Live PDF merger</span>
+                <h2>Attach PDF or Word docs</h2>
+                <span className="cp-bd r">PDF &amp; DOCX editor</span>
               </div>
               <p className="cp-hn">
-                Attach your completed assignment, lab report, or multiple PDF files to merge them behind this cover page.
+                Upload PDF or Word (.docx) files to merge behind your cover page — edit .docx documents inline before merging.
               </p>
 
               <input
@@ -868,7 +1049,7 @@ export default function CoverPageStudio() {
                 type="file"
                 id="fi"
                 multiple
-                accept="application/pdf,.pdf"
+                accept="application/pdf,.pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                 hidden
                 onChange={(e) => {
                   if (e.target.files && e.target.files.length > 0) {
@@ -879,89 +1060,143 @@ export default function CoverPageStudio() {
               />
 
               {attachedPdfs.length === 0 ? (
-                <div
-                  className="cp-dz"
-                  id="dz"
-                  tabIndex={0}
-                  role="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  onDragOver={(e) => e.preventDefault()}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-                      handleFilesSelected(e.dataTransfer.files);
-                    }
-                  }}
-                >
-                  <span className="ic">
-                    <UploadCloud className="i" />
-                  </span>
-                  <b>Click or drag PDF(s) here</b>
-                  <small>Supports multiple PDF files (assignment, report, appendices)</small>
+                <div className="flex flex-col gap-2.5">
+                  <div
+                    className="cp-dz"
+                    id="dz"
+                    tabIndex={0}
+                    role="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    onDragOver={(e) => e.preventDefault()}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                        handleFilesSelected(e.dataTransfer.files);
+                      }
+                    }}
+                  >
+                    <span className="ic">
+                      <UploadCloud className="i" />
+                    </span>
+                    <b>Click or drag PDF or Word (.docx) here</b>
+                    <small>Supports PDF &amp; .docx files — edit Word docs inline &amp; merge with Cover Page</small>
+                  </div>
+                  <button
+                    type="button"
+                    className="w-full py-2.5 px-3 border border-dashed border-[var(--bd)] hover:border-[var(--fg)] rounded-xl text-xs font-semibold text-[var(--mut)] hover:text-[var(--fg)] bg-[var(--card)]/50 hover:bg-[var(--card)] flex items-center justify-center gap-2 transition-all cursor-pointer"
+                    onClick={handleCreateBlankDoc}
+                  >
+                    <Edit3 className="w-3.5 h-3.5 text-blue-500" />
+                    <span>Create blank editable document (.docx)</span>
+                  </button>
                 </div>
               ) : (
                 <div className="flex flex-col gap-2.5">
                   {attachedPdfs.map((pdf, idx) => {
                     const isActive = activePreviewPdfId === pdf.id || (!activePreviewPdfId && idx === 0);
+                    const isDocx = pdf.kind === "docx";
                     return (
                       <div
                         key={pdf.id}
-                        className={`flex items-center gap-2 p-2.5 rounded-xl border transition-all ${
-                          isActive && previewMode === "attached"
-                            ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-500 shadow-xs"
+                        className={`flex flex-col gap-2 p-2.5 rounded-2xl border transition-all min-w-0 ${
+                          isActive && (previewMode === "attached" || previewMode === "edit-doc")
+                            ? "bg-[var(--sub)] border-[var(--fg)] shadow-xs"
                             : "bg-[var(--card)] border-[var(--bd)] text-[var(--fg)] hover:border-[var(--mut)]"
                         }`}
                       >
-                        <div className="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center shrink-0">
-                          <FileText className="w-4 h-4 text-red-500" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="text-xs font-bold truncate text-[var(--fg)]" title={pdf.name}>
-                            {pdf.name}
+                        <div className="flex items-center gap-2 min-w-0">
+                          <div className="w-8 h-8 rounded-xl bg-[var(--sub)] border border-[var(--bd)] flex items-center justify-center shrink-0">
+                            <FileText className="w-4 h-4 text-[var(--fg)]" />
                           </div>
-                          <div className="text-[11px] text-[var(--mut)]">
-                            {pdf.sizeStr} · {pdf.pageCount} {pdf.pageCount === 1 ? "page" : "pages"}
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <span className="text-xs font-bold truncate text-[var(--fg)]" title={pdf.name}>
+                                {pdf.name}
+                              </span>
+                              {isDocx && (
+                                <span className="px-1.5 py-0.5 rounded-md bg-[var(--pri)] text-[var(--onpri)] font-mono text-[9.5px] font-extrabold shrink-0">
+                                  {pdf.dirty ? "EDITED" : "DOCX"}
+                                </span>
+                              )}
+                            </div>
+                            <div className="text-[11px] font-mono text-[var(--mut)]">
+                              {pdf.sizeStr} · {pdf.pageCount} {pdf.pageCount === 1 ? "page" : "pages"}
+                            </div>
                           </div>
+                          <button
+                            type="button"
+                            className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--mut)] hover:text-red-500 hover:bg-red-500/10 transition-all cursor-pointer shrink-0"
+                            aria-label={`Remove ${pdf.name}`}
+                            onClick={() => handleRemovePdf(pdf.id)}
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
                         </div>
 
-                        <button
-                          type="button"
-                          className={`h-8 px-2.5 text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-all cursor-pointer border ${
-                            isActive && previewMode === "attached"
-                              ? "bg-emerald-500 text-white border-emerald-500 shadow-xs"
-                              : "bg-[var(--sub)] hover:bg-[var(--card)] border-[var(--bd)] text-[var(--fg)]"
-                          }`}
-                          onClick={() => {
-                            setActivePreviewPdfId(pdf.id);
-                            setPreviewMode("attached");
-                            if (mobilePanel === "edit") setMobilePanel("preview");
-                          }}
-                          title={`Preview ${pdf.name}`}
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                          Preview
-                        </button>
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          {isDocx && (
+                            <button
+                              type="button"
+                              className={`flex-1 h-8 px-2.5 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer border ${
+                                isActive && previewMode === "edit-doc"
+                                  ? "bg-[var(--pri)] text-[var(--onpri)] border-[var(--pri)]"
+                                  : "bg-[var(--sub)] hover:bg-[var(--card)] border-[var(--bd)] text-[var(--fg)]"
+                              }`}
+                              onClick={() => {
+                                setActivePreviewPdfId(pdf.id);
+                                setPreviewMode("edit-doc");
+                                if (mobilePanel === "edit") setMobilePanel("preview");
+                              }}
+                              title={`Edit ${pdf.name}`}
+                            >
+                              <Edit3 className="w-3.5 h-3.5" />
+                              Edit Doc
+                            </button>
+                          )}
 
-                        <button
-                          type="button"
-                          className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--mut)] hover:text-red-500 hover:bg-red-500/10 transition-all cursor-pointer"
-                          aria-label={`Remove ${pdf.name}`}
-                          onClick={() => handleRemovePdf(pdf.id)}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                          <button
+                            type="button"
+                            className={`flex-1 h-8 px-2.5 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer border ${
+                              isActive && previewMode === "attached"
+                                ? "bg-[var(--pri)] text-[var(--onpri)] border-[var(--pri)]"
+                                : "bg-[var(--sub)] hover:bg-[var(--card)] border-[var(--bd)] text-[var(--fg)]"
+                            }`}
+                            onClick={async () => {
+                              if (pdf.kind === "docx" && pdf.dirty) {
+                                await syncDirtyDocs();
+                              }
+                              setActivePreviewPdfId(pdf.id);
+                              setPreviewMode("attached");
+                              if (mobilePanel === "edit") setMobilePanel("preview");
+                            }}
+                            title={`Preview ${pdf.name}`}
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                            Preview
+                          </button>
+                        </div>
                       </div>
                     );
                   })}
 
-                  <button
-                    type="button"
-                    className="w-full py-2.5 px-3 border border-dashed border-[var(--bd)] hover:border-emerald-500/60 rounded-xl text-xs font-semibold text-[var(--mut)] hover:text-[var(--fg)] bg-[var(--card)]/50 hover:bg-[var(--card)] flex items-center justify-center gap-2 transition-all cursor-pointer"
-                    onClick={() => fileInputRef.current?.click()}
-                  >
-                    <Plus className="w-4 h-4 text-emerald-500" />
-                    <span>Attach another PDF...</span>
-                  </button>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      className="w-full py-2.5 px-3 border border-dashed border-[var(--bd)] hover:border-[var(--fg)] rounded-xl text-xs font-bold text-[var(--mut)] hover:text-[var(--fg)] bg-[var(--card)] hover:bg-[var(--sub)] flex items-center justify-center gap-2 transition-all cursor-pointer"
+                      onClick={() => fileInputRef.current?.click()}
+                    >
+                      <Plus className="w-4 h-4 text-[var(--fg)]" />
+                      <span>Upload PDF / .docx</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="w-full py-2.5 px-3 border border-dashed border-[var(--bd)] hover:border-[var(--fg)] rounded-xl text-xs font-bold text-[var(--mut)] hover:text-[var(--fg)] bg-[var(--card)] hover:bg-[var(--sub)] flex items-center justify-center gap-2 transition-all cursor-pointer"
+                      onClick={handleCreateBlankDoc}
+                    >
+                      <Edit3 className="w-3.5 h-3.5 text-[var(--fg)]" />
+                      <span>New editable doc</span>
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
@@ -1547,38 +1782,93 @@ export default function CoverPageStudio() {
               </button>
             </div>
 
-            {/* View Switcher if Attached PDF is present */}
+            {/* View Switcher if Attached Documents are present */}
             {attachedPdfs.length > 0 && (
-              <div className="flex gap-2 p-1.5 my-3 bg-[var(--sub)] rounded-2xl border border-[var(--bd)]">
+              <div className="cp-sg my-3">
                 <button
                   type="button"
-                  className={`flex-1 py-2 px-3 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 ${
-                    previewMode === "cover"
-                      ? "bg-[var(--pri)] text-[var(--onpri)] shadow-sm"
-                      : "text-[var(--mut)] hover:text-[var(--fg)]"
-                  }`}
+                  aria-pressed={previewMode === "cover"}
                   onClick={() => setPreviewMode("cover")}
                 >
-                  <FileText style={{ width: 15, height: 15 }} />
-                  Cover Page (Page 1)
+                  Cover Page (P.1)
                 </button>
                 <button
                   type="button"
-                  className={`flex-1 py-2 px-3 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 ${
-                    previewMode === "attached"
-                      ? "bg-[var(--pri)] text-[var(--onpri)] shadow-sm"
-                      : "text-[var(--mut)] hover:text-[var(--fg)]"
-                  }`}
-                  onClick={() => setPreviewMode("attached")}
+                  aria-pressed={previewMode === "attached"}
+                  onClick={async () => {
+                    if (attachedPdfs.some((d) => d.kind === "docx" && d.dirty)) {
+                      try {
+                        await syncDirtyDocs();
+                      } catch (err) {
+                        console.error(err);
+                      }
+                    }
+                    setPreviewMode("attached");
+                  }}
                 >
-                  <FileCheck2 style={{ width: 15, height: 15 }} />
-                  Attached Document{attachedPdfs.length > 1 ? `s (${attachedPdfs.length})` : ""} ({totalAttachedPages}p)
+                  Attached ({totalAttachedPages}p)
                 </button>
+                {editableDocs.length > 0 && (
+                  <button
+                    type="button"
+                    aria-pressed={previewMode === "edit-doc"}
+                    onClick={() => {
+                      if (!activeEditableDoc && editableDocs[0]) {
+                        setActivePreviewPdfId(editableDocs[0].id);
+                      } else if (activeEditableDoc) {
+                        setActivePreviewPdfId(activeEditableDoc.id);
+                      }
+                      setPreviewMode("edit-doc");
+                    }}
+                  >
+                    Edit Docs{activeEditableDoc?.dirty ? " •" : ""}
+                  </button>
+                )}
               </div>
             )}
 
-            {/* Paper Sheet Viewport with Scaling & Attached PDF live viewer */}
+            {/* Paper Sheet Viewport with Scaling, Attached PDF live viewer & Inline Docx Editor */}
             <div className="cp-pw">
+              {attachedPdfs.length > 0 && previewMode === "edit-doc" && activeEditableDoc && (
+                <div className="w-full flex flex-col gap-2.5" style={{ maxWidth: "860px" }}>
+                  {editableDocs.length > 1 && (
+                    <div className="flex flex-wrap items-center gap-1.5 px-1">
+                      {editableDocs.map((docItem) => (
+                        <button
+                          key={docItem.id}
+                          type="button"
+                          onClick={() => setActivePreviewPdfId(docItem.id)}
+                          className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                            activeEditableDoc.id === docItem.id
+                              ? "bg-[var(--pri)] text-[var(--onpri)] border-[var(--pri)]"
+                              : "bg-[var(--card)] text-[var(--fg)] border-[var(--bd)] hover:border-[var(--mut)]"
+                          }`}
+                        >
+                          {docItem.name}
+                          {docItem.dirty ? " •" : ""}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <DocxEditorPanel
+                    docId={activeEditableDoc.id}
+                    fileName={activeEditableDoc.name}
+                    html={activeEditableDoc.htmlContent || "<p></p>"}
+                    margins={activeEditableDoc.margins ?? DEFAULT_DOC_MARGINS}
+                    originalMargins={activeEditableDoc.originalMargins}
+                    defaultFontFamily={activeEditableDoc.defaultFontFamily}
+                    defaultFontSizePt={activeEditableDoc.defaultFontSizePt}
+                    isDirty={Boolean(activeEditableDoc.dirty)}
+                    isSyncing={syncingDoc}
+                    onChangeHtml={(html) => handleDocHtmlChange(activeEditableDoc.id, html)}
+                    onChangeMargins={(margins) => handleDocMarginsChange(activeEditableDoc.id, margins)}
+                    onRename={(name) => handleDocRename(activeEditableDoc.id, name)}
+                    onSyncAndPreview={() => handleSyncAndPreviewDoc(activeEditableDoc.id)}
+                    onDownloadDocx={() => handleDownloadEditedDocx(activeEditableDoc)}
+                  />
+                </div>
+              )}
+
               {attachedPdfs.length > 0 && previewMode === "attached" && (
                 <div className="w-full flex flex-col items-center" style={{ maxWidth: "860px" }}>
                   <AttachedPdfViewer
@@ -1594,7 +1884,7 @@ export default function CoverPageStudio() {
                     onAddMore={() => fileInputRef.current?.click()}
                     onRemoveItem={handleRemovePdf}
                     onDownloadMerged={handleExportMergedPdf}
-                    isMerging={busyExport === "merged"}
+                    isMerging={busyExport === "merged" || syncingDoc}
                   />
                 </div>
               )}
@@ -1603,12 +1893,25 @@ export default function CoverPageStudio() {
                 ref={containerRef}
                 className="cp-wr"
                 id="wr"
-                style={{
-                  height: `${1123 * scale}px`,
-                  position: attachedPdfs.length > 0 && previewMode === "attached" ? "absolute" : "relative",
-                  opacity: attachedPdfs.length > 0 && previewMode === "attached" ? 0 : 1,
-                  pointerEvents: attachedPdfs.length > 0 && previewMode === "attached" ? "none" : "auto",
-                }}
+                style={
+                  attachedPdfs.length > 0 &&
+                  (previewMode === "attached" || previewMode === "edit-doc")
+                    ? {
+                        position: "fixed",
+                        left: -99999,
+                        top: 0,
+                        height: `${1123 * scale}px`,
+                        opacity: 0,
+                        pointerEvents: "none",
+                        zIndex: -1,
+                      }
+                    : {
+                        height: `${1123 * scale}px`,
+                        position: "relative",
+                        opacity: 1,
+                        pointerEvents: "auto",
+                      }
+                }
               >
                 {/* 1. Cover Page Sheet */}
                 <article

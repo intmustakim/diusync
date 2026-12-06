@@ -1,626 +1,961 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
-import { ArrowLeft, Search, GraduationCap, Calendar, Users, Phone, Mail, IdCard, CheckCircle2, AlertCircle, RefreshCw } from "lucide-react";
-import { FaTelegramPlane, FaWhatsapp, FaFacebook } from "react-icons/fa";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { db } from "@/lib/firebase";
-import { ref, onValue } from "firebase/database";
+import { onValue, ref } from "firebase/database";
+import { db, firebaseConfig } from "@/lib/firebase";
 import { useActiveVersionId, useDepartments, useDirectory } from "@/lib/db";
-import { firebaseConfig } from "@/lib/firebase";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
-import { motion, AnimatePresence } from "framer-motion";
 import { SiteFooter } from "@/components/SiteFooter";
+import "./cr-info.css";
 
-const AVATAR_COLORS = [
-  "#5C6BC0",
-  "#EF5350",
-  "#AB47BC",
-  "#42A5F5",
-  "#26A69A",
-  "#EC407A",
-  "#66BB6A",
-  "#FFA726",
-  "#78909C",
-  "#8D6E63",
-  "#29B6F6",
-];
-
-function getAvatarColor(seed: string): string {
-  if (!seed) return AVATAR_COLORS[0];
-  let hash = 0;
-  for (let i = 0; i < seed.length; i++) {
-    hash = seed.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+interface CrEntry {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  whatsapp: string;
+  telegram: string;
+  facebookId: string;
+  photo: string;
+  department: string;
+  batch: string;
+  section: string;
+  studentId: string;
+  verified: boolean;
 }
 
-export default function CRInfoPage() {
-  const [rawRequests, setRawRequests] = useState<Record<string, any> | null>(null);
+const PAGE_SIZE = 12;
+
+const DEPT_COLORS: Record<string, string> = {
+  SWE: "#2563eb",
+  CSE: "#7c3aed",
+  EEE: "#d97706",
+  BBA: "#16a34a",
+  CIS: "#0d9488",
+  THM: "#db2777",
+  ENG: "#ea580c",
+  "F-B": "#0891b2",
+};
+
+function getDeptColor(dept: string): string {
+  return DEPT_COLORS[dept.toUpperCase()] || "#64748b";
+}
+
+function getInitials(name: string): string {
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return "CR";
+  return words
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
+function cleanPhone(raw: string): string {
+  return raw.replace(/[^\d+]/g, "");
+}
+
+function formatBdDigits(raw: string): string {
+  const digits = raw.replace(/\D/g, "");
+  if (digits.startsWith("01") && digits.length === 11) {
+    return `88${digits}`;
+  }
+  return digits;
+}
+
+function buildWhatsAppHref(raw: string): string {
+  const trimmed = raw.trim();
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return `https://wa.me/${formatBdDigits(trimmed)}`;
+}
+
+function isPhoneLike(raw: string): boolean {
+  return /^\+?[\d\s()-]{6,}$/.test(raw.trim());
+}
+
+function formatTelegramDisplay(raw: string): string {
+  const trimmed = raw.trim();
+  if (isPhoneLike(trimmed)) return trimmed;
+  const cleaned = trimmed
+    .replace(/^https?:\/\/(t\.me|telegram\.me)\//i, "")
+    .replace(/^@/, "");
+  return cleaned ? `@${cleaned}` : "Telegram";
+}
+
+function buildTelegramHref(raw: string): string {
+  const trimmed = raw.trim();
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (isPhoneLike(trimmed)) {
+    return `https://t.me/+${formatBdDigits(trimmed)}`;
+  }
+  const username = trimmed
+    .replace(/^@/, "")
+    .replace(/^(t\.me|telegram\.me)\//i, "");
+  return `https://t.me/${username}`;
+}
+
+function buildFacebookHref(raw: string): string {
+  const trimmed = raw.trim();
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return `https://www.facebook.com/${trimmed.replace(/^\/+/, "")}`;
+}
+
+type IconName =
+  | "ld1"
+  | "search"
+  | "chev"
+  | "vf1"
+  | "arr"
+  | "x1"
+  | "cap"
+  | "ph1"
+  | "ml1"
+  | "id1"
+  | "wa1"
+  | "tg1"
+  | "fb1";
+
+function CrIcon({ name, className = "i" }: { name: IconName; className?: string }) {
+  switch (name) {
+    case "ld1":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" />
+          <circle cx="9" cy="7" r="4" />
+        </svg>
+      );
+    case "search":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+      );
+    case "chev":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      );
+    case "vf1":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <path d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4" />
+        </svg>
+      );
+    case "arr":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      );
+    case "x1":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      );
+    case "cap":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5" />
+        </svg>
+      );
+    case "ph1":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+        </svg>
+      );
+    case "ml1":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <path d="m22 7-10 6L2 7" />
+        </svg>
+      );
+    case "id1":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <circle cx="8" cy="11" r="2.5" />
+          <path d="M13 9h5M13 13h5M5 17c.5-1.6 1.7-2.5 3-2.5s2.5.9 3 2.5" />
+        </svg>
+      );
+    case "wa1":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z" />
+        </svg>
+      );
+    case "tg1":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <path d="m22 2-7 20-4-9-9-4zM22 2 11 13" />
+        </svg>
+      );
+    case "fb1":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+        </svg>
+      );
+  }
+}
+
+function CrAvatar({
+  name,
+  photo,
+  dept,
+}: {
+  name: string;
+  photo: string;
+  dept: string;
+}) {
+  const [imgError, setImgError] = useState(false);
+
+  return (
+    <div
+      className="cd-av"
+      style={{ "--dc": getDeptColor(dept) } as React.CSSProperties}
+    >
+      {getInitials(name)}
+      {photo && !imgError && (
+        <img
+          src={photo}
+          alt={name}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          onError={() => setImgError(true)}
+        />
+      )}
+    </div>
+  );
+}
+
+function normalizeCrRecords(rawObj: Record<string, unknown> | null): CrEntry[] {
+  if (!rawObj) return [];
+  const items: CrEntry[] = [];
+
+  for (const [key, val] of Object.entries(rawObj)) {
+    if (!val || typeof val !== "object") continue;
+    const raw = val as Record<string, unknown>;
+    if (String(raw.status ?? "").toLowerCase() !== "approved") continue;
+
+    const name = String(raw.userName ?? raw.name ?? "").trim() || "Unknown CR";
+    const email = String(raw.userEmail ?? raw.email ?? "").trim();
+    const phone = String(raw.personalPhone ?? raw.phone ?? "").trim();
+    const whatsapp = String(raw.personalWhatsapp ?? raw.whatsapp ?? "").trim();
+    const telegram = String(raw.telegram ?? raw.telegramUsername ?? "").trim();
+    const facebookId = String(raw.facebookId ?? raw.facebook ?? "").trim();
+    const photo = String(raw.photoURL ?? raw.userPhoto ?? raw.photo ?? "").trim();
+    const department =
+      String(raw.department ?? "SWE").trim().toUpperCase() || "SWE";
+    const batch = String(raw.batch ?? "").trim();
+    const section = String(raw.section ?? "").trim().toUpperCase();
+    const studentId = String(raw.studentId ?? raw.idNumber ?? "").trim();
+
+    items.push({
+      id: key,
+      name,
+      email,
+      phone,
+      whatsapp,
+      telegram,
+      facebookId,
+      photo,
+      department,
+      batch,
+      section,
+      studentId,
+      verified: true,
+    });
+  }
+
+  return items;
+}
+
+export default function CrInfoPage() {
+  const [crs, setCrs] = useState<CrEntry[]>([]);
   const [loading, setLoading] = useState(true);
-  const [fetchError, setFetchError] = useState<string | null>(null);
-  const [reloadTick, setReloadTick] = useState(0);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedBatch, setSelectedBatch] = useState("All");
-  const [selectedSection, setSelectedSection] = useState("All");
-  const [selectedCR, setSelectedCR] = useState<any>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [retryTick, setRetryTick] = useState(0);
+
+  const [query, setQuery] = useState("");
+  const [deptFilter, setDeptFilter] = useState("");
+  const [batchFilter, setBatchFilter] = useState("");
+  const [sectionFilter, setSectionFilter] = useState("");
+  const [shownByBatch, setShownByBatch] = useState<Record<string, number>>({});
+
+  const [selectedCr, setSelectedCr] = useState<CrEntry | null>(null);
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { departments } = useDepartments();
-  const [selectedDeptId, setSelectedDeptId] = useState("all");
-  const { versionId } = useActiveVersionId(selectedDeptId === "all" ? "" : selectedDeptId);
+  const activeDeptSlug = useMemo(() => {
+    if (!deptFilter) {
+      return departments[0]?.id?.toLowerCase() || "swe";
+    }
+    const found = departments.find(
+      (d) =>
+        (d.shortName || d.id).toUpperCase() === deptFilter.toUpperCase() ||
+        d.id.toUpperCase() === deptFilter.toUpperCase(),
+    );
+    return found?.id?.toLowerCase() || deptFilter.toLowerCase();
+  }, [deptFilter, departments]);
+
+  const { versionId } = useActiveVersionId(activeDeptSlug);
   const { directory } = useDirectory(versionId);
 
   useEffect(() => {
-    let isActive = true;
-    let settledViaSdk = false;
-    setLoading(true);
-    setFetchError(null);
+    let settled = false;
+    let unsub: (() => void) | null = null;
+    let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
 
-    const fetchFreshRest = async (reportError: boolean) => {
+    setLoading(true);
+    setError(null);
+
+    const fetchRestFallback = async () => {
       try {
-        const baseUrl = (
-          firebaseConfig.databaseURL || "https://diusyncs-default-rtdb.firebaseio.com"
-        ).replace(/\/+$/, "");
-        const res = await fetch(`${baseUrl}/crRequests.json?cb=${Date.now()}`, {
-          cache: "no-store",
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const restVal = await res.json();
-        if (!isActive || settledViaSdk) return;
-        setRawRequests(restVal || {});
-        setFetchError(null);
-        setLoading(false);
-      } catch (err) {
-        if (!isActive || settledViaSdk) return;
-        if (reportError) {
-          console.error("Failed to load CR requests:", err);
-          setFetchError("Unable to load CR directory right now. Please try again.");
+        const dbUrl = firebaseConfig.databaseURL?.replace(/\/+$/, "");
+        if (!dbUrl) {
+          if (!settled) {
+            settled = true;
+            setError("Database URL is not configured.");
+            setLoading(false);
+          }
+          return;
         }
-        setLoading(false);
+        const res = await fetch(`${dbUrl}/crRequests.json`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = (await res.json()) as Record<string, unknown> | null;
+        if (!settled) {
+          settled = true;
+          setCrs(normalizeCrRecords(json));
+          setError(null);
+          setLoading(false);
+        }
+      } catch (err) {
+        if (!settled) {
+          settled = true;
+          setError(err instanceof Error ? err.message : "Failed to load CR directory.");
+          setLoading(false);
+        }
       }
     };
 
-    const fallbackTimer = setTimeout(() => {
-      if (!settledViaSdk) {
-        void fetchFreshRest(true);
-      }
-    }, 1500);
+    try {
+      const crRef = ref(db, "crRequests");
+      unsub = onValue(
+        crRef,
+        (snap) => {
+          settled = true;
+          if (fallbackTimer) {
+            clearTimeout(fallbackTimer);
+            fallbackTimer = null;
+          }
+          const raw = snap.val() as Record<string, unknown> | null;
+          setCrs(normalizeCrRecords(raw));
+          setError(null);
+          setLoading(false);
+        },
+        (err) => {
+          if (!settled) {
+            setError(err.message || "Unable to connect to live directory.");
+            void fetchRestFallback();
+          }
+        },
+      );
 
-    const requestsRef = ref(db, "crRequests");
-    const unsubscribe = onValue(
-      requestsRef,
-      (snapshot) => {
-        if (!isActive) return;
-        settledViaSdk = true;
-        clearTimeout(fallbackTimer);
-        setRawRequests(snapshot.exists() ? snapshot.val() : {});
-        setFetchError(null);
-        setLoading(false);
-      },
-      (err) => {
-        if (!isActive) return;
-        clearTimeout(fallbackTimer);
-        console.warn("crRequests listener error, trying REST fallback:", err);
-        void fetchFreshRest(true);
-      }
-    );
+      fallbackTimer = setTimeout(() => {
+        if (!settled) {
+          void fetchRestFallback();
+        }
+      }, 1500);
+    } catch (err) {
+      void fetchRestFallback();
+      setError(err instanceof Error ? err.message : "Failed to initialize directory.");
+    }
 
     return () => {
-      isActive = false;
-      clearTimeout(fallbackTimer);
-      unsubscribe();
+      if (unsub) unsub();
+      if (fallbackTimer) clearTimeout(fallbackTimer);
     };
-  }, [reloadTick]);
+  }, [retryTick]);
 
-  const allApprovedCrs = useMemo(() => {
-    if (!rawRequests) return [];
-    return Object.keys(rawRequests)
-      .map((key) => {
-        const item = rawRequests[key] || {};
-        return {
-          id: key,
-          ...item,
-          name: item.userName || item.name || "Unknown CR",
-          email: item.userEmail || item.email || "",
-          phone: item.personalPhone || item.phone || "",
-          whatsapp: item.personalWhatsapp || item.whatsapp || "",
-          photo: item.photoURL || item.userPhoto || item.photo || "",
-        };
-      })
-      .filter((cr) => String(cr.status || "").trim().toLowerCase() === "approved");
-  }, [rawRequests]);
+  // Escape key & scroll lock for contact modal
+  useEffect(() => {
+    if (!selectedCr) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
-  const crs = useMemo(() => {
-    if (selectedDeptId === "all") return allApprovedCrs;
-    const targetDept = selectedDeptId.toLowerCase();
-    const deptObj = departments.find((d) => d.id === selectedDeptId);
-    const targetName = deptObj?.name?.toLowerCase();
-    const targetShort = deptObj?.shortName?.toLowerCase();
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedCr(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedCr]);
 
-    return allApprovedCrs.filter((cr) => {
-      const dept = (cr.department || "").trim().toLowerCase();
-      if (!dept) return false;
-      return (
-        dept === targetDept ||
-        (!!targetName && (dept === targetName || dept.includes(targetName))) ||
-        (!!targetShort && (dept === targetShort || dept.includes(`(${targetShort})`)))
-      );
-    });
-  }, [allApprovedCrs, selectedDeptId, departments]);
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
-  const batches = useMemo(() => {
-    const batchSet = new Set<string>(Object.keys(directory || {}));
-    crs.forEach((cr) => {
-      if (cr.batch) batchSet.add(String(cr.batch).trim());
-    });
-    return Array.from(batchSet).sort((a, b) => {
+  const showToast = useCallback((message: string) => {
+    setToastMsg(message);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => {
+      setToastMsg(null);
+    }, 1800);
+  }, []);
+
+  const copyText = useCallback(
+    (value: string, label: string) => {
+      if (!value) return;
+      try {
+        if (navigator.clipboard?.writeText) {
+          void navigator.clipboard.writeText(value);
+        }
+      } catch {
+        // Clipboard permission unavailable; still surface feedback cleanly
+      }
+      showToast(`${label} copied`);
+    },
+    [showToast],
+  );
+
+  // Build department filter options from live departments + CR data
+  const deptOptions = useMemo(() => {
+    const map = new Map<string, { value: string; label: string }>();
+    for (const d of departments) {
+      const code = (d.shortName || d.id).toUpperCase();
+      if (!map.has(code)) {
+        map.set(code, {
+          value: code,
+          label: code,
+        });
+      }
+    }
+    for (const cr of crs) {
+      if (cr.department && !map.has(cr.department)) {
+        map.set(cr.department, { value: cr.department, label: cr.department });
+      }
+    }
+    return Array.from(map.values());
+  }, [crs, departments]);
+
+  // Ascending batch options
+  const batchOptions = useMemo(() => {
+    const set = new Set<string>();
+    for (const cr of crs) {
+      if (deptFilter && cr.department !== deptFilter) continue;
+      if (cr.batch) set.add(cr.batch);
+    }
+    if (deptFilter) {
+      for (const b of Object.keys(directory)) {
+        if (b) set.add(b);
+      }
+    }
+    return Array.from(set).sort((a, b) => {
       const na = parseInt(a, 10);
       const nb = parseInt(b, 10);
-      if (!isNaN(na) && !isNaN(nb)) return na - nb;
-      return a.localeCompare(b);
+      if (!Number.isNaN(na) && !Number.isNaN(nb)) return na - nb;
+      return a.localeCompare(b, undefined, { numeric: true });
     });
-  }, [directory, crs]);
+  }, [crs, deptFilter, directory]);
 
-  const sections = useMemo(() => {
-    const s = new Set<string>();
-    if (selectedBatch === "All") {
-      Object.values(directory || {}).forEach((secList) =>
-        secList.forEach((sec) => s.add(sec))
-      );
-      crs.forEach((cr) => {
-        if (cr.section) s.add(String(cr.section).trim().toUpperCase());
-      });
-    } else {
-      (directory?.[selectedBatch] || []).forEach((sec) => s.add(sec));
-      crs.forEach((cr) => {
-        if (String(cr.batch || "").trim() === selectedBatch && cr.section) {
-          s.add(String(cr.section).trim().toUpperCase());
-        }
-      });
+  // Section options scoped by selected dept & batch
+  const sectionOptions = useMemo(() => {
+    const set = new Set<string>();
+    for (const cr of crs) {
+      if (deptFilter && cr.department !== deptFilter) continue;
+      if (batchFilter && cr.batch !== batchFilter) continue;
+      if (cr.section) set.add(cr.section);
     }
-    return Array.from(s).sort();
-  }, [directory, selectedBatch, crs]);
+    if (deptFilter && batchFilter && directory[batchFilter]) {
+      for (const sec of directory[batchFilter]) {
+        if (sec) set.add(sec.toUpperCase());
+      }
+    }
+    return Array.from(set).sort((a, b) =>
+      a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }),
+    );
+  }, [crs, deptFilter, batchFilter, directory]);
 
   const filteredCrs = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const needle = query.trim().toLowerCase();
     return crs.filter((cr) => {
-      const matchesSearch =
-        !q ||
-        cr.name?.toLowerCase().includes(q) ||
-        cr.batch?.toString().toLowerCase().includes(q) ||
-        cr.section?.toLowerCase().includes(q) ||
-        cr.department?.toLowerCase().includes(q) ||
-        cr.studentId?.toLowerCase().includes(q);
-      const matchesBatch =
-        selectedBatch === "All" || String(cr.batch || "").trim() === selectedBatch;
-      const matchesSection =
-        selectedSection === "All" ||
-        String(cr.section || "").trim().toUpperCase() === selectedSection.toUpperCase();
-      return matchesSearch && matchesBatch && matchesSection;
+      if (deptFilter && cr.department !== deptFilter) return false;
+      if (batchFilter && cr.batch !== batchFilter) return false;
+      if (sectionFilter && cr.section !== sectionFilter) return false;
+      if (needle) {
+        const hay = `${cr.name} ${cr.studentId} ${cr.department} ${cr.batch} ${cr.section} ${cr.batch}-${cr.section}`.toLowerCase();
+        if (!hay.includes(needle)) return false;
+      }
+      return true;
     });
-  }, [crs, searchQuery, selectedBatch, selectedSection]);
+  }, [crs, deptFilter, batchFilter, sectionFilter, query]);
 
-  const groupedCrs = useMemo(() => {
-    const groups: { [key: string]: any[] } = {};
-    filteredCrs.forEach(cr => {
-      const batch = cr.batch || "Unknown Batch";
-      if (!groups[batch]) groups[batch] = [];
-      groups[batch].push(cr);
+  // Group filtered CRs by batch in ascending order (40, 41, ..., 49)
+  const groupedBatches = useMemo(() => {
+    const map = new Map<string, CrEntry[]>();
+    for (const cr of filteredCrs) {
+      const key = cr.batch || "Other";
+      const list = map.get(key);
+      if (list) list.push(cr);
+      else map.set(key, [cr]);
+    }
+
+    const keys = Array.from(map.keys()).sort((a, b) => {
+      if (a === "Other") return 1;
+      if (b === "Other") return -1;
+      const na = parseInt(a, 10);
+      const nb = parseInt(b, 10);
+      if (!Number.isNaN(na) && !Number.isNaN(nb)) return na - nb;
+      return a.localeCompare(b, undefined, { numeric: true });
     });
-    Object.keys(groups).forEach((batch) => {
-      groups[batch].sort((a, b) => {
-        const secCmp = String(a.section || "").localeCompare(
-          String(b.section || ""),
-          undefined,
-          { numeric: true, sensitivity: "base" }
-        );
+
+    return keys.map((batchKey) => {
+      const members = (map.get(batchKey) ?? []).slice().sort((a, b) => {
+        const secCmp = a.section.localeCompare(b.section, undefined, {
+          numeric: true,
+          sensitivity: "base",
+        });
         if (secCmp !== 0) return secCmp;
-        return String(a.name || "").localeCompare(String(b.name || ""));
+        return a.name.localeCompare(b.name);
       });
+      return {
+        batchKey,
+        title: batchKey === "Other" ? "Other" : `Batch ${batchKey}`,
+        members,
+      };
     });
-    return groups;
   }, [filteredCrs]);
 
-  useEffect(() => {
-    if (selectedCR && !crs.some((c) => c.id === selectedCR.id)) {
-      setSelectedCR(null);
-    }
-  }, [crs, selectedCR]);
+  const handleDeptChange = (value: string) => {
+    setDeptFilter(value);
+    setBatchFilter("");
+    setSectionFilter("");
+    setShownByBatch({});
+  };
+
+  const handleBatchChange = (value: string) => {
+    setBatchFilter(value);
+    setSectionFilter("");
+    setShownByBatch({});
+  };
+
+  const handleSectionChange = (value: string) => {
+    setSectionFilter(value);
+    setShownByBatch({});
+  };
+
+  const modalRoleBadge = selectedCr
+    ? `${selectedCr.department}${
+        selectedCr.batch
+          ? ` · CR of ${selectedCr.batch}${selectedCr.section ? `-${selectedCr.section}` : ""}`
+          : selectedCr.section
+            ? ` · CR of ${selectedCr.section}`
+            : " · Class Representative"
+      }`
+    : "";
+
+  const effectiveWhatsapp = selectedCr ? selectedCr.whatsapp || selectedCr.phone : "";
+  const effectiveTelegram = selectedCr ? selectedCr.telegram || selectedCr.phone : "";
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center bg-[var(--bg)] text-[var(--fg)]">
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:py-12">
-        {/* Header */}
-        <div className="text-center mb-8 sm:mb-10 flex flex-col items-center justify-center">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--muted)] mb-3 shadow-xs">
-            <Users className="h-3.5 w-3.5 text-[var(--fg)]" />
-            Class leadership
-          </span>
-          <h1 className="font-['Bricolage_Grotesque',sans-serif] text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--fg)]">
-            Class Representatives
-          </h1>
-          <p className="mt-2 text-sm text-[var(--muted)] max-w-xl mx-auto leading-relaxed">
-            Direct contact directory for academic CRs across departments, batches, and sections.
-          </p>
-        </div>
-
-        {/* Search Bar */}
-        <label className="fl q max-w-xl mx-auto mb-6">
-          <Search className="i" strokeWidth={1.7} />
-          <input
-            type="text"
-            placeholder="Search CR name..."
-            aria-label="Search CR name"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-        </label>
-
-        {/* Filters */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[var(--card)] p-4 rounded-[18px] border border-[var(--border)] mb-8 shadow-xs">
-          <FilterSelect 
-            label="Department"
-            value={selectedDeptId}
-            onValueChange={(val: string) => {
-              setSelectedDeptId(val);
-              setSelectedBatch("All");
-              setSelectedSection("All");
-            }}
-            options={[
-              { value: "all", label: "All Departments" },
-              ...departments.map(d => ({ value: d.id, label: `${d.shortName || d.id} - ${d.name}` })),
-            ]}
-            displayValue={
-              selectedDeptId === "all"
-                ? "ALL DEPARTMENTS"
-                : (departments.find(d => d.id === selectedDeptId)?.name || selectedDeptId).toUpperCase()
-            }
-          />
-          <FilterSelect 
-            label="Batch"
-            value={selectedBatch}
-            onValueChange={(val: string) => {
-              setSelectedBatch(val);
-              setSelectedSection("All");
-            }}
-            options={[{value: "All", label: "All Batches"}, ...batches.map(b => ({ value: b, label: `Batch ${b}` }))]}
-            displayValue={selectedBatch === "All" ? "All Batches" : `Batch ${selectedBatch}`}
-          />
-          <FilterSelect 
-            label="Section"
-            value={selectedSection}
-            onValueChange={setSelectedSection}
-            options={[{value: "All", label: "All Sections"}, ...sections.map(s => ({ value: s, label: `Section ${s}` }))]}
-            displayValue={selectedSection === "All" ? "All Sections" : `Section ${selectedSection}`}
-          />
-        </div>
-
-        {/* List */}
-        {loading ? (
-          <div className="flex justify-center py-20">
-            <div className="w-6 h-6 border-2 border-[var(--border)] border-t-[var(--fg)] rounded-full animate-spin"></div>
-          </div>
-        ) : fetchError ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center rounded-[18px] border border-dashed border-[var(--border)] bg-[var(--card)] p-10">
-            <div className="w-12 h-12 bg-[var(--fld)] rounded-full flex items-center justify-center mb-3 border border-[var(--border)]">
-              <AlertCircle className="w-6 h-6 text-[var(--muted)]" />
+    <>
+      <main className="cr-directory-page">
+        <div className="w">
+          <div className="cd-h">
+            <div className="cd-ey">
+              <CrIcon name="ld1" />
+              <span>Class leadership</span>
             </div>
-            <h3 className="font-['Bricolage_Grotesque',sans-serif] text-base font-bold text-[var(--fg)]">Unable to Load CR Directory</h3>
-            <p className="text-xs text-[var(--muted)] mt-1 max-w-xs">{fetchError}</p>
-            <button
-              type="button"
-              onClick={() => setReloadTick((t) => t + 1)}
-              className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] bg-[var(--fg)] text-[var(--bg)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
-            >
-              <RefreshCw className="w-3.5 h-3.5" />
-              Try again
-            </button>
-          </div>
-        ) : filteredCrs.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center rounded-[18px] border border-dashed border-[var(--border)] bg-[var(--card)] p-10">
-            <div className="w-12 h-12 bg-[var(--fld)] rounded-full flex items-center justify-center mb-3 border border-[var(--border)]">
-              <Users className="w-6 h-6 text-[var(--muted)]" />
-            </div>
-            <h3 className="font-['Bricolage_Grotesque',sans-serif] text-base font-bold text-[var(--fg)]">No CRs Found</h3>
-            <p className="text-xs text-[var(--muted)] mt-1 max-w-xs">
-              Try adjusting your search or filters to find the representative you&apos;re looking for.
+            <h1>
+              Class <mark>representatives</mark>
+            </h1>
+            <p className="cd-ld">
+              Direct contact directory for academic CRs across departments, batches and sections.
             </p>
           </div>
-        ) : (
-          <div className="space-y-8">
-            {Object.keys(groupedCrs)
-              .sort((a, b) => {
-                const na = parseInt(a, 10);
-                const nb = parseInt(b, 10);
-                if (!isNaN(na) && !isNaN(nb)) return na - nb;
-                return a.localeCompare(b);
-              })
-              .map((batch, batchIdx) => (
-              <div key={batch}>
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-7 h-7 rounded-[8px] bg-[var(--fld)] border border-[var(--fbd)] flex items-center justify-center">
-                    <GraduationCap className="w-3.5 h-3.5 text-[var(--fg)]" />
-                  </div>
-                  <h2 className="text-[var(--fg)] font-bold text-sm font-['Bricolage_Grotesque',sans-serif]">Batch {batch}</h2>
-                  <div className="h-px flex-1 bg-[var(--border)] ml-2" />
-                </div>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {groupedCrs[batch].map((cr, idx) => (
-                    <CRCard 
-                      key={cr.id} 
-                      cr={cr} 
-                      onClick={() => setSelectedCR(cr)} 
-                      idx={idx} 
-                    />
+        </div>
+
+        <div className="w cd-ct">
+          <label className="cd-sf">
+            <CrIcon name="search" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search CR name or section"
+              aria-label="Search CR"
+            />
+          </label>
+          <div className="cd-fl">
+            <div>
+              <label htmlFor="cd-dept">Department</label>
+              <div className="cd-sel">
+                <select
+                  id="cd-dept"
+                  value={deptFilter}
+                  onChange={(e) => handleDeptChange(e.target.value)}
+                >
+                  <option value="">All departments</option>
+                  {deptOptions.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
                   ))}
-                </div>
+                </select>
+                <CrIcon name="chev" />
               </div>
-            ))}
-          </div>
-        )}
-      </main>
-
-      <CRDetailsDrawer 
-        cr={selectedCR} 
-        onClose={() => setSelectedCR(null)} 
-      />
-
-      <SiteFooter />
-    </div>
-  );
-}
-
-function FilterSelect({ label, value, onValueChange, options, displayValue, disabled, className = "" }: any) {
-  return (
-    <div className={`bg-[var(--fld)] rounded-[12px] border border-[var(--fbd)] flex flex-col p-2.5 transition-colors ${className}`}>
-      <span className="text-[var(--muted)] text-xs font-semibold mb-1 pl-1">{label}</span>
-      <Select value={value} onValueChange={onValueChange} disabled={disabled}>
-        <SelectTrigger className="h-8 w-full bg-transparent border-none shadow-none text-[var(--fg)] text-xs sm:text-sm font-semibold focus:ring-0 px-1">
-          <span className="truncate block text-left">
-            {displayValue}
-          </span>
-        </SelectTrigger>
-        <SelectContent className="bg-[var(--card)] border-[var(--border)] rounded-[14px] max-h-72">
-          {options.map((opt: any) => (
-            <SelectItem key={opt.value} value={opt.value} className="cursor-pointer rounded-[8px]">
-              {opt.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </div>
-  );
-}
-
-function CRCard({ cr, onClick }: any) {
-  const [imgError, setImgError] = useState(false);
-  const displayName = cr.name || "Unknown CR";
-  const showPhoto = Boolean(cr.photo && !imgError);
-  const avatarBg = getAvatarColor(cr.email || displayName);
-
-  return (
-    <div 
-      className="bg-[var(--card)] border border-[var(--border)] hover:border-[var(--fg)]/50 rounded-[18px] p-3.5 sm:p-4 flex items-center gap-3.5 cursor-pointer transition-all shadow-xs group"
-      onClick={onClick}
-    >
-      <div
-        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[var(--border)] flex items-center justify-center font-bold text-sm shrink-0 overflow-hidden"
-        style={!showPhoto ? { backgroundColor: avatarBg } : undefined}
-      >
-        {showPhoto ? (
-          <img 
-            src={cr.photo} 
-            alt={displayName} 
-            referrerPolicy="no-referrer"
-            onError={() => setImgError(true)}
-            className="w-full h-full object-cover" 
-          />
-        ) : (
-          <span className="text-white font-bold text-base sm:text-lg select-none">
-            {displayName.charAt(0).toUpperCase()}
-          </span>
-        )}
-      </div>
-      
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-1.5 mb-0.5">
-          <h3 className="font-bold text-[var(--fg)] text-sm sm:text-base truncate">{displayName}</h3>
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--ok)] shrink-0" title="Verified CR" />
-        </div>
-        <div className="flex items-center gap-2 mt-1 flex-wrap">
-          {cr.department && (
-            <span className="text-[10px] font-mono font-bold uppercase bg-[var(--fld)] text-[var(--muted)] px-1.5 py-0.5 rounded-[6px] border border-[var(--fbd)]">
-              {cr.department}
-            </span>
-          )}
-          <span className="text-xs font-mono font-semibold bg-[var(--fld)] text-[var(--fg)] px-2 py-0.5 rounded-[6px] border border-[var(--fbd)]">
-            {cr.batch ? `${cr.batch}-${cr.section || 'Unknown'}` : 'N/A'}
-          </span>
-          {cr.shift && (
-            <span className="text-xs text-[var(--muted)] font-medium">
-              {cr.shift}
-            </span>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function CRDetailsDrawer({ cr, onClose }: { cr: any, onClose: () => void }) {
-  const [imgError, setImgError] = useState(false);
-
-  useEffect(() => {
-    setImgError(false);
-  }, [cr]);
-
-  if (!cr) return null;
-
-  const displayName = cr.name || "Unknown CR";
-  const showPhoto = Boolean(cr.photo && !imgError);
-  const avatarBg = getAvatarColor(cr.email || displayName);
-  const phoneVal = cr.phone || cr.personalPhone || "";
-  const whatsappVal = cr.whatsapp || cr.personalWhatsapp || "";
-  const telegramVal = cr.telegramNumber || cr.telegram || "";
-  const waDigits = whatsappVal.replace(/\D/g, "");
-  const waHref = waDigits
-    ? `https://wa.me/${waDigits.startsWith("01") && waDigits.length === 11 ? `88${waDigits}` : waDigits}`
-    : "";
-  const tgClean = telegramVal.trim();
-  const tgDigits = tgClean.replace(/\D/g, "");
-  const tgHref = tgClean
-    ? tgClean.startsWith("http")
-      ? tgClean
-      : tgDigits.length >= 10 && !tgClean.startsWith("@")
-        ? `https://t.me/+${tgDigits.startsWith("01") && tgDigits.length === 11 ? `88${tgDigits}` : tgDigits}`
-        : `https://t.me/${tgClean.replace(/^@/, "")}`
-    : "";
-
-  return (
-    <Drawer open={!!cr} onOpenChange={(open) => !open && onClose()}>
-      <DrawerContent className="bg-[var(--card)] border-[var(--border)] text-[var(--fg)] flex flex-col max-h-[88dvh] outline-none max-w-lg mx-auto w-full rounded-t-[20px] pt-0 px-0 shadow-2xl overflow-hidden">
-        <div className="flex-1 min-h-0 w-full overflow-y-auto overscroll-contain hide-scrollbar px-5 sm:px-7 pt-5 pb-8">
-          <div className="flex flex-col items-center w-full">
-            <div
-              className="w-20 h-20 rounded-full border-2 border-[var(--border)] overflow-hidden mb-3 flex items-center justify-center shrink-0"
-              style={!showPhoto ? { backgroundColor: avatarBg } : undefined}
-            >
-              {showPhoto ? (
-                <img 
-                  src={cr.photo} 
-                  alt={displayName} 
-                  referrerPolicy="no-referrer"
-                  onError={() => setImgError(true)}
-                  className="w-full h-full object-cover" 
-                />
-              ) : (
-                <span className="text-white font-bold text-2xl select-none">
-                  {displayName.charAt(0).toUpperCase()}
-                </span>
-              )}
             </div>
-            
-            <DrawerTitle className="text-xl sm:text-2xl font-bold text-center text-[var(--fg)] tracking-tight leading-tight font-['Bricolage_Grotesque',sans-serif]">
-              {displayName}
-            </DrawerTitle>
-            <div className="flex items-center gap-2 mt-2 bg-[var(--fld)] px-3 py-1 rounded-[8px] border border-[var(--fbd)] shrink-0">
-              <GraduationCap className="w-3.5 h-3.5 text-[var(--fg)] shrink-0" />
-              <p className="text-[var(--fg)] text-xs font-semibold">
-                {cr.department ? `${String(cr.department).toUpperCase()} · ` : ""}
-                CR of {cr.batch}-{cr.section}
+            <div>
+              <label htmlFor="cd-batch">Batch</label>
+              <div className="cd-sel">
+                <select
+                  id="cd-batch"
+                  value={batchFilter}
+                  onChange={(e) => handleBatchChange(e.target.value)}
+                >
+                  <option value="">All batches</option>
+                  {batchOptions.map((b) => (
+                    <option key={b} value={b}>
+                      Batch {b}
+                    </option>
+                  ))}
+                </select>
+                <CrIcon name="chev" />
+              </div>
+            </div>
+            <div>
+              <label htmlFor="cd-sec">Section</label>
+              <div className="cd-sel">
+                <select
+                  id="cd-sec"
+                  value={sectionFilter}
+                  onChange={(e) => handleSectionChange(e.target.value)}
+                >
+                  <option value="">All sections</option>
+                  {sectionOptions.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
+                </select>
+                <CrIcon name="chev" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="w">
+          {loading ? (
+            <div>
+              <div className="cd-gh">
+                <h2>Loading directory</h2>
+                <span>…</span>
+                <i />
+              </div>
+              <div className="cd-gr">
+                {Array.from({ length: 6 }).map((_, idx) => (
+                  <div key={idx} className="cd-c cd-skel" aria-hidden="true">
+                    <div className="cd-skel-av" />
+                    <div className="cd-bd">
+                      <div className="cd-skel-line" style={{ width: "62%" }} />
+                      <div className="cd-skel-tags">
+                        <div className="cd-skel-pill" style={{ width: "48px" }} />
+                        <div className="cd-skel-pill" style={{ width: "68px" }} />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : error && crs.length === 0 ? (
+            <div className="cd-em">
+              <b>Could not load CR directory</b>
+              <span>{error}</span>
+              <div>
+                <button type="button" onClick={() => setRetryTick((t) => t + 1)}>
+                  Try again
+                </button>
+              </div>
+            </div>
+          ) : groupedBatches.length === 0 ? (
+            <div className="cd-em">
+              <b>No CRs found</b>
+              Try a different name, batch or section.
+            </div>
+          ) : (
+            groupedBatches.map((group) => {
+              const limit = shownByBatch[group.batchKey] ?? PAGE_SIZE;
+              const visibleMembers = group.members.slice(0, limit);
+              const remaining = group.members.length - visibleMembers.length;
+
+              return (
+                <div key={group.batchKey}>
+                  <div className="cd-gh" id={`b-${group.batchKey}`}>
+                    <h2>{group.title}</h2>
+                    <span>
+                      {group.members.length} CR{group.members.length === 1 ? "" : "s"}
+                    </span>
+                    <i />
+                  </div>
+                  <div className="cd-gr">
+                    {visibleMembers.map((cr) => {
+                      const batchSectionTag =
+                        cr.batch && cr.section
+                          ? `${cr.batch}-${cr.section}`
+                          : cr.batch || cr.section || "CR";
+                      return (
+                        <button
+                          key={cr.id}
+                          type="button"
+                          className="cd-c"
+                          style={{ "--dc": getDeptColor(cr.department) } as React.CSSProperties}
+                          onClick={() => setSelectedCr(cr)}
+                        >
+                          <CrAvatar name={cr.name} photo={cr.photo} dept={cr.department} />
+                          <div className="cd-bd">
+                            <b>
+                              <span>{cr.name}</span>
+                              {cr.verified && <CrIcon name="vf1" />}
+                            </b>
+                            <div className="cd-tg">
+                              <span className="d">{cr.department}</span>
+                              <span>{batchSectionTag}</span>
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {remaining > 0 && (
+                    <div className="cd-mr">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setShownByBatch((prev) => ({
+                            ...prev,
+                            [group.batchKey]: limit + PAGE_SIZE,
+                          }))
+                        }
+                      >
+                        Show {remaining} more
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        <div className="w">
+          <div className="cd-cta">
+            <div>
+              <h2>Are you a CR?</h2>
+              <p>
+                Get verified to post class updates, exams and announcements for your section.
               </p>
             </div>
-
-            <div className="grid grid-cols-2 gap-3 w-full mt-5 mb-5 shrink-0">
-              <a
-                href={phoneVal ? `tel:${phoneVal}` : undefined}
-                aria-disabled={!phoneVal}
-                className={`flex items-center justify-center gap-2 bg-[var(--fg)] text-[var(--bg)] py-2.5 rounded-[8px] font-semibold text-xs sm:text-sm transition-opacity ${
-                  phoneVal ? "hover:opacity-90" : "opacity-45 pointer-events-none"
-                }`}
-              >
-                <Phone className="w-4 h-4 shrink-0" />
-                <span>Call CR</span>
-              </a>
-              <a
-                href={cr.email ? `mailto:${cr.email}` : undefined}
-                aria-disabled={!cr.email}
-                className={`flex items-center justify-center gap-2 bg-[var(--fld)] border border-[var(--fbd)] text-[var(--fg)] py-2.5 rounded-[8px] font-semibold text-xs sm:text-sm transition-colors ${
-                  cr.email ? "hover:border-[var(--fg)]/40" : "opacity-45 pointer-events-none"
-                }`}
-              >
-                <Mail className="w-4 h-4 shrink-0" />
-                <span>Email CR</span>
-              </a>
-            </div>
-
-            <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 pb-2">
-              {cr.studentId && (
-                <InfoCard icon={<IdCard className="w-4 h-4 text-[var(--fg)]" />} label="Student ID" value={cr.studentId} />
-              )}
-              {phoneVal && (
-                <InfoCard icon={<Phone className="w-4 h-4 text-[var(--fg)]" />} label="Phone" value={phoneVal} />
-              )}
-              {cr.email && (
-                <div className="sm:col-span-2 min-w-0">
-                  <InfoCard icon={<Mail className="w-4 h-4 text-[var(--fg)]" />} label="Email" value={cr.email} />
-                </div>
-              )}
-              
-              {whatsappVal && (
-                <SocialCard 
-                  href={waHref} 
-                  icon={<FaWhatsapp className="w-4 h-4 text-[var(--fg)]" />} 
-                  label="WhatsApp" 
-                  value={whatsappVal} 
-                />
-              )}
-              
-              {telegramVal && (
-                <SocialCard 
-                  href={tgHref} 
-                  icon={<FaTelegramPlane className="w-4 h-4 text-[var(--fg)]" />} 
-                  label="Telegram" 
-                  value={telegramVal} 
-                />
-              )}
-              
-              {cr.facebookId && (
-                <div className="sm:col-span-2 min-w-0">
-                  <SocialCard 
-                    href={cr.facebookId.includes('http') ? cr.facebookId : `https://${cr.facebookId}`} 
-                    icon={<FaFacebook className="w-4 h-4 text-[var(--fg)]" />} 
-                    label="Social Media" 
-                    value="View Facebook Profile" 
-                  />
-                </div>
-              )}
-            </div>
+            <Link href="/crs">
+              Get CR access <CrIcon name="arr" />
+            </Link>
           </div>
         </div>
-      </DrawerContent>
-    </Drawer>
-  );
-}
 
-function InfoCard({ icon, label, value }: any) {
-  return (
-    <div className="bg-[var(--fld)] border border-[var(--fbd)] rounded-[12px] p-3.5 flex items-center gap-3">
-      <div className="bg-[var(--card)] p-2 rounded-[8px] border border-[var(--border)] shrink-0">
-        {icon}
-      </div>
-      <div className="min-w-0">
-        <p className="text-[var(--fg)] font-semibold text-xs sm:text-sm truncate">{value}</p>
-        <p className="text-[var(--muted)] text-xs font-medium mt-0.5">{label}</p>
-      </div>
-    </div>
-  );
-}
+        <div
+          className={`msc${selectedCr ? " on" : ""}`}
+          onClick={() => setSelectedCr(null)}
+          aria-hidden={!selectedCr}
+        />
 
-function SocialCard({ href, icon, label, value }: any) {
-  const content = (
-    <>
-      <div className="bg-[var(--card)] p-2 rounded-[8px] border border-[var(--border)] shrink-0">
-        {icon}
-      </div>
-      <div className="min-w-0">
-        <p className="text-[var(--fg)] font-semibold text-xs sm:text-sm truncate">{value}</p>
-        <p className="text-[var(--muted)] text-xs font-medium mt-0.5">{label}</p>
-      </div>
+        <div
+          className={`mo${selectedCr ? " on" : ""}`}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cd-modal-name"
+          aria-hidden={!selectedCr}
+        >
+          <button
+            className="x"
+            type="button"
+            aria-label="Close"
+            onClick={() => setSelectedCr(null)}
+          >
+            <CrIcon name="x1" />
+          </button>
+
+          {selectedCr && (
+            <div
+              className="md"
+              style={{ "--dc": getDeptColor(selectedCr.department) } as React.CSSProperties}
+            >
+              <CrAvatar
+                key={selectedCr.id}
+                name={selectedCr.name}
+                photo={selectedCr.photo}
+                dept={selectedCr.department}
+              />
+              <h2 id="cd-modal-name">{selectedCr.name}</h2>
+              <span className="bg">
+                <CrIcon name="cap" />
+                {modalRoleBadge}
+              </span>
+
+              {(selectedCr.phone || selectedCr.email) && (
+                <div className="ab">
+                  {selectedCr.phone && (
+                    <a className="p" href={`tel:${cleanPhone(selectedCr.phone)}`}>
+                      <CrIcon name="ph1" />
+                      Call CR
+                    </a>
+                  )}
+                  {selectedCr.email && (
+                    <a
+                      className={selectedCr.phone ? undefined : "p"}
+                      href={`mailto:${selectedCr.email}`}
+                    >
+                      <CrIcon name="ml1" />
+                      Email CR
+                    </a>
+                  )}
+                </div>
+              )}
+
+              <div className="tg2">
+                {selectedCr.studentId && (
+                  <button
+                    className={`tl${selectedCr.phone ? "" : " full"}`}
+                    type="button"
+                    onClick={() => copyText(selectedCr.studentId, "Student ID")}
+                  >
+                    <span className="ic">
+                      <CrIcon name="id1" />
+                    </span>
+                    <div>
+                      <b>{selectedCr.studentId}</b>
+                      <small>Student ID</small>
+                    </div>
+                  </button>
+                )}
+
+                {selectedCr.phone && (
+                  <button
+                    className={`tl${selectedCr.studentId ? "" : " full"}`}
+                    type="button"
+                    onClick={() => copyText(selectedCr.phone, "Phone")}
+                  >
+                    <span className="ic">
+                      <CrIcon name="ph1" />
+                    </span>
+                    <div>
+                      <b>{selectedCr.phone}</b>
+                      <small>Phone</small>
+                    </div>
+                  </button>
+                )}
+
+                {selectedCr.email && (
+                  <div className="full">
+                    <button
+                      className="tl"
+                      type="button"
+                      onClick={() => copyText(selectedCr.email, "Email")}
+                    >
+                      <span className="ic">
+                        <CrIcon name="ml1" />
+                      </span>
+                      <div>
+                        <b>{selectedCr.email}</b>
+                        <small>Email</small>
+                      </div>
+                    </button>
+                  </div>
+                )}
+
+                {(effectiveWhatsapp || effectiveTelegram) && (
+                  <div className="tg2-pair">
+                    {effectiveWhatsapp && (
+                      <a
+                        className="tl"
+                        href={buildWhatsAppHref(effectiveWhatsapp)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span className="ic">
+                          <CrIcon name="wa1" />
+                        </span>
+                        <div>
+                          <b>{effectiveWhatsapp}</b>
+                          <small>WhatsApp</small>
+                        </div>
+                      </a>
+                    )}
+
+                    {effectiveTelegram && (
+                      <a
+                        className="tl"
+                        href={buildTelegramHref(effectiveTelegram)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span className="ic">
+                          <CrIcon name="tg1" />
+                        </span>
+                        <div>
+                          <b>{formatTelegramDisplay(effectiveTelegram)}</b>
+                          <small>Telegram</small>
+                        </div>
+                      </a>
+                    )}
+                  </div>
+                )}
+
+                {selectedCr.facebookId && (
+                  <div className="full">
+                    <a
+                      className="tl"
+                      href={buildFacebookHref(selectedCr.facebookId)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="ic">
+                        <CrIcon name="fb1" />
+                      </span>
+                      <div>
+                        <b>View Facebook profile</b>
+                        <small>Social media</small>
+                      </div>
+                    </a>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className={`cd-ts${toastMsg ? " on" : ""}`} role="status" aria-live="polite">
+          {toastMsg ?? ""}
+        </div>
+      </main>
+      <SiteFooter />
     </>
   );
-
-  const baseClasses = "bg-[var(--fld)] border border-[var(--fbd)] hover:border-[var(--fg)]/40 rounded-[12px] p-3.5 flex items-center gap-3 transition-colors cursor-pointer w-full min-w-0";
-
-  if (href) {
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={baseClasses}>
-        {content}
-      </a>
-    );
-  }
-
-  return <div className={baseClasses}>{content}</div>;
 }
