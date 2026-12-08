@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     siteName: "DIU Sync",
     images: [
       {
-        url: "https://diusync.com/opengraph-image",
+        url: "https://diusync.com/handnotes/opengraph-image",
         width: 1200,
         height: 630,
         alt: "DIU Hand Notes - DIUSync",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "DIU Hand Notes & Lecture Sheets | DIU Sync",
     description: "Browse handwritten lecture notes and study sheets shared by DIU students.",
-    images: ["https://diusync.com/opengraph-image"],
+    images: ["https://diusync.com/handnotes/opengraph-image"],
   },
 };
 

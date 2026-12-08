@@ -18,10 +18,10 @@ export const metadata: Metadata = {
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/logo.png',
+        url: 'https://diusync.com/bug/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'DIU Sync Bug Reporter',
+        alt: 'DIU Sync Bug Reporter & Issue Tracker',
       }
     ],
   },
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Report a Bug & Issue Tracker | DIU Sync',
     description: 'Report an issue or routine bug on DIU Sync.',
-    images: ['https://diusync.com/logo.png'],
+    images: ['https://diusync.com/bug/opengraph-image'],
   }
 };
 

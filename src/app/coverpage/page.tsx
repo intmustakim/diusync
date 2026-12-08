@@ -85,6 +85,8 @@ const DESIGNATION_PRESETS = [
   "Professor",
 ];
 
+const COVERPAGE_STORAGE_KEY = "diusync_coverpage_form_v1";
+
 function getCurrentSemester(): string {
   const now = new Date();
   const m = now.getMonth();
@@ -198,6 +200,109 @@ export default function CoverPageStudio() {
   const [rubricCriteria, setRubricCriteria] = useState<RubricCriterion[]>(
     OFFICIAL_TEMPLATES[0].criteria.map((c) => ({ ...c }))
   );
+  const [storageLoaded, setStorageLoaded] = useState(false);
+
+  // Restore saved cover page form data from localStorage on mount
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(COVERPAGE_STORAGE_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw) as Record<string, unknown>;
+        if (typeof saved.selectedTemplateId === "string") setSelectedTemplateId(saved.selectedTemplateId);
+        if (typeof saved.reportTitle === "string") setReportTitle(saved.reportTitle);
+        if (typeof saved.semester === "string") setSemester(saved.semester);
+        if (typeof saved.customSemester === "string") setCustomSemester(saved.customSemester);
+        if (typeof saved.selectedDeptKey === "string") setSelectedDeptKey(saved.selectedDeptKey);
+        if (typeof saved.courseCode === "string") setCourseCode(saved.courseCode);
+        if (typeof saved.courseName === "string") setCourseName(saved.courseName);
+        if (typeof saved.teacherName === "string") setTeacherName(saved.teacherName);
+        if (typeof saved.teacherDesignation === "string") setTeacherDesignation(saved.teacherDesignation);
+        if (typeof saved.isGroupAssignment === "boolean") setIsGroupAssignment(saved.isGroupAssignment);
+        if (typeof saved.studentName === "string") setStudentName(saved.studentName);
+        if (typeof saved.studentId === "string") setStudentId(saved.studentId);
+        if (typeof saved.batch === "string") setBatch(saved.batch);
+        if (typeof saved.section === "string") setSection(saved.section);
+        if (Array.isArray(saved.groupMembers) && saved.groupMembers.length > 0) {
+          setGroupMembers(
+            saved.groupMembers.map((m: Record<string, unknown>) => ({
+              name: typeof m?.name === "string" ? m.name : "",
+              id: typeof m?.id === "string" ? m.id : "",
+              batch: typeof m?.batch === "string" ? m.batch : "",
+              section: typeof m?.section === "string" ? m.section : "",
+            }))
+          );
+        }
+        if (typeof saved.submissionDate === "string") setSubmissionDate(saved.submissionDate);
+        if (typeof saved.includeRubric === "boolean") setIncludeRubric(saved.includeRubric);
+        if (typeof saved.rubricHeader === "string") setRubricHeader(saved.rubricHeader);
+        if (Array.isArray(saved.rubricCriteria) && saved.rubricCriteria.length > 0) {
+          setRubricCriteria(
+            saved.rubricCriteria.map((c: Record<string, unknown>, idx: number) => ({
+              id: typeof c?.id === "string" ? c.id : `crit-${idx}`,
+              label: typeof c?.label === "string" ? c.label : "",
+              maxMark: Number(c?.maxMark) || 0,
+            }))
+          );
+        }
+      }
+    } catch {
+      // Ignore corrupt localStorage data
+    } finally {
+      setStorageLoaded(true);
+    }
+  }, []);
+
+  // Automatically persist cover page form data to localStorage
+  useEffect(() => {
+    if (!storageLoaded) return;
+    try {
+      const payload = {
+        selectedTemplateId,
+        reportTitle,
+        semester,
+        customSemester,
+        selectedDeptKey,
+        courseCode,
+        courseName,
+        teacherName,
+        teacherDesignation,
+        isGroupAssignment,
+        studentName,
+        studentId,
+        batch,
+        section,
+        groupMembers,
+        submissionDate,
+        includeRubric,
+        rubricHeader,
+        rubricCriteria,
+      };
+      window.localStorage.setItem(COVERPAGE_STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      // Ignore storage quota or private-browsing write errors
+    }
+  }, [
+    storageLoaded,
+    selectedTemplateId,
+    reportTitle,
+    semester,
+    customSemester,
+    selectedDeptKey,
+    courseCode,
+    courseName,
+    teacherName,
+    teacherDesignation,
+    isGroupAssignment,
+    studentName,
+    studentId,
+    batch,
+    section,
+    groupMembers,
+    submissionDate,
+    includeRubric,
+    rubricHeader,
+    rubricCriteria,
+  ]);
 
   const rubricTotal = useMemo(() => {
     return rubricCriteria.reduce((sum, c) => sum + (Number(c.maxMark) || 0), 0);
@@ -836,7 +941,15 @@ export default function CoverPageStudio() {
 
   const handleClearAll = () => {
     if (confirm("Reset cover page form to default?")) {
+      try {
+        window.localStorage.removeItem(COVERPAGE_STORAGE_KEY);
+      } catch {
+        // Ignore storage errors
+      }
       handleSelectTemplate("theory-assignment");
+      setSemester(getCurrentSemester());
+      setCustomSemester("");
+      setSelectedDeptKey("swe");
       setCourseCode("");
       setCourseName("");
       setTeacherName("");
@@ -846,6 +959,10 @@ export default function CoverPageStudio() {
       setBatch("");
       setSection("");
       setIsGroupAssignment(false);
+      setGroupMembers([
+        { name: "", id: "", batch: "", section: "" },
+        { name: "", id: "", batch: "", section: "" },
+      ]);
       setSubmissionDate(getTodayFormattedDate());
       setIncludeRubric(true);
       setAttachedPdfs([]);

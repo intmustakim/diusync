@@ -1,179 +1,715 @@
 /* ============================================================== */
-/* DEDICATED SCOPED STYLES: DIU Sync – Privacy Policy.html */
-/* Scoped under: .privacy-page */
+/* DEDICATED SCOPED STYLES: DIU Sync Legal Pages (/privacy, /terms, /cookies, /dmca) */
+/* Exact 1:1 About Page (.ab-*) design system                      */
 /* ============================================================== */
 
-/* privacy page */
-.privacy-page .ph {
-padding:15px 0 0
+.privacy-page {
+  --fld: #f7f7f5;
+  --fbd: #d6d6d1;
+  color: var(--fg);
+  font: 15px/1.6 var(--font-sans), "Geist", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-.privacy-page .ph h1 {
-font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;font-size:clamp(40px,9vw,84px);line-height:1;letter-spacing:-.045em;margin:16px 0 0
+.dark .privacy-page,
+:root[data-theme="dark"] .privacy-page {
+  --fld: #1f1f1d;
+  --fbd: #3a3a36;
 }
 
-.privacy-page .ph p {
-color:var(--mut);margin-top:18px;max-width:58ch;font-size:16.5px
+.privacy-page .w {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
 }
 
-.privacy-page .ph .mt {
-margin-top:18px;font-size:13.5px;color:var(--mut)
+.privacy-page svg.i {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
 }
 
-.privacy-page .ey {
-display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:14px
+/* Hero */
+.privacy-page .ab-h {
+  padding-top: 44px;
 }
 
-.privacy-page .sec {
-padding-top:56px
+.privacy-page .ab-ey {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--mut);
+  font-size: 15px;
+  font-weight: 600;
 }
 
-.privacy-page .g3 {
-display:grid;gap:12px
+.privacy-page .ab-ey i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  flex: none;
 }
 
-.privacy-page .cd {
-padding:22px;border:1px solid var(--bd);border-radius:18px;background:var(--card)
+.privacy-page .ab-ey .i {
+  width: 19px;
+  height: 19px;
 }
 
-.privacy-page .ic {
-width:44px;height:44px;border-radius:12px;background:var(--sub);display:grid;place-items:center;flex:none
+.privacy-page .ab-h h1 {
+  font: 800 clamp(48px, 11vw, 118px) / 0.94 "Bricolage Grotesque", var(--font-display), "Geist", sans-serif;
+  letter-spacing: -0.06em;
+  margin: 18px 0 0;
+  color: var(--fg);
 }
 
-.privacy-page .cd .ic {
-margin-bottom:20px
+.privacy-page .ab-h h1 mark {
+  display: inline-block;
+  background: var(--pri);
+  color: var(--onpri);
+  padding: 0.01em 0.16em 0.06em;
+  border-radius: 0.16em;
+  transform: rotate(-1.5deg);
 }
 
-.privacy-page .cd h3 {
-font-size:17px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px
-}
-.privacy-page .cd p {
-color:var(--mut);font-size:14px
-}
-
-.privacy-page .sh2 {
-display:flex;align-items:center;gap:12px;margin-bottom:18px;font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1.05;font-size:clamp(26px,5vw,36px)
+.privacy-page .ab-ld {
+  margin-top: 24px;
+  color: var(--mut);
+  font-size: clamp(16px, 2.2vw, 20px);
+  line-height: 1.55;
+  max-width: 54ch;
 }
 
-.privacy-page .sh2 .ic {
-width:40px;height:40px;border-radius:11px;border:1px solid var(--bd)
+.privacy-page .ab-meta {
+  margin-top: 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--mut);
 }
 
-.privacy-page .dl {
-display:grid;gap:36px;margin-top:56px
+.privacy-page .ab-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
 }
 
-.privacy-page .toc {
-display:none
+.privacy-page .ab-b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--sub);
+  color: var(--fg);
+  font: 800 15px var(--font-sans), "Geist", system-ui, sans-serif;
+  cursor: pointer;
+  transition: opacity 0.12s, background 0.12s;
+  white-space: nowrap;
+  text-decoration: none;
 }
 
-.privacy-page .doc {
-max-width:720px
+.privacy-page .ab-b:hover {
+  background: var(--bd);
 }
 
-.privacy-page .sx {
-padding-bottom:44px;margin-bottom:44px;border-bottom:1px solid var(--bd);scroll-margin-top:80px
+.privacy-page .ab-b.p {
+  background: var(--pri);
+  color: var(--onpri);
 }
 
-.privacy-page .sx:last-child {
-border-bottom:0;margin-bottom:0
+.privacy-page .ab-b.p:hover {
+  opacity: 0.88;
+  background: var(--pri);
 }
 
-.privacy-page .sx p {
-margin:0 0 14px;line-height:1.75;font-size:15.5px;color:color-mix(in srgb,var(--fg) 76%,var(--bg))
+.privacy-page .ab-b .i {
+  width: 18px;
+  height: 18px;
 }
 
-.privacy-page .sx b {
-color:var(--fg);font-weight:600
+/* Sections */
+.privacy-page .ab-sec {
+  padding-top: 84px;
+  scroll-margin-top: 76px;
 }
 
-.privacy-page .sx h4 {
-font-size:15px;font-weight:600;margin:22px 0 10px
+.privacy-page .ab-sh .ab-ey {
+  margin-bottom: 14px;
 }
 
-.privacy-page .bl {
-list-style:none;padding:0;display:grid;gap:10px;margin:0 0 14px
+.privacy-page .ab-sh h2 {
+  font: 800 clamp(32px, 6vw, 56px) / 1 "Bricolage Grotesque", var(--font-display), "Geist", sans-serif;
+  letter-spacing: -0.055em;
+  margin: 0;
+  max-width: 22ch;
+  color: var(--fg);
 }
 
-.privacy-page .bl li {
-position:relative;padding-left:18px;font-size:15px;line-height:1.7;color:color-mix(in srgb,var(--fg) 76%,var(--bg))
+.privacy-page .ab-sh > p {
+  margin-top: 16px;
+  color: var(--mut);
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 54ch;
 }
 
-.privacy-page .bl li:before {
-content:"";position:absolute;left:3px;top:.8em;width:5px;height:5px;border-radius:50%;background:var(--mut)
+/* Summary 3-Card Bento Grid */
+.privacy-page .ab-ft {
+  display: grid;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.privacy-page .ab-f {
+  --k: #2563eb;
+  padding: 26px;
+  border: 1px solid var(--bd);
+  border-radius: 28px;
+  background: var(--card);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+}
+
+.privacy-page .ab-f .ic {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--k) 14%, transparent);
+  color: var(--k);
+  display: grid;
+  place-items: center;
+  margin-bottom: auto;
+}
+
+.privacy-page .ab-f .ic .i {
+  width: 24px;
+  height: 24px;
+}
+
+.privacy-page .ab-f h3 {
+  font: 800 22px / 1.15 "Bricolage Grotesque", var(--font-display), "Geist", sans-serif;
+  letter-spacing: -0.04em;
+  margin-top: 40px;
+  color: var(--fg);
+}
+
+.privacy-page .ab-f p {
+  color: var(--mut);
+  font-size: 15px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+/* Comprehensive Guide / Document Section */
+.privacy-page .ab-gd {
+  display: grid;
+  gap: 18px;
+  margin-top: 34px;
+}
+
+.privacy-page .ab-sr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 18px;
+  border-radius: 17px;
+  background: var(--sub);
+  border: 2px solid transparent;
+}
+
+.privacy-page .ab-sr:focus-within {
+  border-color: var(--fg);
+}
+
+.privacy-page .ab-sr input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+.privacy-page .ab-sr input::placeholder {
+  color: var(--mut);
+}
+
+.privacy-page .ab-sr .i {
+  color: var(--mut);
+}
+
+.privacy-page .ab-tc {
+  position: sticky;
+  top: 57px;
+  z-index: 15;
+  margin: 0 -20px;
+  padding: 10px 20px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--bd);
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.privacy-page .ab-tc::-webkit-scrollbar {
+  display: none;
+}
+
+.privacy-page .ab-tc small {
+  display: none;
+}
+
+.privacy-page .ab-tc a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--sub);
+  color: var(--fg);
+  font: 700 13.5px var(--font-sans), "Geist", system-ui, sans-serif;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.privacy-page .ab-tc a b {
+  font: 800 12px var(--font-mono, "Geist Mono"), ui-monospace, monospace;
+  opacity: 0.6;
+}
+
+.privacy-page .ab-tc a.on {
+  background: var(--pri);
+  color: var(--onpri);
+}
+
+.privacy-page .ab-ls {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.privacy-page .ab-s {
+  --k: #2563eb;
+  scroll-margin-top: 130px;
+  padding: 26px;
+  border: 1px solid var(--bd);
+  border-radius: 30px;
+  background: var(--card);
+  transition: border-color 0.2s;
+}
+
+.privacy-page .ab-s.on {
+  border-color: var(--fg);
+}
+
+.privacy-page .ab-st {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.privacy-page .ab-st .ic {
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  background: color-mix(in srgb, var(--k) 14%, transparent);
+  color: var(--k);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.privacy-page .ab-st .ic .i {
+  width: 25px;
+  height: 25px;
+}
+
+.privacy-page .ab-st small {
+  display: block;
+  font: 800 12px var(--font-mono, "Geist Mono"), ui-monospace, monospace;
+  color: var(--mut);
+  letter-spacing: 0.1em;
+}
+
+.privacy-page .ab-st h3 {
+  font: 800 clamp(21px, 3.2vw, 27px) / 1.1 "Bricolage Grotesque", var(--font-display), "Geist", sans-serif;
+  letter-spacing: -0.045em;
+  margin-top: 3px;
+  color: var(--fg);
+}
+
+.privacy-page .ab-body {
+  margin-top: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.privacy-page .ab-body p {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--mut);
+  margin: 0;
+}
+
+.privacy-page .ab-body h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 10px 0 0;
+}
+
+.privacy-page .ab-body b {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.privacy-page .ab-body a.u {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--bd);
+}
+
+.privacy-page .ab-body a.u:hover {
+  text-decoration-color: var(--fg);
 }
 
 .privacy-page code {
-font:12.5px ui-monospace,Menlo,Consolas,monospace;padding:2px 7px;border-radius:6px;background:var(--sub);border:1px solid var(--bd);color:var(--fg)
+  font: 12.5px ui-monospace, Menlo, Consolas, monospace;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--sub);
+  border: 1px solid var(--bd);
+  color: var(--fg);
 }
 
-.privacy-page .co {
-display:flex;gap:12px;margin-top:20px;padding:14px 16px;border:1px solid var(--bd);border-radius:12px;background:var(--sub);font-size:14px;line-height:1.6;color:var(--mut)
+.privacy-page .ab-gl {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--sub);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--mut);
 }
 
-.privacy-page .co svg {
-width:18px;height:18px;margin-top:2px;flex:none;color:var(--fg)
+.privacy-page .ab-gl b.badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--pri);
+  color: var(--onpri);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.privacy-page .mg {
-display:flex;flex-direction:column;gap:14px;margin-top:20px;padding:16px 18px;border:1px solid var(--bd);border-radius:14px;background:var(--card)
+.privacy-page .ab-s ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  margin-top: 6px;
 }
 
-.privacy-page .mg b {
-display:block;font-size:14.5px
-}
-.privacy-page .mg span {
-font-size:13.5px;color:var(--mut)
-}
-
-.privacy-page .mg .btn {
-height:40px;align-self:flex-start;font-size:14px
+.privacy-page .ab-s li {
+  display: flex;
+  gap: 13px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--mut);
 }
 
-.privacy-page .bt {
-display:flex;flex-wrap:wrap;gap:10px;margin-top:8px
-}
-.privacy-page .bt .btn {
-height:44px
+.privacy-page .ab-s li::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--k) 16%, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 12px no-repeat;
+  flex: none;
+  margin-top: 3px;
 }
 
-.privacy-page .u {
-color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--bd)
+.privacy-page .ab-s li b {
+  color: var(--fg);
+  font-weight: 700;
 }
 
-@media(min-width:700px){.privacy-page .g3 {
-grid-template-columns:repeat(3,1fr)
+.privacy-page .ab-mg-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--k) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--k) 22%, var(--bd));
 }
-.privacy-page .mg {
-flex-direction:row;align-items:center;justify-content:space-between
+
+.privacy-page .ab-mg-box b {
+  display: block;
+  font-size: 15px;
+  color: var(--fg);
 }
-.privacy-page .mg .btn {
-align-self:auto
+
+.privacy-page .ab-mg-box span {
+  font-size: 13.5px;
+  color: var(--mut);
 }
+
+@media (min-width: 700px) {
+  .privacy-page .ab-mg-box {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
 }
-@media(min-width:900px){.privacy-page .dl {
-grid-template-columns:220px 1fr;gap:56px
+
+.privacy-page .ab-op {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 18px;
+  margin-top: 12px;
+  border-radius: 13px;
+  background: var(--sub);
+  border: 0;
+  color: var(--fg);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
 }
-.privacy-page .toc {
-display:block;position:sticky;top:88px;align-self:start
+
+.privacy-page .ab-op:hover {
+  background: var(--pri);
+  color: var(--onpri);
 }
-.privacy-page .toc h4 {
-font-size:13px;color:var(--mut);font-weight:500;margin-bottom:10px
+
+.privacy-page .ab-op .i {
+  width: 16px;
+  height: 16px;
 }
-.privacy-page .toc a {
-display:block;padding:7px 0 7px 14px;border-left:2px solid var(--bd);color:var(--mut);font-size:14px;transition:color .15s,border-color .15s
+
+.privacy-page .ab-ne {
+  padding: 56px 20px;
+  border-radius: 28px;
+  background: var(--sub);
+  text-align: center;
+  color: var(--mut);
 }
-.privacy-page .toc a:hover {
-color:var(--fg)
+
+.privacy-page .ab-ne b {
+  display: block;
+  font: 800 24px "Bricolage Grotesque", var(--font-display), "Geist", sans-serif;
+  color: var(--fg);
+  letter-spacing: -0.04em;
+  margin-bottom: 8px;
 }
-.privacy-page .toc a.on {
-color:var(--fg);border-color:var(--fg);font-weight:500
+
+/* Inverted High-Contrast Contact / Agent Card (matches .ab-sp) */
+.privacy-page .ab-sp {
+  display: grid;
+  gap: 22px;
+  margin-top: 52px;
+  padding: 32px;
+  border-radius: 32px;
+  background: var(--pri);
+  color: var(--onpri);
 }
-.privacy-page .ph {
-padding-top:15px
+
+.privacy-page .ab-sp .ab-sp-hd {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  margin-bottom: 0;
 }
+
+.privacy-page .ab-sp .ic {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--onpri) 14%, transparent);
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--onpri);
 }
-@media(prefers-reduced-motion:reduce){.privacy-page * {
-transition:none!important;scroll-behavior:auto!important
+
+.privacy-page .ab-sp .ic .i {
+  width: 24px;
+  height: 24px;
 }
+
+.privacy-page .ab-sp h2 {
+  font: 800 clamp(26px, 4.5vw, 40px) / 1.05 "Bricolage Grotesque", var(--font-display), "Geist", sans-serif;
+  letter-spacing: -0.05em;
+  color: var(--onpri);
+  margin: 0;
+}
+
+.privacy-page .ab-sp small {
+  display: block;
+  opacity: 0.7;
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--onpri);
+}
+
+.privacy-page .ab-sp p {
+  opacity: 0.78;
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 62ch;
+  color: var(--onpri);
+  margin: 0;
+}
+
+.privacy-page .ab-sp .bt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.privacy-page .ab-sp .ab-b {
+  background: var(--onpri);
+  color: var(--pri);
+}
+
+.privacy-page .ab-sp .ab-b:hover {
+  opacity: 0.9;
+  background: var(--onpri);
+}
+
+.privacy-page .ab-sp .ab-b + .ab-b {
+  background: color-mix(in srgb, var(--onpri) 16%, transparent);
+  color: var(--onpri);
+}
+
+.privacy-page .ab-sp .ab-b + .ab-b:hover {
+  background: color-mix(in srgb, var(--onpri) 24%, transparent);
+}
+
+.privacy-page .ab-sp .ab-em {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0.65;
+  font-size: 14.5px;
+  color: var(--onpri);
+}
+
+@media (min-width: 700px) {
+  .privacy-page .ab-h {
+    padding-top: 70px;
+  }
+  .privacy-page .ab-ft {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .privacy-page .ab-sp {
+    padding: 42px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .privacy-page .ab-gd {
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .privacy-page .ab-sr {
+    grid-column: 1 / -1;
+    max-width: 520px;
+  }
+  .privacy-page .ab-tc {
+    position: sticky;
+    top: 86px;
+    margin: 0;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 0;
+    border-bottom: 0;
+    flex-direction: column;
+    overflow: visible;
+    gap: 2px;
+    border-left: 1px solid var(--bd);
+    grid-column: 1;
+  }
+  .privacy-page .ab-tc small {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mut);
+    padding: 0 0 12px 16px;
+    margin-bottom: 2px;
+  }
+  .privacy-page .ab-tc a {
+    height: auto;
+    min-height: 40px;
+    padding: 8px 14px 8px 16px;
+    border-radius: 0;
+    background: none;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    font-size: 14px;
+    line-height: 1.35;
+    white-space: normal;
+    color: var(--mut);
+  }
+  .privacy-page .ab-tc a b {
+    display: none;
+  }
+  .privacy-page .ab-tc a:hover {
+    color: var(--fg);
+  }
+  .privacy-page .ab-tc a.on {
+    background: none;
+    color: var(--fg);
+    border-left-color: var(--fg);
+    font-weight: 800;
+  }
+  .privacy-page .ab-gd .ab-ls {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .privacy-page * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

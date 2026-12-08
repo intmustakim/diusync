@@ -14,13 +14,20 @@ export const metadata: Metadata = {
     description: "Read the DMCA & Copyright Policy for DIUSync. Submit copyright notices and takedown requests directly.",
     url: "https://diusync.com/dmca",
     siteName: "DIU Sync",
-    images: ["https://diusync.com/opengraph-image"],
+    images: [
+      {
+        url: "https://diusync.com/dmca/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "DIU Sync DMCA & Copyright Policy",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "DMCA & Copyright Policy | DIU Sync",
     description: "Read the DMCA & Copyright Policy for DIUSync.",
-    images: ["https://diusync.com/opengraph-image"],
+    images: ["https://diusync.com/dmca/opengraph-image"],
   },
 };
 

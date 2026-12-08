@@ -15,13 +15,20 @@ export const metadata: Metadata = {
     description: 'Find contact details for Class Representatives (CRs) across DIU departments and batches.',
     url: 'https://diusync.com/cr-info',
     siteName: 'DIU Sync',
-    images: ['https://diusync.com/logo.png'],
+    images: [
+      {
+        url: 'https://diusync.com/cr-info/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'DIU Class Representative Directory',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'CR Directory & Contacts | DIU Sync',
     description: 'Find contact details for DIU Class Representatives.',
-    images: ['https://diusync.com/logo.png'],
+    images: ['https://diusync.com/cr-info/opengraph-image'],
   }
 };
 

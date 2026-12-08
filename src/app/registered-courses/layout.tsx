@@ -15,13 +15,20 @@ export const metadata: Metadata = {
     description: 'View schedules and room numbers for your registered courses at DIU.',
     url: 'https://diusync.com/registered-courses',
     siteName: 'DIU Sync',
-    images: ['https://diusync.com/logo.png'],
+    images: [
+      {
+        url: 'https://diusync.com/registered-courses/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'Registered Courses & Routine - DIU Sync',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Registered Courses & Routine | DIU Sync',
     description: 'View schedules and room numbers for your registered courses at DIU.',
-    images: ['https://diusync.com/logo.png'],
+    images: ['https://diusync.com/registered-courses/opengraph-image'],
   }
 };
 

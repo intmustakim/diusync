@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/opengraph-image',
+        url: 'https://diusync.com/exams/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Exam Routine - DIUSync',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'DIU Exam Routine | Midterm & Final Examination Schedule | DIU Sync',
     description: 'Check official midterm and final exam routines across all DIU departments.',
-    images: ['https://diusync.com/opengraph-image'],
+    images: ['https://diusync.com/exams/opengraph-image'],
   },
 };
 

@@ -20,13 +20,7 @@ export const metadata: Metadata = {
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/opengraph-image',
-        width: 1200,
-        height: 630,
-        alt: 'DIU Question Bank - DIUSync',
-      },
-      {
-        url: 'https://diusync.com/logo.png',
+        url: 'https://diusync.com/questionbank/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Question Bank - DIUSync',
@@ -39,7 +33,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'DIU Question Bank | Past Exam Papers & Finals | DIU Sync',
     description: 'Search and download 2,700+ past question papers for Daffodil International University.',
-    images: ['https://diusync.com/opengraph-image'],
+    images: ['https://diusync.com/questionbank/opengraph-image'],
   },
 };
 

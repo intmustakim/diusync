@@ -15,13 +15,20 @@ export const metadata: Metadata = {
     description: 'Share your feedback, report issues, and request features for DIU Sync.',
     url: 'https://diusync.com/feedback',
     siteName: 'DIU Sync',
-    images: ['https://diusync.com/opengraph-image'],
+    images: [
+      {
+        url: 'https://diusync.com/feedback/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'Support & Student Feedback - DIU Sync',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Support & Feedback | DIU Sync',
     description: 'Share your feedback, report issues, and request features for DIU Sync.',
-    images: ['https://diusync.com/opengraph-image'],
+    images: ['https://diusync.com/feedback/opengraph-image'],
   },
 };
 

@@ -290,6 +290,124 @@ export async function sendOtpEmail({
 }
 
 /**
+ * Sends a clean 6-character email verification OTP specifically tailored for
+ * DIU Sync contributor / community forms (works for both @diu.edu.bd and personal emails).
+ */
+export async function sendContributorFormOtpEmail({
+  to,
+  otp,
+  formTitle,
+}: {
+  to: string;
+  otp: string;
+  formTitle: string;
+}): Promise<{
+  success: boolean;
+  simulated?: boolean;
+  messageId?: string;
+  error?: string;
+}> {
+  const cleanOtp = (otp || "").trim().toUpperCase();
+  const otpChars = cleanOtp.padEnd(6, " ").slice(0, 6).split("");
+  const safeTitle = formTitle || "DIUSync Contributor Form";
+
+  const transportConfig = getEmailTransport();
+  if (!transportConfig) {
+    console.log("\n=======================================================");
+    console.log("📧 [DIUSYNC CONTRIBUTOR FORM EMAIL OTP]");
+    console.log(`➡️  To: ${to}`);
+    console.log(`📝  Form: ${safeTitle}`);
+    console.log(`🔑  6-Character Code: >>> ${cleanOtp} <<<`);
+    console.log("=======================================================\n");
+    return {
+      success: true,
+      simulated: true,
+      messageId: "dev-simulated-form-otp-" + Date.now(),
+    };
+  }
+
+  try {
+    const { transporter, user } = transportConfig;
+    const from =
+      process.env.SMTP_FROM || `"DIU Sync Contributors" <${user}>`;
+
+    const htmlContent = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">
+<title>Verify your email — DIU Sync</title>
+<style>
+@media (max-width:600px){.card{border-radius:0!important}.pad{padding-left:22px!important;padding-right:22px!important}.h1{font-size:28px!important}.cell{font-size:24px!important;padding:12px 0!important}}
+@media (prefers-color-scheme:dark){
+ .bg{background:#0b0b0a!important}.card{background:#161614!important}.tx{color:#f4f3ee!important}.mut{color:#a3a29b!important}
+ .soft{background:#222220!important}.codebox{background:#000000!important}.cell{background:#262623!important}
+ .rule{border-color:#2a2a27!important}
+}
+</style></head>
+<body class="bg" style="margin:0;padding:0;background:#efeee9;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">Your email verification code for ${safeTitle} is ${cleanOtp}.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg" bgcolor="#efeee9" style="background:#efeee9;"><tr><td align="center" style="padding:32px 12px;">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" class="card" bgcolor="#ffffff" style="width:100%;max-width:560px;background:#ffffff;border-radius:24px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#0e0e0c;">
+<tr><td class="pad" style="padding:36px 40px 0;">
+ <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+  ${renderEmailLogoCell()}
+  <td class="tx" style="padding-left:12px;font:700 17px/1.2 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.2px;color:#0e0e0c;">DIU Sync<br><span class="mut" style="font:600 11px/1.6 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#6d6c66;">Contributors &amp; Community</span></td>
+ </tr></table>
+</td></tr>
+<tr><td class="pad" style="padding:34px 40px 0;">
+ <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="soft" bgcolor="#efeee9" style="background:#efeee9;border-radius:999px;padding:6px 12px;font:700 11px/1 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#0e0e0c;"><span class="tx">Email Verification</span></td></tr></table>
+ <h1 class="h1 tx" style="margin:18px 0 0;font:800 34px/1.08 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-1.2px;color:#0e0e0c;">Verify your email address</h1>
+ <p class="mut" style="margin:14px 0 0;font:400 15.5px/1.55 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#4a4944;">Enter the 6-character code below on the <strong style="color:#0e0e0c;">${safeTitle}</strong> page to confirm your email before submitting.</p>
+</td></tr>
+<tr><td class="pad" style="padding:26px 40px 0;">
+ <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="codebox" bgcolor="#0e0e0c" style="background:#0e0e0c;border-radius:20px;"><tr><td style="padding:22px 22px 24px;">
+  <p style="margin:0 0 14px;font:700 11px/1 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#a3a29b;">Verification Code</p>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+    <td class="cell" align="center" width="14%" bgcolor="#262623" style="background:#262623;border-radius:12px;padding:15px 0;font:800 30px/1 Menlo,Consolas,'SF Mono','Courier New',monospace;color:#ffffff;">${otpChars[0]}</td>
+    <td width="3%" style="font-size:0;line-height:0;">&nbsp;</td>
+    <td class="cell" align="center" width="14%" bgcolor="#262623" style="background:#262623;border-radius:12px;padding:15px 0;font:800 30px/1 Menlo,Consolas,'SF Mono','Courier New',monospace;color:#ffffff;">${otpChars[1]}</td>
+    <td width="3%" style="font-size:0;line-height:0;">&nbsp;</td>
+    <td class="cell" align="center" width="14%" bgcolor="#262623" style="background:#262623;border-radius:12px;padding:15px 0;font:800 30px/1 Menlo,Consolas,'SF Mono','Courier New',monospace;color:#ffffff;">${otpChars[2]}</td>
+    <td width="3%" style="font-size:0;line-height:0;">&nbsp;</td>
+    <td class="cell" align="center" width="14%" bgcolor="#262623" style="background:#262623;border-radius:12px;padding:15px 0;font:800 30px/1 Menlo,Consolas,'SF Mono','Courier New',monospace;color:#ffffff;">${otpChars[3]}</td>
+    <td width="3%" style="font-size:0;line-height:0;">&nbsp;</td>
+    <td class="cell" align="center" width="14%" bgcolor="#262623" style="background:#262623;border-radius:12px;padding:15px 0;font:800 30px/1 Menlo,Consolas,'SF Mono','Courier New',monospace;color:#ffffff;">${otpChars[4]}</td>
+    <td width="3%" style="font-size:0;line-height:0;">&nbsp;</td>
+    <td class="cell" align="center" width="14%" bgcolor="#262623" style="background:#262623;border-radius:12px;padding:15px 0;font:800 30px/1 Menlo,Consolas,'SF Mono','Courier New',monospace;color:#ffffff;">${otpChars[5]}</td>
+  </tr></table>
+  <p style="margin:16px 0 0;font:500 13px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#a3a29b;">Code: <b style="color:#ffffff;letter-spacing:2px;font-family:Menlo,Consolas,monospace;">${cleanOtp}</b> (valid for 10 minutes)</p>
+ </td></tr></table>
+</td></tr>
+<tr><td class="pad" style="padding:30px 40px 36px;">
+ <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="rule" style="border-top:2px solid #efeee9;padding-top:18px;">
+  <p class="tx" style="margin:0;font:700 13px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#0e0e0c;">DIU Sync · https://diusync.com</p>
+  <p class="mut" style="margin:4px 0 0;font:400 12px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#6d6c66;">If you did not request this verification code, you can safely ignore this email.</p>
+ </td></tr></table>
+</td></tr>
+</table></td></tr></table>
+</body></html>`;
+
+    const info = await transporter.sendMail({
+      from,
+      to,
+      subject: `Verify your email (${cleanOtp}) — ${safeTitle}`,
+      text: `Your email verification code for "${safeTitle}" is: ${cleanOtp}\n\nThis code is valid for 10 minutes.\n\nDIU Sync — https://diusync.com`,
+      html: htmlContent,
+    });
+
+    return {
+      success: true,
+      messageId: info.messageId,
+    };
+  } catch (error: any) {
+    console.error("Failed to send contributor form OTP email:", error);
+    return {
+      success: false,
+      error: error.message || "Failed to send verification email via SMTP.",
+    };
+  }
+}
+
+/**
  * Sends a password reset email matching diu-sync-password-reset-email.html template
  * with DIUSync official website logo and clean design.
  */

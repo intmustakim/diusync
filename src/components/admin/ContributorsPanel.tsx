@@ -22,11 +22,16 @@ import {
   X,
   Upload,
   Crop as CropIcon,
+  Image as ImageIcon,
+  ClipboardList,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { uploadImageSafe } from "@/lib/image-upload";
 import { normalizeMediaUrl } from "@/lib/utils";
 import { ImageCropperModal } from "@/components/ui/ImageCropperModal";
+import { ContributorCardStudio } from "./ContributorCardStudio";
+import { ContributorFormsPanel } from "./ContributorFormsPanel";
+import type { Contributor } from "@/lib/types";
 import "./admin-dashboard.css";
 
 function ContributorAvatar({ name, imageUrl }: { name: string; imageUrl?: string }) {
@@ -86,7 +91,15 @@ export function ContributorsPanel() {
   const [cropperOpen, setCropperOpen] = useState(false);
   const [pendingCropFile, setPendingCropFile] = useState<File | null>(null);
   const [cropSrc, setCropSrc] = useState<string | null>(null);
+  const [studioOpen, setStudioOpen] = useState(false);
+  const [studioContributor, setStudioContributor] = useState<Contributor | null>(null);
 
+  const openStudio = (member?: Contributor) => {
+    setStudioContributor(member || contributors[0] || null);
+    setStudioOpen(true);
+  };
+
+  const [workspaceTab, setWorkspaceTab] = useState<"directory" | "forms">("directory");
   const [activeCategory, setActiveCategory] = useState<"all" | "leads" | "advisors" | "contributors">("all");
 
   const [formData, setFormData] = useState({
@@ -247,15 +260,63 @@ export function ContributorsPanel() {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => openModal()}
-            className="diu-bt p"
-          >
-            <Plus className="h-4 w-4" /> Add Contributor
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setWorkspaceTab(workspaceTab === "forms" ? "directory" : "forms")}
+              className={`diu-bt ${workspaceTab === "forms" ? "p" : ""}`}
+            >
+              <ClipboardList className="h-4 w-4" />
+              {workspaceTab === "forms" ? "Team Directory" : "Forms & Responses"}
+            </button>
+            <button
+              type="button"
+              onClick={() => openStudio()}
+              className="diu-bt"
+              disabled={contributors.length === 0}
+            >
+              <ImageIcon className="h-4 w-4" /> Photocard Studio
+            </button>
+            <button
+              type="button"
+              onClick={() => openModal()}
+              className="diu-bt p"
+            >
+              <Plus className="h-4 w-4" /> Add Contributor
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-4 pt-3 border-t border-[var(--bd)] flex flex-wrap items-center justify-between gap-3">
+          <div className="diu-psr-tabs" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={workspaceTab === "directory"}
+              className={`diu-psr-tab-btn ${workspaceTab === "directory" ? "active" : ""}`}
+              onClick={() => setWorkspaceTab("directory")}
+            >
+              Team Directory ({contributors.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={workspaceTab === "forms"}
+              className={`diu-psr-tab-btn ${workspaceTab === "forms" ? "active" : ""}`}
+              onClick={() => setWorkspaceTab("forms")}
+            >
+              <ClipboardList className="h-3.5 w-3.5 inline mr-1.5" />
+              Forms &amp; Responses
+            </button>
+          </div>
         </div>
       </div>
+
+      {workspaceTab === "forms" && (
+        <ContributorFormsPanel onContributorCreated={() => setWorkspaceTab("directory")} />
+      )}
+
+      <div className={workspaceTab === "forms" ? "hidden" : ""}>
 
       {/* Summary Stat Grid */}
       <div className="diu-rtn-stat-grid">
@@ -430,6 +491,15 @@ export function ContributorsPanel() {
                   </div>
 
                   <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => openStudio(c)}
+                      className="diu-bt sm"
+                      style={{ height: "30px", fontSize: "11px" }}
+                      title="Generate 1:1 FB Photocard"
+                    >
+                      <ImageIcon className="h-3 w-3" /> Card
+                    </button>
                     <button
                       type="button"
                       onClick={() => openModal(c)}
@@ -713,6 +783,7 @@ export function ContributorsPanel() {
           </div>
         </div>
       )}
+      </div>
 
       {/* 1:1 Image Cropper Modal */}
       <ImageCropperModal
@@ -727,6 +798,14 @@ export function ContributorsPanel() {
         onCropComplete={handleCropComplete}
         circularMaskDefault={false}
         title="Crop Contributor Avatar (1:1 Ratio)"
+      />
+
+      {/* 1:1 Social Photocard Generator Studio */}
+      <ContributorCardStudio
+        isOpen={studioOpen}
+        onClose={() => setStudioOpen(false)}
+        contributors={contributors}
+        initialContributor={studioContributor}
       />
     </div>
   );

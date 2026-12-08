@@ -14,13 +14,20 @@ export const metadata: Metadata = {
     description: "Please read these Terms carefully before using DIUSync, the student-led academic routine and scheduling utility.",
     url: "https://diusync.com/terms",
     siteName: "DIU Sync",
-    images: ["https://diusync.com/opengraph-image"],
+    images: [
+      {
+        url: "https://diusync.com/terms/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "DIU Sync Terms of Service",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Terms of Service | DIU Sync",
     description: "Read the Terms of Service for DIUSync.",
-    images: ["https://diusync.com/opengraph-image"],
+    images: ["https://diusync.com/terms/opengraph-image"],
   },
 };
 

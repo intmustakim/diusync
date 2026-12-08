@@ -3,6 +3,7 @@ import { getRawNoteById, sanitizeNote, getNotesFromDb, SafeHandNote } from "@/li
 import { prewarmDriveFile } from "@/lib/drive";
 import { findSuggestedQuestionsForNote, SuggestedQuestionsResult } from "@/lib/questionbank";
 import HandNoteViewerClient from "./HandNoteViewerClient";
+import { buildDynamicOgUrl } from "@/lib/og-banner";
 import type { Metadata } from "next";
 
 export const runtime = "nodejs";
@@ -23,6 +24,14 @@ export async function generateMetadata({
   const title = `${note.title} (${note.courseCode}) | DIU Hand Notes`;
   const description = `Read and study ${note.title} for ${note.courseCode} (${note.department}) shared by ${note.uploaderName} at Daffodil International University. Includes clean PDF preview, watermarked study view, and 5-minute commute audio revision on DIUSync.`;
   const canonicalUrl = `https://diusync.com/handnotes/note/${note.id}`;
+  const ogImageUrl = buildDynamicOgUrl({
+    page: "handnote-detail",
+    title: note.title,
+    highlight: note.courseCode || "Notes",
+    description,
+    badge: `${note.department || "DIU"} HAND NOTE`,
+    path: `/handnotes/note/${note.id}`,
+  });
 
   return {
     title,
@@ -45,7 +54,7 @@ export async function generateMetadata({
       siteName: "DIU Sync",
       images: [
         {
-          url: "https://diusync.com/opengraph-image",
+          url: ogImageUrl,
           width: 1200,
           height: 630,
           alt: `${note.title} (${note.courseCode})`,
@@ -57,7 +66,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["https://diusync.com/opengraph-image"],
+      images: [ogImageUrl],
     },
   };
 }

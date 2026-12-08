@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/opengraph-image',
+        url: 'https://diusync.com/privacy/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Sync Privacy Policy',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Privacy Policy | DIU Sync',
     description: 'Learn how DIU Sync protects student privacy and data security.',
-    images: ['https://diusync.com/opengraph-image'],
+    images: ['https://diusync.com/privacy/opengraph-image'],
   }
 };
 

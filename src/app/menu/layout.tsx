@@ -15,13 +15,20 @@ export const metadata: Metadata = {
     description: 'Explore all DIU Sync tools: Routine, Empty Rooms, CGPA Calculator, Bus Schedule, and more.',
     url: 'https://diusync.com/menu',
     siteName: 'DIU Sync',
-    images: ['https://diusync.com/logo.png'],
+    images: [
+      {
+        url: 'https://diusync.com/menu/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'All Tools & Navigation Menu - DIU Sync',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'All Tools & Navigation Menu | DIU Sync',
     description: 'Explore all tools and campus features on DIU Sync.',
-    images: ['https://diusync.com/logo.png'],
+    images: ['https://diusync.com/menu/opengraph-image'],
   }
 };
 

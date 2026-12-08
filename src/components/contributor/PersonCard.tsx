@@ -2,7 +2,15 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { GraduationCap, Code2, Bug, ExternalLink } from "lucide-react";
+import {
+  Building2,
+  GraduationCap,
+  Code2,
+  Bug,
+  ExternalLink,
+  Send,
+  ShieldCheck,
+} from "lucide-react";
 import type { Contributor } from "@/lib/types";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 import { normalizeMediaUrl } from "@/lib/utils";
@@ -29,105 +37,139 @@ export function PersonCard({ person }: PersonCardProps) {
 
   const initials = getInitials(person.name);
 
-  // Role icon determination
   const renderRoleIcon = () => {
-    if (person.roleIcon === "cap" || person.isAdvisor || person.role?.toLowerCase().includes("advisor")) {
+    const r = (person.role || "").toLowerCase();
+    if (person.roleIcon === "cap" || person.isAdvisor || r.includes("advisor")) {
       return <GraduationCap className="w-3.5 h-3.5" />;
     }
-    if (
-      person.roleIcon === "bug" ||
-      person.role?.toLowerCase().includes("bug") ||
-      person.role?.toLowerCase().includes("tester")
-    ) {
+    if (person.roleIcon === "bug" || r.includes("bug") || r.includes("tester") || r.includes("qa")) {
       return <Bug className="w-3.5 h-3.5" />;
     }
     return <Code2 className="w-3.5 h-3.5" />;
   };
 
-  const metaString = [person.department, person.batch || person.designation]
-    .filter(Boolean)
-    .join(" · ");
-
   return (
-    <div className="pc">
-      <div className="top">
-        <span className="av">
-          {currentSrc && !imageError ? (
-            <Image
-              src={currentSrc}
-              alt={person.name}
-              fill
-              sizes="56px"
-              className="object-cover"
-              onError={() => {
-                if (currentSrc.startsWith("/image/")) {
-                  const filename = currentSrc.replace("/image/", "");
-                  const parts = filename.split(".");
-                  const id = parts[0];
-                  const ext = parts[1] || "jpg";
-                  if (id.length <= 16 && !id.startsWith("community_")) {
-                    const fallbackUrl = `https://i.ibb.co/${id}/image.${ext}`;
-                    if (currentSrc !== fallbackUrl) {
-                      setCurrentSrc(fallbackUrl);
-                      return;
+    <article className="pc">
+      <div>
+        <div className="top">
+          <span className="av on">
+            {currentSrc && !imageError ? (
+              <Image
+                src={currentSrc}
+                alt={person.name}
+                fill
+                sizes="58px"
+                className="object-cover"
+                onError={() => {
+                  if (currentSrc.startsWith("/image/")) {
+                    const filename = currentSrc.replace("/image/", "");
+                    const parts = filename.split(".");
+                    const id = parts[0];
+                    const ext = parts[1] || "jpg";
+                    if (id.length <= 16 && !id.startsWith("community_")) {
+                      const fallbackUrl = `https://i.ibb.co/${id}/image.${ext}`;
+                      if (currentSrc !== fallbackUrl) {
+                        setCurrentSrc(fallbackUrl);
+                        return;
+                      }
                     }
                   }
-                }
-                setCurrentSrc("/fallback-avatar.svg");
-              }}
-              unoptimized
-            />
-          ) : (
-            <span>{initials}</span>
-          )}
-        </span>
+                  setCurrentSrc("/fallback-avatar.svg");
+                }}
+                unoptimized
+              />
+            ) : (
+              <span>{initials}</span>
+            )}
+          </span>
 
-        <div className="min-w-0 flex-1">
-          <b className="truncate">{person.name}</b>
-          <small>
-            {renderRoleIcon()}
-            {person.role}
-          </small>
+          <div className="min-w-0 flex-1">
+            <b className="truncate">{person.name}</b>
+            <div className="pc-role-pill">
+              {renderRoleIcon()}
+              <span>{person.role}</span>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div className="mt3">{metaString}</div>
+        {(person.description || person.quote) && (
+          <p className="pc-bio">{person.description || person.quote}</p>
+        )}
+
+        {(person.department || person.batch || person.designation) && (
+          <div className="mt3">
+            {person.department && (
+              <span className="pc-meta-chip">
+                <Building2 className="w-3 h-3" />
+                {person.department}
+              </span>
+            )}
+            {(person.batch || person.designation) && (
+              <span className="pc-meta-chip">
+                {person.batch || person.designation}
+              </span>
+            )}
+          </div>
+        )}
+      </div>
 
       <div className="ic2">
-        {person.githubUrl && (
-          <a
-            className="ib"
-            href={person.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${person.name}'s GitHub`}
-          >
-            <GithubIcon className="w-4 h-4" />
-          </a>
-        )}
-        {person.linkedinUrl && (
-          <a
-            className="ib"
-            href={person.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${person.name}'s LinkedIn`}
-          >
-            <LinkedinIcon className="w-4 h-4" />
-          </a>
-        )}
-        {person.portfolioUrl && (
-          <a
-            className="ib"
-            href={person.portfolioUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${person.name}'s Portfolio`}
-          >
-            <ExternalLink className="w-4 h-4" />
-          </a>
-        )}
+        <div className="pc-links">
+          {person.githubUrl && (
+            <a
+              className="ib"
+              href={person.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${person.name}'s GitHub`}
+              title="GitHub"
+            >
+              <GithubIcon className="w-4 h-4" />
+            </a>
+          )}
+          {person.linkedinUrl && (
+            <a
+              className="ib"
+              href={person.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${person.name}'s LinkedIn`}
+              title="LinkedIn"
+            >
+              <LinkedinIcon className="w-4 h-4" />
+            </a>
+          )}
+          {person.portfolioUrl && (
+            <a
+              className="ib"
+              href={person.portfolioUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${person.name}'s Portfolio`}
+              title="Portfolio"
+            >
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          )}
+          {person.messageUrl && (
+            <a
+              className="ib"
+              href={person.messageUrl}
+              target={person.messageUrl.startsWith("http") ? "_blank" : undefined}
+              rel={person.messageUrl.startsWith("http") ? "noopener noreferrer" : undefined}
+              aria-label={`Contact ${person.name}`}
+              title="Social / Contact"
+            >
+              <Send className="w-4 h-4" />
+            </a>
+          )}
+        </div>
+
+        <span className="pc-status">
+          <ShieldCheck className="w-3.5 h-3.5" />
+          Verified
+        </span>
       </div>
-    </div>
+    </article>
   );
 }

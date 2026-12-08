@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/opengraph-image',
+        url: 'https://diusync.com/contact/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Sync Contact & Support',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Contact Us | DIU Sync',
     description: 'Get in touch with the DIU Sync team for queries, student support, and feedback.',
-    images: ['https://diusync.com/opengraph-image'],
+    images: ['https://diusync.com/contact/opengraph-image'],
   }
 };
 

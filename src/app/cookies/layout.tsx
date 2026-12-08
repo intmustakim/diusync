@@ -14,13 +14,20 @@ export const metadata: Metadata = {
     description: "Read our comprehensive Cookie Policy explaining local preferences and cookies on DIUSync.",
     url: "https://diusync.com/cookies",
     siteName: "DIU Sync",
-    images: ["https://diusync.com/opengraph-image"],
+    images: [
+      {
+        url: "https://diusync.com/cookies/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "DIU Sync Cookie Policy",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Cookie Policy | DIU Sync",
     description: "Read the Cookie Policy for DIUSync.",
-    images: ["https://diusync.com/opengraph-image"],
+    images: ["https://diusync.com/cookies/opengraph-image"],
   },
 };
 

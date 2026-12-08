@@ -15,13 +15,20 @@ export const metadata: Metadata = {
     description: 'Learn about DIU Sync, built for Daffodil International University students.',
     url: 'https://diusync.com/about',
     siteName: 'DIU Sync',
-    images: ['https://diusync.com/logo.png'],
+    images: [
+      {
+        url: 'https://diusync.com/about/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'About DIU Sync - Smart Academic Platform',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'About DIU Sync | The Smart Academic Platform',
     description: 'Learn about DIU Sync, the smart academic platform for Daffodil students.',
-    images: ['https://diusync.com/logo.png'],
+    images: ['https://diusync.com/about/opengraph-image'],
   }
 };
 

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/opengraph-image',
+        url: 'https://diusync.com/routine/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Class Routine - DIUSync',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'DIU Class Routine & Schedule | DIU Sync',
     description: 'Search and view class routines and section schedules across all DIU departments.',
-    images: ['https://diusync.com/opengraph-image'],
+    images: ['https://diusync.com/routine/opengraph-image'],
   },
 };
 

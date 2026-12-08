@@ -1,193 +1,650 @@
 /* ============================================================== */
-/* DEDICATED SCOPED STYLES: DIU Sync – Support & Feedback.html */
-/* Scoped under: .feedback-page */
+/* DEDICATED SCOPED STYLES: DIU Sync – /feedback                  */
+/* Exact 1:1 About Page (.ab-*) design system                     */
 /* ============================================================== */
 
-/* feedback page */
-.feedback-page .ph {
-padding:15px 0 0
+.feedback-page {
+  --fld: #f7f7f5;
+  --fbd: #d6d6d1;
+  color: var(--fg);
+  font: 15px/1.6 var(--font-sans), "Geist", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-.feedback-page .ph h1 {
-font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;font-size:clamp(36px,8vw,76px);line-height:1.02;letter-spacing:-.045em;margin:16px 0 0
+.dark .feedback-page,
+:root[data-theme="dark"] .feedback-page {
+  --fld: #1f1f1d;
+  --fbd: #3a3a36;
 }
 
-.feedback-page .ph h1 span {
-display:block
-}
-.feedback-page .ph h1 span+span {
-color:var(--mut)
-}
-
-.feedback-page .ph p {
-color:var(--mut);margin-top:18px;max-width:56ch;font-size:16.5px
+.feedback-page .w {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
 }
 
-.feedback-page .ey {
-display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:14px
+.feedback-page svg.i {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
 }
 
-.feedback-page .ey i {
-width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)
+/* Hero (matches .ab-h) */
+.feedback-page .ab-h {
+  padding-top: 44px;
 }
 
-.feedback-page .bt {
-display:flex;flex-wrap:wrap;gap:10px;margin-top:26px
-}
-.feedback-page .bt .btn {
-height:46px
-}
-.feedback-page .btn.gh2 {
-border-color:transparent;background:none;color:var(--mut)
-}
-.feedback-page .btn.gh2:hover {
-color:var(--fg)
+.feedback-page .ab-ey {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--mut);
+  font-size: 15px;
+  font-weight: 600;
 }
 
-.feedback-page .st4 {
-display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:18px;overflow:hidden;margin-top:40px
+.feedback-page .ab-ey i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  flex: none;
 }
 
-.feedback-page .st4>div {
-background:var(--card);padding:20px 22px
+.feedback-page .ab-ey .i {
+  width: 19px;
+  height: 19px;
 }
 
-.feedback-page .st4 span {
-display:block;color:var(--mut);font-size:13px;margin-bottom:12px
+.feedback-page .ab-h h1 {
+  font: 800 clamp(44px, 10vw, 104px) / 0.94 "Bricolage Grotesque", var(--font-display), "Geist", sans-serif;
+  letter-spacing: -0.06em;
+  margin: 18px 0 0;
+  color: var(--fg);
 }
 
-.feedback-page .st4 b {
-display:flex;align-items:center;gap:8px;font:800 clamp(26px,5.4vw,38px)/1 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.045em
-}
-.feedback-page .st4 b svg {
-width:.7em;height:.7em;fill:currentColor;stroke:none
-}
-
-.feedback-page .sec {
-padding-top:80px
+.feedback-page .ab-h h1 mark {
+  display: inline-block;
+  background: var(--pri);
+  color: var(--onpri);
+  padding: 0.01em 0.16em 0.06em;
+  border-radius: 0.16em;
+  transform: rotate(-1.5deg);
 }
 
-.feedback-page .sh {
-display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end;margin-bottom:24px
+.feedback-page .ab-ld {
+  margin-top: 24px;
+  color: var(--mut);
+  font-size: clamp(16px, 2.2vw, 20px);
+  line-height: 1.55;
+  max-width: 54ch;
 }
 
-.feedback-page .sh .ey {
-margin-bottom:12px
-}
-.feedback-page .sh p {
-color:var(--mut);margin-top:12px;max-width:52ch
-}
-
-.feedback-page .sh .fl {
-width:100%;height:46px
+.feedback-page .ab-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
 }
 
-.feedback-page .ch2 {
-display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin:0 -20px;padding-inline:20px
-}
-.feedback-page .ch2::-webkit-scrollbar {
-display:none
-}
-
-.feedback-page .ch {
-flex:none;height:36px;padding:0 15px;border:1px solid var(--bd);border-radius:99px;background:var(--card);font-size:13.5px;font-weight:500;color:var(--mut);white-space:nowrap;transition:border-color .15s,color .15s
-}
-
-.feedback-page .ch:hover {
-border-color:var(--mut);color:var(--fg)
-}
-
-.feedback-page .ch[aria-pressed=true] {
-background:var(--fg);border-color:var(--fg);color:var(--bg)
-}
-
-.feedback-page .em2 {
-margin-top:16px;padding:56px 20px;border:1px dashed var(--bd);border-radius:20px;text-align:center;display:flex;flex-direction:column;align-items:center
+.feedback-page .ab-b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--sub);
+  color: var(--fg);
+  font: 800 15px var(--font-sans), "Geist", system-ui, sans-serif;
+  cursor: pointer;
+  transition: opacity 0.12s, background 0.12s;
+  white-space: nowrap;
+  text-decoration: none;
 }
 
-.feedback-page .ic {
-width:44px;height:44px;border-radius:12px;background:var(--sub);display:grid;place-items:center;flex:none
+.feedback-page .ab-b:hover {
+  background: var(--bd);
 }
 
-.feedback-page .em2 .ic {
-width:52px;height:52px;border-radius:14px;border:1px solid var(--bd);margin-bottom:18px
+.feedback-page .ab-b.p {
+  background: var(--pri);
+  color: var(--onpri);
 }
 
-.feedback-page .em2 h3 {
-font-size:19px;font-weight:600;letter-spacing:-.02em
-}
-.feedback-page .em2 p {
-color:var(--mut);font-size:14.5px;max-width:40ch;margin:6px 0 20px
+.feedback-page .ab-b.p:hover {
+  opacity: 0.88;
+  background: var(--pri);
 }
 
-.feedback-page .g4 {
-display:grid;gap:12px
+.feedback-page .ab-b .i {
+  width: 18px;
+  height: 18px;
 }
 
-.feedback-page .cd {
-padding:22px;border:1px solid var(--bd);border-radius:18px;background:var(--card);display:flex;flex-direction:column;transition:border-color .2s
+/* Stats Bento Row (.ab-st4 — isolated from global .st4) */
+.feedback-page .ab-st4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 38px;
 }
 
-.feedback-page a.cd:hover, .feedback-page button.cd:hover {
-border-color:var(--fg)
+.feedback-page .ab-st4-card {
+  --k: #2563eb;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 26px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: border-color 0.2s;
 }
 
-.feedback-page button.cd {
-text-align:left;font:inherit;color:inherit
+.feedback-page .ab-st4-card:hover {
+  border-color: var(--fg);
 }
 
-.feedback-page .cd .ic {
-margin-bottom:22px
-}
-.feedback-page .cd h3 {
-font-size:17px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px
-}
-.feedback-page .cd p {
-color:var(--mut);font-size:14px
+.feedback-page .ab-st4-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-.feedback-page .act {
-display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:20px;font-size:14px;font-weight:500
-}
-.feedback-page .act svg {
-width:16px;height:16px
-}
-
-.feedback-page .fq .qs .an {
-padding-left:18px
+.feedback-page .ab-st4-top span {
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 600;
 }
 
-.feedback-page .cta small {
-display:inline-flex;align-items:center;gap:8px;opacity:.7;font-size:14px;margin-bottom:12px
-}
-.feedback-page .cta small svg {
-width:16px;height:16px
+.feedback-page .ab-st4-ic {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--k) 14%, transparent);
+  color: var(--k);
+  display: grid;
+  place-items: center;
+  flex: none;
 }
 
-@media(min-width:700px){.feedback-page .st4 {
-grid-template-columns:repeat(4,1fr)
+.feedback-page .ab-st4-ic .i {
+  width: 18px;
+  height: 18px;
 }
-.feedback-page .g4 {
-grid-template-columns:1fr 1fr
+
+.feedback-page .ab-st4-card b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 800 clamp(26px, 4.6vw, 38px) / 1 "Bricolage Grotesque", var(--font-display), "Geist", sans-serif;
+  letter-spacing: -0.045em;
+  color: var(--fg);
 }
-.feedback-page .sh .fl {
-width:300px
+
+.feedback-page .ab-st4-card b svg {
+  width: 0.7em;
+  height: 0.7em;
+  fill: currentColor;
+  stroke: none;
 }
-.feedback-page .ch2 {
-margin:0;padding-inline:0;flex-wrap:wrap;overflow:visible
+
+/* Section Headers (.ab-sec & .ab-sh) */
+.feedback-page .ab-sec {
+  padding-top: 84px;
+  scroll-margin-top: 76px;
 }
+
+.feedback-page .ab-sh .ab-ey {
+  margin-bottom: 14px;
 }
-@media(min-width:900px){.feedback-page .g4 {
-grid-template-columns:repeat(4,1fr)
+
+.feedback-page .ab-sh h2 {
+  font: 800 clamp(32px, 6vw, 56px) / 1 "Bricolage Grotesque", var(--font-display), "Geist", sans-serif;
+  letter-spacing: -0.055em;
+  margin: 0;
+  max-width: 22ch;
+  color: var(--fg);
 }
-.feedback-page .ph {
-padding-top:15px
+
+.feedback-page .ab-sh > p {
+  margin-top: 16px;
+  color: var(--mut);
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 54ch;
 }
-.feedback-page .sec {
-padding-top:96px
+
+.feedback-page .ab-sh-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
 }
+
+/* Search Bar (matches .ab-sr) */
+.feedback-page .ab-sr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+  padding: 0 18px;
+  border-radius: 17px;
+  background: var(--sub);
+  border: 2px solid transparent;
+  width: 100%;
 }
-@media(prefers-reduced-motion:reduce){.feedback-page * {
-transition:none!important;scroll-behavior:auto!important
+
+.feedback-page .ab-sr:focus-within {
+  border-color: var(--fg);
 }
+
+.feedback-page .ab-sr input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 15.5px;
+  outline: none;
+}
+
+.feedback-page .ab-sr input::placeholder {
+  color: var(--mut);
+}
+
+.feedback-page .ab-sr .i {
+  color: var(--mut);
+}
+
+/* Filter Pills (matches .ab-tc pill style — isolated from global .ch/.ch2) */
+.feedback-page .ab-pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+  margin: 0 -20px;
+  padding-inline: 20px;
+}
+
+.feedback-page .ab-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.feedback-page .ab-pill {
+  flex: none;
+  height: 40px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sub);
+  font: 700 13.5px var(--font-sans), "Geist", system-ui, sans-serif;
+  color: var(--fg);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.feedback-page .ab-pill:hover {
+  background: var(--bd);
+}
+
+.feedback-page .ab-pill[aria-pressed="true"] {
+  background: var(--pri);
+  color: var(--onpri);
+}
+
+/* Empty State (matches .ab-ne) */
+.feedback-page .ab-ne {
+  margin-top: 22px;
+  padding: 56px 20px;
+  border-radius: 28px;
+  background: var(--sub);
+  text-align: center;
+  color: var(--mut);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.feedback-page .ab-ne .ic {
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+}
+
+.feedback-page .ab-ne h3 {
+  font: 800 24px / 1.15 "Bricolage Grotesque", var(--font-display), "Geist", sans-serif;
+  color: var(--fg);
+  letter-spacing: -0.04em;
+  margin: 0 0 8px;
+}
+
+.feedback-page .ab-ne p {
+  max-width: 44ch;
+  font-size: 15px;
+  margin: 0 0 22px;
+}
+
+/* Review Card & Help Desk Cards (matches .ab-f) */
+.feedback-page .ab-rw-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.feedback-page .ab-f {
+  --k: #2563eb;
+  padding: 26px;
+  border: 1px solid var(--bd);
+  border-radius: 28px;
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.2s;
+  text-decoration: none;
+}
+
+.feedback-page a.ab-f:hover,
+.feedback-page button.ab-f:hover {
+  border-color: var(--fg);
+}
+
+.feedback-page button.ab-f {
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.feedback-page .ab-f .ic {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--k) 14%, transparent);
+  color: var(--k);
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-bottom: 24px;
+}
+
+.feedback-page .ab-f .ic .i {
+  width: 24px;
+  height: 24px;
+}
+
+.feedback-page .ab-f h3 {
+  font: 800 20px / 1.2 "Bricolage Grotesque", var(--font-display), "Geist", sans-serif;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+  margin: 0;
+}
+
+.feedback-page .ab-f p {
+  color: var(--mut);
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.feedback-page .ab-op {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 16px;
+  margin-top: 20px;
+  border-radius: 13px;
+  background: var(--sub);
+  color: var(--fg);
+  font-weight: 700;
+  font-size: 13.5px;
+  align-self: flex-start;
+  transition: background 0.15s, color 0.15s;
+}
+
+.feedback-page .ab-f:hover .ab-op {
+  background: var(--pri);
+  color: var(--onpri);
+}
+
+.feedback-page .ab-gl {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--sub);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mut);
+}
+
+.feedback-page .ab-gl b.badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: var(--pri);
+  color: var(--onpri);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.feedback-page .ab-h4-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* Inverted High-Contrast Card (matches .ab-sp) */
+.feedback-page .ab-sp {
+  display: grid;
+  gap: 22px;
+  margin-top: 64px;
+  padding: 32px;
+  border-radius: 32px;
+  background: var(--pri);
+  color: var(--onpri);
+}
+
+.feedback-page .ab-sp-hd {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  margin-bottom: 0;
+}
+
+.feedback-page .ab-sp .ic {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--onpri) 14%, transparent);
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--onpri);
+}
+
+.feedback-page .ab-sp .ic .i {
+  width: 24px;
+  height: 24px;
+}
+
+.feedback-page .ab-sp h2 {
+  font: 800 clamp(26px, 4.5vw, 40px) / 1.05 "Bricolage Grotesque", var(--font-display), "Geist", sans-serif;
+  letter-spacing: -0.05em;
+  color: var(--onpri);
+  margin: 0;
+}
+
+.feedback-page .ab-sp small {
+  display: block;
+  opacity: 0.72;
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--onpri);
+}
+
+.feedback-page .ab-sp p {
+  opacity: 0.78;
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 62ch;
+  color: var(--onpri);
+  margin: 0;
+}
+
+.feedback-page .ab-sp .ab-b {
+  background: var(--onpri);
+  color: var(--pri);
+}
+
+.feedback-page .ab-sp .ab-b:hover {
+  opacity: 0.9;
+  background: var(--onpri);
+}
+
+/* FAQ Accordion Grid */
+.feedback-page .ab-faq-grid {
+  display: grid;
+  gap: 28px;
+}
+
+.feedback-page .ab-faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.feedback-page .ab-faq-card {
+  border: 1px solid var(--bd);
+  border-radius: 26px;
+  background: var(--card);
+  transition: border-color 0.2s;
+}
+
+.feedback-page .ab-faq-card[open] {
+  border-color: var(--fg);
+}
+
+.feedback-page .ab-faq-card summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  font: 800 17px / 1.3 "Bricolage Grotesque", var(--font-display), "Geist", sans-serif;
+  letter-spacing: -0.025em;
+  color: var(--fg);
+}
+
+.feedback-page .ab-faq-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.feedback-page .ab-faq-pl {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--sub);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: transform 0.22s, background 0.22s, color 0.22s;
+}
+
+.feedback-page .ab-faq-card[open] .ab-faq-pl {
+  transform: rotate(45deg);
+  background: var(--pri);
+  color: var(--onpri);
+}
+
+.feedback-page .ab-faq-an {
+  padding: 0 24px 22px;
+  color: var(--mut);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+@media (min-width: 700px) {
+  .feedback-page .ab-h {
+    padding-top: 70px;
+  }
+  .feedback-page .ab-st4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .feedback-page .ab-rw-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .feedback-page .ab-h4-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .feedback-page .ab-sh-row .ab-sr {
+    width: 320px;
+  }
+  .feedback-page .ab-pills {
+    margin: 0;
+    padding-inline: 0;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .feedback-page .ab-sp {
+    padding: 42px;
+  }
+}
+
+@media (min-width: 960px) {
+  .feedback-page .ab-rw-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .feedback-page .ab-h4-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .feedback-page .ab-faq-grid {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .feedback-page .ab-faq-sticky {
+    position: sticky;
+    top: 86px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feedback-page * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

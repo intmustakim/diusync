@@ -16,13 +16,20 @@ export const metadata: Metadata = {
     description: 'Find currently empty classrooms and check daily room occupancy schedules across Daffodil International University campuses.',
     url: 'https://diusync.com/empty-rooms',
     siteName: 'DIU Sync',
-    images: ['https://diusync.com/logo.png'],
+    images: [
+      {
+        url: 'https://diusync.com/empty-rooms/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'DIU Empty Rooms & Classroom Finder',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Empty Rooms & Room Schedule Finder | DIU Sync',
     description: 'Find vacant classrooms and check full daily schedules for any DIU room.',
-    images: ['https://diusync.com/logo.png'],
+    images: ['https://diusync.com/empty-rooms/opengraph-image'],
   }
 };
 

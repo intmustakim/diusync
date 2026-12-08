@@ -15,13 +15,20 @@ export const metadata: Metadata = {
     description: 'Build a personalized schedule for retake, improvement, and overlapping classes at DIU.',
     url: 'https://diusync.com/custom-routine',
     siteName: 'DIU Sync',
-    images: ['https://diusync.com/logo.png'],
+    images: [
+      {
+        url: 'https://diusync.com/custom-routine/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'DIU Custom Routine Builder',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Custom Routine Builder | DIU Sync',
     description: 'Build a personalized class routine for retake and cross-batch courses at DIU.',
-    images: ['https://diusync.com/logo.png'],
+    images: ['https://diusync.com/custom-routine/opengraph-image'],
   }
 };
 

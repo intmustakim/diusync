@@ -235,6 +235,20 @@
       ".read": true,
       ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
     },
+    "contributorForms": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+      ".indexOn": ["slug", "status", "createdAt"]
+    },
+    "contributorFormResponses": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+      ".indexOn": ["formId", "slug", "submittedAt", "status"]
+    },
+    "contributor_form_otps": {
+      ".read": false,
+      ".write": false
+    },
 
     // 19. Transport Data (DIU Bus Schedules)
     "transportData": {

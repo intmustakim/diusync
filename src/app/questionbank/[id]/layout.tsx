@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { fetchQuestionDetail } from '@/lib/questionbank';
+import { buildDynamicOgUrl } from '@/lib/og-banner';
 
 export async function generateMetadata({
   params,
@@ -23,6 +24,14 @@ export async function generateMetadata({
 
     const title = `${courseTitle} - ${examType} (${semester}) | DIU Question Bank`;
     const description = `View and download ${courseTitle} ${examType} exam paper for ${semester} under ${department} at Daffodil International University. Free PDF preview on DIU Sync.`;
+    const ogImageUrl = buildDynamicOgUrl({
+      page: 'question-detail',
+      title: courseTitle,
+      highlight: examType,
+      description,
+      badge: `${semester} • QUESTION BANK`,
+      path: `/questionbank/${id}`,
+    });
 
     return {
       title,
@@ -45,13 +54,7 @@ export async function generateMetadata({
         siteName: 'DIU Sync',
         images: [
           {
-            url: 'https://diusync.com/opengraph-image',
-            width: 1200,
-            height: 630,
-            alt: `${courseTitle} ${examType} - DIU Question Bank`,
-          },
-          {
-            url: 'https://diusync.com/logo.png',
+            url: ogImageUrl,
             width: 1200,
             height: 630,
             alt: `${courseTitle} ${examType} - DIU Question Bank`,
@@ -63,7 +66,7 @@ export async function generateMetadata({
         card: 'summary_large_image',
         title,
         description,
-        images: ['https://diusync.com/opengraph-image'],
+        images: [ogImageUrl],
       },
     };
   } catch {

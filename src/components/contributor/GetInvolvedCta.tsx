@@ -1,26 +1,58 @@
 import Link from "next/link";
-import { GitPullRequest, Send, Bug } from "lucide-react";
+import { GitPullRequest, Send, Bug, Sparkles } from "lucide-react";
 
-export function GetInvolvedCta() {
+interface GetInvolvedCtaProps {
+  activeApplySlug?: string | null;
+}
+
+const OPEN_ROLES = [
+  "Routine Contributor",
+  "Department Coordinator",
+  "Bug Hunter & QA",
+  "UI/UX Designer",
+  "Frontend Contributor",
+  "Content & Moderator",
+];
+
+export function GetInvolvedCta({ activeApplySlug }: GetInvolvedCtaProps) {
+  const applyHref = activeApplySlug
+    ? `/contributor/form/${activeApplySlug}`
+    : "/contact";
+
   return (
-    <div className="cta mt-8 sm:mt-12">
+    <div id="get-involved" className="c-cta">
       <div>
         <small>
-          <GitPullRequest className="w-4 h-4" />
-          Get involved
+          <GitPullRequest className="w-3.5 h-3.5" />
+          Open Recruitment · All Departments
         </small>
-        <h2>Want to build with DIUSync?</h2>
+        <h2>Want to build with DIU Sync?</h2>
         <p>
-          Whether you write code, design interfaces, or lead as a batch CR, your contributions make university life easier for thousands of students.
+          Whether you track routines, hunt bugs, design interfaces, or coordinate your department, beginners are welcome — grow real experience while helping thousands of students.
         </p>
+
+        <div className="c-cta-roles">
+          {OPEN_ROLES.map((role) => (
+            <span key={role}>{role}</span>
+          ))}
+        </div>
       </div>
 
-      <div className="r">
-        <Link className="btn p" href="/contact">
-          <Send className="w-4 h-4" />
-          Contact team
+      <div className="c-cta-actions">
+        <Link className="c-cta-btn solid" href={applyHref}>
+          {activeApplySlug ? (
+            <>
+              <Sparkles className="w-4 h-4" />
+              Apply Now
+            </>
+          ) : (
+            <>
+              <Send className="w-4 h-4" />
+              Contact Team
+            </>
+          )}
         </Link>
-        <Link className="btn" href="/bug">
+        <Link className="c-cta-btn outline" href="/bug">
           <Bug className="w-4 h-4" />
           Report an issue
         </Link>

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/logo.png',
+        url: 'https://diusync.com/transport/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Transport & Bus Schedule',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'DIU Transport & Bus Schedule | DIU Sync',
     description: 'Check updated DIU student bus schedules, routes, and timing across Dhaka.',
-    images: ['https://diusync.com/logo.png'],
+    images: ['https://diusync.com/transport/opengraph-image'],
   }
 };
 

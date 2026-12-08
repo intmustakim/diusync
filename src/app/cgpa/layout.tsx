@@ -16,13 +16,20 @@ export const metadata: Metadata = {
     description: 'Calculate your SGPA and Cumulative CGPA according to the official DIU grading scale.',
     url: 'https://diusync.com/cgpa',
     siteName: 'DIU Sync',
-    images: ['https://diusync.com/logo.png'],
+    images: [
+      {
+        url: 'https://diusync.com/cgpa/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'DIU CGPA & SGPA Calculator',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'CGPA & SGPA Calculator | DIU Sync',
     description: 'Calculate your SGPA and CGPA according to the official DIU grading policy.',
-    images: ['https://diusync.com/logo.png'],
+    images: ['https://diusync.com/cgpa/opengraph-image'],
   }
 };
 

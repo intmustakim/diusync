@@ -15,13 +15,20 @@ export const metadata: Metadata = {
     description: 'Compare class routines with friends to find common free time at Daffodil International University.',
     url: 'https://diusync.com/routine-matcher',
     siteName: 'DIU Sync',
-    images: ['https://diusync.com/logo.png'],
+    images: [
+      {
+        url: 'https://diusync.com/routine-matcher/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'Routine Matcher & Friend Schedule Comparison - DIU Sync',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Routine Matcher & Friend Schedule Comparison | DIU Sync',
     description: 'Compare class routines with friends to find common free time at DIU.',
-    images: ['https://diusync.com/logo.png'],
+    images: ['https://diusync.com/routine-matcher/opengraph-image'],
   }
 };
 

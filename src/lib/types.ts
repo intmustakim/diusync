@@ -200,6 +200,92 @@ export interface Contributor {
   skills?: Array<{ icon: string; label: string }>;
 }
 
+export type FormQuestionType =
+  | "short_text"
+  | "paragraph"
+  | "multiple_choice"
+  | "checkboxes"
+  | "dropdown"
+  | "linear_scale"
+  | "date"
+  | "time"
+  | "email"
+  | "url"
+  | "phone"
+  | "file_upload"
+  | "section";
+
+export type ContributorFormFieldMap =
+  | ""
+  | "name"
+  | "role"
+  | "department"
+  | "batch"
+  | "designation"
+  | "description"
+  | "imageUrl"
+  | "githubUrl"
+  | "linkedinUrl"
+  | "portfolioUrl"
+  | "messageUrl"
+  | "email";
+
+export interface ContributorFormQuestion {
+  id: string;
+  type: FormQuestionType;
+  title: string;
+  description?: string;
+  required: boolean;
+  enabled?: boolean;
+  placeholder?: string;
+  options?: string[];
+  disabledOptions?: string[];
+  allowOther?: boolean;
+  scaleMin?: number;
+  scaleMax?: number;
+  scaleMinLabel?: string;
+  scaleMaxLabel?: string;
+  mapToContributorField?: ContributorFormFieldMap;
+}
+
+export type ContributorFormStatus = "active" | "closed" | "draft";
+
+export interface ContributorForm {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  badgeLabel?: string;
+  status: ContributorFormStatus;
+  closedMessage?: string;
+  confirmationMessage: string;
+  collectEmail?: boolean;
+  verifyEmailOtp?: boolean;
+  limitOneResponse?: boolean;
+  showProgressBar?: boolean;
+  questions: ContributorFormQuestion[];
+  responseCount?: number;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export type FormResponseStatus = "pending" | "reviewed" | "approved" | "rejected";
+
+export interface ContributorFormResponse {
+  id: string;
+  formId: string;
+  slug: string;
+  answers: Record<string, string | string[]>;
+  submitterName?: string;
+  submitterEmail?: string;
+  emailVerified?: boolean;
+  status: FormResponseStatus;
+  adminNote?: string;
+  promotedContributorId?: string | null;
+  submittedAt: number;
+  moderatedAt?: number;
+}
+
 export interface UploadedDocument {
   id: string;
   filename: string;

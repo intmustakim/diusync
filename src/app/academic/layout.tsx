@@ -15,13 +15,20 @@ export const metadata: Metadata = {
     description: 'Access the latest DIU academic notices, exams, and announcements.',
     url: 'https://diusync.com/academic',
     siteName: 'DIU Sync',
-    images: ['https://diusync.com/logo.png'],
+    images: [
+      {
+        url: 'https://diusync.com/academic/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'DIU Sync Academic Hub & Notices',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Academic Portal & Notices | DIU Sync',
     description: 'Check official DIU notices, exams, and academic announcements.',
-    images: ['https://diusync.com/logo.png'],
+    images: ['https://diusync.com/academic/opengraph-image'],
   }
 };
 

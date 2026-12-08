@@ -15,13 +15,20 @@ export const metadata: Metadata = {
     description: 'Secure login portal for DIU faculty members.',
     url: 'https://diusync.com/faculty/login',
     siteName: 'DIU Sync',
-    images: ['https://diusync.com/logo.png'],
+    images: [
+      {
+        url: 'https://diusync.com/faculty/login/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'DIU Faculty Portal Login',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Faculty Portal Login | DIU Sync',
     description: 'Secure login portal for DIU faculty members.',
-    images: ['https://diusync.com/logo.png'],
+    images: ['https://diusync.com/faculty/login/opengraph-image'],
   }
 };
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildDynamicOgUrl } from "@/lib/og-banner";
 
 export async function generateMetadata({
   params,
@@ -13,6 +14,14 @@ export async function generateMetadata({
   const title = `${initial} (${dept}) Faculty Profile & Schedule | DIUSync`;
   const description = `View faculty profile, counselling hours, contact details, and class routine for ${initial} in ${dept} department at Daffodil International University.`;
   const canonicalUrl = `https://diusync.com/faculty/${unwrappedParams.dept}/${unwrappedParams.initial}`;
+  const ogImageUrl = buildDynamicOgUrl({
+    page: "faculty-profile",
+    title: `${initial} (${dept}) Faculty Profile`,
+    highlight: initial,
+    description,
+    badge: `${dept} FACULTY`,
+    path: `/faculty/${unwrappedParams.dept}/${unwrappedParams.initial}`,
+  });
 
   return {
     title,
@@ -36,7 +45,7 @@ export async function generateMetadata({
       siteName: "DIU Sync",
       images: [
         {
-          url: "https://diusync.com/opengraph-image",
+          url: ogImageUrl,
           width: 1200,
           height: 630,
           alt: `${initial} (${dept}) Faculty Profile`,
@@ -48,7 +57,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["https://diusync.com/opengraph-image"],
+      images: [ogImageUrl],
     },
   };
 }

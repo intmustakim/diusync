@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/logo.png',
+        url: 'https://diusync.com/promotion/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'Promote on DIU Sync',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Promote on DIU Sync',
     description: 'High-impact banner campaigns and campus brand partnerships designed to connect you directly with students and faculty.',
-    images: ['https://diusync.com/logo.png'],
+    images: ['https://diusync.com/promotion/opengraph-image'],
   }
 };
 

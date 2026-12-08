@@ -1,0 +1,538 @@
+/* ============================================================== */
+/* 1:1 EXACT REFERENCE STYLES: diu-sync-admin-contributors.html    */
+/* Live Public Contributor Form (/contributor/form/[slug])         */
+/* ============================================================== */
+
+.dform-page {
+  --err: #ef4444;
+  --tr: 0.14s cubic-bezier(0.22, 0.61, 0.36, 1);
+  color: var(--fg);
+  font-family: var(--font-sans), "Geist", system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark .dform-page,
+:root[data-theme="dark"] .dform-page {
+  --err: #f87171;
+}
+
+.dform-wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 72px;
+}
+
+@media (max-width: 640px) {
+  .dform-wrap {
+    padding: 18px 12px 56px;
+  }
+}
+
+.dform-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  margin-bottom: 16px;
+}
+
+.dform-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 12px;
+  border: 1px solid var(--bd);
+  background: var(--card);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background var(--tr);
+}
+
+.dform-back:hover {
+  background: var(--sub);
+}
+
+.dform-code-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  min-width: 0;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--bd);
+  background: var(--card);
+  color: var(--mut);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-mono), "Geist Mono", ui-monospace, monospace;
+}
+
+@media (max-width: 480px) {
+  .dform-back {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .dform-code-pill {
+    height: 34px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+
+  .dform-btn-primary.is-inline {
+    padding: 0 13px;
+    font-size: 13px;
+    gap: 6px;
+  }
+}
+
+/* Main .tc-st Sheet Container */
+.dform-sheet {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 28px;
+}
+
+.dform-sheet::before {
+  content: "";
+  display: block;
+  height: 5px;
+  background: linear-gradient(90deg, #16a34a, #14b8a6);
+}
+
+.dform-sheet-body {
+  padding: 30px 32px 32px;
+}
+
+@media (max-width: 640px) {
+  .dform-sheet-body {
+    padding: 22px 18px 24px;
+  }
+}
+
+/* Eyebrow Badge (.pv-b) */
+.dform-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--card);
+  font: 800 11px var(--font-sans), "Geist", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dform-title {
+  font-family: var(--font-display), "Bricolage Grotesque", var(--font-sans), sans-serif;
+  font-size: clamp(26px, 5vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  color: var(--fg);
+  margin: 14px 0 0;
+}
+
+.dform-desc {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--mut);
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.dform-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  font-size: 12.5px;
+  color: var(--mut);
+  font-weight: 600;
+}
+
+/* Progress Bar (.pg) */
+.dform-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bd);
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.dform-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #16a34a;
+  transition: width 0.25s ease;
+}
+
+/* Section Headers (.qs / .qh) */
+.dform-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px 18px;
+  margin-top: 22px;
+}
+
+@media (min-width: 720px) {
+  .dform-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dform-span-full {
+  grid-column: 1 / -1;
+}
+
+.dform-section-card {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--bd);
+  padding-top: 22px;
+  margin-top: 8px;
+}
+
+.dform-section-title {
+  font-family: var(--font-display), "Bricolage Grotesque", var(--font-sans), sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  color: var(--fg);
+  margin: 0;
+}
+
+.dform-section-desc {
+  margin: 5px 0 0;
+  font-size: 14px;
+  color: var(--mut);
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+/* Question Block (.qq) */
+.dform-qcard {
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--tr), background var(--tr);
+}
+
+.dform-qcard.is-error {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--err);
+  background: color-mix(in srgb, var(--err) 4%, transparent);
+}
+
+.dform-qtitle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+  line-height: 1.45;
+  margin-bottom: 7px;
+}
+
+.dform-qnum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 21px;
+  padding: 0 6px;
+  margin-right: 8px;
+  border-radius: 6px;
+  background: var(--sub);
+  color: var(--mut);
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--font-mono), "Geist Mono", ui-monospace, monospace;
+  vertical-align: middle;
+}
+
+.dform-req {
+  color: var(--err);
+  margin-left: 3px;
+  font-weight: 700;
+}
+
+.dform-qdesc {
+  font-size: 13.5px;
+  color: var(--mut);
+  margin: -2px 0 10px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+/* Inputs (.tc-in, .tc-ta, .tc-sl) */
+.dform-input,
+.dform-textarea,
+.dform-select {
+  width: 100%;
+  height: 50px;
+  padding: 0 15px;
+  border-radius: 13px;
+  border: 2px solid transparent;
+  background: var(--sub);
+  color: var(--fg);
+  font: 600 15px var(--font-sans), "Geist", system-ui, sans-serif;
+  outline: none;
+  transition: border-color 0.12s;
+}
+
+.dform-input::placeholder,
+.dform-textarea::placeholder {
+  color: var(--mut);
+  opacity: 0.72;
+}
+
+.dform-input:focus,
+.dform-textarea:focus,
+.dform-select:focus {
+  border-color: var(--fg);
+}
+
+.dform-input:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.dform-textarea {
+  height: 110px;
+  min-height: 110px;
+  padding: 13px 15px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Radio & Checkbox Options (.opt) */
+.dform-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.dform-option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--bd);
+  background: var(--card);
+  cursor: pointer;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--fg);
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.dform-option:hover {
+  background: var(--sub);
+}
+
+.dform-option.selected {
+  border-color: var(--fg);
+  background: var(--sub);
+  font-weight: 600;
+}
+
+.dform-option input[type="radio"],
+.dform-option input[type="checkbox"] {
+  accent-color: var(--fg);
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.dform-clear-choice {
+  align-self: flex-start;
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mut);
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  cursor: pointer;
+}
+
+.dform-clear-choice:hover {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
+/* Linear Scale (.scl) */
+.dform-scale-grid {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.dform-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.dform-scale-btn {
+  flex: 1;
+  min-width: 44px;
+  padding: 12px 0;
+  border-radius: 12px;
+  border: 1px solid var(--bd);
+  background: var(--card);
+  color: var(--fg);
+  text-align: center;
+  font: 700 14px var(--font-sans), "Geist", system-ui, sans-serif;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+
+.dform-scale-btn:hover {
+  background: var(--sub);
+}
+
+.dform-scale-btn.selected {
+  background: var(--fg);
+  color: var(--card);
+  border-color: var(--fg);
+}
+
+/* Upload Dropzone (.up) */
+.dform-upload {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 26px 18px;
+  border: 2px dashed var(--bd);
+  border-radius: 16px;
+  background: transparent;
+  color: var(--mut);
+  font: 600 14px var(--font-sans), "Geist", system-ui, sans-serif;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.12s, color 0.12s, background 0.12s;
+}
+
+.dform-upload:hover {
+  border-color: var(--fg);
+  color: var(--fg);
+  background: var(--sub);
+}
+
+.dform-err-msg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--err);
+}
+
+/* Submit Footer & Buttons (.tc-b.p) */
+.dform-submit-bar {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--bd);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dform-submit-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dform-btn-primary {
+  display: inline-flex;
+  width: 100%;
+  height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 22px;
+  border-radius: 14px;
+  border: 1px solid var(--fg);
+  background: var(--fg);
+  color: var(--card);
+  font: 700 15px var(--font-sans), "Geist", system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.12s;
+}
+
+.dform-btn-primary.is-inline {
+  width: auto;
+  height: 50px;
+  padding: 0 18px;
+  font-size: 14px;
+  border-radius: 13px;
+}
+
+.dform-btn-primary:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.dform-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dform-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--bd);
+  background: var(--card);
+  color: var(--mut);
+  font: 700 13px var(--font-sans), "Geist", system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.dform-btn-ghost:hover {
+  background: var(--sub);
+  color: var(--fg);
+}

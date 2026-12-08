@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildDynamicOgUrl } from "@/lib/og-banner";
 
 export async function generateMetadata({
   params,
@@ -20,6 +21,14 @@ export async function generateMetadata({
   const title = `${dept} Batch ${batch} Section ${section} Routine | DIUSync`;
   const description = `View the live class routine, lecture timings, laboratory sessions, and room schedules for ${dept} Batch ${batch} Section ${section} at Daffodil International University.`;
   const canonicalUrl = `https://diusync.com/routine/${unwrappedParams.dept}/${unwrappedParams.batch}/${(unwrappedParams.slug || []).join("/")}`;
+  const ogImageUrl = buildDynamicOgUrl({
+    page: "routine-batch",
+    title: `${dept} ${batch} Section ${section}`,
+    highlight: "Routine.",
+    description,
+    badge: `${dept} • ${batch} (${section})`,
+    path: `/routine/${unwrappedParams.dept}/${unwrappedParams.batch}/${(unwrappedParams.slug || []).join("/")}`,
+  });
 
   return {
     title,
@@ -42,7 +51,7 @@ export async function generateMetadata({
       siteName: "DIU Sync",
       images: [
         {
-          url: "https://diusync.com/opengraph-image",
+          url: ogImageUrl,
           width: 1200,
           height: 630,
           alt: `${dept} Batch ${batch} Section ${section} Routine`,
@@ -55,7 +64,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["https://diusync.com/opengraph-image"],
+      images: [ogImageUrl],
     },
   };
 }

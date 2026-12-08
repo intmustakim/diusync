@@ -16,13 +16,20 @@ export const metadata: Metadata = {
     description: 'Track your attendance percentage and maintain exam eligibility at Daffodil International University.',
     url: 'https://diusync.com/attendance',
     siteName: 'DIU Sync',
-    images: ['https://diusync.com/logo.png'],
+    images: [
+      {
+        url: 'https://diusync.com/attendance/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'DIU Attendance Tracker & Eligibility Calculator',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Attendance Tracker & Calculator | DIU Sync',
     description: 'Track your attendance and stay eligible for DIU exams.',
-    images: ['https://diusync.com/logo.png'],
+    images: ['https://diusync.com/attendance/opengraph-image'],
   }
 };
 

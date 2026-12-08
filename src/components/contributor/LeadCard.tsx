@@ -12,9 +12,10 @@ import {
   Smartphone,
   ExternalLink,
   Send,
+  Briefcase,
 } from "lucide-react";
 import type { Contributor } from "@/lib/types";
-import { GithubIcon } from "./Icons";
+import { GithubIcon, LinkedinIcon } from "./Icons";
 import { normalizeMediaUrl } from "@/lib/utils";
 
 interface LeadCardProps {
@@ -39,15 +40,15 @@ export function LeadCard({ person }: LeadCardProps) {
 
   const initials = getInitials(person.name);
 
-  // Skill mapping
-  const skills = person.skills && person.skills.length > 0
-    ? person.skills
-    : [
-        { icon: "zap", label: "Routine Engine" },
-        { icon: "layers", label: "UI Architecture" },
-        { icon: "db", label: "Realtime DB" },
-        { icon: "phone", label: "Mobile PWA" },
-      ];
+  const skills =
+    person.skills && person.skills.length > 0
+      ? person.skills
+      : [
+          { icon: "zap", label: "Routine Engine" },
+          { icon: "layers", label: "UI Architecture" },
+          { icon: "db", label: "Realtime DB" },
+          { icon: "phone", label: "Mobile PWA" },
+        ];
 
   const renderSkillIcon = (iconName: string) => {
     switch (iconName) {
@@ -65,14 +66,14 @@ export function LeadCard({ person }: LeadCardProps) {
   };
 
   return (
-    <div className="lead">
+    <article className="lead">
       <span className="av on">
         {currentSrc && !imageError ? (
           <Image
             src={currentSrc}
             alt={person.name}
             fill
-            sizes="(max-width: 700px) 96px, 128px"
+            sizes="(max-width: 720px) 100px, 144px"
             className="object-cover"
             onError={() => {
               if (currentSrc.startsWith("/image/")) {
@@ -111,13 +112,21 @@ export function LeadCard({ person }: LeadCardProps) {
             <Building2 className="w-3.5 h-3.5" />
             {person.department || "SWE"}
           </span>
-          <span>
-            <GraduationCap className="w-3.5 h-3.5" />
-            {person.batch || "Batch 48"}
-          </span>
+          {person.batch && (
+            <span>
+              <GraduationCap className="w-3.5 h-3.5" />
+              {person.batch}
+            </span>
+          )}
+          {person.designation && (
+            <span>
+              <Briefcase className="w-3.5 h-3.5" />
+              {person.designation}
+            </span>
+          )}
         </div>
 
-        <p>
+        <p className="lead-quote">
           {person.quote ||
             person.description ||
             "Learn the fundamentals, build with purpose, and lead with innovation."}
@@ -145,6 +154,18 @@ export function LeadCard({ person }: LeadCardProps) {
               GitHub
             </a>
           )}
+          {person.linkedinUrl && (
+            <a
+              className="btn"
+              href={person.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${person.name}'s LinkedIn`}
+            >
+              <LinkedinIcon className="w-4 h-4" />
+              LinkedIn
+            </a>
+          )}
           {person.portfolioUrl && (
             <a
               className="btn"
@@ -158,15 +179,17 @@ export function LeadCard({ person }: LeadCardProps) {
             </a>
           )}
           <a
-            className="btn gh2"
+            className="btn"
             href={person.messageUrl || "mailto:contact@diusync.com"}
+            target={person.messageUrl?.startsWith("http") ? "_blank" : undefined}
+            rel={person.messageUrl?.startsWith("http") ? "noopener noreferrer" : undefined}
             aria-label={`Message ${person.name}`}
           >
             <Send className="w-4 h-4" />
-            Message
+            Contact
           </a>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

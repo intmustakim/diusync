@@ -8,10 +8,8 @@ import {
   HelpCircle,
   Bug,
   Search,
-  ShieldCheck,
   Pin,
   MessageSquare,
-  MessageSquareHeart,
   Mail,
   Phone,
   Copy,
@@ -20,6 +18,8 @@ import {
   ExternalLink,
   Heart,
   Plus,
+  Clock,
+  Sparkles,
 } from "lucide-react";
 import { toast } from "sonner";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -68,21 +68,20 @@ export default function FeedbackPage() {
   const { departments } = useDepartments();
   const { feedbacks: approvedFeedbacks } = useFeedbacks(true);
 
-  const fbConfig = useMemo(() => ({
-    ...DEFAULT_FEEDBACK_CONFIG,
-    ...(config?.feedback || {}),
-  }), [config?.feedback]);
+  const fbConfig = useMemo(
+    () => ({
+      ...DEFAULT_FEEDBACK_CONFIG,
+      ...(config?.feedback || {}),
+    }),
+    [config?.feedback]
+  );
 
-  // Modal state
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  // Community Wall Filter & Search
   const [wallCategoryFilter, setWallCategoryFilter] = useState<string>("all");
   const [wallSearchQuery, setWallSearchQuery] = useState("");
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  // Calculate live rating stats from approved feedbacks
   const stats = useMemo(() => {
     const total = approvedFeedbacks.length;
     if (total === 0) {
@@ -96,14 +95,16 @@ export default function FeedbackPage() {
     return { total, avg, fiveStars, happyPercent };
   }, [approvedFeedbacks]);
 
-  // Filtered approved feedbacks
   const filteredFeedbacks = useMemo(() => {
     return approvedFeedbacks.filter((item) => {
       if (wallCategoryFilter === "5-star") {
         if (item.rating !== 5) return false;
       } else if (wallCategoryFilter === "with-reply") {
         if (!item.adminReply) return false;
-      } else if (wallCategoryFilter !== "all" && item.category !== wallCategoryFilter) {
+      } else if (
+        wallCategoryFilter !== "all" &&
+        item.category !== wallCategoryFilter
+      ) {
         return false;
       }
 
@@ -123,7 +124,8 @@ export default function FeedbackPage() {
   }, [approvedFeedbacks, wallCategoryFilter, wallSearchQuery]);
 
   const handleCopyEmail = () => {
-    const email = config.contact?.email || config.contact?.receiveEmail || "diusync@gmail.com";
+    const email =
+      config.contact?.email || config.contact?.receiveEmail || "diusync@gmail.com";
     try {
       navigator.clipboard.writeText(email);
       setCopiedEmail(true);
@@ -134,8 +136,13 @@ export default function FeedbackPage() {
     }
   };
 
-  const telegramLink = fbConfig.telegramLink || (config.contact?.telegram ? `https://t.me/${config.contact.telegram.replace(/^@/, "")}` : "https://t.me/diusync");
-  const whatsappNumber = fbConfig.whatsappNumber || config.contact?.whatsapp || "8801700000000";
+  const telegramLink =
+    fbConfig.telegramLink ||
+    (config.contact?.telegram
+      ? `https://t.me/${config.contact.telegram.replace(/^@/, "")}`
+      : "https://t.me/diusync");
+  const whatsappNumber =
+    fbConfig.whatsappNumber || config.contact?.whatsapp || "8801700000000";
   const whatsappLink = whatsappNumber.startsWith("http")
     ? whatsappNumber
     : `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, "")}`;
@@ -153,82 +160,112 @@ export default function FeedbackPage() {
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-[var(--bg)] text-[var(--fg)]">
-      <main id="top" className="feedback-page flex-1 w-full">
+      <main id="top" className="feedback-page flex-1 w-full pb-16">
         <div className="w">
-          {/* ============================================================== */}
-          {/* HERO SECTION                                                   */}
-          {/* ============================================================== */}
-          <div className="ph">
-            <span className="ey">
+          {/* HERO */}
+          <div className="ab-h">
+            <span className="ab-ey">
               <i />
               Community voice &amp; support desk
             </span>
             <h1>
-              <span>Support &amp; community feedback.</span>
-              <span>Built with students, for students.</span>
+              Support &amp; <mark>feedback.</mark>
             </h1>
-            <p>
-              Have a brilliant suggestion, routine correction, or feature request? Leave your review below or get in touch with our student support maintainers.
+            <p className="ab-ld">
+              Built with students, for students. Have a brilliant suggestion, routine correction, or feature request? Leave your review below or get in touch with our student support maintainers.
             </p>
-            <div className="bt">
+            <div className="ab-cta">
               <button
                 type="button"
-                className="btn p"
+                className="ab-b p"
                 onClick={() => setIsModalOpen(true)}
               >
                 <Star className="i" strokeWidth={1.7} />
                 Leave your feedback
               </button>
-              <a className="btn" href="#reviews">
+              <a className="ab-b" href="#reviews">
                 <MessageSquare className="i" strokeWidth={1.7} />
                 Explore student reviews
               </a>
-              <a className="btn gh2" href="#help">
+              <a className="ab-b" href="#help">
                 <HelpCircle className="i" strokeWidth={1.7} />
                 Help desk
               </a>
             </div>
           </div>
 
-          {/* ============================================================== */}
-          {/* STATS 4 GRID                                                   */}
-          {/* ============================================================== */}
-          <div className="st4">
-            <div>
-              <span>Average rating</span>
+          {/* STATS 4 BENTO GRID (.ab-st4 — isolated from global .st4) */}
+          <div className="ab-st4">
+            <div
+              className="ab-st4-card"
+              style={{ "--k": "#d97706" } as React.CSSProperties}
+            >
+              <div className="ab-st4-top">
+                <span>Average rating</span>
+                <span className="ab-st4-ic">
+                  <Star className="i" strokeWidth={1.7} />
+                </span>
+              </div>
               <b>
                 {stats.avg}
                 <Star className="i" strokeWidth={1.7} fill="currentColor" />
               </b>
             </div>
-            <div>
-              <span>Verified reviews</span>
+
+            <div
+              className="ab-st4-card"
+              style={{ "--k": "#2563eb" } as React.CSSProperties}
+            >
+              <div className="ab-st4-top">
+                <span>Verified reviews</span>
+                <span className="ab-st4-ic">
+                  <CheckCircle2 className="i" strokeWidth={1.7} />
+                </span>
+              </div>
               <b>{stats.total > 0 ? stats.total : "Active"}</b>
             </div>
-            <div>
-              <span>Response speed</span>
+
+            <div
+              className="ab-st4-card"
+              style={{ "--k": "#7c3aed" } as React.CSSProperties}
+            >
+              <div className="ab-st4-top">
+                <span>Response speed</span>
+                <span className="ab-st4-ic">
+                  <Clock className="i" strokeWidth={1.7} />
+                </span>
+              </div>
               <b>&lt; 1 hour</b>
             </div>
-            <div>
-              <span>Student satisfaction</span>
+
+            <div
+              className="ab-st4-card"
+              style={{ "--k": "#16a34a" } as React.CSSProperties}
+            >
+              <div className="ab-st4-top">
+                <span>Student satisfaction</span>
+                <span className="ab-st4-ic">
+                  <Sparkles className="i" strokeWidth={1.7} />
+                </span>
+              </div>
               <b>{stats.happyPercent}%</b>
             </div>
           </div>
 
-          {/* ============================================================== */}
-          {/* COMMUNITY REVIEWS WALL SECTION                                 */}
-          {/* ============================================================== */}
-          <section className="sec" id="reviews">
-            <div className="sh">
+          {/* COMMUNITY REVIEWS WALL */}
+          <div className="ab-sec ab-sh" id="reviews">
+            <div className="ab-sh-row">
               <div>
-                <span className="ey">
+                <span className="ab-ey">
                   <CheckCircle2 className="i" strokeWidth={1.7} />
                   Verified feedback wall
                 </span>
                 <h2>Community reviews &amp; suggestions</h2>
-                <p>Real feedback from DIU students, CRs, and faculty members across all departments.</p>
+                <p style={{ marginTop: 14, color: "var(--mut)", fontSize: 17, maxWidth: "52ch" }}>
+                  Real feedback from DIU students, CRs, and faculty members across all departments.
+                </p>
               </div>
-              <label className="fl">
+              <label className="ab-sr">
                 <Search className="i" strokeWidth={1.7} />
                 <input
                   id="q"
@@ -240,12 +277,12 @@ export default function FeedbackPage() {
               </label>
             </div>
 
-            <div className="ch2" id="ch" role="group" aria-label="Review filters">
+            <div className="ab-pills" id="ch" role="group" aria-label="Review filters">
               {filterPills.map((pill) => (
                 <button
                   key={pill.id}
                   type="button"
-                  className="ch"
+                  className="ab-pill"
                   aria-pressed={wallCategoryFilter === pill.id}
                   onClick={() => setWallCategoryFilter(pill.id)}
                 >
@@ -255,7 +292,7 @@ export default function FeedbackPage() {
             </div>
 
             {filteredFeedbacks.length === 0 ? (
-              <div className="em2" id="em">
+              <div className="ab-ne" id="em">
                 <span className="ic">
                   <MessageSquare className="i" strokeWidth={1.7} />
                 </span>
@@ -271,7 +308,7 @@ export default function FeedbackPage() {
                 </p>
                 <button
                   type="button"
-                  className="btn p"
+                  className="ab-b p"
                   onClick={() => setIsModalOpen(true)}
                 >
                   Write the first review
@@ -279,17 +316,14 @@ export default function FeedbackPage() {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 mt-4">
+              <div className="ab-rw-grid">
                 {filteredFeedbacks.map((item) => {
-                  const catInfo = CATEGORIES.find((c) => c.id === item.category) || CATEGORIES[0];
+                  const catInfo =
+                    CATEGORIES.find((c) => c.id === item.category) || CATEGORIES[0];
                   return (
-                    <article
-                      key={item.id}
-                      className="cd"
-                      style={{ justifyContent: "space-between" }}
-                    >
+                    <article key={item.id} className="ab-f">
                       <div>
-                        <div className="flex items-center justify-between gap-2 mb-3">
+                        <div className="flex items-center justify-between gap-2 mb-4">
                           <div className="flex items-center gap-1 text-[var(--fg)]">
                             {[1, 2, 3, 4, 5].map((star) => (
                               <Star
@@ -304,65 +338,60 @@ export default function FeedbackPage() {
                           </div>
                           <div className="flex items-center gap-1.5">
                             {item.isFeatured && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[99px] text-[10px] font-medium bg-[var(--sub)] text-[var(--fg)] border border-[var(--bd)]">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[var(--sub)] text-[var(--fg)] border border-[var(--bd)]">
                                 <Pin className="h-2.5 w-2.5 fill-current" />
                                 Featured
                               </span>
                             )}
-                            <span className="px-2 py-0.5 rounded-[99px] text-[10px] font-medium border border-[var(--bd)] bg-[var(--sub)] text-[var(--mut)]">
+                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--sub)] text-[var(--mut)]">
                               {catInfo.label}
                             </span>
                           </div>
                         </div>
 
-                        <h3 style={{ fontSize: "16px", marginBottom: "8px" }}>
-                          {item.title}
-                        </h3>
-                        <p style={{ fontSize: "13.5px", lineHeight: "1.5" }}>
-                          {item.message}
-                        </p>
+                        <h3>{item.title}</h3>
+                        <p>{item.message}</p>
 
                         {item.adminReply && (
-                          <div
-                            className="co"
-                            style={{
-                              marginTop: "14px",
-                              padding: "10px 12px",
-                              fontSize: "12.5px",
-                              background: "var(--sub)",
-                            }}
-                          >
-                            <ShieldCheck className="i" strokeWidth={1.7} />
-                            <div>
-                              <b style={{ display: "block", color: "var(--fg)", marginBottom: "2px" }}>
-                                Official Maintainer Note
-                              </b>
-                              <span style={{ fontStyle: "italic" }}>&ldquo;{item.adminReply}&rdquo;</span>
-                            </div>
+                          <div className="ab-gl">
+                            <b className="badge">Note</b>
+                            <span>
+                              <strong style={{ color: "var(--fg)", display: "block" }}>
+                                Official Maintainer Reply
+                              </strong>
+                              &ldquo;{item.adminReply}&rdquo;
+                            </span>
                           </div>
                         )}
                       </div>
 
-                      <div className="mt-4 pt-3 border-t border-[var(--bd)] flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <div className="w-7 h-7 rounded-[8px] bg-[var(--sub)] text-[var(--fg)] border border-[var(--bd)] flex items-center justify-center font-bold text-xs uppercase shrink-0">
+                      <div className="mt-5 pt-4 border-t border-[var(--bd)] flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="w-8 h-8 rounded-[10px] bg-[var(--sub)] text-[var(--fg)] border border-[var(--bd)] flex items-center justify-center font-bold text-xs uppercase shrink-0">
                             {item.name ? item.name.charAt(0) : "U"}
                           </div>
                           <div className="min-w-0">
-                            <p className="font-semibold text-xs text-[var(--fg)] truncate">{item.name}</p>
-                            <div className="flex items-center gap-1 text-[10px] text-[var(--mut)]">
+                            <p className="font-bold text-xs text-[var(--fg)] truncate m-0">
+                              {item.name}
+                            </p>
+                            <div className="flex items-center gap-1 text-[11px] text-[var(--mut)]">
                               {item.role && <span className="capitalize">{item.role}</span>}
                               {item.department && (
                                 <>
                                   <span>•</span>
-                                  <span className="font-semibold text-[var(--fg)]">{item.department}</span>
+                                  <span className="font-semibold text-[var(--fg)]">
+                                    {item.department}
+                                  </span>
                                 </>
                               )}
                             </div>
                           </div>
                         </div>
-                        <span className="text-[10px] text-[var(--mut)] shrink-0">
-                          {new Date(item.createdAt).toLocaleDateString([], { month: "short", day: "numeric" })}
+                        <span className="text-[11px] text-[var(--mut)] shrink-0">
+                          {new Date(item.createdAt).toLocaleDateString([], {
+                            month: "short",
+                            day: "numeric",
+                          })}
                         </span>
                       </div>
                     </article>
@@ -370,48 +399,59 @@ export default function FeedbackPage() {
                 })}
               </div>
             )}
-          </section>
+          </div>
 
-          {/* ============================================================== */}
-          {/* HELP DESK (G4) SECTION                                         */}
-          {/* ============================================================== */}
-          <section className="sec" id="help">
-            <div className="sh">
-              <div>
-                <h2>Direct student help desk</h2>
-                <p>Need immediate assistance with a routine issue or have technical questions?</p>
-              </div>
-            </div>
-            <div className="g4">
+          {/* DIRECT STUDENT HELP DESK */}
+          <div className="ab-sec ab-sh" id="help">
+            <span className="ab-ey">
+              <HelpCircle className="i" strokeWidth={1.7} />
+              Support channels
+            </span>
+            <h2>Direct student help desk</h2>
+            <p>
+              Need immediate assistance with a routine issue or have technical questions?
+            </p>
+
+            <div className="ab-h4-grid">
               <a
-                className="cd"
+                className="ab-f"
+                style={{ "--k": "#2563eb" } as React.CSSProperties}
                 href={telegramLink}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span className="ic">
-                  <MessageSquare className="i" strokeWidth={1.7} />
-                </span>
-                <h3>Community discussion</h3>
-                <p>Join our DIU student discussion group for routine announcements and peer support.</p>
-                <span className="act">
+                <div>
+                  <span className="ic">
+                    <MessageSquare className="i" strokeWidth={1.7} />
+                  </span>
+                  <h3>Community discussion</h3>
+                  <p>
+                    Join our DIU student discussion group for routine announcements and peer support.
+                  </p>
+                </div>
+                <span className="ab-op">
                   Open Telegram
                   <ExternalLink className="i" strokeWidth={1.7} />
                 </span>
               </a>
 
               <a
-                className="cd"
+                className="ab-f"
+                style={{ "--k": "#16a34a" } as React.CSSProperties}
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span className="ic">
-                  <Phone className="i" strokeWidth={1.7} />
-                </span>
-                <h3>WhatsApp helpline</h3>
-                <p>Fast support for missing room numbers, teacher initial conflicts, and CR verification.</p>
-                <span className="act">
+                <div>
+                  <span className="ic">
+                    <Phone className="i" strokeWidth={1.7} />
+                  </span>
+                  <h3>WhatsApp helpline</h3>
+                  <p>
+                    Fast support for missing room numbers, teacher initial conflicts, and CR verification.
+                  </p>
+                </div>
+                <span className="ab-op">
                   Chat on WhatsApp
                   <ExternalLink className="i" strokeWidth={1.7} />
                 </span>
@@ -419,16 +459,21 @@ export default function FeedbackPage() {
 
               <button
                 type="button"
-                className="cd"
+                className="ab-f"
+                style={{ "--k": "#7c3aed" } as React.CSSProperties}
                 id="cp"
                 onClick={handleCopyEmail}
               >
-                <span className="ic">
-                  <Mail className="i" strokeWidth={1.7} />
-                </span>
-                <h3>Maintainer desk email</h3>
-                <p>For administrative notices, department routine addition, or sponsorship inquiries.</p>
-                <span className="act">
+                <div>
+                  <span className="ic">
+                    <Mail className="i" strokeWidth={1.7} />
+                  </span>
+                  <h3>Maintainer desk email</h3>
+                  <p>
+                    For administrative notices, department routine addition, or sponsorship inquiries.
+                  </p>
+                </div>
+                <span className="ab-op">
                   {copiedEmail ? (
                     <Check className="i text-emerald-500" strokeWidth={1.7} />
                   ) : (
@@ -438,84 +483,92 @@ export default function FeedbackPage() {
                 </span>
               </button>
 
-              <Link className="cd" href="/bug">
-                <span className="ic">
-                  <Bug className="i" strokeWidth={1.7} />
-                </span>
-                <h3>Report parsing bug</h3>
-                <p>Encountered an algorithmic routine parsing glitch? Submit detailed logs directly.</p>
-                <span className="act">
+              <Link
+                className="ab-f"
+                style={{ "--k": "#e11d48" } as React.CSSProperties}
+                href="/bug"
+              >
+                <div>
+                  <span className="ic">
+                    <Bug className="i" strokeWidth={1.7} />
+                  </span>
+                  <h3>Report parsing bug</h3>
+                  <p>
+                    Encountered an algorithmic routine parsing glitch? Submit detailed logs directly.
+                  </p>
+                </div>
+                <span className="ab-op">
                   Go to /bug reporter
                   <ArrowRight className="i" strokeWidth={1.7} />
                 </span>
               </Link>
             </div>
-          </section>
+          </div>
 
-          {/* ============================================================== */}
-          {/* CTA BANNER                                                     */}
-          {/* ============================================================== */}
-          <section className="sec" id="cta">
-            <div className="cta">
-              <div>
-                <small>
-                  <Heart className="i" strokeWidth={1.7} />
-                  Your voice matters
-                </small>
-                <h2>Have a thought or suggestion for DIU Sync?</h2>
-                <p>Click below to share your review. It takes less than 60 seconds and helps thousands of DIU students!</p>
-              </div>
-              <div className="r">
-                <button
-                  type="button"
-                  className="btn p"
-                  onClick={() => setIsModalOpen(true)}
-                >
-                  <Star className="i" strokeWidth={1.7} />
-                  Leave your feedback
-                </button>
-              </div>
+          {/* FAQ ACCORDION SECTION */}
+          <div className="ab-sec ab-faq-grid" id="faq">
+            <div className="ab-sh ab-faq-sticky">
+              <span className="ab-ey">
+                <HelpCircle className="i" strokeWidth={1.7} />
+                Common answers
+              </span>
+              <h2>Frequently asked questions</h2>
+              <p>
+                Everything you need to know about routines, suggestions, and CR privileges.
+              </p>
             </div>
-          </section>
-        </div>
 
-        {/* ============================================================== */}
-        {/* FAQ ACCORDION SECTION                                          */}
-        {/* ============================================================== */}
-        <section className="sec" id="faq">
-          <div className="w fq">
-            <div className="hd">
-              <div>
-                <h2>Frequently asked questions</h2>
-                <p>Everything you need to know about routines, suggestions, and CR privileges.</p>
-              </div>
-            </div>
-            <div className="qs" id="qs">
+            <div className="ab-faq-list" id="qs">
               {FAQ_ITEMS.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (
-                  <details key={idx} open={isOpen}>
+                  <details key={idx} className="ab-faq-card" open={isOpen}>
                     <summary
                       onClick={(e) => {
                         e.preventDefault();
                         setOpenFaq(isOpen ? null : idx);
                       }}
                     >
-                      <span className="tx">{faq.q}</span>
-                      <span className="pl">
+                      <span>{faq.q}</span>
+                      <span className="ab-faq-pl">
                         <Plus className="i" strokeWidth={1.7} />
                       </span>
                     </summary>
-                    <div className="an">{faq.a}</div>
+                    <div className="ab-faq-an">{faq.a}</div>
                   </details>
                 );
               })}
             </div>
           </div>
-        </section>
+
+          {/* INVERTED FEEDBACK CTA CARD (matches .ab-sp) */}
+          <div className="ab-sp" id="cta">
+            <div className="ab-sp-hd">
+              <span className="ic">
+                <Heart className="i" strokeWidth={1.7} />
+              </span>
+              <div>
+                <h2>Have a thought or suggestion for DIU Sync?</h2>
+                <small>Your voice matters — feedback shapes every new release.</small>
+              </div>
+            </div>
+            <p>
+              Click below to share your review. It takes less than 60 seconds and helps thousands of DIU students!
+            </p>
+            <div>
+              <button
+                type="button"
+                className="ab-b"
+                onClick={() => setIsModalOpen(true)}
+              >
+                <Star className="i" strokeWidth={1.7} />
+                Leave your feedback
+              </button>
+            </div>
+          </div>
+        </div>
       </main>
 
-      {/* Responsive Feedback Modal: Centered Dialog on Desktop, Drawer on Mobile */}
       <FeedbackModal
         open={isModalOpen}
         onOpenChange={setIsModalOpen}
