@@ -309,11 +309,7 @@ export function PublicFormClient() {
         delete next.__email;
         return next;
       });
-      toast.success(
-        json.simulated
-          ? "Verification code generated (check server console in local mode)."
-          : `6-character verification code sent to ${cleanEmail}!`
-      );
+      toast.success(`Verification code has been sent to ${cleanEmail}.`);
     } catch {
       toast.error("Network error sending verification code.");
     } finally {
