@@ -546,12 +546,12 @@ export function extractContributorFromResponse(
 }
 
 /**
- * Builds an RFC-4180 compliant CSV string of all responses for a form.
+ * Builds normalized headers and rows for spreadsheet/CSV/TSV exports.
  */
-export function buildResponsesCsv(
+export function buildResponsesTable(
   form: ContributorForm,
   responses: ContributorFormResponse[]
-): string {
+): { headers: string[]; rows: string[][] } {
   const questions = (form.questions || []).filter((q) => q.type !== "section");
   const headers = [
     "Response ID",
@@ -562,12 +562,10 @@ export function buildResponsesCsv(
     "Admin Note",
   ];
 
-  const escapeCsv = (cell: string) => `"${cell.replace(/"/g, '""')}"`;
-
   const rows = responses.map((r) => {
     const dt = r.submittedAt ? new Date(r.submittedAt).toISOString() : "";
-    const cols = [
-      r.id,
+    return [
+      r.id || "",
       dt,
       r.status || "pending",
       ...(form.collectEmail
@@ -575,9 +573,41 @@ export function buildResponsesCsv(
         : []),
       ...questions.map((q) => formatAnswerValue(r.answers?.[q.id])),
       r.adminNote || "",
-    ];
-    return cols.map((c) => escapeCsv(String(c))).join(",");
+    ].map((cell) => String(cell ?? ""));
   });
 
-  return [headers.map(escapeCsv).join(","), ...rows].join("\r\n");
+  return { headers, rows };
+}
+
+/**
+ * Builds an RFC-4180 compliant CSV string of all responses for a form.
+ */
+export function buildResponsesCsv(
+  form: ContributorForm,
+  responses: ContributorFormResponse[]
+): string {
+  const { headers, rows } = buildResponsesTable(form, responses);
+  const escapeCsv = (cell: string) => `"${cell.replace(/"/g, '""')}"`;
+
+  return [
+    headers.map(escapeCsv).join(","),
+    ...rows.map((cols) => cols.map(escapeCsv).join(",")),
+  ].join("\r\n");
+}
+
+/**
+ * Builds a clean Tab-Separated Values (TSV) string suitable for pasting directly into Google Sheets.
+ */
+export function buildResponsesTsv(
+  form: ContributorForm,
+  responses: ContributorFormResponse[]
+): string {
+  const { headers, rows } = buildResponsesTable(form, responses);
+  const cleanCell = (cell: string) =>
+    cell.replace(/\t/g, " ").replace(/\r?\n/g, " | ");
+
+  return [
+    headers.map(cleanCell).join("\t"),
+    ...rows.map((cols) => cols.map(cleanCell).join("\t")),
+  ].join("\n");
 }

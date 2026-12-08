@@ -38,6 +38,8 @@ import {
   FORM_PRESET_TEMPLATES,
   FORM_QUESTION_TYPES,
   buildResponsesCsv,
+  buildResponsesTable,
+  buildResponsesTsv,
   createQuestionId,
   extractContributorFromResponse,
   formatAnswerValue,
@@ -547,6 +549,52 @@ export function ContributorFormsPanel({
     a.click();
     URL.revokeObjectURL(url);
     toast.success(`Exported ${responses.length} response(s) to CSV.`);
+  };
+
+  const handleExportSheet = async (
+    form: ContributorForm,
+    responses: ContributorFormResponse[]
+  ) => {
+    if (responses.length === 0) return;
+    try {
+      const XLSX = await import("xlsx");
+      const { headers, rows } = buildResponsesTable(form, responses);
+      const aoa = [headers, ...rows];
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
+      ws["!cols"] = headers.map((h, colIdx) => {
+        let maxLen = h.length;
+        for (const r of rows) {
+          const len = (r[colIdx] || "").length;
+          if (len > maxLen) maxLen = len;
+        }
+        return { wch: Math.min(Math.max(maxLen + 3, 14), 48) };
+      });
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Responses");
+      XLSX.writeFile(wb, `diusync-form-${form.slug}-responses.xlsx`);
+      toast.success(
+        `Downloaded Google Sheet (.xlsx) with ${responses.length} response(s).`
+      );
+    } catch {
+      toast.error("Failed to generate spreadsheet file.");
+    }
+  };
+
+  const handleOpenGoogleSheets = async (
+    form: ContributorForm,
+    responses: ContributorFormResponse[]
+  ) => {
+    if (responses.length === 0) return;
+    const tsv = buildResponsesTsv(form, responses);
+    try {
+      await navigator.clipboard.writeText(tsv);
+      window.open("https://sheets.new", "_blank", "noopener,noreferrer");
+      toast.success(
+        "Copied table to clipboard! Press Ctrl+V in the new Google Sheet."
+      );
+    } catch {
+      await handleExportSheet(form, responses);
+    }
   };
 
   // KPI metrics
@@ -1451,6 +1499,24 @@ export function ContributorFormsPanel({
               className="diu-bt"
             >
               Edit Questions
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleExportSheet(activeForm, activeResponses)}
+              disabled={activeResponses.length === 0}
+              className="diu-bt p"
+              title="1-click download as .xlsx (compatible with Google Sheets & Excel)"
+            >
+              <FileSpreadsheet className="h-3.5 w-3.5" /> Download Sheet (.xlsx)
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleOpenGoogleSheets(activeForm, activeResponses)}
+              disabled={activeResponses.length === 0}
+              className="diu-bt"
+              title="Copy formatted responses & open a new Google Sheet"
+            >
+              <ExternalLink className="h-3.5 w-3.5" /> Google Sheets
             </button>
             <button
               type="button"
