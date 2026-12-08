@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { rtdbGet, rtdbIncrement, rtdbPut } from "@/lib/server-admin";
 import { verifyAdminRequest } from "@/lib/server-auth";
 import { verifyUploadToken } from "@/lib/notes";
-import { isValidFormSlug, normalizeFormSlug } from "@/lib/contributor-forms";
+import { isDiuEmail, isValidFormSlug, normalizeFormSlug } from "@/lib/contributor-forms";
 import type { ContributorForm, ContributorFormResponse } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -120,9 +120,9 @@ export async function POST(
     let emailVerified = false;
 
     if (form.collectEmail) {
-      if (!submitterEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(submitterEmail)) {
+      if (!isDiuEmail(submitterEmail)) {
         return NextResponse.json(
-          { error: "Please enter a valid email address." },
+          { error: "Only DIU student email addresses (@diu.edu.bd) are allowed." },
           { status: 400 }
         );
       }

@@ -3,7 +3,7 @@ import { rtdbGet, rtdbPut } from "@/lib/server-admin";
 import { hashNotePassword } from "@/lib/notes";
 import { generateAlphanumericOtp, sendContributorFormOtpEmail } from "@/lib/email";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
-import { isValidFormSlug, normalizeFormSlug } from "@/lib/contributor-forms";
+import { isDiuEmail, isValidFormSlug, normalizeFormSlug } from "@/lib/contributor-forms";
 import type { ContributorForm } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -33,9 +33,9 @@ export async function POST(
     }
 
     const email = (body.email || "").trim().toLowerCase();
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!isDiuEmail(email)) {
       return NextResponse.json(
-        { error: "Please enter a valid email address." },
+        { error: "Only DIU student email addresses (@diu.edu.bd) are allowed." },
         { status: 400 }
       );
     }

@@ -23,7 +23,7 @@ import { toast } from "sonner";
 import { auth } from "@/lib/firebase";
 import { SiteFooter } from "@/components/SiteFooter";
 import { uploadImageSafe } from "@/lib/image-upload";
-import { normalizeFormSlug } from "@/lib/contributor-forms";
+import { isDiuEmail, normalizeFormSlug } from "@/lib/contributor-forms";
 import type { ContributorForm, ContributorFormQuestion } from "@/lib/types";
 import "./form.css";
 
@@ -270,11 +270,12 @@ export function PublicFormClient() {
   const handleSendOtp = async () => {
     if (!form) return;
     const cleanEmail = submitterEmail.trim().toLowerCase();
-    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+    if (!isDiuEmail(cleanEmail)) {
       setErrors((prev) => ({
         ...prev,
-        __email: "Please enter a valid email address first.",
+        __email: "Only DIU student email addresses (@diu.edu.bd) are allowed.",
       }));
+      toast.error("Only DIU student email (@diu.edu.bd) is allowed.");
       return;
     }
 
@@ -389,8 +390,8 @@ export function PublicFormClient() {
 
     if (form.collectEmail) {
       const trimmedEmail = submitterEmail.trim().toLowerCase();
-      if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-        nextErrors.__email = "Please enter a valid email address.";
+      if (!isDiuEmail(trimmedEmail)) {
+        nextErrors.__email = "Only DIU student email addresses (@diu.edu.bd) are allowed.";
       } else if (
         form.verifyEmailOtp &&
         (!verifiedEmailToken || verifiedEmail !== trimmedEmail)
@@ -704,8 +705,8 @@ export function PublicFormClient() {
                 </label>
                 <p className="dform-qdesc">
                   {form.verifyEmailOtp
-                    ? "Enter your active email and verify it with the 6-character code we send to your inbox."
-                    : "Collected so DIU Sync maintainers can follow up on your submission."}
+                    ? "Enter your DIU student email (@diu.edu.bd) and verify it with the 6-character code we send to your inbox."
+                    : "Enter your DIU student email (@diu.edu.bd) so DIU Sync maintainers can follow up on your submission."}
                 </p>
 
                 <div className="flex flex-nowrap items-center gap-2">
@@ -713,7 +714,7 @@ export function PublicFormClient() {
                     id="dform_email"
                     type="email"
                     className="dform-input flex-1 min-w-0"
-                    placeholder="you@diu.edu.bd or name@gmail.com"
+                    placeholder="e.g. 262-35-588@diu.edu.bd"
                     value={submitterEmail}
                     disabled={isVerified}
                     onKeyDown={(e) => {

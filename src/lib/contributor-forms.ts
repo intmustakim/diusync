@@ -37,6 +37,11 @@ export function isValidFormSlug(slug: string): boolean {
   return /^[a-z0-9]{8}$/i.test(slug.trim());
 }
 
+export function isDiuEmail(email: string): boolean {
+  const clean = email.trim().toLowerCase();
+  return /^[^\s@]+@(?:[a-z0-9-]+\.)*diu\.edu\.bd$/i.test(clean);
+}
+
 export function createQuestionId(): string {
   return `q_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
 }

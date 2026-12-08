@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { rtdbDelete, rtdbGet, rtdbPatch } from "@/lib/server-admin";
 import { hashNotePassword, signUploadToken } from "@/lib/notes";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
-import { isValidFormSlug, normalizeFormSlug } from "@/lib/contributor-forms";
+import { isDiuEmail, isValidFormSlug, normalizeFormSlug } from "@/lib/contributor-forms";
 
 export const runtime = "nodejs";
 
@@ -26,9 +26,9 @@ export async function POST(
     const email = (body.email || "").trim().toLowerCase();
     const otp = (body.otp || "").trim().toUpperCase();
 
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!isDiuEmail(email)) {
       return NextResponse.json(
-        { error: "A valid email address is required." },
+        { error: "Only DIU student email addresses (@diu.edu.bd) are allowed." },
         { status: 400 }
       );
     }
