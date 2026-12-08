@@ -714,7 +714,7 @@ export function PublicFormClient() {
                     id="dform_email"
                     type="email"
                     className="dform-input flex-1 min-w-0"
-                    placeholder="e.g. 262-35-588@diu.edu.bd"
+                    placeholder="242-25-*@diu.edu.bd"
                     value={submitterEmail}
                     disabled={isVerified}
                     onKeyDown={(e) => {

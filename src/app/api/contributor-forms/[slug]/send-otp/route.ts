@@ -109,9 +109,15 @@ export async function POST(
       formTitle: form.title,
     });
 
-    if (!emailResult.success && !emailResult.simulated) {
+    const isProd = Boolean(process.env.VERCEL) || process.env.NODE_ENV === "production";
+    if (!emailResult.success || (isProd && emailResult.simulated)) {
       return NextResponse.json(
-        { error: "Failed to deliver verification email. Please try again." },
+        {
+          error:
+            emailResult.simulated
+              ? "Email service (SMTP) is not configured on the live server."
+              : "Failed to deliver verification email. Please try again.",
+        },
         { status: 500 }
       );
     }
