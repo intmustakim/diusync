@@ -52,36 +52,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { path: '/privacy-policy', priority: 0.5, changeFrequency: 'monthly' },
     ];
 
-  // DIU Department Hubs
-  const departments = [
-    'cse',
-    'swe',
-    'eee',
-    'civil',
-    'bba',
-    'english',
-    'law',
-    'pharmacy',
-    'textile',
-    'mct',
-    'ged',
-    'ds',
-    'swe-evening',
-  ];
-
-  departments.forEach((dept) => {
-    routes.push({
-      path: `/routine/${dept}`,
-      priority: 0.85,
-      changeFrequency: 'daily',
-    });
-    routes.push({
-      path: `/exams/${dept}`,
-      priority: 0.85,
-      changeFrequency: 'daily',
-    });
-  });
-
   return routes.map((item) => ({
     url: `${baseUrl}${item.path}`,
     lastModified: currentDate,

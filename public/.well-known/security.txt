@@ -1,0 +1,4 @@
+Contact: mailto:contact@diusync.com
+Canonical: https://www.diusync.com/.well-known/security.txt
+Preferred-Languages: en, bn
+Expires: 2027-12-31T23:59:59Z

@@ -3,6 +3,25 @@ import { createFallbackImageResponse } from "@/lib/fallback-image";
 
 export const maxDuration = 30;
 
+const ALLOWED_IMAGE_HOSTS = new Set([
+  "ibb.co",
+  "i.ibb.co",
+  "diusync.com",
+  "www.diusync.com",
+  "avatars.githubusercontent.com",
+  "github.com",
+  "lh3.googleusercontent.com",
+  "firebasestorage.googleapis.com",
+  "webbackend.daffodilvarsity.edu.bd",
+  "faculty.daffodilvarsity.edu.bd",
+]);
+
+function isAllowedImageHost(hostname: string): boolean {
+  const host = hostname.toLowerCase();
+  if (ALLOWED_IMAGE_HOSTS.has(host)) return true;
+  return host.endsWith(".diusync.com") || host.endsWith(".ibb.co") || host.endsWith(".googleusercontent.com");
+}
+
 /**
  * Image proxy and domain-masking endpoint:
  * Masks external image hosting URLs (e.g. ImgBB: i.ibb.co, ibb.co)
@@ -38,6 +57,13 @@ export async function GET(req: NextRequest) {
     return NextResponse.redirect(new URL(`/image/${id}.${ext}`, req.url), { status: 307 });
   }
 
+  if (!isAllowedImageHost(parsed.hostname)) {
+    return NextResponse.json(
+      { error: "Forbidden: Untrusted image origin host." },
+      { status: 400 }
+    );
+  }
+
   try {
     const upstreamRes = await fetch(targetUrl, {
       headers: {
@@ -48,8 +74,7 @@ export async function GET(req: NextRequest) {
     });
 
     if (!upstreamRes.ok) {
-      // Graceful fallback: 307 redirect to target if upstream stream failed
-      return NextResponse.redirect(targetUrl, { status: 307 });
+      return createFallbackImageResponse("Image Unavailable", "Upstream image could not be loaded");
     }
 
     const contentType = upstreamRes.headers.get("content-type") || "image/jpeg";
@@ -64,8 +89,8 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch (err) {
-    console.warn("Image proxy upstream fetch failed, redirecting to target:", err);
-    return NextResponse.redirect(targetUrl, { status: 307 });
+    console.warn("Image proxy upstream fetch failed:", err);
+    return createFallbackImageResponse("Image Unavailable", "Upstream image could not be loaded");
   }
 }
 

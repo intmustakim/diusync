@@ -1,8 +1,15 @@
 import { NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
-import { adminAuth, adminDb } from "@/lib/firebase-admin";
+import { getAdminAccessToken, resolveCredentials, rtdbGet, rtdbPut } from "@/lib/server-admin";
 import { verifyAdminRequest } from "@/lib/server-auth";
+
+export async function POST() {
+  return NextResponse.json(
+    { error: "Method Not Allowed. Use GET with admin authorization." },
+    { status: 405, headers: { Allow: "GET" } }
+  );
+}
 
 export async function GET(request: Request) {
   // 1. Enforce Admin Authentication
@@ -12,66 +19,23 @@ export async function GET(request: Request) {
   }
 
   try {
-    if (!adminAuth || !adminDb) {
-      return NextResponse.json(
-        { error: "Firebase Admin SDK not initialized" },
-        { status: 500 }
-      );
-    }
+    // 1. Fetch teachers, crRequests, admins, app_users in parallel via pure REST
+    const [teachersRaw, crRaw, adminsRaw, appUsersRaw] = await Promise.all([
+      rtdbGet("teachers").catch(() => null),
+      rtdbGet("crRequests").catch(() => null),
+      rtdbGet("admins").catch(() => null),
+      rtdbGet("app_users").catch(() => null),
+    ]);
 
-    // 1. Fetch teachers (faculty) from RTDB
-    let teachers: any[] = [];
-    try {
-      const teachersSnap = await adminDb.ref("teachers").once("value");
-      if (teachersSnap.exists()) {
-        teachers = Object.entries(teachersSnap.val() || {}).map(([id, t]: any) => ({ ...t, id }));
-      }
-    } catch (e) {
-      console.warn("Failed to fetch teachers via adminDb, trying fetch fallback:", e);
-      try {
-        const teachersRes = await fetch(`${process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL || "https://diusyncs-default-rtdb.firebaseio.com"}/teachers.json`, { cache: "no-store" });
-        if (teachersRes.ok) {
-          const data = await teachersRes.json();
-          teachers = Object.entries(data || {}).map(([id, t]: any) => ({ ...t, id }));
-        }
-      } catch {}
-    }
-
-    // 2. Fetch CRs from RTDB
-    let crRequests: any[] = [];
-    try {
-      const crSnap = await adminDb.ref("crRequests").once("value");
-      if (crSnap.exists()) {
-        crRequests = Object.entries(crSnap.val() || {}).map(([id, cr]: any) => ({ ...cr, id }));
-      }
-    } catch (e) {
-      console.warn("Failed to fetch crRequests via adminDb, trying fetch fallback:", e);
-      try {
-        const crRes = await fetch(`${process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL || "https://diusyncs-default-rtdb.firebaseio.com"}/crRequests.json`, { cache: "no-store" });
-        if (crRes.ok) {
-          const data = await crRes.json();
-          crRequests = Object.entries(data || {}).map(([id, cr]: any) => ({ ...cr, id }));
-        }
-      } catch {}
-    }
-
-    // 3. Fetch Admins from RTDB
-    let admins: any[] = [];
-    try {
-      const adminsSnap = await adminDb.ref("admins").once("value");
-      if (adminsSnap.exists()) {
-        admins = Object.entries(adminsSnap.val() || {}).map(([id, a]: any) => ({ ...a, id }));
-      }
-    } catch (e) {
-      console.warn("Failed to fetch admins via adminDb, trying fetch fallback:", e);
-      try {
-        const adminsRes = await fetch(`${process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL || "https://diusyncs-default-rtdb.firebaseio.com"}/admins.json`, { cache: "no-store" });
-        if (adminsRes.ok) {
-          const data = await adminsRes.json();
-          admins = Object.entries(data || {}).map(([id, a]: any) => ({ ...a, id }));
-        }
-      } catch {}
-    }
+    const teachers: any[] = teachersRaw && typeof teachersRaw === "object"
+      ? Object.entries(teachersRaw).map(([id, t]: any) => ({ ...t, id }))
+      : [];
+    const crRequests: any[] = crRaw && typeof crRaw === "object"
+      ? Object.entries(crRaw).map(([id, cr]: any) => ({ ...cr, id }))
+      : [];
+    const admins: any[] = adminsRaw && typeof adminsRaw === "object"
+      ? Object.entries(adminsRaw).map(([id, a]: any) => ({ ...a, id }))
+      : [];
 
     // Build lookup maps
     const teacherEmailMap = new Map<string, any>();
@@ -96,34 +60,36 @@ export async function GET(request: Request) {
     }
 
     // Preserve existing restriction/revocation flags from RTDB app_users
-    let existingAppUsers: Record<string, any> = {};
-    try {
-      const appUsersSnap = await adminDb.ref("app_users").once("value");
-      if (appUsersSnap.exists()) {
-        existingAppUsers = appUsersSnap.val() || {};
-      }
-    } catch {}
+    const existingAppUsers: Record<string, any> =
+      appUsersRaw && typeof appUsersRaw === "object" ? appUsersRaw : {};
 
-    // 4. Fetch up to 1000 users from Firebase Auth
+    // 4. Fetch up to 1000 users from Firebase Auth via Identity Toolkit REST
     let authUsers: any[] = [];
     try {
-      const listUsersPromise = adminAuth.listUsers(1000);
-      const timeoutPromise = new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error("Firebase Auth Admin SDK Timeout on Vercel")), 5000)
+      const token = await getAdminAccessToken();
+      const projectId = resolveCredentials().projectId || "diusyncs";
+      const listRes = await fetch(
+        `https://identitytoolkit.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/accounts:batchGet?maxResults=1000`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+          signal: AbortSignal.timeout(6000),
+        }
       );
-      const listUsersResult = (await Promise.race([listUsersPromise, timeoutPromise])) as any;
-      if (listUsersResult?.users) {
-        authUsers = listUsersResult.users.map((user: any) => ({
-          uid: user.uid,
-          email: user.email || "",
-          displayName: user.displayName || "",
-          photoURL: user.photoURL || "",
-          lastSignInTime: user.metadata?.lastSignInTime || "",
-          creationTime: user.metadata?.creationTime || "",
-        }));
+      if (listRes.ok) {
+        const listJson = await listRes.json();
+        if (Array.isArray(listJson?.users)) {
+          authUsers = listJson.users.map((user: any) => ({
+            uid: user.localId || user.uid,
+            email: user.email || "",
+            displayName: user.displayName || "",
+            photoURL: user.photoUrl || user.photoURL || "",
+            lastSignInTime: user.lastLoginAt ? new Date(Number(user.lastLoginAt)).toISOString() : "",
+            creationTime: user.createdAt ? new Date(Number(user.createdAt)).toISOString() : "",
+          }));
+        }
       }
     } catch (authErr) {
-      console.warn("Auth listUsers timed out or failed:", authErr);
+      console.warn("Auth accounts:batchGet failed:", authErr);
     }
 
     const usersMap: Record<string, any> = {};
@@ -210,7 +176,7 @@ export async function GET(request: Request) {
     // Store consolidated users into Firebase Realtime Database at 'app_users'
     if (Object.keys(usersMap).length > 0) {
       try {
-        await adminDb.ref("app_users").set(usersMap);
+        await rtdbPut("app_users", usersMap);
       } catch (dbErr) {
         console.error("Failed to store app_users in RTDB:", dbErr);
       }

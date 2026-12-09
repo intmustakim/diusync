@@ -205,51 +205,10 @@ export function AdminLogin({ denied, uid }: { denied?: boolean; uid?: string }) 
     }
   };
 
-  // AUTO-DETECTOR & CLIPBOARD / URL AUTO-FILL
+  // Explicit user paste handler (Ctrl+V) — no URL ?code= or silent clipboard.readText()
   useEffect(() => {
     if (step !== "otp") return;
 
-    // 1. Check URL parameters for one-click email auto-verification link
-    const params = new URLSearchParams(window.location.search);
-    const codeParam = params.get("code")?.trim().toUpperCase();
-    if (codeParam && /^[A-Z0-9]{6}$/.test(codeParam) && codeParam !== lastAutoFilledRef.current) {
-      lastAutoFilledRef.current = codeParam;
-      setOtp(codeParam);
-      toast.success(`Auto-detected code from URL link: ${codeParam}`);
-      void handleVerifyOtp(codeParam);
-      return;
-    }
-
-    // 2. Clipboard auto-detection on Window Focus or Tab visibility
-    const tryReadClipboard = async () => {
-      try {
-        if (!navigator.clipboard?.readText) return;
-        const text = await navigator.clipboard.readText();
-        if (!text) return;
-
-        const clean = text.trim();
-        // Match 6 alphanumeric characters
-        const match = clean.match(/^[A-Za-z0-9]{6}$/) || clean.match(/\b([A-Za-z0-9]{6})\b/);
-        if (match) {
-          const detected = (match[1] || match[0]).toUpperCase();
-          if (detected !== lastAutoFilledRef.current && detected.length === 6) {
-            lastAutoFilledRef.current = detected;
-            setOtp(detected);
-            toast.success(`⚡ Code auto-detected from clipboard: ${detected}`);
-            void handleVerifyOtp(detected);
-          }
-        }
-      } catch {
-        // Permission not granted or browser focus constraint, safe ignore
-      }
-    };
-
-    const onFocus = () => void tryReadClipboard();
-    const onVisibilityChange = () => {
-      if (document.visibilityState === "visible") void tryReadClipboard();
-    };
-
-    // 3. Global Paste (Ctrl+V / right click paste anywhere on screen)
     const onPaste = (e: ClipboardEvent) => {
       const text = e.clipboardData?.getData("text") || "";
       const clean = text.trim();
@@ -262,13 +221,9 @@ export function AdminLogin({ denied, uid }: { denied?: boolean; uid?: string }) 
       }
     };
 
-    window.addEventListener("focus", onFocus);
-    document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener("paste", onPaste);
 
     return () => {
-      window.removeEventListener("focus", onFocus);
-      document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("paste", onPaste);
     };
   }, [step, email]);

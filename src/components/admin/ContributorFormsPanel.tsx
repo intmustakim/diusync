@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowDown,
   ArrowLeft,
@@ -81,6 +82,8 @@ async function adminFetch(input: string, init?: RequestInit): Promise<Response> 
 export function ContributorFormsPanel({
   onContributorCreated,
 }: ContributorFormsPanelProps) {
+  const pathname = usePathname();
+  const router = useRouter();
   const [forms, setForms] = useState<ContributorForm[]>([]);
   const [responsesByForm, setResponsesByForm] = useState<
     Record<string, ContributorFormResponse[]>
@@ -187,9 +190,20 @@ export function ContributorFormsPanel({
     setView("builder");
   };
 
+  const goToAllForms = useCallback(() => {
+    setView("list");
+    if (pathname !== "/main/system/contributors/forms") {
+      router.push("/main/system/contributors/forms");
+    }
+  }, [pathname, router]);
+
   const openBuilder = (form: ContributorForm) => {
     setDraftForm(JSON.parse(JSON.stringify(form)));
     setView("builder");
+    const target = `/main/system/contributors/forms/${form.slug}`;
+    if (pathname !== target) {
+      router.push(target);
+    }
   };
 
   const openResponses = (formId: string) => {
@@ -198,7 +212,58 @@ export function ContributorFormsPanel({
     setRespSearch("");
     setRespStatusFilter("all");
     setView("responses");
+    const targetForm = forms.find((f) => f.id === formId);
+    if (targetForm?.slug) {
+      const target = `/main/system/contributors/form/${targetForm.slug}/response`;
+      if (pathname !== target) {
+        router.push(target);
+      }
+    }
   };
+
+  // Sync view & active form with nested /main/system/contributors/forms/... & /form/.../response URLs
+  useEffect(() => {
+    if (loading || !pathname) return;
+
+    const respMatch = pathname.match(
+      /^\/main\/system\/contributors\/form\/([^/]+)\/response\/?$/i
+    );
+    if (respMatch) {
+      const targetSlug = normalizeFormSlug(respMatch[1]);
+      const found = forms.find((f) => normalizeFormSlug(f.slug || "") === targetSlug);
+      if (found) {
+        if (activeFormId !== found.id || view !== "responses") {
+          setActiveFormId(found.id);
+          setRespTab("responses");
+          setRespSearch("");
+          setRespStatusFilter("all");
+          setView("responses");
+        }
+      }
+      return;
+    }
+
+    const builderMatch = pathname.match(
+      /^\/main\/system\/contributors\/forms\/([^/]+)\/?$/i
+    );
+    if (builderMatch) {
+      const targetSlug = normalizeFormSlug(builderMatch[1]);
+      const found = forms.find((f) => normalizeFormSlug(f.slug || "") === targetSlug);
+      if (found) {
+        if (draftForm?.id !== found.id || view !== "builder") {
+          setDraftForm(JSON.parse(JSON.stringify(found)));
+          setView("builder");
+        }
+      }
+      return;
+    }
+
+    if (/^\/main\/system\/contributors\/forms\/?$/i.test(pathname)) {
+      if (view !== "list" && !(view === "builder" && draftForm && !draftForm.id)) {
+        setView("list");
+      }
+    }
+  }, [pathname, forms, loading]);
 
   const handleDuplicateForm = async (source: ContributorForm) => {
     setSaving(true);
@@ -253,7 +318,7 @@ export function ContributorFormsPanel({
       toast.success("Form deleted.");
       if (activeFormId === form.id) {
         setActiveFormId(null);
-        setView("list");
+        goToAllForms();
       }
       await loadAll();
     } catch {
@@ -319,6 +384,10 @@ export function ContributorFormsPanel({
 
       setDraftForm(json.form);
       toast.success(`Saved! Public URL: /contributor/form/${json.form.slug}`);
+      const builderUrl = `/main/system/contributors/forms/${json.form.slug}`;
+      if (pathname !== builderUrl) {
+        router.replace(builderUrl);
+      }
       await loadAll();
     } catch {
       toast.error("Error saving form.");
@@ -672,7 +741,7 @@ export function ContributorFormsPanel({
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => setView("list")}
+              onClick={goToAllForms}
               className="tc-b"
             >
               <ArrowLeft /> All Forms
@@ -1472,102 +1541,112 @@ export function ContributorFormsPanel({
     );
 
     return (
-      <div className="space-y-4">
-        {/* Top bar */}
-        <div className="diu-card p-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setView("list")}
-              className="diu-bt"
-            >
-              <ArrowLeft className="h-4 w-4" /> All Forms
-            </button>
-            <div>
-              <h2 className="text-sm font-bold">{activeForm.title}</h2>
-              <p className="text-xs text-[var(--mut)]">
-                {activeResponses.length} total response(s) ·{" "}
-                <span className="font-mono">/contributor/form/{activeForm.slug}</span>
-              </p>
-            </div>
-          </div>
+      <div className="tc-wrap space-y-4">
+        {/* Top bar — .tc-st 1:1 with Form Builder */}
+        <div className="tc-st" style={{ marginTop: 0 }}>
+          <div className="tc-sb">
+            <div className="tc-sh">
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={goToAllForms}
+                  className="tc-b"
+                >
+                  <ArrowLeft className="h-4 w-4" /> All Forms
+                </button>
+                <div>
+                  <h2 style={{ letterSpacing: "-0.02em", textTransform: "none", fontSize: 16, color: "var(--fg)" }}>
+                    {activeForm.title}
+                  </h2>
+                  <p className="mt-1 flex flex-wrap items-center gap-2">
+                    <span className="tc-url" style={{ height: 28, fontSize: 12 }}>
+                      /contributor/form/{activeForm.slug}
+                    </span>
+                    <span className="text-xs font-semibold text-[var(--mut)]">
+                      {activeResponses.length} total response(s)
+                    </span>
+                  </p>
+                </div>
+              </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => openBuilder(activeForm)}
-              className="diu-bt"
-            >
-              Edit Questions
-            </button>
-            <button
-              type="button"
-              onClick={() => void handleExportSheet(activeForm, activeResponses)}
-              disabled={activeResponses.length === 0}
-              className="diu-bt p"
-              title="1-click download as .xlsx (compatible with Google Sheets & Excel)"
-            >
-              <FileSpreadsheet className="h-3.5 w-3.5" /> Download Sheet (.xlsx)
-            </button>
-            <button
-              type="button"
-              onClick={() => void handleOpenGoogleSheets(activeForm, activeResponses)}
-              disabled={activeResponses.length === 0}
-              className="diu-bt"
-              title="Copy formatted responses & open a new Google Sheet"
-            >
-              <ExternalLink className="h-3.5 w-3.5" /> Google Sheets
-            </button>
-            <button
-              type="button"
-              onClick={() => handleExportCsv(activeForm, activeResponses)}
-              disabled={activeResponses.length === 0}
-              className="diu-bt"
-            >
-              <Download className="h-3.5 w-3.5" /> Export CSV
-            </button>
-            <button
-              type="button"
-              onClick={() => void loadAll()}
-              className="diu-bt"
-            >
-              <RefreshCw className="h-3.5 w-3.5" /> Refresh
-            </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => openBuilder(activeForm)}
+                  className="tc-b"
+                >
+                  Edit Questions
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleExportSheet(activeForm, activeResponses)}
+                  disabled={activeResponses.length === 0}
+                  className="tc-b g"
+                  title="1-click download as .xlsx (compatible with Google Sheets & Excel)"
+                >
+                  <FileSpreadsheet className="h-4 w-4" /> Download Sheet (.xlsx)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleOpenGoogleSheets(activeForm, activeResponses)}
+                  disabled={activeResponses.length === 0}
+                  className="tc-b p"
+                  title="Copy formatted responses & open a new Google Sheet"
+                >
+                  <ExternalLink className="h-4 w-4" /> Google Sheets
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleExportCsv(activeForm, activeResponses)}
+                  disabled={activeResponses.length === 0}
+                  className="tc-b"
+                >
+                  <Download className="h-4 w-4" /> Export CSV
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void loadAll()}
+                  className="tc-b"
+                >
+                  <RefreshCw className="h-4 w-4" /> Refresh
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Sub-tabs: Individual vs Summary Analytics */}
+        {/* Sub-tabs (.tc-tb pill bar) + Status Counters */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="diu-psr-tabs">
+          <div className="tc-tb">
             <button
               type="button"
-              className={`diu-psr-tab-btn ${respTab === "responses" ? "active" : ""}`}
+              aria-pressed={respTab === "responses"}
               onClick={() => setRespTab("responses")}
             >
-              <Inbox className="h-3.5 w-3.5 inline mr-1.5" />
-              Submissions & Moderation ({activeResponses.length})
+              <Inbox className="h-4 w-4 inline mr-1.5" />
+              Submissions &amp; Moderation <em>({activeResponses.length})</em>
             </button>
             <button
               type="button"
-              className={`diu-psr-tab-btn ${respTab === "summary" ? "active" : ""}`}
+              aria-pressed={respTab === "summary"}
               onClick={() => setRespTab("summary")}
             >
-              <BarChart3 className="h-3.5 w-3.5 inline mr-1.5" />
+              <BarChart3 className="h-4 w-4 inline mr-1.5" />
               Analytics Summary
             </button>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="px-2 py-1 rounded-md bg-amber-500/10 text-amber-500 font-semibold">
+            <span className="px-3 py-1.5 rounded-xl bg-amber-500/10 text-amber-500 font-bold border border-amber-500/20">
               Pending: {countsByStatus.pending}
             </span>
-            <span className="px-2 py-1 rounded-md bg-blue-500/10 text-blue-500 font-semibold">
+            <span className="px-3 py-1.5 rounded-xl bg-blue-500/10 text-blue-500 font-bold border border-blue-500/20">
               Reviewed: {countsByStatus.reviewed}
             </span>
-            <span className="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-500 font-semibold">
+            <span className="px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-500 font-bold border border-emerald-500/20">
               Approved: {countsByStatus.approved}
             </span>
-            <span className="px-2 py-1 rounded-md bg-red-500/10 text-red-500 font-semibold">
+            <span className="px-3 py-1.5 rounded-xl bg-red-500/10 text-red-500 font-bold border border-red-500/20">
               Rejected: {countsByStatus.rejected}
             </span>
           </div>
@@ -1576,8 +1655,9 @@ export function ContributorFormsPanel({
         {respTab === "summary" ? (
           <div className="space-y-4">
             {activeResponses.length === 0 ? (
-              <div className="diu-card p-10 text-center text-sm text-[var(--mut)]">
-                No responses yet to analyze.
+              <div className="tc-em">
+                <BarChart3 className="mx-auto h-10 w-10 text-[var(--mut)] mb-3" />
+                <p>No responses yet to analyze.</p>
               </div>
             ) : (
               questions.map((q) => {
@@ -1607,102 +1687,112 @@ export function ContributorFormsPanel({
                 const entries = Object.entries(tally).sort((a, b) => b[1] - a[1]);
 
                 return (
-                  <div key={q.id} className="diu-card p-5 space-y-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <h3 className="text-sm font-bold">{q.title}</h3>
-                        <p className="text-xs text-[var(--mut)]">
-                          {answered.length} response(s) · {q.type.replace("_", " ")}
-                        </p>
-                      </div>
-                    </div>
-
-                    {showBreakdown ? (
-                      <div className="space-y-2 pt-1">
-                        {entries.length === 0 ? (
-                          <p className="text-xs text-[var(--mut)]">No selections yet.</p>
-                        ) : (
-                          entries.map(([optLabel, cnt]) => {
-                            const pct =
-                              answered.length > 0
-                                ? Math.round((cnt / answered.length) * 100)
-                                : 0;
-                            return (
-                              <div key={optLabel} className="space-y-1">
-                                <div className="flex justify-between text-xs">
-                                  <span className="font-medium">{optLabel}</span>
-                                  <span className="text-[var(--mut)]">
-                                    {cnt} ({pct}%)
-                                  </span>
-                                </div>
-                                <div className="h-2 w-full rounded-full bg-[var(--sub)] overflow-hidden">
-                                  <div
-                                    className="h-full rounded-full bg-[var(--primary)]"
-                                    style={{ width: `${pct}%` }}
-                                  />
-                                </div>
-                              </div>
-                            );
-                          })
-                        )}
-                      </div>
-                    ) : (
-                      <div className="max-h-44 overflow-y-auto space-y-1.5 pt-1">
-                        {answered.slice(0, 12).map((val, i) => (
-                          <div
-                            key={i}
-                            className="rounded-lg border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 text-xs"
-                          >
-                            {formatAnswerValue(val)}
-                          </div>
-                        ))}
-                        {answered.length > 12 && (
-                          <p className="text-[11px] text-[var(--mut)]">
-                            + {answered.length - 12} more response(s)
+                  <div key={q.id} className="tc-st" style={{ marginTop: 0 }}>
+                    <div className="tc-sb space-y-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <h3 className="text-base font-bold text-[var(--fg)]">{q.title}</h3>
+                          <p className="text-xs font-semibold text-[var(--mut)] mt-0.5">
+                            {answered.length} response(s) · {q.type.replace("_", " ")}
                           </p>
-                        )}
+                        </div>
                       </div>
-                    )}
+
+                      {showBreakdown ? (
+                        <div className="space-y-2.5 pt-1">
+                          {entries.length === 0 ? (
+                            <p className="text-xs text-[var(--mut)]">No selections yet.</p>
+                          ) : (
+                            entries.map(([optLabel, cnt]) => {
+                              const pct =
+                                answered.length > 0
+                                  ? Math.round((cnt / answered.length) * 100)
+                                  : 0;
+                              return (
+                                <div key={optLabel} className="space-y-1.5">
+                                  <div className="flex justify-between text-xs">
+                                    <span className="font-semibold text-[var(--fg)]">{optLabel}</span>
+                                    <span className="font-semibold text-[var(--mut)]">
+                                      {cnt} ({pct}%)
+                                    </span>
+                                  </div>
+                                  <div className="h-2.5 w-full rounded-full bg-[var(--sub)] overflow-hidden">
+                                    <div
+                                      className="h-full rounded-full"
+                                      style={{ width: `${pct}%`, background: "#16a34a" }}
+                                    />
+                                  </div>
+                                </div>
+                              );
+                            })
+                          )}
+                        </div>
+                      ) : (
+                        <div className="max-h-48 overflow-y-auto space-y-2 pt-1">
+                          {answered.slice(0, 12).map((val, i) => (
+                            <div
+                              key={i}
+                              className="rounded-[13px] border border-[var(--bd)] bg-[var(--sub)] px-3.5 py-2.5 text-xs font-medium text-[var(--fg)]"
+                            >
+                              {formatAnswerValue(val)}
+                            </div>
+                          ))}
+                          {answered.length > 12 && (
+                            <p className="text-[11px] font-semibold text-[var(--mut)]">
+                              + {answered.length - 12} more response(s)
+                            </p>
+                          )}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 );
               })
             )}
           </div>
         ) : (
-          <div className="space-y-3">
-            {/* Search + Status Filter */}
-            <div className="diu-card p-3 flex flex-wrap items-center gap-3">
-              <div className="relative flex-1 min-w-[200px]">
-                <Search className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--mut)]" />
-                <input
-                  type="text"
-                  value={respSearch}
-                  onChange={(e) => setRespSearch(e.target.value)}
-                  placeholder="Search responses by name, email, or answer..."
-                  className="w-full rounded-lg border border-[var(--bd)] bg-[var(--bg)] pl-9 pr-3 py-1.5 text-xs"
-                />
-              </div>
+          <div className="space-y-4">
+            {/* Search + Status Filter (.tc-st) */}
+            <div className="tc-st" style={{ marginTop: 0 }}>
+              <div className="tc-sb flex flex-wrap items-center gap-3" style={{ padding: "16px 20px" }}>
+                <div className="relative flex-1 min-w-[220px]">
+                  <Search className="h-4 w-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--mut)] pointer-events-none" />
+                  <input
+                    type="text"
+                    value={respSearch}
+                    onChange={(e) => setRespSearch(e.target.value)}
+                    placeholder="Search responses by name, email, or answer..."
+                    className="tc-in"
+                    style={{ paddingLeft: 40, height: 46 }}
+                  />
+                </div>
 
-              <select
-                value={respStatusFilter}
-                onChange={(e) =>
-                  setRespStatusFilter(
-                    e.target.value as "all" | FormResponseStatus
-                  )
-                }
-                className="rounded-lg border border-[var(--bd)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold"
-              >
-                <option value="all">All Statuses</option>
-                <option value="pending">Pending Review</option>
-                <option value="reviewed">Reviewed</option>
-                <option value="approved">Approved</option>
-                <option value="rejected">Rejected</option>
-              </select>
+                <div className="tc-sw min-w-[180px]">
+                  <select
+                    value={respStatusFilter}
+                    onChange={(e) =>
+                      setRespStatusFilter(
+                        e.target.value as "all" | FormResponseStatus
+                      )
+                    }
+                    className="tc-sl"
+                    style={{ height: 46 }}
+                  >
+                    <option value="all">All Statuses</option>
+                    <option value="pending">Pending Review</option>
+                    <option value="reviewed">Reviewed</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                  </select>
+                  <ChevronDown />
+                </div>
+              </div>
             </div>
 
             {filteredResponses.length === 0 ? (
-              <div className="diu-card p-10 text-center text-sm text-[var(--mut)]">
-                No matching submissions found.
+              <div className="tc-em">
+                <Inbox className="mx-auto h-10 w-10 text-[var(--mut)] mb-3" />
+                <p>No matching submissions found.</p>
               </div>
             ) : (
               filteredResponses.map((r) => {
@@ -1713,197 +1803,208 @@ export function ContributorFormsPanel({
                     : r.adminNote || "";
 
                 return (
-                  <div key={r.id} className="diu-card p-5 space-y-4">
-                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--bd)] pb-3">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-sm font-bold">
-                            {r.submitterName || "Anonymous Submission"}
-                          </h3>
-                          <span
-                            className={`px-2 py-0.5 rounded-full text-[11px] font-bold border uppercase ${statusBadgeClass(st)}`}
-                          >
-                            {st}
-                          </span>
-                          {r.promotedContributorId && (
-                            <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/25">
-                              Promoted to Team
+                  <div key={r.id} className="tc-st" style={{ marginTop: 0 }}>
+                    <div className="tc-sb space-y-5">
+                      <div className="tc-sh border-b border-[var(--bd)] pb-4">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h3
+                              className="text-lg font-extrabold text-[var(--fg)]"
+                              style={{ fontFamily: 'var(--font-display), "Bricolage Grotesque", sans-serif', letterSpacing: "-0.03em" }}
+                            >
+                              {r.submitterName || "Anonymous Submission"}
+                            </h3>
+                            <span
+                              className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border uppercase ${statusBadgeClass(st)}`}
+                            >
+                              {st}
                             </span>
-                          )}
-                          {r.emailVerified && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/25">
-                              <ShieldCheck className="h-3 w-3" /> Email Verified
-                            </span>
-                          )}
+                            {r.promotedContributorId && (
+                              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/25">
+                                Promoted to Team
+                              </span>
+                            )}
+                            {r.emailVerified && (
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/25">
+                                <ShieldCheck className="h-3 w-3" /> Email Verified
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs font-medium text-[var(--mut)] mt-1">
+                            {r.submitterEmail ? `${r.submitterEmail} · ` : ""}
+                            {new Date(r.submittedAt).toLocaleString()}
+                          </p>
                         </div>
-                        <p className="text-xs text-[var(--mut)] mt-0.5">
-                          {r.submitterEmail ? `${r.submitterEmail} · ` : ""}
-                          {new Date(r.submittedAt).toLocaleString()}
-                        </p>
-                      </div>
 
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => openPromoteModal(activeForm, r)}
-                          className="diu-bt p text-xs"
-                          title="Publish applicant to the Contributors Directory"
-                        >
-                          <UserPlus className="h-3.5 w-3.5" />
-                          {r.promotedContributorId
-                            ? "Update Contributor"
-                            : "Promote to Contributor"}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            handleModerateResponse(
-                              activeForm.id,
-                              r.id,
-                              "approved",
-                              currentNote
-                            )
-                          }
-                          disabled={moderatingId === r.id}
-                          className="diu-bt text-xs"
-                        >
-                          Approve
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            handleModerateResponse(
-                              activeForm.id,
-                              r.id,
-                              "reviewed",
-                              currentNote
-                            )
-                          }
-                          disabled={moderatingId === r.id}
-                          className="diu-bt text-xs"
-                        >
-                          Mark Reviewed
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            handleModerateResponse(
-                              activeForm.id,
-                              r.id,
-                              "rejected",
-                              currentNote
-                            )
-                          }
-                          disabled={moderatingId === r.id}
-                          className="diu-bt text-xs text-red-500"
-                        >
-                          Reject
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            handleDeleteResponse(activeForm.id, r.id)
-                          }
-                          disabled={moderatingId === r.id}
-                          className="diu-bt text-xs text-red-500"
-                          title="Delete response"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Answers Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      {questions.map((q) => {
-                        const rawVal = r.answers?.[q.id];
-                        const formatted = formatAnswerValue(rawVal);
-                        const isImg =
-                          q.type === "file_upload" &&
-                          typeof rawVal === "string" &&
-                          Boolean(rawVal.trim());
-                        const isLink =
-                          q.type === "url" &&
-                          typeof rawVal === "string" &&
-                          /^https?:\/\//i.test(rawVal);
-
-                        return (
-                          <div
-                            key={q.id}
-                            className={`rounded-xl border border-[var(--bd)] bg-[var(--bg)] p-3 ${
-                              q.type === "paragraph" ? "md:col-span-2" : ""
-                            }`}
+                        <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => openPromoteModal(activeForm, r)}
+                            className="tc-b p"
+                            style={{ height: 40, padding: "0 14px", fontSize: 13 }}
+                            title="Publish applicant to the Contributors Directory"
                           >
-                            <p className="text-[11px] font-semibold text-[var(--mut)]">
-                              {q.title}
-                            </p>
-                            {isImg ? (
-                              <div className="mt-1.5 flex items-center gap-3">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                  src={rawVal as string}
-                                  alt="Applicant upload"
-                                  className="h-12 w-12 rounded-lg object-cover border border-[var(--bd)]"
-                                />
+                            <UserPlus className="h-4 w-4" />
+                            {r.promotedContributorId
+                              ? "Update Contributor"
+                              : "Promote to Contributor"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleModerateResponse(
+                                activeForm.id,
+                                r.id,
+                                "approved",
+                                currentNote
+                              )
+                            }
+                            disabled={moderatingId === r.id}
+                            className="tc-b g"
+                            style={{ height: 40, padding: "0 14px", fontSize: 13 }}
+                          >
+                            Approve
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleModerateResponse(
+                                activeForm.id,
+                                r.id,
+                                "reviewed",
+                                currentNote
+                              )
+                            }
+                            disabled={moderatingId === r.id}
+                            className="tc-b"
+                            style={{ height: 40, padding: "0 14px", fontSize: 13 }}
+                          >
+                            Mark Reviewed
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleModerateResponse(
+                                activeForm.id,
+                                r.id,
+                                "rejected",
+                                currentNote
+                              )
+                            }
+                            disabled={moderatingId === r.id}
+                            className="tc-b"
+                            style={{ height: 40, padding: "0 14px", fontSize: 13, color: "#ef4444" }}
+                          >
+                            Reject
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleDeleteResponse(activeForm.id, r.id)
+                            }
+                            disabled={moderatingId === r.id}
+                            className="tc-ib d"
+                            title="Delete response"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Answers Grid */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        {questions.map((q) => {
+                          const rawVal = r.answers?.[q.id];
+                          const formatted = formatAnswerValue(rawVal);
+                          const isImg =
+                            q.type === "file_upload" &&
+                            typeof rawVal === "string" &&
+                            Boolean(rawVal.trim());
+                          const isLink =
+                            q.type === "url" &&
+                            typeof rawVal === "string" &&
+                            /^https?:\/\//i.test(rawVal);
+
+                          return (
+                            <div
+                              key={q.id}
+                              className={`rounded-[14px] border border-[var(--bd)] bg-[var(--sub)] p-3.5 ${
+                                q.type === "paragraph" ? "md:col-span-2" : ""
+                              }`}
+                            >
+                              <p className="text-[11.5px] font-bold text-[var(--mut)]">
+                                {q.title}
+                              </p>
+                              {isImg ? (
+                                <div className="mt-2 flex items-center gap-3">
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  <img
+                                    src={rawVal as string}
+                                    alt="Applicant upload"
+                                    className="h-14 w-14 rounded-xl object-cover border border-[var(--bd)]"
+                                  />
+                                  <a
+                                    href={rawVal as string}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="text-xs font-semibold underline truncate text-[var(--acc)]"
+                                  >
+                                    Open Uploaded Photo
+                                  </a>
+                                </div>
+                              ) : isLink ? (
                                 <a
                                   href={rawVal as string}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="text-xs underline truncate"
+                                  className="mt-1.5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[var(--acc)] underline break-all"
                                 >
-                                  Open Uploaded Photo
+                                  {formatted}
+                                  <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                                 </a>
-                              </div>
-                            ) : isLink ? (
-                              <a
-                                href={rawVal as string}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[var(--acc)] underline break-all"
-                              >
-                                {formatted}
-                                <ExternalLink className="h-3 w-3 shrink-0" />
-                              </a>
-                            ) : (
-                              <p className="mt-1 text-xs font-medium whitespace-pre-wrap break-words">
-                                {formatted}
-                              </p>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
+                              ) : (
+                                <p className="mt-1.5 text-[14px] font-semibold text-[var(--fg)] whitespace-pre-wrap break-words">
+                                  {formatted}
+                                </p>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
 
-                    {/* Admin Moderation Note */}
-                    <div className="flex flex-wrap items-center gap-2 pt-1">
-                      <MessageSquare className="h-3.5 w-3.5 text-[var(--mut)]" />
-                      <input
-                        type="text"
-                        value={currentNote}
-                        onChange={(e) =>
-                          setNoteDrafts((prev) => ({
-                            ...prev,
-                            [r.id]: e.target.value,
-                          }))
-                        }
-                        placeholder="Internal moderation note (only visible to admins)..."
-                        className="flex-1 min-w-[200px] rounded-lg border border-[var(--bd)] bg-[var(--bg)] px-3 py-1.5 text-xs"
-                      />
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleModerateResponse(
-                            activeForm.id,
-                            r.id,
-                            st,
-                            currentNote
-                          )
-                        }
-                        disabled={moderatingId === r.id}
-                        className="diu-bt text-xs"
-                      >
-                        Save Note
-                      </button>
+                      {/* Admin Moderation Note */}
+                      <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                        <MessageSquare className="h-4 w-4 text-[var(--mut)] shrink-0" />
+                        <input
+                          type="text"
+                          value={currentNote}
+                          onChange={(e) =>
+                            setNoteDrafts((prev) => ({
+                              ...prev,
+                              [r.id]: e.target.value,
+                            }))
+                          }
+                          placeholder="Internal moderation note (only visible to admins)..."
+                          className="tc-in flex-1 min-w-[200px]"
+                          style={{ height: 42, fontSize: 13.5 }}
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleModerateResponse(
+                              activeForm.id,
+                              r.id,
+                              st,
+                              currentNote
+                            )
+                          }
+                          disabled={moderatingId === r.id}
+                          className="tc-b"
+                          style={{ height: 42, padding: "0 16px", fontSize: 13 }}
+                        >
+                          Save Note
+                        </button>
+                      </div>
                     </div>
                   </div>
                 );

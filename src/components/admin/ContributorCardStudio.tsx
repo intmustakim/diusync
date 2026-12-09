@@ -299,12 +299,47 @@ export function ContributorCardStudio({
 
         const imgRes = await fetch(fetchTarget);
         if (!imgRes.ok) throw new Error("Unable to read image source.");
-        const srcBlob = await imgRes.blob();
+        const rawBlob = await imgRes.blob();
+        if (file && fetchTarget.startsWith("blob:")) {
+          URL.revokeObjectURL(fetchTarget);
+        }
+
+        // Normalize image to clean PNG <= 1500px for reliable WASM inference
+        const srcBlob = await new Promise<Blob>((resolve) => {
+          const objUrl = URL.createObjectURL(rawBlob);
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1500;
+            const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+            const w = Math.max(1, Math.round(img.naturalWidth * scale));
+            const h = Math.max(1, Math.round(img.naturalHeight * scale));
+            const cv = document.createElement("canvas");
+            cv.width = w;
+            cv.height = h;
+            const ctx = cv.getContext("2d");
+            if (ctx) {
+              ctx.drawImage(img, 0, 0, w, h);
+              cv.toBlob((out) => {
+                URL.revokeObjectURL(objUrl);
+                resolve(out || rawBlob);
+              }, "image/png");
+            } else {
+              URL.revokeObjectURL(objUrl);
+              resolve(rawBlob);
+            }
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(objUrl);
+            resolve(rawBlob);
+          };
+          img.src = objUrl;
+        });
 
         const { removeBackground } = await import("@imgly/background-removal");
-        const cutoutBlob = await removeBackground(srcBlob, {
-          model: "isnet_fp16",
-          output: { format: "image/png" },
+        const imlyConfig = {
+          publicPath: "https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/",
+          device: "cpu" as const,
+          output: { format: "image/png" as const },
           progress: (key: string, current: number, total: number) => {
             if (total > 0) {
               const pct = Math.min(100, Math.round((current / total) * 100));
@@ -312,7 +347,20 @@ export function ContributorCardStudio({
               setBgStatus(`${label} ${pct}%`);
             }
           },
-        });
+        };
+
+        let cutoutBlob: Blob;
+        try {
+          cutoutBlob = await removeBackground(srcBlob, {
+            ...imlyConfig,
+            model: "isnet_fp16",
+          });
+        } catch {
+          cutoutBlob = await removeBackground(srcBlob, {
+            ...imlyConfig,
+            model: "isnet_quint8",
+          });
+        }
 
         const url = URL.createObjectURL(cutoutBlob);
         cutoutCacheRef.current[cacheKey] = url;
@@ -323,7 +371,12 @@ export function ContributorCardStudio({
         console.warn("Background removal error:", err);
         setIsCutoutActive(false);
         if (!silent) {
-          toast.error("Background removal failed. You can still upload a pre-cut transparent PNG.");
+          const msg = err instanceof Error ? err.message : "";
+          toast.error(
+            msg
+              ? `Background removal failed (${msg}). You can still upload a pre-cut transparent PNG.`
+              : "Background removal failed. You can still upload a pre-cut transparent PNG."
+          );
         }
       } finally {
         setRemovingBg(false);
@@ -430,8 +483,12 @@ export function ContributorCardStudio({
     const rawUrl = customFileRef.current
       ? draft.imageUrl
       : contributorToPosterDraft(current).imageUrl;
+    const targetUrl = rawUrl || draft.imageUrl;
+    if (targetUrl && cutoutCacheRef.current[targetUrl]) {
+      delete cutoutCacheRef.current[targetUrl];
+    }
     setIsUpscaled(false);
-    void runCutoutForSource(rawUrl || draft.imageUrl, customFileRef.current, false);
+    void runCutoutForSource(targetUrl, customFileRef.current, false);
   };
 
   const handleUpscalePortrait = async () => {

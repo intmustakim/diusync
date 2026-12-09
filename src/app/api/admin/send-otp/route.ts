@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import crypto from "crypto";
 import { getAdminByEmail, getAdminOtp, saveAdminOtp } from "@/lib/server-admin";
 import { sendOtpEmail, generateAlphanumericOtp, getClientIpFromRequest } from "@/lib/email";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { checkRateLimit, rateLimitHeaders } from "@/lib/rate-limit";
 
 function maskEmail(email: string): string {
   const parts = email.split("@");
@@ -22,10 +22,11 @@ export async function POST(request: Request) {
       limit: 5,
       windowMs: 10 * 60 * 1000,
     });
+    const rlHeaders = rateLimitHeaders(5, rateCheck.remaining, rateCheck.resetAt);
     if (!rateCheck.allowed) {
       return NextResponse.json(
         { error: "Too many code requests from this network. Please wait 10 minutes." },
-        { status: 429 }
+        { status: 429, headers: rlHeaders }
       );
     }
 
@@ -47,12 +48,19 @@ export async function POST(request: Request) {
 
     const cleanEmail = email.toLowerCase().trim();
 
-    // 1. Verify user has admin rights in Realtime Database /admins
+    // 1. Verify user has admin rights in Realtime Database /admins (never enumerate existence)
     const adminRecord = await getAdminByEmail(cleanEmail);
+    const genericMsg =
+      "If this email is registered as an administrator, a verification code has been sent.";
     if (!adminRecord) {
       return NextResponse.json(
-        { error: "Access denied. This email is not authorized for administrative access." },
-        { status: 403 }
+        {
+          success: true,
+          message: genericMsg,
+          maskedEmail: maskEmail(cleanEmail),
+          expiresInMinutes: 5,
+        },
+        { status: 200, headers: rlHeaders }
       );
     }
 
@@ -64,7 +72,7 @@ export async function POST(request: Request) {
         const remaining = Math.ceil((60000 - elapsed) / 1000);
         return NextResponse.json(
           { error: `Please wait ${remaining}s before requesting a new code.` },
-          { status: 429 }
+          { status: 429, headers: { ...rlHeaders, "Retry-After": String(remaining) } }
         );
       }
     }
@@ -100,12 +108,15 @@ export async function POST(request: Request) {
       console.error("Background OTP email sending error:", err);
     });
 
-    return NextResponse.json({
-      success: true,
-      message: "Verification code sent to your email.",
-      maskedEmail: maskEmail(cleanEmail),
-      expiresInMinutes: 5,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        message: genericMsg,
+        maskedEmail: maskEmail(cleanEmail),
+        expiresInMinutes: 5,
+      },
+      { headers: rlHeaders }
+    );
   } catch (error: any) {
     console.error("Error in /api/admin/send-otp:", error);
     return NextResponse.json(

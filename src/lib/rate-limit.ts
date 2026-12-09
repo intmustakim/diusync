@@ -22,6 +22,20 @@ if (typeof setInterval !== "undefined") {
   }, 5 * 60 * 1000);
 }
 
+export function rateLimitHeaders(
+  limit: number,
+  remaining: number,
+  resetAt: number
+): Record<string, string> {
+  const retryAfterSec = Math.max(1, Math.ceil((resetAt - Date.now()) / 1000));
+  return {
+    "X-RateLimit-Limit": String(limit),
+    "X-RateLimit-Remaining": String(Math.max(0, remaining)),
+    "X-RateLimit-Reset": String(Math.ceil(resetAt / 1000)),
+    ...(remaining <= 0 ? { "Retry-After": String(retryAfterSec) } : {}),
+  };
+}
+
 export interface RateLimitOptions {
   limit?: number;        // Max requests allowed in the window (default: 60)
   windowMs?: number;     // Window size in milliseconds (default: 60000 = 1 minute)

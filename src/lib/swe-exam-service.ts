@@ -188,14 +188,18 @@ export async function getSweRoutineCatalog(): Promise<SweRoutineCatalog> {
     if (Array.isArray(node)) {
       if (node[0] === "$" && node[1] === "p" && typeof node[3]?.children === "string") {
         const txt = node[3].children.trim();
-        if (/(Spring|Summer|Fall)\s+\d{4}/i.test(txt) && /Exam/i.test(txt)) {
+        if (/(Spring|Summer|Fall)\s+\d{4}/i.test(txt) && /Exam/i.test(txt) && !rawTerm) {
           rawTerm = txt;
         }
       }
       if (node[0] === "$" && node[1] === "section" && typeof node[2] === "string") {
         const sectionKey = node[2].trim();
-        const batchMatch = sectionKey.match(/Batch\s*-\s*(\d+)/i);
-        const batchNum = batchMatch ? batchMatch[1] : sectionKey;
+        const batchMatch = sectionKey.match(/^(?:Batch\s*-?\s*)?(\d+)$/i);
+        if (!batchMatch) {
+          if (node[3]?.children) collectSections(node[3].children);
+          return;
+        }
+        const batchNum = batchMatch[1];
 
         const rows: SweRoutineRow[] = [];
         const collectTrs = (inner: any) => {
@@ -235,7 +239,7 @@ export async function getSweRoutineCatalog(): Promise<SweRoutineCatalog> {
           }
         };
         collectTrs(node);
-        if (rows.length > 0) {
+        if (rows.length > 0 && !byBatch[batchNum]) {
           byBatch[batchNum] = rows;
         }
         return;
@@ -248,10 +252,7 @@ export async function getSweRoutineCatalog(): Promise<SweRoutineCatalog> {
 
   for (const val of chunks.values()) {
     const serialized = JSON.stringify(val);
-    if (serialized.includes("Batch - ") && serialized.includes("published") === false) {
-      const resolved = resolveRscRef(val, chunks);
-      collectSections(resolved);
-    } else if (serialized.includes("Batch - 48") || serialized.includes("Batch - 40")) {
+    if (/Batch\s*-?\s*\d+/i.test(serialized)) {
       const resolved = resolveRscRef(val, chunks);
       collectSections(resolved);
     }

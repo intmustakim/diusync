@@ -163,7 +163,7 @@ export async function sendOtpEmail({
   const securityUrl = `${baseUrl}/main/system/security`;
   const effectiveActionUrl =
     actionUrl ||
-    `${baseUrl}/main/system?code=${encodeURIComponent(cleanOtp)}&email=${encodeURIComponent(to)}`;
+    `${baseUrl}/main/system`;
 
   const transportConfig = getEmailTransport();
 

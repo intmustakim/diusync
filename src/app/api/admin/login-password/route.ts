@@ -8,7 +8,7 @@ import {
   saveAdminOtp,
   createFirebaseCustomToken,
 } from "@/lib/server-admin";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { checkRateLimit, rateLimitHeaders } from "@/lib/rate-limit";
 import {
   sendOtpEmail,
   generateAlphanumericOtp,
@@ -35,10 +35,11 @@ export async function POST(request: Request) {
       limit: 5,
       windowMs: 15 * 60 * 1000,
     });
+    const rlHeaders = rateLimitHeaders(5, rateCheck.remaining, rateCheck.resetAt);
     if (!rateCheck.allowed) {
       return NextResponse.json(
         { error: "Too many login attempts. Please try again after 15 minutes." },
-        { status: 429 }
+        { status: 429, headers: rlHeaders }
       );
     }
 
@@ -70,9 +71,14 @@ export async function POST(request: Request) {
     // 1. Verify password via Firebase Auth REST API
     const authResult = await verifyAdminPassword(cleanEmail, password);
     if (!authResult.ok) {
+      const isTooMany = String(authResult.error || "").includes("TOO_MANY_ATTEMPTS");
+      const status = isTooMany ? 429 : authResult.status;
+      const headers = isTooMany
+        ? { ...rlHeaders, "Retry-After": "900" }
+        : rlHeaders;
       return NextResponse.json(
         { error: authResult.error },
-        { status: authResult.status }
+        { status, headers }
       );
     }
 

@@ -136,31 +136,7 @@ export async function uploadImageSafe(file: File): Promise<UploadResult> {
         ? "Upload rate limit reached. Please wait a minute and try again."
         : "Failed to upload image. Please try again or use another file.");
 
-    // Resilient fallback 1: Try client-side direct ImgBB upload if server returned an error
-    const clientApiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY || "d16f9e2279ed67d44e6531987b56a995";
-    if (clientApiKey) {
-      try {
-        const fallbackForm = new FormData();
-        fallbackForm.append("image", processedFile);
-        const directRes = await fetch(`https://api.imgbb.com/1/upload?key=${clientApiKey}`, {
-          method: "POST",
-          body: fallbackForm,
-        });
-        if (directRes.ok) {
-          const directData = await directRes.json();
-          if (directData?.status === 200 && directData?.data?.url) {
-            return {
-              success: true,
-              url: normalizeMediaUrl(directData.data.url),
-            };
-          }
-        }
-      } catch {
-        // Fall through to client Firebase storage fallback
-      }
-    }
-
-    // Resilient fallback 2: Save directly to Firebase Realtime Database using client SDK
+    // Resilient fallback: Save directly to Firebase Realtime Database using client SDK
     try {
       const { db } = await import("@/lib/firebase");
       const { ref, set } = await import("firebase/database");

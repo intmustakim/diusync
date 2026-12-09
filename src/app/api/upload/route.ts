@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimit, getClientIp, rateLimitHeaders } from "@/lib/rate-limit";
 import { normalizeMediaUrl } from "@/lib/utils";
 
 export const maxDuration = 30;
@@ -100,15 +100,33 @@ export async function POST(request: NextRequest) {
     limit: 15,
     windowMs: 60 * 1000,
   });
+  const rlHeaders = rateLimitHeaders(15, rateCheck.remaining, rateCheck.resetAt);
   if (!rateCheck.allowed) {
     return NextResponse.json(
       { success: false, error: { message: "Upload rate limit exceeded. Please wait a minute before uploading again." } },
-      { status: 429, headers: corsHeaders }
+      { status: 429, headers: { ...corsHeaders, ...rlHeaders } }
     );
   }
 
   try {
-    const formData = await request.formData();
+    const reqContentType = request.headers.get("content-type") || "";
+    if (!reqContentType.includes("multipart/form-data")) {
+      return NextResponse.json(
+        { success: false, error: { message: "Expected multipart/form-data image upload." } },
+        { status: 400, headers: { ...corsHeaders, ...rlHeaders } }
+      );
+    }
+
+    let formData: FormData;
+    try {
+      formData = await request.formData();
+    } catch {
+      return NextResponse.json(
+        { success: false, error: { message: "Invalid multipart form data." } },
+        { status: 400, headers: { ...corsHeaders, ...rlHeaders } }
+      );
+    }
+
     const file = formData.get("image") || formData.get("file");
 
     if (!file || typeof file === "string") {

@@ -5,6 +5,7 @@ import {
   createFirebaseCustomToken,
 } from "@/lib/server-admin";
 import { verifyTotpCode } from "@/lib/totp";
+import { checkRateLimit, rateLimitHeaders } from "@/lib/rate-limit";
 import {
   sendLoginAlertEmail,
   getClientIpFromRequest,
@@ -13,6 +14,19 @@ import {
 
 export async function POST(request: Request) {
   try {
+    const clientIp = getClientIpFromRequest(request);
+    const rateCheck = checkRateLimit(`admin_verify_totp_${clientIp}`, {
+      limit: 6,
+      windowMs: 10 * 60 * 1000,
+    });
+    const rlHeaders = rateLimitHeaders(6, rateCheck.remaining, rateCheck.resetAt);
+    if (!rateCheck.allowed) {
+      return NextResponse.json(
+        { error: "Too many authenticator attempts. Please wait 10 minutes." },
+        { status: 429, headers: rlHeaders }
+      );
+    }
+
     let body: any = {};
     try {
       body = await request.json();
@@ -35,8 +49,8 @@ export async function POST(request: Request) {
     const adminRecord = await getAdminByEmail(cleanEmail);
     if (!adminRecord) {
       return NextResponse.json(
-        { error: "No administrator found with this email." },
-        { status: 404 }
+        { error: "Invalid Google Authenticator code. Please check your app and try again." },
+        { status: 400, headers: rlHeaders }
       );
     }
 
@@ -83,11 +97,14 @@ export async function POST(request: Request) {
         console.error("Failed to send login alert email:", err);
       });
 
-    return NextResponse.json({
-      success: true,
-      message: "Authenticator code verified successfully.",
-      customToken,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Authenticator code verified successfully.",
+        customToken,
+      },
+      { headers: rlHeaders }
+    );
   } catch (error: any) {
     console.error("Error in /api/admin/verify-totp:", error);
     return NextResponse.json(

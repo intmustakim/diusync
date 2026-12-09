@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAdminByEmail, generatePasswordResetLink } from "@/lib/server-admin";
 import { sendPasswordResetEmail, getClientIpFromRequest } from "@/lib/email";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { checkRateLimit, rateLimitHeaders } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
   try {
@@ -12,10 +12,11 @@ export async function POST(request: Request) {
       limit: 3,
       windowMs: 30 * 60 * 1000,
     });
+    const rlHeaders = rateLimitHeaders(3, rateCheck.remaining, rateCheck.resetAt);
     if (!rateCheck.allowed) {
       return NextResponse.json(
         { error: "Too many password reset attempts from this IP. Please wait 30 minutes." },
-        { status: 429 }
+        { status: 429, headers: rlHeaders }
       );
     }
 
@@ -37,12 +38,14 @@ export async function POST(request: Request) {
 
     const cleanEmail = email.toLowerCase().trim();
 
-    // 2. Verify that the user is an authorized admin
+    // 2. Verify that the user is an authorized admin (never enumerate existence)
     const adminRecord = await getAdminByEmail(cleanEmail);
+    const genericMsg =
+      "If this email is registered as an administrator, a password reset link has been sent.";
     if (!adminRecord) {
       return NextResponse.json(
-        { error: "Access denied. Only registered administrators can request a password reset." },
-        { status: 403 }
+        { success: true, message: genericMsg },
+        { status: 200, headers: rlHeaders }
       );
     }
 
@@ -64,10 +67,13 @@ export async function POST(request: Request) {
       );
     }
 
-    return NextResponse.json({
-      success: true,
-      message: `Password reset email sent successfully to ${cleanEmail}.`,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        message: genericMsg,
+      },
+      { headers: rlHeaders }
+    );
   } catch (error: any) {
     console.error("Password reset error:", error);
     return NextResponse.json(

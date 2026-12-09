@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import { toast } from "sonner";
 import { useContributors, dbWrite } from "@/lib/db";
@@ -84,6 +85,8 @@ function ContributorAvatar({ name, imageUrl }: { name: string; imageUrl?: string
 }
 
 export function ContributorsPanel() {
+  const pathname = usePathname();
+  const router = useRouter();
   const { contributors, loading } = useContributors();
   const [modalOpen, setModalOpen] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -99,7 +102,28 @@ export function ContributorsPanel() {
     setStudioOpen(true);
   };
 
-  const [workspaceTab, setWorkspaceTab] = useState<"directory" | "forms">("directory");
+  const isFormsRoute =
+    pathname?.startsWith("/main/system/contributors/forms") ||
+    pathname?.startsWith("/main/system/contributors/form/");
+
+  const [workspaceTab, setWorkspaceTab] = useState<"directory" | "forms">(() =>
+    isFormsRoute ? "forms" : "directory"
+  );
+
+  useEffect(() => {
+    setWorkspaceTab(isFormsRoute ? "forms" : "directory");
+  }, [isFormsRoute]);
+
+  const switchWorkspaceTab = (next: "directory" | "forms") => {
+    setWorkspaceTab(next);
+    if (next === "forms") {
+      if (!isFormsRoute) {
+        router.push("/main/system/contributors/forms");
+      }
+    } else {
+      router.push("/main/system/contributors");
+    }
+  };
   const [activeCategory, setActiveCategory] = useState<"all" | "leads" | "advisors" | "contributors">("all");
 
   const [formData, setFormData] = useState({
@@ -263,7 +287,9 @@ export function ContributorsPanel() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setWorkspaceTab(workspaceTab === "forms" ? "directory" : "forms")}
+              onClick={() =>
+                switchWorkspaceTab(workspaceTab === "forms" ? "directory" : "forms")
+              }
               className={`diu-bt ${workspaceTab === "forms" ? "p" : ""}`}
             >
               <ClipboardList className="h-4 w-4" />
@@ -294,7 +320,7 @@ export function ContributorsPanel() {
               role="tab"
               aria-selected={workspaceTab === "directory"}
               className={`diu-psr-tab-btn ${workspaceTab === "directory" ? "active" : ""}`}
-              onClick={() => setWorkspaceTab("directory")}
+              onClick={() => switchWorkspaceTab("directory")}
             >
               Team Directory ({contributors.length})
             </button>
@@ -303,7 +329,7 @@ export function ContributorsPanel() {
               role="tab"
               aria-selected={workspaceTab === "forms"}
               className={`diu-psr-tab-btn ${workspaceTab === "forms" ? "active" : ""}`}
-              onClick={() => setWorkspaceTab("forms")}
+              onClick={() => switchWorkspaceTab("forms")}
             >
               <ClipboardList className="h-3.5 w-3.5 inline mr-1.5" />
               Forms &amp; Responses
@@ -313,7 +339,7 @@ export function ContributorsPanel() {
       </div>
 
       {workspaceTab === "forms" && (
-        <ContributorFormsPanel onContributorCreated={() => setWorkspaceTab("directory")} />
+        <ContributorFormsPanel onContributorCreated={() => switchWorkspaceTab("directory")} />
       )}
 
       <div className={workspaceTab === "forms" ? "hidden" : ""}>
