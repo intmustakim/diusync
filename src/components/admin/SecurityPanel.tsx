@@ -287,61 +287,7 @@ export function SecurityPanel({ email, uid }: { email: string; uid: string }) {
     }
   };
 
-  // Clipboard Auto-Detector inside Modal
-  useEffect(() => {
-    if (!modalOpen || modalDone) return;
-
-    const checkClipboard = async () => {
-      try {
-        if (!navigator.clipboard?.readText) return;
-        const text = await navigator.clipboard.readText();
-        if (!text) return;
-        const clean = text.trim();
-        const match = clean.match(/^[A-Za-z0-9]{6}$/) || clean.match(/\b([A-Za-z0-9]{6})\b/);
-        if (match) {
-          const detected = (match[1] || match[0]).toUpperCase();
-          if (detected !== lastClipboardRef.current) {
-            lastClipboardRef.current = detected;
-
-            // If we are in TOTP Step 2 (App Code), only populate if all digits
-            if (activeModal === "connect-totp" && totpStep === 2) {
-              if (/^\d{6}$/.test(detected)) {
-                setAppOtp(detected);
-                toast.success(`⚡ Authenticator code detected: ${detected}`);
-                setTimeout(() => {
-                  setTotpStep(3);
-                }, 250);
-              }
-            } else if (
-              activeModal === "disable-2fa" ||
-              activeModal === "enable-2fa" ||
-              activeModal === "disable-totp" ||
-              activeModal === "change-password" ||
-              (activeModal === "connect-totp" && totpStep === 3)
-            ) {
-              setEmailOtp(detected);
-              toast.success(`⚡ Verification code auto-detected: ${detected}`);
-            }
-          }
-        }
-      } catch {
-        // ignore
-      }
-    };
-
-    const onFocus = () => void checkClipboard();
-    const onVisibility = () => {
-      if (document.visibilityState === "visible") void checkClipboard();
-    };
-
-    window.addEventListener("focus", onFocus);
-    document.addEventListener("visibilitychange", onVisibility);
-
-    return () => {
-      window.removeEventListener("focus", onFocus);
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [modalOpen, modalDone, activeModal, totpStep]);
+  // Manual paste/input only (removed silent navigator.clipboard.readText())
 
   // Trigger Step 3 email send automatically when entering step 3
   useEffect(() => {

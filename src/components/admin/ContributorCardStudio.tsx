@@ -26,6 +26,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { normalizeMediaUrl } from "@/lib/utils";
+import { auth } from "@/lib/firebase";
 import type { Contributor } from "@/lib/types";
 import {
   type ContributorPosterDraft,
@@ -267,15 +268,23 @@ export function ContributorCardStudio({
       setBgStatus("Removing background...");
 
       try {
+        const token = await auth.currentUser?.getIdToken();
+        const authHeaders: Record<string, string> = token
+          ? { Authorization: `Bearer ${token}` }
+          : {};
         let res: Response;
         if (file) {
           const fd = new FormData();
           fd.append("file", file);
-          res = await fetch("/api/admin/remove-bg", { method: "POST", body: fd });
+          res = await fetch("/api/admin/remove-bg", {
+            method: "POST",
+            headers: authHeaders,
+            body: fd,
+          });
         } else {
           res = await fetch("/api/admin/remove-bg", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", ...authHeaders },
             body: JSON.stringify({ imageUrl: sourceUrl }),
           });
         }

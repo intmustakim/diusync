@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
-import { adminAuth, adminDb } from "@/lib/firebase-admin";
+import { rtdbDelete, rtdbGet, rtdbPut } from "@/lib/server-admin";
+import { verifyAdminRequest } from "@/lib/server-auth";
 import {
   generateTotpSecret,
   getTotpUri,
@@ -8,22 +9,12 @@ import {
   verifyTotpCode,
 } from "@/lib/totp";
 
-// GET: Generate new TOTP configuration & QR Code
 export async function GET(request: Request) {
+  const authCheck = await verifyAdminRequest(request);
+  if (!authCheck.authorized) return authCheck.response;
+
   try {
-    const authHeader = request.headers.get("authorization");
-    if (!authHeader?.startsWith("Bearer ")) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
-    const token = authHeader.slice(7);
-    if (!adminAuth || !adminDb) {
-      return NextResponse.json({ error: "Firebase Admin not initialized" }, { status: 500 });
-    }
-
-    const decoded = await adminAuth.verifyIdToken(token);
-    const email = decoded.email || "";
-
+    const email = authCheck.admin.email || "";
     const secret = generateTotpSecret(20);
     const uri = getTotpUri(email, secret);
     const qrCodeDataUrl = await getTotpQrCodeDataUrl(uri);
@@ -37,35 +28,31 @@ export async function GET(request: Request) {
   } catch (error: any) {
     console.error("Error in GET /api/admin/security/setup-totp:", error);
     return NextResponse.json(
-      { error: error.message || "Failed to generate Authenticator setup." },
+      { error: error?.message || "Failed to generate Authenticator setup." },
       { status: 500 }
     );
   }
 }
 
-// POST: Confirm and activate TOTP
 export async function POST(request: Request) {
+  const authCheck = await verifyAdminRequest(request);
+  if (!authCheck.authorized) return authCheck.response;
+
   try {
-    const authHeader = request.headers.get("authorization");
-    if (!authHeader?.startsWith("Bearer ")) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
-    const token = authHeader.slice(7);
-    if (!adminAuth || !adminDb) {
-      return NextResponse.json({ error: "Firebase Admin not initialized" }, { status: 500 });
-    }
-
-    const decoded = await adminAuth.verifyIdToken(token);
-    const uid = decoded.uid;
-    const email = decoded.email?.toLowerCase().trim();
-
+    const uid = authCheck.admin.uid;
+    const email = authCheck.admin.email?.toLowerCase().trim();
     if (!email) {
       return NextResponse.json({ error: "User email not found in token." }, { status: 400 });
     }
 
-    const { secret, totpCode, emailOtp } = await request.json();
+    let body: any = null;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid JSON request body." }, { status: 400 });
+    }
 
+    const { secret, totpCode, emailOtp } = body || {};
     if (!secret || !totpCode) {
       return NextResponse.json(
         { error: "Secret key and Authenticator code are required." },
@@ -73,7 +60,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // 1. Verify TOTP code from Authenticator app
     const isTotpValid = verifyTotpCode(secret, totpCode, 1);
     if (!isTotpValid) {
       return NextResponse.json(
@@ -82,7 +68,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // 2. Verify Email OTP code (must confirm via email for security)
     const cleanEmailOtp = String(emailOtp || "").trim().toUpperCase();
     if (!/^[A-Z0-9]{6}$/.test(cleanEmailOtp)) {
       return NextResponse.json(
@@ -92,19 +77,18 @@ export async function POST(request: Request) {
     }
 
     const emailKey = Buffer.from(email).toString("base64url");
-    const otpRef = adminDb.ref(`admin_otps/${emailKey}`);
-    const otpSnap = await otpRef.once("value");
+    const otpPath = `admin_otps/${emailKey}`;
+    const record = await rtdbGet(otpPath);
 
-    if (!otpSnap.exists()) {
+    if (!record) {
       return NextResponse.json(
         { error: "No pending email verification code found. Please request a code first." },
         { status: 400 }
       );
     }
 
-    const record = otpSnap.val();
     if (Date.now() > (record.expiresAt || 0)) {
-      await otpRef.remove();
+      await rtdbDelete(otpPath);
       return NextResponse.json(
         { error: "Email verification code has expired. Please request a new code." },
         { status: 400 }
@@ -121,13 +105,10 @@ export async function POST(request: Request) {
       );
     }
 
-    // Both verified! Consume email OTP
-    await otpRef.remove();
-
-    // Save TOTP settings in RTDB
-    await adminDb.ref(`admin_security/${uid}/totpEnabled`).set(true);
-    await adminDb.ref(`admin_security/${uid}/totpSecret`).set(secret);
-    await adminDb.ref(`admin_security/${uid}/totpConfiguredAt`).set(Date.now());
+    await rtdbDelete(otpPath);
+    await rtdbPut(`admin_security/${uid}/totpEnabled`, true);
+    await rtdbPut(`admin_security/${uid}/totpSecret`, secret);
+    await rtdbPut(`admin_security/${uid}/totpConfiguredAt`, Date.now());
 
     return NextResponse.json({
       success: true,
@@ -136,7 +117,7 @@ export async function POST(request: Request) {
   } catch (error: any) {
     console.error("Error in POST /api/admin/security/setup-totp:", error);
     return NextResponse.json(
-      { error: error.message || "Failed to complete Authenticator setup." },
+      { error: error?.message || "Failed to complete Authenticator setup." },
       { status: 500 }
     );
   }

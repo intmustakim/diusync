@@ -5,6 +5,7 @@ import fs from "fs/promises";
 import path from "path";
 import os from "os";
 import crypto from "crypto";
+import { verifyAdminRequest } from "@/lib/server-auth";
 
 const execFileAsync = promisify(execFile);
 
@@ -12,6 +13,37 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 const DEFAULT_DB_URL = "https://diusyncs-default-rtdb.firebaseio.com";
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+const ALLOWED_IMAGE_HOSTS = new Set([
+  "ibb.co",
+  "i.ibb.co",
+  "diusync.com",
+  "www.diusync.com",
+  "avatars.githubusercontent.com",
+  "github.com",
+  "lh3.googleusercontent.com",
+  "firebasestorage.googleapis.com",
+  "webbackend.daffodilvarsity.edu.bd",
+  "faculty.daffodilvarsity.edu.bd",
+]);
+
+function isAllowedExternalHost(hostname: string): boolean {
+  const host = hostname.toLowerCase();
+  if (
+    host === "localhost" ||
+    host.startsWith("127.") ||
+    host.startsWith("10.") ||
+    host.startsWith("169.254.") ||
+    host.startsWith("192.168.") ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
+    host === "::1" ||
+    host === "[::1]"
+  ) {
+    return false;
+  }
+  if (ALLOWED_IMAGE_HOSTS.has(host)) return true;
+  return host.endsWith(".diusync.com") || host.endsWith(".ibb.co") || host.endsWith(".googleusercontent.com");
+}
 
 async function resolveImageBuffer(imageUrl: string): Promise<Buffer> {
   const trimmed = imageUrl.trim();
@@ -60,10 +92,13 @@ async function resolveImageBuffer(imageUrl: string): Promise<Buffer> {
     throw new Error("Could not resolve internal image asset");
   }
 
-  // Regular HTTP(S) URL
+  // Regular HTTP(S) URL (strictly allowlisted, blocks private/metadata IPs)
   const parsed = new URL(trimmed);
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
     throw new Error("Unsupported image protocol");
+  }
+  if (!isAllowedExternalHost(parsed.hostname)) {
+    throw new Error("Untrusted external image host");
   }
   const res = await fetch(trimmed, {
     headers: { "User-Agent": "Mozilla/5.0" },
@@ -80,7 +115,17 @@ async function resolveImageBuffer(imageUrl: string): Promise<Buffer> {
  * Accepts either multipart FormData (`file`) or JSON (`{ imageUrl }`).
  * Returns transparent foreground cutout as `image/png`.
  */
+export async function GET() {
+  return NextResponse.json(
+    { error: "Method Not Allowed. Use POST with admin authorization." },
+    { status: 405, headers: { Allow: "POST" } }
+  );
+}
+
 export async function POST(req: NextRequest) {
+  const authCheck = await verifyAdminRequest(req);
+  if (!authCheck.authorized) return authCheck.response;
+
   const id = crypto.randomUUID();
   const tmpIn = path.join(os.tmpdir(), `diusync_bg_in_${id}.bin`);
   const tmpOut = path.join(os.tmpdir(), `diusync_bg_out_${id}.png`);
@@ -98,12 +143,21 @@ export async function POST(req: NextRequest) {
     } else {
       const body = (await req.json().catch(() => null)) as { imageUrl?: string } | null;
       if (body?.imageUrl) {
-        inputBuffer = await resolveImageBuffer(body.imageUrl);
+        try {
+          inputBuffer = await resolveImageBuffer(body.imageUrl);
+        } catch (resolveErr: any) {
+          const msg = resolveErr?.message || "Invalid imageUrl";
+          const status = msg.includes("Untrusted") || msg.includes("Unsupported") || msg.includes("Invalid") ? 400 : 502;
+          return NextResponse.json({ error: msg }, { status });
+        }
       }
     }
 
     if (!inputBuffer || inputBuffer.length === 0) {
       return NextResponse.json({ error: "No image provided" }, { status: 400 });
+    }
+    if (inputBuffer.length > MAX_IMAGE_BYTES) {
+      return NextResponse.json({ error: "Image exceeds 10 MB limit" }, { status: 413 });
     }
 
     await fs.writeFile(tmpIn, inputBuffer);

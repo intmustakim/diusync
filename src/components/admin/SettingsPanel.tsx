@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
+import { auth } from "@/lib/firebase";
 import {
   GraduationCap,
   CalendarClock,
@@ -68,9 +69,13 @@ export function SettingsPanel({ email, uid }: { email: string; uid: string }) {
     setImgbbTesting(true);
     setImgbbStatus({ tested: false });
     try {
+      const token = await auth.currentUser?.getIdToken();
       const res = await fetch("/api/admin/test-imgbb", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({ apiKey: imgbbKey.trim() }),
       });
       const data = await res.json();

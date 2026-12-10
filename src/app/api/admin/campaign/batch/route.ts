@@ -1,21 +1,41 @@
 import { NextResponse } from "next/server";
 import { sendCampaignEmail } from "@/lib/email";
 import { renderCampaignHtml } from "@/lib/campaign-template";
-import { adminDb } from "@/lib/firebase-admin";
+import { rtdbGet, rtdbIncrement, rtdbPut } from "@/lib/server-admin";
+import { sanitizeDbKey, verifyAdminRequest } from "@/lib/server-auth";
 
 function sanitizeEmailKey(email: string): string {
-  return email.toLowerCase().trim().replace(/[.#$[\]]/g, "_");
+  return email.toLowerCase().trim().replace(/[.#$[\]/]/g, "_");
 }
 
 function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+export async function GET() {
+  return NextResponse.json(
+    { error: "Method Not Allowed. Use POST with admin authorization." },
+    { status: 405, headers: { Allow: "POST" } }
+  );
+}
+
 export async function POST(request: Request) {
+  const authCheck = await verifyAdminRequest(request);
+  if (!authCheck.authorized) return authCheck.response;
+
   try {
-    const body = await request.json();
+    let body: any = null;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid JSON request body." }, { status: 400 });
+    }
+    if (!body || typeof body !== "object") {
+      return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
+    }
+
     const {
-      campaignId = "default_campaign",
+      campaignId: rawCampaignId = "default_campaign",
       recipients = [],
       subject = "Fall 2026 Class & Exam Routine is Ready",
       senderName = "DIU Sync",
@@ -39,6 +59,8 @@ export async function POST(request: Request) {
       );
     }
 
+    const campaignId = sanitizeDbKey(String(rawCampaignId || "default_campaign")) || "default_campaign";
+
     // Limit batch size to 50 for safety
     const batchRecipients = recipients.slice(0, 50);
     const results: Array<{
@@ -52,16 +74,14 @@ export async function POST(request: Request) {
     let failedCount = 0;
     let skippedCount = 0;
 
-    // Check already sent list in RTDB for this campaign
-    let existingRecipientsSnap = null;
-    if (adminDb) {
-      try {
-        existingRecipientsSnap = await adminDb.ref(`campaigns/${campaignId}/recipients`).once("value");
-      } catch (e) {
-        console.warn("RTDB recipients lookup warning:", e);
-      }
+    // Check already sent list in RTDB for this campaign via pure REST
+    let existingRecipients: Record<string, any> = {};
+    try {
+      const snap = await rtdbGet(`campaigns/${campaignId}/recipients`);
+      if (snap && typeof snap === "object") existingRecipients = snap;
+    } catch (e) {
+      console.warn("RTDB recipients lookup warning:", e);
     }
-    const existingRecipients = existingRecipientsSnap?.val() || {};
 
     for (const rawEmail of batchRecipients) {
       const email = (rawEmail || "").trim().toLowerCase();
@@ -113,18 +133,15 @@ export async function POST(request: Request) {
           messageId: sendResult.messageId,
         });
 
-        // Save status in Firebase RTDB
-        if (adminDb) {
-          try {
-            await adminDb.ref(`campaigns/${campaignId}/recipients/${emailKey}`).set({
-              email,
-              status: "sent",
-              sentAt: nowIso,
-              messageId: sendResult.messageId || null,
-            });
-          } catch (dbErr) {
-            console.error("Failed to write sent status to RTDB:", dbErr);
-          }
+        try {
+          await rtdbPut(`campaigns/${campaignId}/recipients/${emailKey}`, {
+            email,
+            status: "sent",
+            sentAt: nowIso,
+            messageId: sendResult.messageId || null,
+          });
+        } catch (dbErr) {
+          console.error("Failed to write sent status to RTDB:", dbErr);
         }
       } else {
         failedCount++;
@@ -134,17 +151,15 @@ export async function POST(request: Request) {
           error: sendResult.error,
         });
 
-        if (adminDb) {
-          try {
-            await adminDb.ref(`campaigns/${campaignId}/recipients/${emailKey}`).set({
-              email,
-              status: "failed",
-              failedAt: nowIso,
-              error: sendResult.error || "Delivery failed",
-            });
-          } catch (dbErr) {
-            console.error("Failed to write failed status to RTDB:", dbErr);
-          }
+        try {
+          await rtdbPut(`campaigns/${campaignId}/recipients/${emailKey}`, {
+            email,
+            status: "failed",
+            failedAt: nowIso,
+            error: sendResult.error || "Delivery failed",
+          });
+        } catch (dbErr) {
+          console.error("Failed to write failed status to RTDB:", dbErr);
         }
       }
 
@@ -153,19 +168,16 @@ export async function POST(request: Request) {
     }
 
     // Update campaign counters in RTDB
-    if (adminDb) {
-      try {
-        const campRef = adminDb.ref(`campaigns/${campaignId}`);
-        await campRef.child("lastActiveAt").set(new Date().toISOString());
-        if (sentCount > 0) {
-          await campRef.child("totalSent").transaction((curr = 0) => curr + sentCount);
-        }
-        if (failedCount > 0) {
-          await campRef.child("totalFailed").transaction((curr = 0) => curr + failedCount);
-        }
-      } catch (e) {
-        console.error("Failed to update campaign counters:", e);
+    try {
+      await rtdbPut(`campaigns/${campaignId}/lastActiveAt`, new Date().toISOString());
+      if (sentCount > 0) {
+        await rtdbIncrement(`campaigns/${campaignId}/totalSent`, sentCount);
       }
+      if (failedCount > 0) {
+        await rtdbIncrement(`campaigns/${campaignId}/totalFailed`, failedCount);
+      }
+    } catch (e) {
+      console.error("Failed to update campaign counters:", e);
     }
 
     return NextResponse.json({

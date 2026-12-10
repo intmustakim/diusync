@@ -1,36 +1,34 @@
 import { NextResponse } from "next/server";
-import { adminAuth, adminDb } from "@/lib/firebase-admin";
+import { rtdbGet } from "@/lib/server-admin";
+import { verifyAdminRequest } from "@/lib/server-auth";
+
+export async function POST() {
+  return NextResponse.json(
+    { error: "Method Not Allowed. Use GET with admin authorization." },
+    { status: 405, headers: { Allow: "GET" } }
+  );
+}
 
 export async function GET(request: Request) {
+  const authCheck = await verifyAdminRequest(request);
+  if (!authCheck.authorized) return authCheck.response;
+
   try {
-    const authHeader = request.headers.get("authorization");
-    if (!authHeader?.startsWith("Bearer ")) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
-    const token = authHeader.slice(7);
-    if (!adminAuth || !adminDb) {
-      return NextResponse.json({ error: "Firebase Admin not initialized" }, { status: 500 });
-    }
-
-    const decoded = await adminAuth.verifyIdToken(token);
-    const adminSnap = await adminDb.ref(`admins/${decoded.uid}`).once("value");
-    if (!adminSnap.exists() || adminSnap.val() === false) {
-      return NextResponse.json({ error: "Forbidden: Not an admin" }, { status: 403 });
-    }
-
-    const securitySnap = await adminDb.ref(`admin_security/${decoded.uid}`).once("value");
-    const securityData = securitySnap.val() || {};
+    const uid = authCheck.admin.uid;
+    const securityData = (await rtdbGet(`admin_security/${uid}`)) || {};
 
     return NextResponse.json({
       success: true,
-      uid: decoded.uid,
-      email: decoded.email,
-      twoStepEmailEnabled: securityData.twoStepEmailEnabled !== false, // default true
+      uid,
+      email: authCheck.admin.email,
+      twoStepEmailEnabled: securityData.twoStepEmailEnabled !== false,
       totpEnabled: !!securityData.totpEnabled,
     });
   } catch (error: any) {
     console.error("Error in /api/admin/security/status:", error);
-    return NextResponse.json({ error: error.message || "Failed to fetch security status" }, { status: 500 });
+    return NextResponse.json(
+      { error: error?.message || "Failed to fetch security status" },
+      { status: 500 }
+    );
   }
 }

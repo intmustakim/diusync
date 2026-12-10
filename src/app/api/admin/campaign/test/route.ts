@@ -1,10 +1,29 @@
 import { NextResponse } from "next/server";
 import { sendCampaignEmail } from "@/lib/email";
 import { renderCampaignHtml } from "@/lib/campaign-template";
+import { verifyAdminRequest } from "@/lib/server-auth";
+
+export async function GET() {
+  return NextResponse.json(
+    { error: "Method Not Allowed. Use POST with admin authorization." },
+    { status: 405, headers: { Allow: "POST" } }
+  );
+}
 
 export async function POST(request: Request) {
+  const authCheck = await verifyAdminRequest(request);
+  if (!authCheck.authorized) return authCheck.response;
+
   try {
-    const body = await request.json();
+    let body: any = null;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid JSON request body." }, { status: 400 });
+    }
+    if (!body || typeof body !== "object") {
+      return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
+    }
     const {
       to,
       title,

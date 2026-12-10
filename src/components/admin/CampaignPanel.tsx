@@ -24,6 +24,7 @@ import {
   Zap,
 } from "lucide-react";
 import { toast } from "sonner";
+import { auth } from "@/lib/firebase";
 import { renderCampaignHtml } from "@/lib/campaign-template";
 import "./campaign-panel.css";
 
@@ -210,9 +211,13 @@ export function CampaignPanel() {
       const emailList = pendingSlice.map((r) => r.email);
 
       try {
+        const token = await auth.currentUser?.getIdToken();
         const res = await fetch("/api/admin/campaign/batch", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
           body: JSON.stringify({
             campaignId: campaignName.toLowerCase().replace(/[^a-z0-9]+/g, "_"),
             recipients: emailList,
@@ -306,9 +311,13 @@ export function CampaignPanel() {
 
     setSendingTest(true);
     try {
+      const token = await auth.currentUser?.getIdToken();
       const res = await fetch("/api/admin/campaign/test", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({
           to: testEmailAddress,
           subject,

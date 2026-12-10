@@ -1,9 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminDb } from "@/lib/firebase-admin";
+import { rtdbGet } from "@/lib/server-admin";
+import { verifyAdminRequest } from "@/lib/server-auth";
 
 export const maxDuration = 30;
 
+export async function GET() {
+  return NextResponse.json(
+    { error: "Method Not Allowed. Use POST with admin authorization." },
+    { status: 405, headers: { Allow: "POST" } }
+  );
+}
+
 export async function POST(request: NextRequest) {
+  const authCheck = await verifyAdminRequest(request);
+  if (!authCheck.authorized) return authCheck.response;
+
   try {
     let keyToTest: string | undefined;
 
@@ -20,15 +31,14 @@ export async function POST(request: NextRequest) {
       keyToTest = process.env.IMGBB_API_KEY || process.env.NEXT_PUBLIC_IMGBB_API_KEY;
     }
 
-    if (!keyToTest && adminDb) {
+    if (!keyToTest) {
       try {
-        const snap = await adminDb.ref("siteConfig/imgbbApiKey").once("value");
-        const val = snap.val();
+        const val = await rtdbGet("siteConfig/imgbbApiKey");
         if (typeof val === "string" && val.trim()) {
           keyToTest = val.trim();
         }
       } catch (err) {
-        console.warn("Failed reading imgbbApiKey from adminDb:", err);
+        console.warn("Failed reading imgbbApiKey from RTDB:", err);
       }
     }
 
