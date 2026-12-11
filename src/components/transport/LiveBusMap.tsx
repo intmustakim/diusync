@@ -35,6 +35,7 @@ export default function LiveBusMap({
   const tileLayerRef = useRef<L.TileLayer | null>(null);
   const markersRef = useRef<Map<string, L.Marker>>(new Map());
   const destMarkerRef = useRef<L.Marker | null>(null);
+  const glowLineRef = useRef<L.Polyline | null>(null);
   const polylineRef = useRef<L.Polyline | null>(null);
   const animFramesRef = useRef<Map<string, number>>(new Map());
   const hasFittedRef = useRef<string>("");
@@ -65,7 +66,7 @@ export default function LiveBusMap({
     };
   }, []);
 
-  // Sync 100% free OpenStreetMap tiles (no API key required) + dark-mode CSS filter
+  // Sync 100% free OpenStreetMap tiles + clean slate-dark CSS filter
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -80,12 +81,12 @@ export default function LiveBusMap({
     const tilePane = map.getPane("tilePane");
     if (tilePane) {
       tilePane.style.filter = isDark
-        ? "invert(100%) hue-rotate(180deg) brightness(94%) contrast(90%)"
-        : "none";
+        ? "saturate(0.45) invert(92%) hue-rotate(180deg) brightness(0.95) contrast(1.08)"
+        : "saturate(0.85) contrast(1.03)";
     }
   }, [isDark]);
 
-  // Render Destination pin
+  // Render premium Destination pin
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -96,47 +97,63 @@ export default function LiveBusMap({
 
     const destIcon = L.divIcon({
       className: "",
-      iconSize: [28, 28],
-      iconAnchor: [14, 14],
-      html: `<div style="width:28px;height:28px;border-radius:999px;background:#141413;border:3px solid #ffffff;box-shadow:0 4px 12px rgba(0,0,0,.35);display:grid;place-items:center;color:#fff;font:800 11px system-ui;">D</div>`,
+      iconSize: [120, 42],
+      iconAnchor: [60, 36],
+      html: `
+        <div style="display:flex;flex-direction:column;align-items:center;pointer-events:none;">
+          <div style="background:#141413;color:#ffffff;border:1.5px solid rgba(255,255,255,.25);padding:3px 9px;border-radius:999px;font:700 10.5px system-ui;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.35);margin-bottom:4px;">
+            ${destination.label.split(",")[0]}
+          </div>
+          <div style="width:14px;height:14px;border-radius:999px;background:#141413;border:3px solid #ffffff;box-shadow:0 2px 8px rgba(0,0,0,.45);"></div>
+        </div>
+      `,
     });
 
     destMarkerRef.current = L.marker([destination.lat, destination.lng], {
       icon: destIcon,
-    })
-      .bindPopup(`<b>Destination</b><br/>${destination.label}`)
-      .addTo(map);
+    }).addTo(map);
   }, [destination.lat, destination.lng, destination.label]);
 
-  // Render Road Polyline
+  // Render Dual-layer Uber/Pathao-style Road Polyline
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
 
+    if (glowLineRef.current) {
+      glowLineRef.current.remove();
+      glowLineRef.current = null;
+    }
     if (polylineRef.current) {
       polylineRef.current.remove();
       polylineRef.current = null;
     }
 
     if (roadPolyline.length >= 2) {
+      glowLineRef.current = L.polyline(roadPolyline, {
+        color: "#10b981",
+        weight: 11,
+        opacity: 0.22,
+        lineJoin: "round",
+        lineCap: "round",
+      }).addTo(map);
+
       polylineRef.current = L.polyline(roadPolyline, {
         color: "#10b981",
-        weight: 5,
-        opacity: 0.85,
+        weight: 4.5,
+        opacity: 0.95,
         lineJoin: "round",
         lineCap: "round",
       }).addTo(map);
     }
   }, [roadPolyline]);
 
-  // Smoothly animate bus markers (Uber/Pathao interpolation)
+  // Smoothly animate bus markers
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
 
     const activeKeys = new Set(buses.map((b) => b.slotKey));
 
-    // Remove markers that are no longer active
     for (const [key, marker] of markersRef.current.entries()) {
       if (!activeKeys.has(key)) {
         const frame = animFramesRef.current.get(key);
@@ -147,20 +164,23 @@ export default function LiveBusMap({
       }
     }
 
-    // Add or smoothly slide active bus markers
     for (const bus of buses) {
       const isSelected = bus.slotKey === selectedSlotKey;
-      const bg = isSelected ? "#10b981" : "#3b82f6";
-      const badgeLabel = String(bus.busNumber || "1").slice(0, 4);
+      const accent = isSelected ? "#10b981" : "#3b82f6";
+      const badgeLabel = String(bus.busNumber || "1").slice(0, 10);
       const busIcon = L.divIcon({
         className: "",
-        iconSize: [44, 44],
-        iconAnchor: [22, 22],
+        iconSize: [96, 52],
+        iconAnchor: [48, 34],
         html: `
-          <div style="position:relative;width:44px;height:44px;display:grid;place-items:center;">
-            <span style="position:absolute;inset:2px;border-radius:999px;background:${bg};opacity:0.25;"></span>
-            <div style="min-width:32px;height:32px;padding:0 6px;border-radius:999px;background:${bg};border:3px solid #ffffff;box-shadow:0 6px 16px rgba(0,0,0,.35);display:grid;place-items:center;color:#ffffff;font:800 10px system-ui;white-space:nowrap;">
-              ${badgeLabel}
+          <div style="display:flex;flex-direction:column;align-items:center;">
+            <div style="background:${accent};color:#ffffff;border:2px solid #ffffff;padding:3px 9px;border-radius:999px;font:800 10.5px system-ui;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.35);margin-bottom:3px;display:flex;align-items:center;gap:4px;">
+              <span>Bus ${badgeLabel}</span>
+              <span style="opacity:.85;font-weight:700;">· ${bus.etaMinutes}m</span>
+            </div>
+            <div style="position:relative;width:18px;height:18px;display:grid;place-items:center;">
+              <span style="position:absolute;inset:-5px;border-radius:999px;background:${accent};opacity:0.28;"></span>
+              <div style="width:14px;height:14px;border-radius:999px;background:${accent};border:2.5px solid #ffffff;box-shadow:0 2px 8px rgba(0,0,0,.4);"></div>
             </div>
           </div>
         `,
@@ -171,18 +191,11 @@ export default function LiveBusMap({
         const marker = L.marker([bus.lat, bus.lng], {
           icon: busIcon,
           zIndexOffset: isSelected ? 500 : 100,
-        })
-          .bindPopup(
-            `<b>Bus ${bus.busNumber}</b><br/>~${bus.etaMinutes} min (${bus.distanceKm} km)`
-          )
-          .addTo(map);
+        }).addTo(map);
         markersRef.current.set(bus.slotKey, marker);
       } else {
         existing.setIcon(busIcon);
         existing.setZIndexOffset(isSelected ? 500 : 100);
-        existing.setPopupContent(
-          `<b>Bus ${bus.busNumber}</b><br/>~${bus.etaMinutes} min (${bus.distanceKm} km)`
-        );
 
         const from = existing.getLatLng();
         const toLat = bus.lat;
@@ -208,9 +221,10 @@ export default function LiveBusMap({
       }
     }
 
-    // Auto-fit bounds when switching selected bus or first live signal
     const selectedBus = buses.find((b) => b.slotKey === selectedSlotKey) || buses[0];
-    const fitSignature = selectedBus ? `${selectedBus.slotKey}` : `dest:${destination.lat},${destination.lng}`;
+    const fitSignature = selectedBus
+      ? `${selectedBus.slotKey}`
+      : `dest:${destination.lat},${destination.lng}`;
 
     if (hasFittedRef.current !== fitSignature) {
       hasFittedRef.current = fitSignature;
@@ -219,7 +233,7 @@ export default function LiveBusMap({
           [selectedBus.lat, selectedBus.lng],
           [destination.lat, destination.lng]
         );
-        map.fitBounds(bounds, { padding: [48, 48], maxZoom: 15 });
+        map.fitBounds(bounds, { padding: [56, 56], maxZoom: 15 });
       } else {
         map.setView([destination.lat, destination.lng], 13);
       }
@@ -229,7 +243,7 @@ export default function LiveBusMap({
   return (
     <div
       ref={containerRef}
-      className="h-[320px] sm:h-[420px] w-full rounded-[14px] overflow-hidden border border-[var(--bd)] bg-[var(--bg)] relative z-0"
+      className="h-[340px] sm:h-[440px] w-full rounded-[16px] overflow-hidden border border-[var(--bd)] bg-[var(--bg)] relative z-0"
     />
   );
 }

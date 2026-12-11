@@ -11,6 +11,7 @@ import {
   Radio,
   ArrowRightLeft,
   Gauge,
+  Bus,
 } from "lucide-react";
 import type { Route } from "./RouteDetails";
 import { resolveDestinationCoords } from "@/lib/transport-geo";
@@ -18,7 +19,7 @@ import { resolveDestinationCoords } from "@/lib/transport-geo";
 const LiveBusMap = dynamic(() => import("./LiveBusMap"), {
   ssr: false,
   loading: () => (
-    <div className="h-[320px] sm:h-[420px] w-full rounded-[14px] border border-[var(--bd)] bg-[var(--bg)] flex items-center justify-center text-xs text-[var(--mut)]">
+    <div className="h-[340px] sm:h-[440px] w-full rounded-[16px] border border-[var(--bd)] bg-[var(--bg)] flex items-center justify-center text-xs text-[var(--mut)]">
       Loading live map…
     </div>
   ),
@@ -80,16 +81,7 @@ export function LiveBusTracker({
     () => allRoutes[0]?._key ?? ""
   );
   const [direction, setDirection] = useState<"from_home" | "from_campus">("from_home");
-  const [busInput, setBusInput] = useState<string>("1");
-
-  const normalizedBusNo = useMemo(() => {
-    const clean = busInput.trim().replace(/[^A-Za-z0-9\- ]/g, "").slice(0, 20);
-    return clean || "1";
-  }, [busInput]);
-
-  const sanitizedBusSlug = useMemo(() => {
-    return normalizedBusNo.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "1";
-  }, [normalizedBusNo]);
+  const [selectedSlotKey, setSelectedSlotKey] = useState<string>("");
 
   const [liveBuses, setLiveBuses] = useState<LiveBusEntry[]>([]);
   const [roadPolyline, setRoadPolyline] = useState<[number, number][]>([]);
@@ -114,10 +106,6 @@ export function LiveBusTracker({
   const selectedRoute = useMemo(() => {
     return allRoutes.find((r) => r._key === selectedRouteKey) || allRoutes[0] || null;
   }, [allRoutes, selectedRouteKey]);
-
-  const activeSlotKey = selectedRoute
-    ? `${selectedRoute._key}__${direction}__bus_${sanitizedBusSlug}`
-    : "";
 
   const destination = useMemo(() => {
     return resolveDestinationCoords(selectedRoute?.name || "", direction);
@@ -156,15 +144,11 @@ export function LiveBusTracker({
 
   const selectedBusLive = useMemo(() => {
     return (
-      busesForDirection.find(
-        (b) =>
-          b.slotKey === activeSlotKey ||
-          String(b.busNumber).toLowerCase() === normalizedBusNo.toLowerCase()
-      ) ||
+      busesForDirection.find((b) => b.slotKey === selectedSlotKey) ||
       busesForDirection[0] ||
       null
     );
-  }, [busesForDirection, activeSlotKey, normalizedBusNo]);
+  }, [busesForDirection, selectedSlotKey]);
 
   // Fetch road polyline & OSRM ETA when selected bus moves
   useEffect(() => {
@@ -223,33 +207,33 @@ export function LiveBusTracker({
   return (
     <section
       aria-label="Live Bus Map & GPS Tracking"
-      className="mb-6 rounded-[20px] border border-[var(--bd)] bg-[var(--sub)] p-4 sm:p-5 space-y-4"
+      className="mb-6 rounded-[22px] border border-[var(--bd)] bg-[var(--sub)] p-4 sm:p-5 space-y-4"
     >
       {/* Header & Direction */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-emerald-500 text-white">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] bg-emerald-500 text-white shadow-sm">
             <Navigation className="h-4 w-4" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-sm font-bold text-[var(--fg)]">Live Bus Map &amp; ETA</h2>
-              <span className="inline-flex items-center gap-1 rounded-full border border-[var(--bd)] bg-[var(--bg)] px-2 py-0.5 text-[10px] font-semibold text-emerald-500">
+              <span className="inline-flex items-center gap-1 rounded-full border border-[var(--bd)] bg-[var(--bg)] px-2.5 py-0.5 text-[10px] font-bold text-emerald-500">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
                 {busesForDirection.length} LIVE
               </span>
             </div>
             <p className="text-xs text-[var(--mut)]">
-              Track live bus movement &amp; road ETA shared from the DIUSync Tracker App
+              Live bus positions &amp; road ETA shared from passengers on board
             </p>
           </div>
         </div>
 
-        <div className="inline-flex rounded-[10px] border border-[var(--bd)] bg-[var(--bg)] p-1 self-start sm:self-auto">
+        <div className="inline-flex rounded-[11px] border border-[var(--bd)] bg-[var(--bg)] p-1 self-start sm:self-auto">
           <button
             type="button"
             onClick={() => setDirection("from_home")}
-            className={`inline-flex items-center gap-1.5 rounded-[7px] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-[8px] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
               direction === "from_home"
                 ? "bg-[var(--pri)] text-[var(--onpri)]"
                 : "text-[var(--mut)] hover:text-[var(--fg)]"
@@ -260,7 +244,7 @@ export function LiveBusTracker({
           <button
             type="button"
             onClick={() => setDirection("from_campus")}
-            className={`inline-flex items-center gap-1.5 rounded-[7px] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-[8px] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
               direction === "from_campus"
                 ? "bg-[var(--pri)] text-[var(--onpri)]"
                 : "text-[var(--mut)] hover:text-[var(--fg)]"
@@ -272,7 +256,7 @@ export function LiveBusTracker({
         </div>
       </div>
 
-      {/* Route Dropdown + Bus Number Lookup */}
+      {/* Route Dropdown + Auto-Synced Live Bus Pills (Zero Input Box) */}
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 items-end">
         <div className="lg:col-span-6">
           <label
@@ -287,11 +271,12 @@ export function LiveBusTracker({
             onChange={(e) => {
               const val = e.target.value;
               setSelectedRouteKey(val);
+              setSelectedSlotKey("");
               try {
                 localStorage.setItem(ROUTE_STORAGE_KEY, val);
               } catch {}
             }}
-            className="w-full rounded-[10px] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2.5 text-xs font-semibold text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+            className="w-full rounded-[11px] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2.5 text-xs font-semibold text-[var(--fg)] outline-none focus:border-[var(--fg)]"
           >
             {allRoutes.map((r) => (
               <option key={r._key} value={r._key}>
@@ -302,68 +287,77 @@ export function LiveBusTracker({
         </div>
 
         <div className="lg:col-span-6">
-          <label
-            htmlFor="live-bus-number"
-            className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[var(--mut)]"
-          >
-            Filter by Bus Number / Code
-          </label>
-          <div className="flex items-center gap-2">
-            <input
-              id="live-bus-number"
-              type="text"
-              value={busInput}
-              onChange={(e) => setBusInput(e.target.value)}
-              placeholder="e.g. 1, 2, 12, Surjomukhi"
-              className="flex-1 min-w-0 rounded-[10px] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 text-xs font-semibold text-[var(--fg)] outline-none focus:border-[var(--fg)]"
-            />
-            {(["1", "2", "3"] as const).map((preset) => (
-              <button
-                key={preset}
-                type="button"
-                onClick={() => setBusInput(preset)}
-                className={`rounded-[10px] border px-3 py-2 text-xs font-bold transition-colors cursor-pointer ${
-                  normalizedBusNo === preset
-                    ? "border-[var(--fg)] bg-[var(--pri)] text-[var(--onpri)]"
-                    : "border-[var(--bd)] bg-[var(--bg)] text-[var(--fg)] hover:border-[var(--mut)]"
-                }`}
-              >
-                #{preset}
-              </button>
-            ))}
-          </div>
-          {busesForDirection.length > 0 && (
-            <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] text-[var(--mut)]">Active on route:</span>
-              {busesForDirection.map((b) => (
-                <button
-                  key={b.slotKey}
-                  type="button"
-                  onClick={() => setBusInput(String(b.busNumber))}
-                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold cursor-pointer ${
-                    selectedBusLive?.slotKey === b.slotKey
-                      ? "border-emerald-500 bg-emerald-500/15 text-emerald-500"
-                      : "border-[var(--bd)] bg-[var(--bg)] text-[var(--fg)]"
-                  }`}
-                >
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-                  Bus {b.busNumber} · {b.etaMinutes}m
-                </button>
-              ))}
+          <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[var(--mut)]">
+            Active Buses on Route
+          </span>
+          {busesForDirection.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {busesForDirection.map((b) => {
+                const active = selectedBusLive?.slotKey === b.slotKey;
+                return (
+                  <button
+                    key={b.slotKey}
+                    type="button"
+                    onClick={() => setSelectedSlotKey(b.slotKey)}
+                    className={`inline-flex items-center gap-2 rounded-[11px] border px-3 py-2 text-xs font-bold transition-all cursor-pointer ${
+                      active
+                        ? "border-emerald-500 bg-emerald-500/15 text-emerald-500 shadow-xs"
+                        : "border-[var(--bd)] bg-[var(--bg)] text-[var(--fg)] hover:border-[var(--mut)]"
+                    }`}
+                  >
+                    <Bus className="h-3.5 w-3.5" />
+                    <span>Bus {b.busNumber}</span>
+                    <span className="rounded-full bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-400">
+                      {b.etaMinutes}m
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="flex h-[40px] items-center gap-2 rounded-[11px] border border-dashed border-[var(--bd)] bg-[var(--bg)] px-3 text-xs text-[var(--mut)]">
+              <Radio className="h-3.5 w-3.5 opacity-60" />
+              <span>No active buses sharing right now</span>
             </div>
           )}
         </div>
       </div>
 
-      {/* Big Interactive Live Map */}
-      <LiveBusMap
-        buses={busesForDirection}
-        selectedSlotKey={selectedBusLive?.slotKey || activeSlotKey}
-        destination={destination}
-        roadPolyline={roadPolyline}
-      />
+      {/* Big Interactive Live Map with Floating Notch HUD */}
+      <div className="relative">
+        <LiveBusMap
+          buses={busesForDirection}
+          selectedSlotKey={selectedBusLive?.slotKey || ""}
+          destination={destination}
+          roadPolyline={roadPolyline}
+        />
 
-      {/* Live ETA Telemetry + Google Maps Sync + Android App Download */}
+        {/* Floating Top-Left Notch HUD */}
+        <div className="pointer-events-none absolute top-3 left-3 z-[400] flex flex-wrap items-center gap-2">
+          <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-[var(--bd)] bg-[var(--bg)]/90 px-3.5 py-1.5 text-xs font-bold text-[var(--fg)] shadow-lg backdrop-blur-md">
+            <span
+              className={`h-2 w-2 rounded-full ${
+                selectedBusLive ? "animate-pulse bg-emerald-500" : "bg-[var(--mut)]"
+              }`}
+            />
+            {selectedBusLive ? (
+              <span>
+                Bus {selectedBusLive.busNumber} · ~{displayEta} min ({displayDistance} km)
+              </span>
+            ) : (
+              <span>{destination.label}</span>
+            )}
+          </div>
+          {selectedBusLive && typeof selectedBusLive.speedKmh === "number" && (
+            <div className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-[var(--bd)] bg-[var(--bg)]/90 px-2.5 py-1.5 text-[11px] font-semibold text-[var(--mut)] shadow-lg backdrop-blur-md">
+              <Gauge className="h-3 w-3 text-emerald-500" />
+              <span>{selectedBusLive.speedKmh} km/h</span>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Footer Telemetry + Google Maps + Android App Download */}
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 items-center rounded-[14px] border border-[var(--bd)] bg-[var(--bg)] p-3.5 sm:p-4">
         <div className="lg:col-span-7 space-y-1">
           {selectedBusLive ? (
@@ -381,12 +375,6 @@ export function LiveBusTracker({
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--mut)]">
-                {typeof selectedBusLive.speedKmh === "number" && (
-                  <span className="inline-flex items-center gap-1">
-                    <Gauge className="h-3 w-3" />
-                    {selectedBusLive.speedKmh} km/h
-                  </span>
-                )}
                 <span className="inline-flex items-center gap-1">
                   <Clock className="h-3 w-3" />
                   Updated {Math.max(1, Math.round((Date.now() - selectedBusLive.updatedAt) / 1000))}s ago
@@ -397,7 +385,7 @@ export function LiveBusTracker({
             <div className="flex items-center gap-2 text-xs text-[var(--mut)]">
               <MapPin className="h-4 w-4 shrink-0" />
               <span>
-                No live bus active on this route right now. On the bus? Share live from the Android Tracker App.
+                Waiting for a passenger on this route to share live from the DIUSync Tracker App.
               </span>
             </div>
           )}
