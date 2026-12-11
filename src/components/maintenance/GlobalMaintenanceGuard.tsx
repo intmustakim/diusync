@@ -204,10 +204,15 @@ export function GlobalMaintenanceGuard({
   // Check Lock Mode
   const lockMode = maintenance.lockMode || "full_lock";
 
-  // Mode 3: Partial Lock (only locks specified pages)
-  if (lockMode === "partial_lock") {
-    const lockedPages = maintenance.lockedPages || [];
-    
+  // Selective Route Lock (both "partial_lock" and "page_off" from MaintenancePanel)
+  if (lockMode === "partial_lock" || lockMode === "page_off") {
+    const rawLocked = maintenance.lockedPages;
+    const lockedPages: string[] = Array.isArray(rawLocked)
+      ? rawLocked
+      : rawLocked && typeof rawLocked === "object"
+      ? Object.values(rawLocked)
+      : [];
+
     // Check if current route matches any selected page
     const isCurrentPageLocked = MAINTENANCE_PAGE_LIST.some((page) => {
       if (!lockedPages.includes(page.id)) return false;
@@ -236,27 +241,6 @@ export function GlobalMaintenanceGuard({
           facebookUrl={config?.contact?.facebook}
           onTimerEnd={() => setTimerEnded(true)}
           showScrim={true}
-          lockScroll={true}
-        />
-      </div>
-    );
-  }
-
-  // Mode 2: Page Off (all public pages completely turned off)
-  if (lockMode === "page_off") {
-    return (
-      <div className="fixed inset-0 z-[99995] flex min-h-screen w-full items-center justify-center bg-[var(--m-bg,#0b0b0a)] overflow-hidden">
-        <MaintenanceModal
-          open={true}
-          title={maintenance.title}
-          message={maintenance.message}
-          timerEndsAt={maintenance.timerEndsAt}
-          isFestival={maintenance.isFestival}
-          logoUrl={config?.branding?.logoUrl || "/icon-192x192.png"}
-          telegramUrl={config?.contact?.telegram}
-          facebookUrl={config?.contact?.facebook}
-          onTimerEnd={() => setTimerEnded(true)}
-          showScrim={false}
           lockScroll={true}
         />
       </div>
