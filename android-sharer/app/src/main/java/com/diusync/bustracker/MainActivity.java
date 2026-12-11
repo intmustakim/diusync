@@ -7,10 +7,14 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -42,7 +46,9 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 
 public class MainActivity extends Activity {
@@ -74,6 +80,14 @@ public class MainActivity extends Activity {
 
     private String selectedDirection = "from_home";
     private String sessionId;
+    private boolean suppressRouteSave = false;
+    private boolean userManuallySelectedRoute = false;
+    private boolean autoRouteApplied = false;
+    private boolean hasPendingAutoLocation = false;
+    private double pendingAutoLat = 0.0;
+    private double pendingAutoLng = 0.0;
+    private LocationManager locationManager;
+    private LocationListener oneShotLocationListener;
 
     private final Runnable livePollTask = new Runnable() {
         @Override
@@ -102,17 +116,22 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        sessionId = getSharedPreferences("diusync_bus", MODE_PRIVATE)
-                .getString("sessionId", null);
+        SharedPreferences prefs = getSharedPreferences("diusync_bus", MODE_PRIVATE);
+        sessionId = prefs.getString("sessionId", null);
         if (sessionId == null) {
             sessionId = "and_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
-            getSharedPreferences("diusync_bus", MODE_PRIVATE)
-                    .edit().putString("sessionId", sessionId).apply();
+            prefs.edit().putString("sessionId", sessionId).apply();
         }
+        selectedDirection = prefs.getString("savedDirection", "from_home");
+        String savedBus = prefs.getString("savedBusNumber", "1");
 
         buildUi();
+        if (savedBus != null && !savedBus.isEmpty()) {
+            busInput.setText(savedBus);
+        }
         requestLocationPermissions();
         fetchRoutesAndLocks();
+        detectAndSelectRouteFromLocation(false);
     }
 
     @Override
@@ -141,6 +160,7 @@ public class MainActivity extends Activity {
     protected void onPause() {
         super.onPause();
         pollHandler.removeCallbacks(livePollTask);
+        stopOneShotLocation();
         try {
             unregisterReceiver(statusReceiver);
         } catch (Exception ignored) {}
@@ -242,12 +262,16 @@ public class MainActivity extends Activity {
         btnFromCampus = makeToggleBtn("From Campus");
         btnToCampus.setOnClickListener(v -> {
             selectedDirection = "from_home";
+            getSharedPreferences("diusync_bus", MODE_PRIVATE)
+                    .edit().putString("savedDirection", selectedDirection).apply();
             refreshDirectionButtons();
             refreshActionButton();
             fetchBookedSlotsAndMap();
         });
         btnFromCampus.setOnClickListener(v -> {
             selectedDirection = "from_campus";
+            getSharedPreferences("diusync_bus", MODE_PRIVATE)
+                    .edit().putString("savedDirection", selectedDirection).apply();
             refreshDirectionButtons();
             refreshActionButton();
             fetchBookedSlotsAndMap();
@@ -265,6 +289,18 @@ public class MainActivity extends Activity {
         TextView rLbl = makeLabel("ROUTE");
         routeHdr.addView(rLbl, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
+        TextView autoBtn = new TextView(this);
+        autoBtn.setText("Auto GPS");
+        autoBtn.setTextColor(Color.parseColor("#38BDF8"));
+        autoBtn.setTextSize(12f);
+        autoBtn.setTypeface(null, Typeface.BOLD);
+        autoBtn.setPadding(dp(8), dp(10), dp(10), dp(4));
+        autoBtn.setOnClickListener(v -> {
+            userManuallySelectedRoute = false;
+            detectAndSelectRouteFromLocation(true);
+        });
+        routeHdr.addView(autoBtn);
+
         TextView refreshBtn = new TextView(this);
         refreshBtn.setText("Refresh");
         refreshBtn.setTextColor(Color.parseColor("#10B981"));
@@ -281,6 +317,11 @@ public class MainActivity extends Activity {
         routeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> p, View v, int pos, long id) {
+                if (!suppressRouteSave && pos >= 0 && pos < routes.size()) {
+                    userManuallySelectedRoute = true;
+                    getSharedPreferences("diusync_bus", MODE_PRIVATE)
+                            .edit().putString("savedRouteKey", routes.get(pos).key).apply();
+                }
                 refreshActionButton();
                 fetchBookedSlotsAndMap();
             }
@@ -307,6 +348,8 @@ public class MainActivity extends Activity {
             public void onTextChanged(CharSequence s, int start, int before, int count) {}
             @Override
             public void afterTextChanged(Editable s) {
+                getSharedPreferences("diusync_bus", MODE_PRIVATE)
+                        .edit().putString("savedBusNumber", getBusNumber()).apply();
                 refreshPresetButtons();
                 refreshActionButton();
             }
@@ -497,7 +540,23 @@ public class MainActivity extends Activity {
                             return tv;
                         }
                     };
+                    suppressRouteSave = true;
                     routeSpinner.setAdapter(adapter);
+
+                    String savedRouteKey = getSharedPreferences("diusync_bus", MODE_PRIVATE)
+                            .getString("savedRouteKey", "");
+                    int restoredIdx = findRouteIndexByKey(savedRouteKey);
+                    if (restoredIdx >= 0) {
+                        routeSpinner.setSelection(restoredIdx, false);
+                    }
+                    routeSpinner.post(() -> suppressRouteSave = false);
+
+                    if (hasPendingAutoLocation) {
+                        hasPendingAutoLocation = false;
+                        applyAutoRouteSelection(pendingAutoLat, pendingAutoLng, false);
+                    } else if (LocationShareService.lastLat != 0.0 && LocationShareService.lastLng != 0.0) {
+                        applyAutoRouteSelection(LocationShareService.lastLat, LocationShareService.lastLng, false);
+                    }
                     refreshActionButton();
                 } else {
                     statusText.setText("Tap Refresh to load routes");
@@ -599,6 +658,201 @@ public class MainActivity extends Activity {
             perms.add(Manifest.permission.POST_NOTIFICATIONS);
         }
         requestPermissions(perms.toArray(new String[0]), REQ_PERMS);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQ_PERMS && hasLocationPerm()) {
+            detectAndSelectRouteFromLocation(false);
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    private void detectAndSelectRouteFromLocation(boolean forceAuto) {
+        if (!hasLocationPerm()) return;
+        if (LocationShareService.lastLat != 0.0 && LocationShareService.lastLng != 0.0) {
+            applyAutoRouteSelection(LocationShareService.lastLat, LocationShareService.lastLng, forceAuto);
+            if (!forceAuto) return;
+        }
+        try {
+            if (locationManager == null) {
+                locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
+            }
+            if (locationManager == null) return;
+
+            Location bestLast = null;
+            List<String> providers = locationManager.getProviders(true);
+            for (String p : providers) {
+                try {
+                    Location l = locationManager.getLastKnownLocation(p);
+                    if (l != null && (bestLast == null || l.getTime() > bestLast.getTime())) {
+                        bestLast = l;
+                    }
+                } catch (Exception ignored) {}
+            }
+            if (bestLast != null) {
+                applyAutoRouteSelection(bestLast.getLatitude(), bestLast.getLongitude(), forceAuto);
+                if (!forceAuto && System.currentTimeMillis() - bestLast.getTime() < 120_000L) {
+                    return;
+                }
+            }
+
+            stopOneShotLocation();
+            oneShotLocationListener = new LocationListener() {
+                @Override
+                public void onLocationChanged(Location loc) {
+                    if (loc == null) return;
+                    stopOneShotLocation();
+                    applyAutoRouteSelection(loc.getLatitude(), loc.getLongitude(), forceAuto);
+                }
+                @Override public void onStatusChanged(String provider, int status, Bundle extras) {}
+                @Override public void onProviderEnabled(String provider) {}
+                @Override public void onProviderDisabled(String provider) {}
+            };
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && locationManager.isProviderEnabled(LocationManager.FUSED_PROVIDER)) {
+                locationManager.requestLocationUpdates(LocationManager.FUSED_PROVIDER, 1000L, 0f, oneShotLocationListener, Looper.getMainLooper());
+            } else {
+                if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+                    locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, oneShotLocationListener, Looper.getMainLooper());
+                }
+                if (locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
+                    locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 1000L, 0f, oneShotLocationListener, Looper.getMainLooper());
+                }
+            }
+        } catch (Exception ignored) {}
+    }
+
+    private void stopOneShotLocation() {
+        if (locationManager != null && oneShotLocationListener != null) {
+            try {
+                locationManager.removeUpdates(oneShotLocationListener);
+            } catch (Exception ignored) {}
+            oneShotLocationListener = null;
+        }
+    }
+
+    private void applyAutoRouteSelection(double lat, double lng, boolean forceAuto) {
+        if (lat == 0.0 && lng == 0.0) return;
+        if (!forceAuto && (userManuallySelectedRoute || autoRouteApplied)) return;
+        if (routes.isEmpty()) {
+            pendingAutoLat = lat;
+            pendingAutoLng = lng;
+            hasPendingAutoLocation = true;
+            return;
+        }
+
+        // If already at DIU Smart City (DSC) Campus, keep saved route from local storage
+        double distToDscKm = haversineKm(lat, lng, 23.8768, 90.3204);
+        if (distToDscKm < 1.2) {
+            if (forceAuto) {
+                Toast.makeText(this, "At DSC Campus · Using saved route", Toast.LENGTH_SHORT).show();
+            }
+            return;
+        }
+
+        // Known route origin/hub coordinates matched to route name keywords
+        final double[] anchorLats = {
+                23.7461, // Dhanmondi
+                23.8730, // Uttara
+                23.8915, // Tongi
+                23.8223, // ECB Chattor
+                23.8069, // Mirpur 10
+                23.7956, // Mirpur-1 Sony Cinema Hall
+                23.7808, // Technical Bus Stand
+                23.9475, // Baipail
+                23.9134, // Nabinagar
+                23.9108, // Dhamrai
+                23.8583, // Savar
+                23.8835, // C&B
+                23.6238, // Narayanganj
+                23.7322, // Mugha / Mugda
+                23.9985  // Konabari
+        };
+        final double[] anchorLngs = {
+                90.3742, 90.3880, 90.4023, 90.3910, 90.3687,
+                90.3537, 90.3522, 90.2683, 90.2591, 90.2148,
+                90.2667, 90.2685, 90.4998, 90.4316, 90.3150
+        };
+        final String[] keywords = {
+                "dhanmondi", "uttara", "tongi", "ecb", "mirpur",
+                "sony", "technical", "baipail", "nabinagar", "dhamrai",
+                "savar", "c&b", "narayanganj", "mugha", "konabari"
+        };
+
+        int bestAnchor = 0;
+        double bestDist = Double.MAX_VALUE;
+        for (int i = 0; i < anchorLats.length; i++) {
+            double d = haversineKm(lat, lng, anchorLats[i], anchorLngs[i]);
+            if (d < bestDist) {
+                bestDist = d;
+                bestAnchor = i;
+            }
+        }
+
+        int matchedIdx = findRouteIndexByKeyword(keywords[bestAnchor]);
+        if (matchedIdx < 0) return;
+
+        autoRouteApplied = true;
+        RouteItem bestRoute = routes.get(matchedIdx);
+        getSharedPreferences("diusync_bus", MODE_PRIVATE)
+                .edit().putString("savedRouteKey", bestRoute.key).apply();
+
+        suppressRouteSave = true;
+        routeSpinner.setSelection(matchedIdx, false);
+        routeSpinner.post(() -> suppressRouteSave = false);
+
+        refreshActionButton();
+        fetchBookedSlotsAndMap();
+        if (!LocationShareService.isRunning) {
+            statusText.setText("Auto-selected: " + bestRoute.name);
+        }
+        Toast.makeText(this, "Route auto-selected: " + bestRoute.name, Toast.LENGTH_SHORT).show();
+    }
+
+    private int findRouteIndexByKey(String key) {
+        if (key == null || key.isEmpty()) return -1;
+        for (int i = 0; i < routes.size(); i++) {
+            if (key.equals(routes.get(i).key)) return i;
+        }
+        return -1;
+    }
+
+    private int findRouteIndexByKeyword(String keyword) {
+        if (keyword == null || keyword.isEmpty()) return -1;
+        String kw = keyword.toLowerCase(Locale.US);
+        boolean isFriday = Calendar.getInstance().get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY;
+
+        int fallbackIdx = -1;
+        int regularIdx = -1;
+        int shuttleIdx = -1;
+        int fridayIdx = -1;
+
+        for (int i = 0; i < routes.size(); i++) {
+            RouteItem r = routes.get(i);
+            String nameLow = r.name == null ? "" : r.name.toLowerCase(Locale.US);
+            if (!nameLow.contains(kw)) continue;
+            if (fallbackIdx < 0) fallbackIdx = i;
+            if (r.key.startsWith("Friday_") && fridayIdx < 0) fridayIdx = i;
+            else if (r.key.startsWith("Regular_") && regularIdx < 0) regularIdx = i;
+            else if (r.key.startsWith("Shuttle_") && shuttleIdx < 0) shuttleIdx = i;
+        }
+
+        if (isFriday && fridayIdx >= 0) return fridayIdx;
+        if (regularIdx >= 0) return regularIdx;
+        if (shuttleIdx >= 0) return shuttleIdx;
+        return fallbackIdx;
+    }
+
+    private double haversineKm(double lat1, double lon1, double lat2, double lon2) {
+        double r = 6371.0;
+        double dLat = Math.toRadians(lat2 - lat1);
+        double dLon = Math.toRadians(lon2 - lon1);
+        double a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+                + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
+                * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return r * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
     private TextView makeLabel(String text) {
