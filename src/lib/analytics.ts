@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   onDisconnect,
   push,
@@ -10,6 +10,10 @@ import {
 } from "firebase/database";
 import { db } from "./firebase";
 import { useDbValue } from "./db";
+
+const ANALYTICS_SUMMARY_CACHE_KEY = "diusync_analytics_summary_v1";
+const SUMMARY_CACHE_TTL_MS = 15_000;
+const HEARTBEAT_INTERVAL_MS = 90_000;
 
 /** Local calendar date, e.g. 2026-09-10. */
 export function dayKey(date: Date = new Date()): string {
@@ -64,8 +68,11 @@ export function useTrackVisit() {
     void set(sessionRef, serverTimestamp()).catch(() => undefined);
     void onDisconnect(sessionRef).remove();
     const heartbeat = setInterval(() => {
+      if (typeof document !== "undefined" && document.visibilityState !== "visible") {
+        return;
+      }
       void set(sessionRef, serverTimestamp()).catch(() => undefined);
-    }, 30_000);
+    }, HEARTBEAT_INTERVAL_MS);
 
     return () => {
       clearInterval(heartbeat);
@@ -90,16 +97,132 @@ export interface AnalyticsSnapshot {
   loading: boolean;
 }
 
-/** Realtime counters for the admin dashboard. */
-export function useAnalytics(): AnalyticsSnapshot {
+export interface UseAnalyticsOptions {
+  /** Load full daily history (admin dashboard only). Public pages use Edge-cached summary. */
+  includeHistory?: boolean;
+}
+
+interface SummaryResponse {
+  totalViews?: number;
+  totalVisitors?: number;
+  todayViews?: number;
+  todayVisitors?: number;
+  onlineNow?: number;
+  fetchedAt?: number;
+}
+
+function readCachedSummary(): SummaryResponse | null {
+  try {
+    const raw = sessionStorage.getItem(ANALYTICS_SUMMARY_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as SummaryResponse;
+    if (parsed && typeof parsed.fetchedAt === "number") {
+      return parsed;
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return null;
+}
+
+function writeCachedSummary(summary: SummaryResponse) {
+  try {
+    sessionStorage.setItem(ANALYTICS_SUMMARY_CACHE_KEY, JSON.stringify(summary));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function usePublicAnalyticsSummary(enabled: boolean): AnalyticsSnapshot {
+  const [summary, setSummary] = useState<SummaryResponse | null>(() =>
+    enabled && typeof window !== "undefined" ? readCachedSummary() : null,
+  );
+  const [loading, setLoading] = useState<boolean>(() =>
+    enabled ? !summary : false,
+  );
+
+  useEffect(() => {
+    if (!enabled) return;
+    let active = true;
+
+    const loadSummary = async (force = false) => {
+      const cached = readCachedSummary();
+      if (
+        !force &&
+        cached &&
+        typeof cached.fetchedAt === "number" &&
+        Date.now() - cached.fetchedAt < SUMMARY_CACHE_TTL_MS
+      ) {
+        if (active) {
+          setSummary(cached);
+          setLoading(false);
+        }
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/analytics/summary?day=${encodeURIComponent(dayKey())}`);
+        if (!res.ok) throw new Error(`Summary HTTP ${res.status}`);
+        const json = (await res.json()) as SummaryResponse;
+        const next: SummaryResponse = { ...json, fetchedAt: Date.now() };
+        writeCachedSummary(next);
+        if (active) {
+          setSummary(next);
+          setLoading(false);
+        }
+      } catch {
+        if (active) setLoading(false);
+      }
+    };
+
+    void loadSummary(false);
+
+    const timer = setInterval(() => {
+      if (typeof document !== "undefined" && document.visibilityState !== "visible") {
+        return;
+      }
+      void loadSummary(true);
+    }, 15_000);
+
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, [enabled]);
+
+  return {
+    totalViews: summary?.totalViews ?? 0,
+    totalVisitors: summary?.totalVisitors ?? 0,
+    todayViews: summary?.todayViews ?? 0,
+    todayVisitors: summary?.todayVisitors ?? 0,
+    onlineNow: summary?.onlineNow ?? 0,
+    recent: [],
+    loading,
+  };
+}
+
+/**
+ * Realtime counters for the admin dashboard (includeHistory: true),
+ * or Edge-cached lightweight summary for public pages (default).
+ */
+export function useAnalytics(options: UseAnalyticsOptions = {}): AnalyticsSnapshot {
+  const includeHistory = options.includeHistory === true;
+  const publicSnapshot = usePublicAnalyticsSummary(!includeHistory);
+
   const { data: totals, loading: totalsLoading } = useDbValue<{
     views?: number;
     visitors?: number;
-  }>("analytics/totals");
+  }>(includeHistory ? "analytics/totals" : null);
   const { data: daily, loading: dailyLoading } = useDbValue<
     Record<string, { views?: number; visitors?: number }>
-  >("analytics/daily");
-  const { data: online } = useDbValue<Record<string, number>>("analytics/online");
+  >(includeHistory ? "analytics/daily" : null);
+  const { data: online } = useDbValue<Record<string, number>>(
+    includeHistory ? "analytics/online" : null,
+  );
+
+  if (!includeHistory) {
+    return publicSnapshot;
+  }
 
   const today = dayKey();
   const cutoff = Date.now() - 120_000;

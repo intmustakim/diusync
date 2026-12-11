@@ -41,7 +41,7 @@ export function DashboardPanel({ role }: DashboardPanelProps) {
   const { versions } = useVersionsMeta(department.id);
   const { directory } = useDirectory(versionId);
   const { documents } = useDocuments();
-  const analytics = useAnalytics();
+  const analytics = useAnalytics({ includeHistory: true });
 
   const { data: batchesNode } = useDbValue<Record<string, unknown>>(
     versionId ? `routines/versions/${versionId}/batches` : null,

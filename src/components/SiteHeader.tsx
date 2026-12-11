@@ -12,7 +12,7 @@ import { NotificationsDrawer } from "./NotificationsDrawer";
 import { SettingsDrawer } from "./SettingsDrawer";
 import { auth, db } from "@/lib/firebase";
 import { onAuthStateChanged } from "firebase/auth";
-import { ref, onValue } from "firebase/database";
+import { ref, get } from "firebase/database";
 import {
   Drawer,
   DrawerContent,
@@ -39,45 +39,57 @@ export function SiteHeader() {
 
   useEffect(() => {
     setMounted(true);
-    let unsubscribeDb: (() => void) | undefined;
+    let isActive = true;
     const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
-      if (unsubscribeDb) {
-        unsubscribeDb();
-        unsubscribeDb = undefined;
+      if (!user) {
+        if (isActive) setCrStatus("none");
+        return;
       }
-      if (user) {
-        const requestsRef = ref(db, "crRequests");
-        unsubscribeDb = onValue(
-          requestsRef,
-          (snapshot) => {
-            if (snapshot.exists()) {
-              const data = snapshot.val();
-              const reqs = Object.values(data) as any[];
-              const myReq = reqs.find(
-                (r) =>
-                  (r?.userEmail || r?.email || "").toLowerCase() ===
-                  (user.email || "").toLowerCase()
-              );
-              if (myReq) {
-                setCrStatus(myReq.status);
-              } else {
-                setCrStatus("none");
-              }
-            } else {
-              setCrStatus("none");
-            }
-          },
-          (err) => {
-            console.warn("SiteHeader crRequests listener error:", err);
+
+      const cacheKey = `diusync_cr_status_${(user.email || user.uid).toLowerCase()}`;
+      try {
+        const cached = sessionStorage.getItem(cacheKey);
+        if (cached) {
+          const parsed = JSON.parse(cached) as { status?: "none" | "pending" | "approved"; ts?: number };
+          if (parsed?.status && typeof parsed.ts === "number" && Date.now() - parsed.ts < 120_000) {
+            if (isActive) setCrStatus(parsed.status);
+            return;
           }
-        );
-      } else {
-        setCrStatus("none");
+        }
+      } catch {
+        // Ignore storage errors
       }
+
+      void get(ref(db, "crRequests"))
+        .then((snapshot) => {
+          if (!isActive) return;
+          let nextStatus: "none" | "pending" | "approved" = "none";
+          if (snapshot.exists()) {
+            const data = snapshot.val();
+            const reqs = Object.values(data) as any[];
+            const myReq = reqs.find(
+              (r) =>
+                (r?.userEmail || r?.email || "").toLowerCase() ===
+                (user.email || "").toLowerCase()
+            );
+            if (myReq?.status) {
+              nextStatus = myReq.status;
+            }
+          }
+          setCrStatus(nextStatus);
+          try {
+            sessionStorage.setItem(cacheKey, JSON.stringify({ status: nextStatus, ts: Date.now() }));
+          } catch {
+            // Ignore storage errors
+          }
+        })
+        .catch((err) => {
+          console.warn("SiteHeader crRequests fetch error:", err);
+        });
     });
     return () => {
+      isActive = false;
       unsubscribeAuth();
-      if (unsubscribeDb) unsubscribeDb();
     };
   }, []);
 

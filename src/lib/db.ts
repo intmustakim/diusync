@@ -52,6 +52,67 @@ function deepMerge<T>(base: T, override: unknown): T {
 
 const DB_CACHE_PREFIX = "diusync_db_v1:";
 const memoryDbCache = new Map<string, unknown>();
+const memoryDbFetchedAt = new Map<string, number>();
+const inFlightPublicFetches = new Map<string, Promise<unknown>>();
+const PUBLIC_CACHE_TTL_MS = 120_000; // 2 minutes local freshness before hitting Edge CDN
+
+const PUBLIC_EDGE_CACHEABLE_PREFIXES = [
+  "siteConfig",
+  "departments",
+  "routines/active",
+  "routines/activeExam",
+  "routines/versions",
+  "teachers",
+  "courses",
+  "contributors",
+  "documents",
+  "menuSections",
+  "broadcasts",
+  "crSettings",
+] as const;
+
+function isPublicEdgeCacheablePath(path: string): boolean {
+  const clean = path.replace(/^\/+|\/+$/g, "");
+  return PUBLIC_EDGE_CACHEABLE_PREFIXES.some(
+    (prefix) => clean === prefix || clean.startsWith(`${prefix}/`)
+  );
+}
+
+function isAdminOrDashboardRoute(): boolean {
+  if (typeof window === "undefined") return false;
+  const p = window.location.pathname;
+  return (
+    p.startsWith("/main/system") ||
+    p.startsWith("/control-room") ||
+    p.startsWith("/faculty/dashboard")
+  );
+}
+
+async function fetchPublicEdgeCached<T>(path: string): Promise<T | null> {
+  const clean = path.replace(/^\/+|\/+$/g, "");
+  const existing = inFlightPublicFetches.get(clean);
+  if (existing) {
+    return (await existing) as T | null;
+  }
+
+  const promise = (async () => {
+    try {
+      const res = await fetch(`/api/public-db?path=${encodeURIComponent(clean)}`);
+      if (!res.ok) {
+        throw new Error(`Public DB proxy HTTP ${res.status}`);
+      }
+      const json = (await res.json()) as { data?: T };
+      return (json?.data ?? null) as T | null;
+    } catch {
+      return await fetchDbRest<T>(clean, 5000);
+    } finally {
+      inFlightPublicFetches.delete(clean);
+    }
+  })();
+
+  inFlightPublicFetches.set(clean, promise);
+  return await promise;
+}
 
 export function getDbCache<T>(path: string): T | null {
   if (memoryDbCache.has(path)) {
@@ -114,6 +175,7 @@ export function setDbCache(path: string, value: unknown) {
 export function clearDbCache(pathPrefix?: string) {
   if (!pathPrefix) {
     memoryDbCache.clear();
+    memoryDbFetchedAt.clear();
     if (typeof window !== "undefined") {
       try {
         const localKeys = Object.keys(localStorage).filter((k) => k.startsWith(DB_CACHE_PREFIX));
@@ -129,6 +191,7 @@ export function clearDbCache(pathPrefix?: string) {
   for (const key of Array.from(memoryDbCache.keys())) {
     if (key.startsWith(pathPrefix)) {
       memoryDbCache.delete(key);
+      memoryDbFetchedAt.delete(key);
     }
   }
   if (typeof window !== "undefined") {
@@ -209,6 +272,40 @@ export function useDbValue<T>(path: string | null): {
       setLoading(true);
     } else {
       setData(currentCached);
+    }
+
+    // For public, semi-static nodes on non-admin routes, serve via local TTL + Vercel Edge CDN
+    // instead of holding open Firebase RTDB WebSocket listeners for every student.
+    if (!isAdminOrDashboardRoute() && isPublicEdgeCacheablePath(path)) {
+      const fetchedAt = memoryDbFetchedAt.get(path) ?? 0;
+      if (currentCached !== null && Date.now() - fetchedAt < PUBLIC_CACHE_TTL_MS) {
+        setLoading(false);
+        setError(null);
+        return () => {
+          isActive = false;
+        };
+      }
+
+      void fetchPublicEdgeCached<T>(path)
+        .then((val) => {
+          if (!isActive) return;
+          memoryDbFetchedAt.set(path, Date.now());
+          setDbCache(path, val);
+          setData(val);
+          setError(null);
+          setLoading(false);
+        })
+        .catch((err) => {
+          if (!isActive) return;
+          if (!currentCached) {
+            setError(getFriendlyErrorMessage(err, "Unable to load data at this time."));
+          }
+          setLoading(false);
+        });
+
+      return () => {
+        isActive = false;
+      };
     }
 
     const tryRestFallback = async (reportErrorIfFailed: boolean, sdkErr?: unknown) => {
