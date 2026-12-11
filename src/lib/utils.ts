@@ -67,3 +67,25 @@ export function normalizeMediaUrl(url?: string | null): string {
 
   return trimmed;
 }
+
+/**
+ * Resolves a WhatsApp phone number, @username, wa.me path, or full URL
+ * into a valid https://wa.me/... or external URL.
+ */
+export function buildWhatsAppUrl(
+  raw?: string | null,
+  fallback = "https://wa.me/"
+): string {
+  const cleaned = (raw || "").replace(/^h+ttp/i, "http").trim();
+  if (!cleaned) return fallback;
+  if (/^https?:\/\//i.test(cleaned)) return cleaned;
+  if (/wa\.me\//i.test(cleaned)) {
+    return `https://${cleaned.slice(cleaned.toLowerCase().indexOf("wa.me/"))}`;
+  }
+  const stripped = cleaned.replace(/^@/, "");
+  if (/^\+?[\d\s\-()]{6,}$/.test(stripped)) {
+    const digits = stripped.replace(/[^0-9]/g, "");
+    return digits ? `https://wa.me/${digits}` : fallback;
+  }
+  return `https://wa.me/${stripped}`;
+}

@@ -40,7 +40,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-[18px] border border-border bg-card p-4 sm:p-5 shadow-sm ${className}`}
+      className={`rounded-[22px] border border-[var(--bd)] bg-[var(--card)] p-5 ${className}`}
     >
       {children}
     </div>
@@ -63,7 +63,9 @@ export function Field({
   type?: string;
 }) {
   const shared =
-    "mt-1.5 w-full rounded-[12px] border border-border bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-foreground transition-colors";
+    "mt-1.5 w-full h-[46px] rounded-[12px] border-2 border-transparent bg-[var(--sub)] px-3.5 text-sm font-medium text-[var(--fg)] outline-none focus:border-[var(--fg)] transition-colors";
+  const sharedTa =
+    "mt-1.5 w-full rounded-[12px] border-2 border-transparent bg-[var(--sub)] px-3.5 py-3 text-sm font-medium text-[var(--fg)] outline-none focus:border-[var(--fg)] transition-colors";
   return (
     <label className="block text-sm">
       <span className="font-medium text-foreground">{label}</span>
@@ -73,7 +75,7 @@ export function Field({
           value={value}
           placeholder={placeholder}
           onChange={(event) => onChange(event.target.value)}
-          className={shared}
+          className={sharedTa}
         />
       ) : (
         <input

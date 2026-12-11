@@ -59,7 +59,7 @@ const DMCA_SECTIONS: DmcaSectionMeta[] = [
     id: "s6",
     title: "Designated copyright agent",
     color: "#db2777",
-    searchText: "designated copyright agent formal inquiries diusync@gmail.com submit dmca notice",
+    searchText: "designated copyright agent formal inquiries contact@diusync.com submit dmca notice",
   },
 ];
 
@@ -129,7 +129,7 @@ export default function DmcaPolicyPage() {
             <div className="ab-cta">
               <a
                 className="ab-b p"
-                href="mailto:diusync@gmail.com?subject=DMCA%20Takedown%20Notice%20-%20DIUSync"
+                href="mailto:contact@diusync.com?subject=DMCA%20Takedown%20Notice%20-%20DIUSync"
               >
                 <Mail className="i" strokeWidth={1.7} />
                 Submit DMCA notice
@@ -440,7 +440,7 @@ export default function DmcaPolicyPage() {
                           <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
                             <a
                               className="ab-op"
-                              href="mailto:diusync@gmail.com?subject=DMCA%20Takedown%20Notice%20-%20DIUSync"
+                              href="mailto:contact@diusync.com?subject=DMCA%20Takedown%20Notice%20-%20DIUSync"
                             >
                               Submit DMCA notice
                               <ArrowRight className="i" strokeWidth={1.7} />
@@ -475,7 +475,7 @@ export default function DmcaPolicyPage() {
             <div className="bt">
               <a
                 className="ab-b"
-                href="mailto:diusync@gmail.com?subject=DMCA%20Takedown%20Notice%20-%20DIUSync"
+                href="mailto:contact@diusync.com?subject=DMCA%20Takedown%20Notice%20-%20DIUSync"
               >
                 <Mail className="i" strokeWidth={1.7} />
                 Submit DMCA notice
@@ -484,7 +484,7 @@ export default function DmcaPolicyPage() {
                 General contact page
               </Link>
             </div>
-            <span className="ab-em">diusync@gmail.com</span>
+            <span className="ab-em">contact@diusync.com</span>
           </div>
         </div>
       </main>

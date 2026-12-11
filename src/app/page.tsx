@@ -34,11 +34,17 @@ import { useSweExamDirectory } from "@/hooks/use-swe-exam";
 import { HomeSkeleton } from "@/components/home/HomeSkeleton";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 
-export default function Home({ initialTab = "class" }: { initialTab?: "class" | "exam" }) {
+export default function Home({
+  initialTab = "class",
+  initialDept,
+}: {
+  initialTab?: "class" | "exam";
+  initialDept?: string;
+}) {
   const { config, loading: configLoading } = useSiteConfig();
   useTrackVisit();
   const { departments, loading: deptsLoading } = useDepartments();
-  const [selected, setSelected] = useState<string | null>("");
+  const [selected, setSelected] = useState<string | null>(initialDept || "");
   const department = findDepartment(departments, selected);
 
   const isExamEnabled = Boolean(config?.examMode?.enabled);

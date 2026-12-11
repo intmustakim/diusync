@@ -490,12 +490,12 @@ export function ContactPanel() {
               </div>
 
               <div className="diu-fac-fg">
-                <label>WhatsApp Number / Link</label>
+                <label>WhatsApp Number / Username / Link</label>
                 <input
                   className="diu-fac-in"
                   value={contactForm.whatsapp}
                   onChange={(e) => handleFieldChange("whatsapp", e.target.value)}
-                  placeholder="+880 1700 000000"
+                  placeholder="+880 1700 000000 or username"
                 />
               </div>
 

@@ -14,6 +14,8 @@ import { TransportTabsList } from "@/components/transport/TransportTabs";
 import { RouteCard } from "@/components/transport/RouteCard";
 import { GuideCards } from "@/components/transport/GuideCards";
 import { KeyGuidelines } from "@/components/transport/KeyGuidelines";
+import { NextBusCountdown } from "@/components/transport/NextBusCountdown";
+import { LiveBusTracker } from "@/components/transport/LiveBusTracker";
 import type { Route } from "@/components/transport/RouteDetails";
 import "./transport.css";
 
@@ -175,6 +177,17 @@ export default function TransportPage() {
             </div>
           ) : data && data.data ? (
             <div className="w-full">
+              <LiveBusTracker
+                regularRoutes={data.data.regular_road || []}
+                shuttleRoutes={data.data.shuttle_road || []}
+                fridayRoutes={data.data.friday_road || []}
+              />
+              <NextBusCountdown
+                regularRoutes={data.data.regular_road || []}
+                shuttleRoutes={data.data.shuttle_road || []}
+                fridayRoutes={data.data.friday_road || []}
+                formatTime={formatTime}
+              />
               <Tabs defaultValue="regular" className="w-full">
                 <TransportTabsList />
 

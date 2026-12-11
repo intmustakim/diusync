@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import { buildWhatsAppUrl } from "@/lib/utils";
 import {
   Star,
   CheckCircle2,
@@ -125,7 +126,7 @@ export default function FeedbackPage() {
 
   const handleCopyEmail = () => {
     const email =
-      config.contact?.email || config.contact?.receiveEmail || "diusync@gmail.com";
+      config.contact?.email || config.contact?.receiveEmail || "contact@diusync.com";
     try {
       navigator.clipboard.writeText(email);
       setCopiedEmail(true);
@@ -143,9 +144,7 @@ export default function FeedbackPage() {
       : "https://t.me/diusync");
   const whatsappNumber =
     fbConfig.whatsappNumber || config.contact?.whatsapp || "8801700000000";
-  const whatsappLink = whatsappNumber.startsWith("http")
-    ? whatsappNumber
-    : `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, "")}`;
+  const whatsappLink = buildWhatsAppUrl(whatsappNumber);
 
   const filterPills = [
     { id: "all", label: `All reviews (${approvedFeedbacks.length})` },

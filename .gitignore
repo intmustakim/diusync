@@ -98,6 +98,12 @@ scripts/print_*
 scripts/search_*
 scripts/analyze_*
 scripts/adjust_*
+
+# Android build outputs
+android-sharer/.gradle/
+android-sharer/build/
+android-sharer/app/build/
+android-sharer/local.properties
 scripts/auto_*
 scripts/make_*
 scripts/scan_*

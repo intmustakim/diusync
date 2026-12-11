@@ -69,7 +69,7 @@ const POLICY_SECTIONS: PolicySectionMeta[] = [
     title: "Questions & contact",
     color: "#db2777",
     searchText:
-      "questions contact policy data handled diusync@gmail.com",
+      "questions contact policy data handled contact@diusync.com",
   },
 ];
 
@@ -474,8 +474,8 @@ export default function PrivacyPolicyPage() {
                               Contact page
                               <ArrowRight className="i" strokeWidth={1.7} />
                             </Link>
-                            <a className="ab-op" href="mailto:diusync@gmail.com">
-                              diusync@gmail.com
+                            <a className="ab-op" href="mailto:contact@diusync.com">
+                              contact@diusync.com
                             </a>
                           </div>
                         </div>
@@ -506,11 +506,11 @@ export default function PrivacyPolicyPage() {
                 <Mail className="i" strokeWidth={1.7} />
                 Contact page
               </Link>
-              <a className="ab-b" href="mailto:diusync@gmail.com">
-                diusync@gmail.com
+              <a className="ab-b" href="mailto:contact@diusync.com">
+                contact@diusync.com
               </a>
             </div>
-            <span className="ab-em">diusync@gmail.com</span>
+            <span className="ab-em">contact@diusync.com</span>
           </div>
         </div>
       </main>

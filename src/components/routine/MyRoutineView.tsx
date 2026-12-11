@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useRef } from "react";
+import { useMemo, useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { formatTime, timeToMinutes } from "@/lib/normalize";
 import type { ClassEntry, Teacher } from "@/lib/types";
@@ -10,6 +10,7 @@ import { useTheme } from "next-themes";
 import { renderRoutinePoster } from "@/lib/poster";
 import { renderExamRoutinePoster } from "@/lib/exam-routine-poster";
 import { TeacherProfilePopup } from "./TeacherProfilePopup";
+import { generateICS } from "@/lib/ics";
 import "@/app/my-routine/my-routine.css";
 import {
   MapPin,
@@ -24,6 +25,8 @@ import {
   ArrowRight,
   User,
   GraduationCap,
+  Bell,
+  BellOff,
 } from "lucide-react";
 
 export function MyRoutineView({
@@ -63,6 +66,141 @@ export function MyRoutineView({
   const [isSyncing, setIsSyncing] = useState(false);
   const [syncedText, setSyncedText] = useState("");
   const [isDownloading, setIsDownloading] = useState(false);
+  const [reminderEnabled, setReminderEnabled] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      return (
+        localStorage.getItem("diusync_routine_reminder_30m") === "1" &&
+        typeof Notification !== "undefined" &&
+        Notification.permission === "granted"
+      );
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    if (!reminderEnabled || classes.length === 0) return;
+
+    const checkUpcoming = () => {
+      if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
+      const now = new Date();
+      const todayKey = now.toISOString().slice(0, 10);
+      const todayWeekday = now.toLocaleDateString("en-US", { weekday: "long" }).toLowerCase();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+
+      for (const entry of classes) {
+        if (!entry.startTime) continue;
+        let matchesToday = false;
+        if (entry.date) {
+          const parsed = new Date(entry.date);
+          if (!Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === todayKey) {
+            matchesToday = true;
+          }
+        } else if (entry.day) {
+          matchesToday = String(entry.day).toLowerCase() === todayWeekday;
+        }
+        if (!matchesToday) continue;
+
+        const startMins = timeToMinutes(entry.startTime);
+        if (!Number.isFinite(startMins)) continue;
+        const diff = startMins - nowMins;
+        if (diff <= 0 || diff > 30) continue;
+
+        const dedupeKey = `diusync_notified_${todayKey}_${entry.id || entry.courseCode}_${entry.startTime}`;
+        try {
+          if (sessionStorage.getItem(dedupeKey)) continue;
+          sessionStorage.setItem(dedupeKey, "1");
+        } catch {
+          // Ignore storage errors
+        }
+
+        const title = `${entry.courseCode || "Class"} in ${diff} min`;
+        const body = [
+          entry.courseName || "",
+          entry.room ? `Room: ${entry.room}` : "",
+          entry.teacherInitials || entry.teacher ? `Teacher: ${entry.teacherInitials || entry.teacher}` : "",
+        ]
+          .filter(Boolean)
+          .join(" · ");
+
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.ready
+            .then((reg) =>
+              reg.showNotification(title, {
+                body: body || "Starting soon",
+                icon: "/icon-192x192.png",
+                badge: "/icon-192x192.png",
+                tag: dedupeKey,
+              })
+            )
+            .catch(() => {
+              new Notification(title, { body: body || "Starting soon", icon: "/icon-192x192.png" });
+            });
+        } else {
+          new Notification(title, { body: body || "Starting soon", icon: "/icon-192x192.png" });
+        }
+      }
+    };
+
+    checkUpcoming();
+    const timer = setInterval(checkUpcoming, 30_000);
+    return () => clearInterval(timer);
+  }, [reminderEnabled, classes]);
+
+  const handleToggleReminder = async () => {
+    if (typeof Notification === "undefined") {
+      setSyncedText("Notifications not supported on this browser");
+      setTimeout(() => setSyncedText(""), 3000);
+      return;
+    }
+
+    if (reminderEnabled) {
+      setReminderEnabled(false);
+      try {
+        localStorage.removeItem("diusync_routine_reminder_30m");
+      } catch {}
+      setSyncedText("30-min reminders paused");
+      setTimeout(() => setSyncedText(""), 2500);
+      return;
+    }
+
+    let perm = Notification.permission;
+    if (perm === "default") {
+      perm = await Notification.requestPermission();
+    }
+
+    if (perm === "granted") {
+      setReminderEnabled(true);
+      try {
+        localStorage.setItem("diusync_routine_reminder_30m", "1");
+      } catch {}
+      setSyncedText("30-min reminders active");
+      setTimeout(() => setSyncedText(""), 3000);
+    } else {
+      setSyncedText("Allow notifications in browser settings");
+      setTimeout(() => setSyncedText(""), 3500);
+    }
+  };
+
+  const handleCalendarSync = () => {
+    try {
+      const icsContent = generateICS(classes, batch || "My", section || "Routine");
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `diusync-${isExam ? "exam" : "routine"}-${batch || "my"}-${section || "schedule"}.ics`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      setSyncedText("Calendar .ics exported (with 30m alerts)");
+      setTimeout(() => setSyncedText(""), 3500);
+    } catch (err) {
+      console.error("Failed to export calendar", err);
+    }
+  };
 
   const { config } = useSiteConfig();
   const { theme, resolvedTheme } = useTheme();
@@ -407,6 +545,30 @@ export function MyRoutineView({
               <Users size={18} className="i" strokeWidth={1.7} />
               <span className="lb">Section</span>
             </Link>
+            <button
+              className="btn"
+              type="button"
+              aria-label="Export to Calendar"
+              title="Sync to Google / Apple Calendar (.ics with 30m alerts)"
+              onClick={handleCalendarSync}
+            >
+              <Calendar size={18} className="i" strokeWidth={1.7} />
+              <span className="lb">Calendar</span>
+            </button>
+            <button
+              className={cn("btn", reminderEnabled && "border-emerald-500/50 text-emerald-500")}
+              type="button"
+              aria-label="Toggle 30-min reminder"
+              title={reminderEnabled ? "30-min reminders active" : "Enable 30-min class/exam reminders"}
+              onClick={handleToggleReminder}
+            >
+              {reminderEnabled ? (
+                <Bell size={18} className="i" strokeWidth={1.7} />
+              ) : (
+                <BellOff size={18} className="i" strokeWidth={1.7} />
+              )}
+              <span className="lb">{reminderEnabled ? "30m On" : "Remind"}</span>
+            </button>
             <button
               className="btn"
               type="button"

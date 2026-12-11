@@ -57,6 +57,11 @@ export function generateICS(classes: ClassEntry[], batch: string, section: strin
       ics += "RRULE:FREQ=WEEKLY;COUNT=16\n"; // Repeat for ~16 weeks (typical semester)
     }
 
+    ics += "BEGIN:VALARM\n";
+    ics += "TRIGGER:-PT30M\n";
+    ics += "ACTION:DISPLAY\n";
+    ics += `DESCRIPTION:${escapeICS(summary)} starts in 30 minutes${entry.room ? ` (Room ${escapeICS(entry.room)})` : ""}\n`;
+    ics += "END:VALARM\n";
     ics += "END:VEVENT\n";
   }
 

@@ -60,7 +60,7 @@ export default function ContactPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const contactData = config.contact || {};
-  const recipientEmail = contactData.receiveEmail || contactData.email || "diusync@gmail.com";
+  const recipientEmail = contactData.receiveEmail || contactData.email || "contact@diusync.com";
   const rawWhatsapp = contactData.whatsapp?.trim();
   let whatsappUrl = "https://wa.me/mustakim.error";
   if (rawWhatsapp) {

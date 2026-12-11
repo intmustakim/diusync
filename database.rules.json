@@ -363,6 +363,16 @@
           ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
         }
       }
+    },
+
+    // 26. Live Transport Bus GPS Tracking (Locked per bus slot via sessionId)
+    "transportLive": {
+      ".read": true,
+      "$slotKey": {
+        ".read": true,
+        ".write": true,
+        ".validate": "!newData.exists() || (newData.hasChildren(['lat', 'lng', 'sessionId', 'updatedAt']) && newData.child('lat').isNumber() && newData.child('lng').isNumber() && newData.child('sessionId').isString() && newData.child('updatedAt').isNumber())"
+      }
     }
   }
 }

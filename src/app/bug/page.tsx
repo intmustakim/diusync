@@ -608,8 +608,8 @@ export default function BugReportPage() {
               <section className="fc">
                 <h3>Prefer to talk?</h3>
                 <div className="ct2">
-                  <a href="mailto:diusync@gmail.com">
-                    Email us<small>diusync@gmail.com</small>
+                  <a href="mailto:contact@diusync.com">
+                    Email us<small>contact@diusync.com</small>
                   </a>
                   <a href="https://t.me/diusync" target="_blank" rel="noopener noreferrer">
                     Telegram community<small>Fast replies</small>

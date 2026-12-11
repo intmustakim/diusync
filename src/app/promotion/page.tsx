@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { dbWrite, useSiteConfig } from "@/lib/db";
 import { DEFAULT_PROMOTION_PACKAGES } from "@/lib/defaults";
 import { uploadImageSafe } from "@/lib/image-upload";
-import { normalizeMediaUrl } from "@/lib/utils";
+import { normalizeMediaUrl, buildWhatsAppUrl } from "@/lib/utils";
 import "./promotion.css";
 
 type IconName =
@@ -546,14 +546,11 @@ export default function PromotionPage() {
 
   const rawWhatsapp =
     config?.promotion?.contactWhatsapp || config?.contact?.whatsapp || "";
-  const cleanWhatsapp = rawWhatsapp.replace(/[^0-9]/g, "");
-  const whatsappHref = cleanWhatsapp
-    ? `https://wa.me/${cleanWhatsapp}`
-    : "https://wa.me/";
+  const whatsappHref = buildWhatsAppUrl(rawWhatsapp, "https://wa.me/");
   const contactEmail =
     config?.promotion?.contactEmail ||
     config?.contact?.email ||
-    "diusync@gmail.com";
+    "contact@diusync.com";
 
   return (
     <div

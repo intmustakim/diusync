@@ -996,6 +996,7 @@ export function CRManagerPanel() {
                       <input
                         type="text"
                         className="w-full min-w-0 h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-mono text-[var(--fg)] outline-none focus:border-[var(--fg)] transition-colors"
+                        placeholder="01XXXXXXXXX or username"
                         value={editCRData.whatsapp}
                         onChange={(e) =>
                           setEditCRData((p) => ({ ...p, whatsapp: e.target.value }))

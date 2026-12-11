@@ -541,14 +541,14 @@ export default function AboutPage() {
                 </svg>
                 Send support or feedback
               </Link>
-              <a className="ab-b" href="mailto:diusync@gmail.com">
+              <a className="ab-b" href="mailto:contact@diusync.com">
                 <svg className="i">
                   <use href="#ab-ml3a" />
                 </svg>
                 Contact maintainers
               </a>
             </div>
-            <span className="em">diusync@gmail.com</span>
+            <span className="em">contact@diusync.com</span>
           </div>
         </div>
       </main>

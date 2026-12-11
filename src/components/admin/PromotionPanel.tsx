@@ -4,7 +4,7 @@ import { useEffect, useState, useRef, useMemo } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
 import { uploadImageSafe } from "@/lib/image-upload";
-import { normalizeMediaUrl } from "@/lib/utils";
+import { normalizeMediaUrl, buildWhatsAppUrl } from "@/lib/utils";
 import {
   Save,
   Loader2,
@@ -955,7 +955,7 @@ export function PromotionPanel() {
                   <label className="text-xs font-bold text-[var(--mut)] uppercase tracking-wider block">
                     SPONSOR WHATSAPP
                   </label>
-                  <p className="text-[11px] text-[var(--mut)] truncate">Phone or WhatsApp with country code</p>
+                  <p className="text-[11px] text-[var(--mut)] truncate">Phone number, username, or wa.me link</p>
                   <input
                     type="text"
                     value={promotion.contactWhatsapp}
@@ -963,7 +963,7 @@ export function PromotionPanel() {
                       setPromotion((prev) => ({ ...prev, contactWhatsapp: e.target.value }));
                       setDirty(true);
                     }}
-                    placeholder="+8801742183554"
+                    placeholder="+8801742183554 or username"
                     className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)] font-mono font-semibold"
                   />
                 </div>
@@ -1014,7 +1014,7 @@ export function PromotionPanel() {
                       setPromotion((prev) => ({ ...prev, contactEmail: e.target.value }));
                       setDirty(true);
                     }}
-                    placeholder="diusync@gmail.com"
+                    placeholder="contact@diusync.com"
                     className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)] font-mono"
                   />
                 </div>
@@ -1104,7 +1104,7 @@ export function PromotionPanel() {
                 <div className="flex flex-wrap items-center gap-2.5 shrink-0">
                   {promotion.contactWhatsapp && (
                     <a
-                      href={`https://wa.me/${promotion.contactWhatsapp.replace(/[^0-9]/g, "")}`}
+                      href={buildWhatsAppUrl(promotion.contactWhatsapp)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition"

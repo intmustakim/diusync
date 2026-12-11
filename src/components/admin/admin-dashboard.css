@@ -433,7 +433,7 @@ html[data-theme="dark"] .diu-admin-app,
 .diu-dash-ch button[aria-selected="true"],
 .diu-dash-ch button.active {
   background: var(--fg) !important;
-  color: var(--card) !important;
+  color: var(--bg) !important;
   border-color: var(--fg) !important;
   box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.2);
 }
@@ -2728,7 +2728,7 @@ html.dark .diu-fac-er,
 
 .diu-fac-bt.p {
   background: var(--fg) !important;
-  color: var(--card) !important;
+  color: var(--bg) !important;
 }
 
 .diu-fac-bt.p:hover {
@@ -3434,4 +3434,39 @@ html.dark .diu-fac-pl.wn,
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* ==========================================================================
+   GLOBAL ADMIN FORM & ELEMENT UNIFICATION
+   Ensures consistent inputs, selects, textareas, and contrast across all panels
+   ========================================================================== */
+.diu-admin-wrap input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):not([type="range"]):not(.diu-fac-sf input):not(.diu-usr-sf input):not(.diu-cmp-sf input):not(.diu-c-sf input):not(.tc-in),
+.diu-admin-wrap select:not(.diu-fac-sl):not(.tc-sl) {
+  min-height: 44px;
+  border-radius: 12px;
+  background-color: var(--sub);
+  color: var(--fg);
+  border: 2px solid transparent;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.diu-admin-wrap input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):not([type="range"]):not(.diu-fac-sf input):not(.diu-usr-sf input):not(.diu-cmp-sf input):not(.diu-c-sf input):not(.tc-in):focus,
+.diu-admin-wrap select:not(.diu-fac-sl):not(.tc-sl):focus,
+.diu-admin-wrap textarea:not(.tc-ta):focus {
+  border-color: var(--fg) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.diu-admin-wrap textarea:not(.tc-ta) {
+  border-radius: 12px;
+  background-color: var(--sub);
+  color: var(--fg);
+  border: 2px solid transparent;
+  transition: border-color 0.12s ease;
+}
+
+.diu-admin-wrap select option {
+  background-color: var(--card);
+  color: var(--fg);
 }

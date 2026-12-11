@@ -321,30 +321,41 @@ export function FeedbackPanel({ userEmail }: { userEmail?: string }) {
                 <button
                   type="button"
                   onClick={() => setCategoryFilter("all")}
-                  className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
+                  style={
                     categoryFilter === "all"
-                      ? "bg-[var(--fg)] text-[var(--card)]"
+                      ? { backgroundColor: "var(--fg)", color: "var(--bg)" }
+                      : undefined
+                  }
+                  className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                    categoryFilter === "all"
+                      ? "!bg-[var(--fg)] !text-[var(--bg)] shadow-xs"
                       : "text-[var(--mut)] hover:text-[var(--fg)] hover:bg-[var(--sub)]"
                   }`}
                 >
                   <span>All Categories</span>
-                  <span>{feedbacks.length}</span>
+                  <span className="font-mono text-[11px]">{feedbacks.length}</span>
                 </button>
                 {Object.entries(CATEGORY_LABELS).map(([catKey, catVal]) => {
                   const count = feedbacks.filter((f) => f.category === catKey).length;
+                  const isActive = categoryFilter === catKey;
                   return (
                     <button
                       key={catKey}
                       type="button"
                       onClick={() => setCategoryFilter(catKey)}
-                      className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                        categoryFilter === catKey
-                          ? "bg-[var(--fg)] text-[var(--card)]"
+                      style={
+                        isActive
+                          ? { backgroundColor: "var(--fg)", color: "var(--bg)" }
+                          : undefined
+                      }
+                      className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                        isActive
+                          ? "!bg-[var(--fg)] !text-[var(--bg)] shadow-xs"
                           : "text-[var(--mut)] hover:text-[var(--fg)] hover:bg-[var(--sub)]"
                       }`}
                     >
                       <span>{catVal.label}</span>
-                      <span className="opacity-70">{count}</span>
+                      <span className="font-mono text-[11px] opacity-75">{count}</span>
                     </button>
                   );
                 })}
@@ -392,26 +403,18 @@ export function FeedbackPanel({ userEmail }: { userEmail?: string }) {
             </div>
 
             {/* Action Bar */}
-            <div className="diu-fac-ac">
+            <div className="my-3.5 px-1 flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold text-[var(--mut)]">
                 Showing {filteredFeedbacks.length} feedback item{filteredFeedbacks.length === 1 ? "" : "s"}
               </span>
 
               {tabFilter === "pending" && stats.pending > 0 && (
-                <div className="diu-fac-acts">
+                <div className="flex items-center gap-2">
                   <span className="text-xs font-bold text-amber-500 bg-amber-500/15 px-2.5 py-1 rounded-lg">
                     {stats.pending} awaiting moderation
                   </span>
                 </div>
               )}
-            </div>
-
-            {/* Table Header */}
-            <div className="diu-fac-lh">
-              <div>Student &amp; Feedback</div>
-              <div>Rating &amp; Category</div>
-              <div>Status</div>
-              <div style={{ textAlign: "right" }}>Actions</div>
             </div>
 
             {/* Feedbacks List */}
@@ -433,157 +436,187 @@ export function FeedbackPanel({ userEmail }: { userEmail?: string }) {
                 </p>
               </div>
             ) : (
-              <div className="space-y-2">
+              <div className="space-y-3">
                 {filteredFeedbacks.map((item) => {
                   const catInfo = CATEGORY_LABELS[item.category] || CATEGORY_LABELS.other;
                   const isConfirming = confirmDeleteId === item.id;
                   const isProcessing = processingId === item.id;
 
                   return (
-                    <div
+                    <article
                       key={item.id}
-                      className={`diu-fac-row ${item.status === "rejected" ? "opacity-60" : ""}`}
+                      className={`rounded-2xl border border-[var(--bd)] bg-[var(--card)] p-4 sm:p-5 space-y-3 transition-colors ${
+                        item.status === "rejected" ? "opacity-65" : ""
+                      }`}
                     >
-                      {/* Avatar */}
-                      <div className="diu-fac-av shrink-0 bg-amber-500/15 text-amber-500 font-bold text-xs">
-                        {item.name ? item.name.slice(0, 2).toUpperCase() : "ST"}
-                      </div>
-
-                      {/* Main Details */}
-                      <div className="diu-fac-des min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <b className="text-sm font-bold text-[var(--fg)] tracking-tight">{item.name || "Anonymous Student"}</b>
-                          {item.studentId && (
-                            <span className="text-[11px] font-mono text-[var(--mut)]">({item.studentId})</span>
-                          )}
-                          {item.department && (
-                            <span className="diu-fac-dp font-sans">{item.department}</span>
-                          )}
-                          <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border uppercase ${catInfo.color}`}>
-                            {catInfo.label}
-                          </span>
+                      {/* Top Header: Student Info + Rating & Status */}
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-10 h-10 rounded-full shrink-0 bg-amber-500/15 text-amber-500 font-bold text-xs flex items-center justify-center">
+                            {item.name ? item.name.slice(0, 2).toUpperCase() : "ST"}
+                          </div>
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <b className="text-sm font-bold text-[var(--fg)] tracking-tight">
+                                {item.name || "Anonymous Student"}
+                              </b>
+                              {item.studentId && (
+                                <span className="text-[11px] font-mono text-[var(--mut)]">
+                                  ({item.studentId})
+                                </span>
+                              )}
+                              {item.department && (
+                                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[var(--sub)] border border-[var(--bd)] text-[var(--fg)]">
+                                  {item.department}
+                                </span>
+                              )}
+                              <span
+                                className={`px-2 py-0.5 rounded-md text-[10px] font-bold border uppercase ${catInfo.color}`}
+                              >
+                                {catInfo.label}
+                              </span>
+                            </div>
+                          </div>
                         </div>
 
-                        {item.title && (
-                          <h4 className="text-xs font-bold text-[var(--fg)] mt-1.5">{item.title}</h4>
-                        )}
+                        <div className="flex items-center gap-2.5 shrink-0">
+                          <div className="flex items-center gap-0.5">
+                            {[1, 2, 3, 4, 5].map((s) => (
+                              <Star
+                                key={s}
+                                className={`h-3.5 w-3.5 ${
+                                  s <= (item.rating || 5)
+                                    ? "fill-amber-400 text-amber-400"
+                                    : "text-[var(--mut)]/30"
+                                }`}
+                              />
+                            ))}
+                          </div>
 
-                        <p className="text-xs text-[var(--mut)] mt-1 leading-relaxed">
+                          <span
+                            className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                              item.status === "approved"
+                                ? "bg-emerald-500/15 text-emerald-500 border border-emerald-500/30"
+                                : item.status === "pending"
+                                ? "bg-amber-500/15 text-amber-500 border border-amber-500/30"
+                                : "bg-rose-500/15 text-rose-500 border border-rose-500/30"
+                            }`}
+                          >
+                            {item.status === "approved"
+                              ? "Live on Wall"
+                              : item.status === "pending"
+                              ? "Pending"
+                              : "Rejected"}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Feedback Body */}
+                      <div className="space-y-1.5">
+                        {item.title && (
+                          <h4 className="text-xs font-bold text-[var(--fg)]">{item.title}</h4>
+                        )}
+                        <p className="text-[13px] text-[var(--mut)] leading-relaxed whitespace-pre-wrap break-words">
                           {item.message}
                         </p>
 
-                        {/* Official Admin Reply display */}
                         {item.adminReply && (
-                          <div className="mt-2.5 p-2.5 rounded-xl bg-[var(--sub)] border border-[var(--bd)] text-xs">
+                          <div className="mt-2 p-3 rounded-xl bg-[var(--sub)] border border-[var(--bd)] text-xs">
                             <span className="font-bold text-[var(--fg)] block mb-0.5">
-                              💬 Admin Reply ({item.adminRepliedBy || "Staff"}):
+                              Admin Reply ({item.adminRepliedBy || "Staff"}):
                             </span>
                             <span className="text-[var(--mut)]">{item.adminReply}</span>
                           </div>
                         )}
+                      </div>
 
-                        <small className="block text-[11px] text-[var(--mut)] mt-1.5 font-sans">
+                      {/* Footer: Timestamp & Actions */}
+                      <div className="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-[var(--bd)]">
+                        <small className="text-[11px] text-[var(--mut)] font-sans">
                           {new Date(item.createdAt).toLocaleString()}
                         </small>
-                      </div>
 
-                      {/* Rating & Status Badges */}
-                      <div className="shrink-0 flex flex-col items-start gap-1.5">
-                        <div className="flex items-center gap-0.5">
-                          {[1, 2, 3, 4, 5].map((s) => (
-                            <Star
-                              key={s}
-                              className={`h-3 w-3 ${
-                                s <= (item.rating || 5)
-                                  ? "fill-amber-400 text-amber-400"
-                                  : "text-[var(--mut)]/30"
-                              }`}
-                            />
-                          ))}
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {item.status !== "approved" && (
+                            <button
+                              type="button"
+                              onClick={() => void handleApprove(item)}
+                              disabled={isProcessing}
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 transition-colors cursor-pointer disabled:opacity-50"
+                              title="Approve & Publish to Wall"
+                            >
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                              <span>Approve</span>
+                            </button>
+                          )}
+
+                          {item.status !== "rejected" && (
+                            <button
+                              type="button"
+                              onClick={() => void handleReject(item)}
+                              disabled={isProcessing}
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border border-rose-500/30 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition-colors cursor-pointer disabled:opacity-50"
+                              title="Reject review"
+                            >
+                              <XCircle className="h-3.5 w-3.5" />
+                              <span>Reject</span>
+                            </button>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={() => void handleToggleFeatured(item)}
+                            disabled={isProcessing}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer disabled:opacity-50 ${
+                              item.isFeatured
+                                ? "border-amber-500/40 bg-amber-500/15 text-amber-500"
+                                : "border-[var(--bd)] bg-[var(--sub)] text-[var(--fg)] hover:border-[var(--mut)]"
+                            }`}
+                            title={item.isFeatured ? "Unpin from featured" : "Pin to featured"}
+                          >
+                            <Pin className={`h-3.5 w-3.5 ${item.isFeatured ? "fill-current" : ""}`} />
+                            <span>{item.isFeatured ? "Pinned" : "Pin"}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setReplyingItem(item);
+                              setReplyText(item.adminReply || "");
+                            }}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border border-[var(--bd)] bg-[var(--sub)] text-[var(--fg)] hover:border-[var(--mut)] transition-colors cursor-pointer"
+                            title="Write official reply"
+                          >
+                            <MessageCircle className="h-3.5 w-3.5" />
+                            <span>{item.adminReply ? "Edit Reply" : "Reply"}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (isConfirming) {
+                                void handleDelete(item.id, item.name || "Student");
+                              } else {
+                                setConfirmDeleteId(item.id);
+                                setTimeout(
+                                  () => setConfirmDeleteId((prev) => (prev === item.id ? null : prev)),
+                                  3000
+                                );
+                              }
+                            }}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${
+                              isConfirming
+                                ? "border-rose-500 bg-rose-500 text-white"
+                                : "border-[var(--bd)] bg-[var(--sub)] text-rose-500 hover:border-rose-500/40 hover:bg-rose-500/10"
+                            }`}
+                            title={isConfirming ? "Confirm permanent delete" : "Delete feedback"}
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                            <span>{isConfirming ? "Confirm?" : "Delete"}</span>
+                          </button>
                         </div>
-
-                        <span
-                          className={`diu-fac-ini ${
-                            item.status === "approved"
-                              ? "bg-emerald-500/15 text-emerald-500 border border-emerald-500/30"
-                              : item.status === "pending"
-                              ? "bg-amber-500/15 text-amber-500 border border-amber-500/30"
-                              : "bg-rose-500/15 text-rose-500 border border-rose-500/30"
-                          }`}
-                        >
-                          {item.status === "approved"
-                            ? "Live on Wall"
-                            : item.status === "pending"
-                            ? "Pending"
-                            : "Rejected"}
-                        </span>
                       </div>
-
-                      {/* Action Buttons */}
-                      <div className="diu-fac-acts shrink-0">
-                        {item.status !== "approved" && (
-                          <button
-                            type="button"
-                            onClick={() => void handleApprove(item)}
-                            disabled={isProcessing}
-                            className="diu-fac-rb"
-                            title="Approve & Publish to Wall"
-                          >
-                            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                          </button>
-                        )}
-
-                        {item.status !== "rejected" && (
-                          <button
-                            type="button"
-                            onClick={() => void handleReject(item)}
-                            disabled={isProcessing}
-                            className="diu-fac-rb"
-                            title="Reject review"
-                          >
-                            <XCircle className="h-4 w-4 text-rose-500" />
-                          </button>
-                        )}
-
-                        <button
-                          type="button"
-                          onClick={() => void handleToggleFeatured(item)}
-                          disabled={isProcessing}
-                          className={`diu-fac-rb ${item.isFeatured ? "text-amber-500" : ""}`}
-                          title={item.isFeatured ? "Unpin from featured" : "Pin to featured"}
-                        >
-                          <Pin className={`h-4 w-4 ${item.isFeatured ? "fill-current" : ""}`} />
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setReplyingItem(item);
-                            setReplyText(item.adminReply || "");
-                          }}
-                          className="diu-fac-rb"
-                          title="Write official reply"
-                        >
-                          <MessageCircle className="h-4 w-4" />
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (isConfirming) {
-                              void handleDelete(item.id, item.name || "Student");
-                            } else {
-                              setConfirmDeleteId(item.id);
-                              setTimeout(() => setConfirmDeleteId((prev) => (prev === item.id ? null : prev)), 3000);
-                            }
-                          }}
-                          className={`diu-fac-rb rd ${isConfirming ? "confirm" : ""}`}
-                          title={isConfirming ? "Confirm permanent delete" : "Delete feedback"}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
-                      </div>
-                    </div>
+                    </article>
                   );
                 })}
               </div>
@@ -614,7 +647,8 @@ export function FeedbackPanel({ userEmail }: { userEmail?: string }) {
                 type="button"
                 onClick={handleSaveSettings}
                 disabled={savingSettings || !dirtySettings}
-                className="diu-fac-bt p text-xs"
+                style={{ backgroundColor: "var(--fg)", color: "var(--bg)" }}
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl text-xs font-bold !bg-[var(--fg)] !text-[var(--bg)] hover:opacity-90 disabled:opacity-45 transition cursor-pointer"
               >
                 {savingSettings ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
                 Save Settings
@@ -636,13 +670,13 @@ export function FeedbackPanel({ userEmail }: { userEmail?: string }) {
               </div>
 
               <div className="space-y-3">
-                <SettingField label="WhatsApp / Helpline Number">
+                <SettingField label="WhatsApp Number / Username / Link">
                   <input
                     type="text"
                     value={settingsDraft.whatsappNumber || ""}
                     onChange={(e) => handleSettingChange("whatsappNumber", e.target.value)}
-                    placeholder="+880 1XXXXXXXXX"
-                    className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                    placeholder="+880 1XXXXXXXXX, username, or wa.me/..."
+                    className="diu-fac-in w-full"
                   />
                 </SettingField>
 
@@ -652,7 +686,7 @@ export function FeedbackPanel({ userEmail }: { userEmail?: string }) {
                     value={settingsDraft.supportEmail || ""}
                     onChange={(e) => handleSettingChange("supportEmail", e.target.value)}
                     placeholder="support@diusync.com"
-                    className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                    className="diu-fac-in w-full"
                   />
                 </SettingField>
 
@@ -662,7 +696,7 @@ export function FeedbackPanel({ userEmail }: { userEmail?: string }) {
                     value={settingsDraft.telegramLink || ""}
                     onChange={(e) => handleSettingChange("telegramLink", e.target.value)}
                     placeholder="https://t.me/..."
-                    className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                    className="diu-fac-in w-full"
                   />
                 </SettingField>
 
@@ -672,7 +706,7 @@ export function FeedbackPanel({ userEmail }: { userEmail?: string }) {
                     value={settingsDraft.bugReportLink || ""}
                     onChange={(e) => handleSettingChange("bugReportLink", e.target.value)}
                     placeholder="/bug"
-                    className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                    className="diu-fac-in w-full"
                   />
                 </SettingField>
               </div>
@@ -697,7 +731,7 @@ export function FeedbackPanel({ userEmail }: { userEmail?: string }) {
                     value={settingsDraft.pageTitle || ""}
                     onChange={(e) => handleSettingChange("pageTitle", e.target.value)}
                     placeholder="Support & Community Feedback"
-                    className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)] font-bold"
+                    className="diu-fac-in w-full font-bold"
                   />
                 </SettingField>
 
@@ -707,7 +741,7 @@ export function FeedbackPanel({ userEmail }: { userEmail?: string }) {
                     value={settingsDraft.heroBadge || ""}
                     onChange={(e) => handleSettingChange("heroBadge", e.target.value)}
                     placeholder="Community Voice & Support Desk"
-                    className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                    className="diu-fac-in w-full"
                   />
                 </SettingField>
 
@@ -717,7 +751,7 @@ export function FeedbackPanel({ userEmail }: { userEmail?: string }) {
                     value={settingsDraft.bannerHeading || ""}
                     onChange={(e) => handleSettingChange("bannerHeading", e.target.value)}
                     placeholder="Have a thought or suggestion for DIU Sync?"
-                    className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)] font-bold"
+                    className="diu-fac-in w-full font-bold"
                   />
                 </SettingField>
 
@@ -727,7 +761,7 @@ export function FeedbackPanel({ userEmail }: { userEmail?: string }) {
                     value={settingsDraft.bannerButtonText || ""}
                     onChange={(e) => handleSettingChange("bannerButtonText", e.target.value)}
                     placeholder="Leave Your Feedback"
-                    className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                    className="diu-fac-in w-full"
                   />
                 </SettingField>
               </div>
