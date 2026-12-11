@@ -50,6 +50,7 @@ public class LocationShareService extends Service {
     private PowerManager.WakeLock wakeLock;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private long lastPostMs = 0L;
+    private long lastGoodGpsMs = 0L;
 
     private String slotKey = "";
     private String routeKey = "";
@@ -63,7 +64,14 @@ public class LocationShareService extends Service {
         public void onLocationChanged(Location location) {
             if (location == null) return;
             long now = System.currentTimeMillis();
-            if (now - lastPostMs < 4500L) return;
+            String prov = location.getProvider();
+            float acc = location.hasAccuracy() ? location.getAccuracy() : 999f;
+            if ((LocationManager.GPS_PROVIDER.equals(prov) || "fused".equalsIgnoreCase(prov)) && acc <= 40f) {
+                lastGoodGpsMs = now;
+            } else if (LocationManager.NETWORK_PROVIDER.equals(prov) && (now - lastGoodGpsMs) < 12000L) {
+                return;
+            }
+            if (now - lastPostMs < 2500L) return;
             lastPostMs = now;
             sendLocation(location);
         }
@@ -160,18 +168,18 @@ public class LocationShareService extends Service {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 try {
                     locationManager.requestLocationUpdates(
-                            LocationManager.FUSED_PROVIDER, 4500L, 0f, listener, Looper.getMainLooper()
+                            LocationManager.FUSED_PROVIDER, 2000L, 0f, listener, Looper.getMainLooper()
                     );
                 } catch (Exception ignored) {}
             }
             if (gpsOn) {
                 locationManager.requestLocationUpdates(
-                        LocationManager.GPS_PROVIDER, 4500L, 0f, listener, Looper.getMainLooper()
+                        LocationManager.GPS_PROVIDER, 2000L, 0f, listener, Looper.getMainLooper()
                 );
             }
             if (netOn) {
                 locationManager.requestLocationUpdates(
-                        LocationManager.NETWORK_PROVIDER, 5000L, 0f, listener, Looper.getMainLooper()
+                        LocationManager.NETWORK_PROVIDER, 3000L, 0f, listener, Looper.getMainLooper()
                 );
             }
         } catch (SecurityException se) {

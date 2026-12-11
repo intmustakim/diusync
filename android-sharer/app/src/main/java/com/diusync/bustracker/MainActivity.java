@@ -93,7 +93,7 @@ public class MainActivity extends Activity {
         @Override
         public void run() {
             fetchBookedSlotsAndMap();
-            pollHandler.postDelayed(this, 5000);
+            pollHandler.postDelayed(this, 3000);
         }
     };
 
@@ -229,6 +229,7 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 mapReady = true;
+                syncDestinationToMap();
                 if (LocationShareService.lastLat != 0.0 && LocationShareService.lastLng != 0.0) {
                     updateMapPoint(
                             LocationShareService.lastLat,
@@ -265,6 +266,7 @@ public class MainActivity extends Activity {
             getSharedPreferences("diusync_bus", MODE_PRIVATE)
                     .edit().putString("savedDirection", selectedDirection).apply();
             refreshDirectionButtons();
+            syncDestinationToMap();
             refreshActionButton();
             fetchBookedSlotsAndMap();
         });
@@ -273,6 +275,7 @@ public class MainActivity extends Activity {
             getSharedPreferences("diusync_bus", MODE_PRIVATE)
                     .edit().putString("savedDirection", selectedDirection).apply();
             refreshDirectionButtons();
+            syncDestinationToMap();
             refreshActionButton();
             fetchBookedSlotsAndMap();
         });
@@ -322,6 +325,8 @@ public class MainActivity extends Activity {
                     getSharedPreferences("diusync_bus", MODE_PRIVATE)
                             .edit().putString("savedRouteKey", routes.get(pos).key).apply();
                 }
+                refreshDirectionButtons();
+                syncDestinationToMap();
                 refreshActionButton();
                 fetchBookedSlotsAndMap();
             }
@@ -462,6 +467,52 @@ public class MainActivity extends Activity {
         }
     }
 
+    private static class DestInfo {
+        double lat;
+        double lng;
+        String label;
+        DestInfo(double lat, double lng, String label) {
+            this.lat = lat;
+            this.lng = lng;
+            this.label = label;
+        }
+    }
+
+    private DestInfo resolveDestination() {
+        if ("from_home".equals(selectedDirection)) {
+            return new DestInfo(23.8768, 90.3204, "DSC Campus");
+        }
+        String rName = "";
+        if (!routes.isEmpty() && routeSpinner != null && routeSpinner.getSelectedItemPosition() >= 0) {
+            rName = routes.get(routeSpinner.getSelectedItemPosition()).name;
+        }
+        String low = rName == null ? "" : rName.toLowerCase(Locale.US);
+        if (low.contains("ecb")) return new DestInfo(23.8240, 90.3917, "ECB Chattar");
+        if (low.contains("dhanmondi")) return new DestInfo(23.7549, 90.3765, "Dhanmondi");
+        if (low.contains("uttara")) return new DestInfo(23.8759, 90.3915, "Uttara");
+        if (low.contains("mirpur 10") || low.contains("mirpur-10")) return new DestInfo(23.8069, 90.3687, "Mirpur 10");
+        if (low.contains("sony") || low.contains("mirpur")) return new DestInfo(23.7956, 90.3537, "Mirpur");
+        if (low.contains("technical")) return new DestInfo(23.7812, 90.3514, "Technical");
+        if (low.contains("baipail")) return new DestInfo(23.9475, 90.2683, "Baipail");
+        if (low.contains("nabinagar")) return new DestInfo(23.9134, 90.2591, "Nabinagar");
+        if (low.contains("dhamrai")) return new DestInfo(23.9108, 90.2148, "Dhamrai");
+        if (low.contains("c&b")) return new DestInfo(23.8835, 90.2685, "C&B");
+        if (low.contains("savar")) return new DestInfo(23.8583, 90.2667, "Savar");
+        if (low.contains("tongi")) return new DestInfo(23.8794, 90.4005, "Tongi");
+        if (low.contains("konabari") || low.contains("gazipur")) return new DestInfo(24.0023, 90.3125, "Konabari");
+        if (low.contains("narayanganj")) return new DestInfo(23.6617, 90.4718, "Narayanganj");
+        if (low.contains("mugha") || low.contains("mugda")) return new DestInfo(23.7322, 90.4316, "Mugda");
+        return new DestInfo(23.7808, 90.3760, "Dhaka Drop-off");
+    }
+
+    private void syncDestinationToMap() {
+        if (!mapReady || mapWebView == null) return;
+        DestInfo d = resolveDestination();
+        String safeLbl = d.label.replace("'", "");
+        String js = "if(window.setDestination){window.setDestination(" + d.lat + "," + d.lng + ",'" + safeLbl + "');}";
+        mapWebView.evaluateJavascript(js, null);
+    }
+
     private void updateMapPoint(double lat, double lng, String busLabel, int etaMins) {
         if (!mapReady || mapWebView == null) return;
         String safeLabel = busLabel.replace("'", "");
@@ -470,6 +521,15 @@ public class MainActivity extends Activity {
     }
 
     private void refreshDirectionButtons() {
+        String areaName = "City";
+        if (!routes.isEmpty() && routeSpinner != null && routeSpinner.getSelectedItemPosition() >= 0) {
+            String prev = selectedDirection;
+            selectedDirection = "from_campus";
+            areaName = resolveDestination().label;
+            selectedDirection = prev;
+        }
+        btnToCampus.setText("To Campus (→ DSC)");
+        btnFromCampus.setText("From Campus (DSC → " + areaName + ")");
         styleSegment(btnToCampus, "from_home".equals(selectedDirection));
         styleSegment(btnFromCampus, "from_campus".equals(selectedDirection));
     }
@@ -908,39 +968,68 @@ public class MainActivity extends Activity {
 
     private String buildLeafletHtml() {
         return "<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=1'>"
-                + "<link rel='stylesheet' href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'/>"
-                + "<script src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'></script>"
+                + "<link rel='stylesheet' href='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css'/>"
+                + "<script src='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'></script>"
                 + "<style>"
-                + "html,body,#m{margin:0;padding:0;width:100%;height:100%;background:#111315;font-family:system-ui,sans-serif;}"
-                + ".leaflet-tile-pane{filter:saturate(0.45) invert(92%) hue-rotate(180deg) brightness(0.95) contrast(1.08);}"
-                + ".eta-notch{position:fixed;top:10px;left:10px;z-index:999;background:rgba(14,14,13,.88);border:1px solid rgba(255,255,255,.14);color:#f3f3f0;padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;display:flex;align-items:center;gap:7px;backdrop-filter:blur(8px);box-shadow:0 8px 20px rgba(0,0,0,.4);}"
-                + ".eta-dot{width:8px;height:8px;border-radius:999px;background:#10b981;}"
+                + "html,body,#m{margin:0;padding:0;width:100%;height:100%;background:#0E0E0D;font-family:system-ui,-apple-system,sans-serif;overflow:hidden;}"
+                + ".eta-notch{position:fixed;top:10px;left:10px;z-index:20;background:rgba(14,14,13,.88);border:1px solid rgba(255,255,255,.15);color:#f3f3f0;padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;display:flex;align-items:center;gap:7px;backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.45);}"
+                + ".eta-dot{width:8px;height:8px;border-radius:999px;background:#10b981;box-shadow:0 0 8px #10b981;}"
+                + ".maplibregl-ctrl-bottom-right{bottom:8px;right:8px;}"
                 + "</style></head><body>"
-                + "<div class='eta-notch'><span class='eta-dot'></span><span id='ep'>DIU Smart City (DSC)</span></div>"
+                + "<div class='eta-notch'><span class='eta-dot'></span><span id='ep'>DSC Campus</span></div>"
                 + "<div id='m'></div><script>"
-                + "var dest=[23.8768,90.3204];"
-                + "var m=L.map('m',{zoomControl:true,attributionControl:false}).setView(dest,13);"
-                + "L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(m);"
-                + "var dIcon=L.divIcon({className:'',iconSize:[110,38],iconAnchor:[55,34],html:'<div style=\"display:flex;flex-direction:column;align-items:center;\"><div style=\"background:#141413;color:#fff;border:1.5px solid rgba(255,255,255,.25);padding:2px 8px;border-radius:999px;font:700 10px system-ui;margin-bottom:3px;\">DSC Campus</div><div style=\"width:12px;height:12px;border-radius:999px;background:#141413;border:2.5px solid #fff;\"></div></div>'});"
-                + "L.marker(dest,{icon:dIcon}).addTo(m);"
-                + "var bm=null,glow=null,line=null,lastRouteAt=0;"
+                + "var dest=[90.3204,23.8768],destLbl='DSC Campus';"
+                + "var m=new maplibregl.Map({container:'m',style:'https://tiles.openfreemap.org/styles/dark',center:dest,zoom:13,attributionControl:false});"
+                + "m.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');"
+                + "var styleReady=false,pendingPts=null,dm=null,bm=null,busPos=null,lastRouteAt=0,animId=null;"
+                + "function drawDest(){"
+                + "if(dm)dm.remove();"
+                + "var el=document.createElement('div');"
+                + "el.innerHTML='<div style=\"display:flex;flex-direction:column;align-items:center;\"><div style=\"background:#141413;color:#fff;border:1.5px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font:700 10.5px system-ui;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.45);margin-bottom:3px;\">'+destLbl+'</div><div style=\"width:13px;height:13px;border-radius:999px;background:#141413;border:3px solid #fff;\"></div></div>';"
+                + "dm=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(dest).addTo(m);"
+                + "}"
+                + "function drawRoute(pts){"
+                + "pendingPts=pts;if(!styleReady)return;"
+                + "var gj={type:'FeatureCollection',features:pts&&pts.length>=2?[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:pts}}]:[]};"
+                + "var s=m.getSource('rt');if(s){s.setData(gj);return;}"
+                + "m.addSource('rt',{type:'geojson',data:gj});"
+                + "m.addLayer({id:'rt-g',type:'line',source:'rt',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#10b981','line-width':10,'line-opacity':0.24}});"
+                + "m.addLayer({id:'rt-l',type:'line',source:'rt',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#10b981','line-width':4.2,'line-opacity':0.96}});"
+                + "}"
+                + "m.on('style.load',function(){styleReady=true;drawDest();if(pendingPts)drawRoute(pendingPts);});"
+                + "window.setDestination=function(lat,lng,lbl){"
+                + "dest=[lng,lat];destLbl=lbl||'Destination';lastRouteAt=0;drawDest();"
+                + "var ep=document.getElementById('ep');if(ep&&!busPos)ep.textContent=destLbl;"
+                + "if(busPos){fetchRoute(busPos[1],busPos[0]);}else{m.flyTo({center:dest,zoom:13,duration:500});}"
+                + "};"
+                + "function fetchRoute(lat,lng){"
+                + "fetch('https://router.project-osrm.org/route/v1/driving/'+lng+','+lat+';'+dest[0]+','+dest[1]+'?overview=full&geometries=geojson')"
+                + ".then(function(r){return r.json()}).then(function(d){"
+                + "if(d&&d.routes&&d.routes[0]&&d.routes[0].geometry){drawRoute(d.routes[0].geometry.coordinates);}"
+                + "}).catch(function(){});"
+                + "}"
                 + "window.updateBus=function(lat,lng,lbl,eta){"
                 + "var txt='Bus '+lbl+(eta>0?' · '+eta+'m':'');"
-                + "var ic=L.divIcon({className:'',iconSize:[90,48],iconAnchor:[45,32],"
-                + "html:'<div style=\"display:flex;flex-direction:column;align-items:center;\"><div style=\"background:#10b981;color:#fff;border:2px solid #fff;padding:2px 8px;border-radius:999px;font:800 10px system-ui;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.4);margin-bottom:3px;\">'+txt+'</div><div style=\"width:14px;height:14px;border-radius:999px;background:#10b981;border:2.5px solid #fff;\"></div></div>'});"
-                + "if(!bm){bm=L.marker([lat,lng],{icon:ic}).addTo(m);m.fitBounds([[lat,lng],dest],{padding:[40,40],maxZoom:15});}"
-                + "else{bm.setLatLng([lat,lng]);bm.setIcon(ic);}"
+                + "var html='<div style=\"display:flex;flex-direction:column;align-items:center;\"><div style=\"background:#10b981;color:#fff;border:2px solid #fff;padding:3px 9px;border-radius:999px;font:800 10.5px system-ui;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.45);margin-bottom:3px;\">'+txt+'</div><div style=\"width:15px;height:15px;border-radius:999px;background:#10b981;border:2.5px solid #fff;box-shadow:0 0 12px rgba(16,185,129,.7);\"></div></div>';"
+                + "if(!bm){"
+                + "var el=document.createElement('div');el.innerHTML=html;"
+                + "bm=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([lng,lat]).addTo(m);"
+                + "busPos=[lng,lat];"
+                + "var b=new maplibregl.LngLatBounds();b.extend(dest);b.extend(busPos);"
+                + "m.fitBounds(b,{padding:48,maxZoom:15,duration:600});"
+                + "}else{"
+                + "bm.getElement().innerHTML=html;"
+                + "var sLng=busPos[0],sLat=busPos[1],dLng=lng-sLng,dLat=lat-sLat;"
+                + "busPos=[lng,lat];"
+                + "if(Math.abs(dLat)>0.00001||Math.abs(dLng)>0.00001){"
+                + "if(animId)cancelAnimationFrame(animId);var t0=performance.now();"
+                + "(function step(now){var t=Math.min(1,(now-t0)/850),e=1-Math.pow(1-t,3);"
+                + "bm.setLngLat([sLng+dLng*e,sLat+dLat*e]);if(t<1)animId=requestAnimationFrame(step);})(t0);"
+                + "}"
+                + "}"
                 + "var ep=document.getElementById('ep');"
-                + "if(ep)ep.textContent='Bus '+lbl+(eta>0?' · ~'+eta+' min to DSC':' · Live');"
-                + "var now=Date.now();if(now-lastRouteAt>15000){lastRouteAt=now;"
-                + "fetch('https://router.project-osrm.org/route/v1/driving/'+lng+','+lat+';'+dest[1]+','+dest[0]+'?overview=full&geometries=geojson')"
-                + ".then(function(r){return r.json()}).then(function(d){"
-                + "if(d&&d.routes&&d.routes[0]&&d.routes[0].geometry){"
-                + "var pts=d.routes[0].geometry.coordinates.map(function(c){return[c[1],c[0]];});"
-                + "if(glow)glow.remove();if(line)line.remove();"
-                + "glow=L.polyline(pts,{color:'#10b981',weight:10,opacity:0.25}).addTo(m);"
-                + "line=L.polyline(pts,{color:'#10b981',weight:4,opacity:0.95}).addTo(m);"
-                + "}}).catch(function(){});}"
+                + "if(ep)ep.textContent='Bus '+lbl+(eta>0?' · ~'+eta+'m → '+destLbl:' · Live → '+destLbl);"
+                + "var now=Date.now();if(now-lastRouteAt>10000){lastRouteAt=now;fetchRoute(lat,lng);}"
                 + "};</script></body></html>";
     }
 }

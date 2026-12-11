@@ -111,7 +111,12 @@ export function LiveBusTracker({
     return resolveDestinationCoords(selectedRoute?.name || "", direction);
   }, [selectedRoute?.name, direction]);
 
-  // Poll /api/transport/live every 5s
+  const campusReturnLabel = useMemo(() => {
+    const pt = resolveDestinationCoords(selectedRoute?.name || "", "from_campus");
+    return pt.label.split("/")[0].split(",")[0].trim();
+  }, [selectedRoute?.name]);
+
+  // Poll /api/transport/live every 2.5s for 100% live movement
   const fetchLiveBuses = useCallback(async () => {
     if (!selectedRoute) return;
     try {
@@ -134,7 +139,7 @@ export function LiveBusTracker({
     const timer = setInterval(() => {
       if (typeof document !== "undefined" && document.visibilityState !== "visible") return;
       void fetchLiveBuses();
-    }, 5000);
+    }, 2500);
     return () => clearInterval(timer);
   }, [fetchLiveBuses]);
 
@@ -239,7 +244,7 @@ export function LiveBusTracker({
                 : "text-[var(--mut)] hover:text-[var(--fg)]"
             }`}
           >
-            To Campus
+            To Campus (→ DSC)
           </button>
           <button
             type="button"
@@ -251,7 +256,7 @@ export function LiveBusTracker({
             }`}
           >
             <ArrowRightLeft className="h-3 w-3" />
-            From Campus
+            From Campus (DSC → {campusReturnLabel})
           </button>
         </div>
       </div>

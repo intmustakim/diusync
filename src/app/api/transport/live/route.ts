@@ -7,6 +7,8 @@ import {
   resolveDestinationCoords,
 } from "@/lib/transport-geo";
 
+export const dynamic = "force-dynamic";
+
 const RTDB_BASE_URL = (
   process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL ||
   "https://diusyncs-default-rtdb.firebaseio.com"
@@ -97,8 +99,8 @@ async function deleteOneLiveBus(slotKey: string): Promise<void> {
 
 export async function GET(request: Request) {
   const ip = getClientIp(request);
-  const rl = checkRateLimit(`transport_live_get_${ip}`, { limit: 120, windowMs: 60_000 });
-  const rlHeaders = rateLimitHeaders(120, rl.remaining, rl.resetAt);
+  const rl = checkRateLimit(`transport_live_get_${ip}`, { limit: 240, windowMs: 60_000 });
+  const rlHeaders = rateLimitHeaders(240, rl.remaining, rl.resetAt);
 
   if (!rl.allowed) {
     return NextResponse.json(
@@ -151,7 +153,7 @@ export async function GET(request: Request) {
         status: 200,
         headers: {
           ...rlHeaders,
-          "Cache-Control": "public, s-maxage=4, stale-while-revalidate=8",
+          "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
         },
       }
     );
