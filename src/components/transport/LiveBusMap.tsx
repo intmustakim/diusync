@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import * as maplibregl from "maplibre-gl";
-import "maplibre-gl/dist/maplibre-gl.css";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
 import { useTheme } from "next-themes";
 
 export interface MapBusPoint {
@@ -24,9 +24,6 @@ interface LiveBusMapProps {
   roadPolyline: [number, number][];
 }
 
-const STYLE_DARK = "https://tiles.openfreemap.org/styles/dark";
-const STYLE_LIGHT = "https://tiles.openfreemap.org/styles/positron";
-
 export default function LiveBusMap({
   buses,
   selectedSlotKey,
@@ -34,117 +31,61 @@ export default function LiveBusMap({
   roadPolyline,
 }: LiveBusMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const mapRef = useRef<maplibregl.Map | null>(null);
-  const styleLoadedRef = useRef<boolean>(false);
-  const currentStyleRef = useRef<string>("");
-  const markersRef = useRef<Map<string, maplibregl.Marker>>(new Map());
-  const destMarkerRef = useRef<maplibregl.Marker | null>(null);
+  const mapRef = useRef<L.Map | null>(null);
+  const tileLayerRef = useRef<L.TileLayer | null>(null);
+  const markersRef = useRef<Map<string, L.Marker>>(new Map());
+  const destMarkerRef = useRef<L.Marker | null>(null);
+  const glowLineRef = useRef<L.Polyline | null>(null);
+  const polylineRef = useRef<L.Polyline | null>(null);
   const animFramesRef = useRef<Map<string, number>>(new Map());
   const hasFittedRef = useRef<string>("");
-  const latestPolylineRef = useRef<[number, number][]>(roadPolyline);
 
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
-  latestPolylineRef.current = roadPolyline;
 
-  const syncRouteLayer = (map: maplibregl.Map, pts: [number, number][]) => {
-    if (!styleLoadedRef.current) return;
-    const coords = pts.map(([lat, lng]) => [lng, lat]);
-    const geojson: GeoJSON.FeatureCollection = {
-      type: "FeatureCollection",
-      features:
-        coords.length >= 2
-          ? [
-              {
-                type: "Feature",
-                properties: {},
-                geometry: { type: "LineString", coordinates: coords },
-              },
-            ]
-          : [],
-    };
-
-    const existing = map.getSource("bus-route") as maplibregl.GeoJSONSource | undefined;
-    if (existing) {
-      existing.setData(geojson);
-      return;
-    }
-
-    map.addSource("bus-route", { type: "geojson", data: geojson });
-    map.addLayer({
-      id: "bus-route-glow",
-      type: "line",
-      source: "bus-route",
-      layout: { "line-join": "round", "line-cap": "round" },
-      paint: {
-        "line-color": "#10b981",
-        "line-width": 11,
-        "line-opacity": 0.24,
-      },
-    });
-    map.addLayer({
-      id: "bus-route-line",
-      type: "line",
-      source: "bus-route",
-      layout: { "line-join": "round", "line-cap": "round" },
-      paint: {
-        "line-color": "#10b981",
-        "line-width": 4.5,
-        "line-opacity": 0.96,
-      },
-    });
-  };
-
-  // Initialize MapLibre GL map once
+  // Initialize Leaflet map once
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
-    maplibregl.setWorkerUrl("/maplibre-gl-worker.js");
-
-    const initialStyle = isDark ? STYLE_DARK : STYLE_LIGHT;
-    currentStyleRef.current = initialStyle;
-
-    const map = new maplibregl.Map({
-      container: containerRef.current,
-      style: initialStyle,
-      center: [destination.lng, destination.lat],
+    const map = L.map(containerRef.current, {
+      center: [destination.lat, destination.lng],
       zoom: 13,
+      zoomControl: false,
       attributionControl: false,
     });
 
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
-
-    map.on("style.load", () => {
-      styleLoadedRef.current = true;
-      syncRouteLayer(map, latestPolylineRef.current);
-    });
-
+    L.control.zoom({ position: "bottomright" }).addTo(map);
     mapRef.current = map;
 
     return () => {
       animFramesRef.current.forEach((id) => cancelAnimationFrame(id));
       animFramesRef.current.clear();
-      markersRef.current.forEach((m) => m.remove());
       markersRef.current.clear();
-      if (destMarkerRef.current) {
-        destMarkerRef.current.remove();
-        destMarkerRef.current = null;
-      }
       map.remove();
       mapRef.current = null;
-      styleLoadedRef.current = false;
     };
   }, []);
 
-  // Switch between Uber Dark & Pathao Light vector styles seamlessly
+  // Latest Google Maps tiles styled in Uber Dark / Pathao Light mode
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    const nextStyle = isDark ? STYLE_DARK : STYLE_LIGHT;
-    if (currentStyleRef.current !== nextStyle) {
-      currentStyleRef.current = nextStyle;
-      styleLoadedRef.current = false;
-      map.setStyle(nextStyle);
+
+    if (!tileLayerRef.current) {
+      tileLayerRef.current = L.tileLayer(
+        "https://mt{s}.google.com/vt/lyrs=m&hl=en&x={x}&y={y}&z={z}",
+        {
+          subdomains: ["0", "1", "2", "3"],
+          maxZoom: 20,
+        }
+      ).addTo(map);
+    }
+
+    const tilePane = map.getPane("tilePane");
+    if (tilePane) {
+      tilePane.style.filter = isDark
+        ? "invert(93%) hue-rotate(180deg) saturate(0.75) contrast(1.08) brightness(0.92)"
+        : "saturate(0.98) contrast(1.03)";
     }
   }, [isDark]);
 
@@ -157,27 +98,56 @@ export default function LiveBusMap({
       destMarkerRef.current.remove();
     }
 
-    const el = document.createElement("div");
-    el.style.pointerEvents = "none";
-    el.innerHTML = `
-      <div style="display:flex;flex-direction:column;align-items:center;transform:translateY(-50%);">
-        <div style="background:#141413;color:#ffffff;border:1.5px solid rgba(255,255,255,.28);padding:4px 10px;border-radius:999px;font:700 11px system-ui;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.45);margin-bottom:4px;">
-          ${destination.label.split(",")[0]}
+    const destIcon = L.divIcon({
+      className: "",
+      iconSize: [130, 44],
+      iconAnchor: [65, 38],
+      html: `
+        <div style="display:flex;flex-direction:column;align-items:center;pointer-events:none;">
+          <div style="background:#141413;color:#ffffff;border:1.5px solid rgba(255,255,255,.28);padding:4px 10px;border-radius:999px;font:700 11px system-ui;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.45);margin-bottom:4px;">
+            ${destination.label.split(",")[0]}
+          </div>
+          <div style="width:14px;height:14px;border-radius:999px;background:#141413;border:3px solid #ffffff;box-shadow:0 2px 10px rgba(0,0,0,.5);"></div>
         </div>
-        <div style="width:14px;height:14px;border-radius:999px;background:#141413;border:3px solid #ffffff;box-shadow:0 2px 10px rgba(0,0,0,.5);"></div>
-      </div>
-    `;
+      `,
+    });
 
-    destMarkerRef.current = new maplibregl.Marker({ element: el, anchor: "bottom" })
-      .setLngLat([destination.lng, destination.lat])
-      .addTo(map);
+    destMarkerRef.current = L.marker([destination.lat, destination.lng], {
+      icon: destIcon,
+    }).addTo(map);
   }, [destination.lat, destination.lng, destination.label]);
 
-  // Update road polyline
+  // Dual-layer glowing emerald OSRM road route line
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    syncRouteLayer(map, roadPolyline);
+
+    if (glowLineRef.current) {
+      glowLineRef.current.remove();
+      glowLineRef.current = null;
+    }
+    if (polylineRef.current) {
+      polylineRef.current.remove();
+      polylineRef.current = null;
+    }
+
+    if (roadPolyline.length >= 2) {
+      glowLineRef.current = L.polyline(roadPolyline, {
+        color: "#10b981",
+        weight: 11,
+        opacity: 0.24,
+        lineJoin: "round",
+        lineCap: "round",
+      }).addTo(map);
+
+      polylineRef.current = L.polyline(roadPolyline, {
+        color: "#10b981",
+        weight: 4.5,
+        opacity: 0.96,
+        lineJoin: "round",
+        lineCap: "round",
+      }).addTo(map);
+    }
   }, [roadPolyline]);
 
   // Smoothly animate bus markers
@@ -201,44 +171,45 @@ export default function LiveBusMap({
       const isSelected = bus.slotKey === selectedSlotKey || buses.length === 1;
       const badgeColor = isSelected ? "#10b981" : "#38bdf8";
 
-      const buildMarkerHtml = () => `
-        <div style="display:flex;flex-direction:column;align-items:center;cursor:pointer;">
-          <div style="background:${badgeColor};color:#ffffff;border:2px solid #ffffff;padding:3px 9px;border-radius:999px;font:800 11px system-ui;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.45);margin-bottom:4px;">
-            Bus ${bus.busNumber} · ${bus.etaMinutes}m
+      const icon = L.divIcon({
+        className: "",
+        iconSize: [110, 52],
+        iconAnchor: [55, 38],
+        html: `
+          <div style="display:flex;flex-direction:column;align-items:center;cursor:pointer;">
+            <div style="background:${badgeColor};color:#ffffff;border:2px solid #ffffff;padding:3px 9px;border-radius:999px;font:800 11px system-ui;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.45);margin-bottom:4px;">
+              Bus ${bus.busNumber} · ${bus.etaMinutes}m
+            </div>
+            <div style="position:relative;display:flex;align-items:center;justify-content:center;width:18px;height:18px;">
+              ${isSelected ? `<span style="position:absolute;width:28px;height:28px;border-radius:999px;background:${badgeColor};opacity:0.35;"></span>` : ""}
+              <div style="width:15px;height:15px;border-radius:999px;background:${badgeColor};border:2.5px solid #ffffff;box-shadow:0 2px 8px rgba(0,0,0,.45);"></div>
+            </div>
           </div>
-          <div style="position:relative;display:flex;align-items:center;justify-content:center;width:18px;height:18px;">
-            ${isSelected ? `<span style="position:absolute;width:28px;height:28px;border-radius:999px;background:${badgeColor};opacity:0.35;"></span>` : ""}
-            <div style="width:15px;height:15px;border-radius:999px;background:${badgeColor};border:2.5px solid #ffffff;box-shadow:0 2px 8px rgba(0,0,0,.45);"></div>
-          </div>
-        </div>
-      `;
+        `,
+      });
 
       const existing = markersRef.current.get(bus.slotKey);
       if (!existing) {
-        const el = document.createElement("div");
-        el.innerHTML = buildMarkerHtml();
-        const marker = new maplibregl.Marker({ element: el, anchor: "bottom" })
-          .setLngLat([bus.lng, bus.lat])
-          .addTo(map);
+        const marker = L.marker([bus.lat, bus.lng], { icon }).addTo(map);
         markersRef.current.set(bus.slotKey, marker);
       } else {
-        existing.getElement().innerHTML = buildMarkerHtml();
-        const prev = existing.getLngLat();
-        const startLng = prev.lng;
+        existing.setIcon(icon);
+        const prev = existing.getLatLng();
         const startLat = prev.lat;
-        const deltaLng = bus.lng - startLng;
+        const startLng = prev.lng;
         const deltaLat = bus.lat - startLat;
+        const deltaLng = bus.lng - startLng;
 
         if (Math.abs(deltaLat) > 0.00001 || Math.abs(deltaLng) > 0.00001) {
           const prevFrame = animFramesRef.current.get(bus.slotKey);
           if (prevFrame) cancelAnimationFrame(prevFrame);
           const startTime = performance.now();
-          const duration = 900;
+          const duration = 850;
 
           const tick = (now: number) => {
             const t = Math.min(1, (now - startTime) / duration);
             const eased = 1 - Math.pow(1 - t, 3);
-            existing.setLngLat([startLng + deltaLng * eased, startLat + deltaLat * eased]);
+            existing.setLatLng([startLat + deltaLat * eased, startLng + deltaLng * eased]);
             if (t < 1) {
               animFramesRef.current.set(bus.slotKey, requestAnimationFrame(tick));
             }
@@ -251,18 +222,17 @@ export default function LiveBusMap({
     const fitKey = `${destination.lat},${destination.lng}_${buses.map((b) => b.slotKey).join(",")}`;
     if (buses.length > 0 && hasFittedRef.current !== fitKey) {
       hasFittedRef.current = fitKey;
-      const bounds = new maplibregl.LngLatBounds();
-      bounds.extend([destination.lng, destination.lat]);
-      buses.forEach((b) => bounds.extend([b.lng, b.lat]));
-      map.fitBounds(bounds, { padding: 60, maxZoom: 15, duration: 700 });
+      const bounds = L.latLngBounds([[destination.lat, destination.lng]]);
+      buses.forEach((b) => bounds.extend([b.lat, b.lng]));
+      map.fitBounds(bounds, { padding: [55, 55], maxZoom: 15 });
     } else if (buses.length === 0 && hasFittedRef.current !== fitKey) {
       hasFittedRef.current = fitKey;
-      map.flyTo({ center: [destination.lng, destination.lat], zoom: 13, duration: 500 });
+      map.setView([destination.lat, destination.lng], 13);
     }
   }, [buses, selectedSlotKey, destination.lat, destination.lng]);
 
   return (
-    <div className="relative h-[360px] sm:h-[460px] w-full overflow-hidden rounded-[18px] border border-[var(--bd)] bg-[#0E0E0D] shadow-inner">
+    <div className="relative h-[360px] sm:h-[460px] w-full overflow-hidden rounded-[18px] border border-[var(--bd)] bg-[var(--bg)] shadow-inner">
       <div ref={containerRef} className="h-full w-full" />
     </div>
   );
