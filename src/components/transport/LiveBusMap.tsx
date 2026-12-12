@@ -99,6 +99,8 @@ export default function LiveBusMap({
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
+    maplibregl.setWorkerUrl("/maplibre-gl-worker.js");
+
     const initialStyle = isDark ? STYLE_DARK : STYLE_LIGHT;
     currentStyleRef.current = initialStyle;
 
