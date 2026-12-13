@@ -418,6 +418,39 @@ export async function getSweSeatplan(section: string): Promise<SweExamApiItem[]>
     // Only show seat plan rooms when the seat plan matches the active updated routine!
     if (!termsMatch && !datesOverlap) {
       finalItems = buildPendingRoutineItems(norm, routineCatalog, subjects);
+    } else {
+      // Filter out stale/orphan seatplan entries whose date is NOT in the official batch routine
+      const normalizeCode = (c: string | undefined) =>
+        String(c || "").replace(/\s+/g, "").toUpperCase();
+
+      const validGroups = seatplanGroups
+        .filter((g) => g.date && routineDates.has(g.date))
+        .map((g) => {
+          const matchRow =
+            batchRoutineRows.find(
+              (r) => r.date === g.date && normalizeCode(r.code) === normalizeCode(g.code)
+            ) || batchRoutineRows.find((r) => r.date === g.date);
+          if (!matchRow) return g;
+          return {
+            ...g,
+            slot: g.slot || matchRow.slot,
+            slotTime: g.slotTime || matchRow.slotTime,
+            title: g.title || matchRow.title,
+          };
+        });
+
+      // Ensure any routine exam not yet in seatplan still appears as pending
+      const pendingItems = buildPendingRoutineItems(norm, routineCatalog, subjects);
+      const existingKeys = new Set(
+        validGroups.map((g) => `${g.date}__${normalizeCode(g.code)}`)
+      );
+      const missingPending = pendingItems.filter(
+        (p) => !existingKeys.has(`${p.date}__${normalizeCode(p.code)}`)
+      );
+
+      finalItems = [...validGroups, ...missingPending].sort((a, b) =>
+        (a.date || "").localeCompare(b.date || "")
+      );
     }
   } else if (!seatplanRes.ok && routineCatalog) {
     finalItems = buildPendingRoutineItems(norm, routineCatalog, subjects);
