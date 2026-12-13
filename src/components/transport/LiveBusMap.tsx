@@ -134,10 +134,10 @@ export default function LiveBusMap({
 
     const destIcon = L.divIcon({
       className: "",
-      iconSize: [140, 44],
-      iconAnchor: [70, 38],
+      iconSize: [0, 0],
+      iconAnchor: [0, 0],
       html: `
-        <div style="display:flex;flex-direction:column;align-items:center;pointer-events:none;">
+        <div style="display:flex;flex-direction:column;align-items:center;pointer-events:none;transform:translate(-50%,calc(-100% + 7px));width:max-content;">
           <div style="background:#141413;color:#ffffff;border:1.5px solid rgba(255,255,255,.28);padding:4px 10px;border-radius:999px;font:700 11px system-ui;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.45);margin-bottom:4px;">
             ${destination.label.split(",")[0]}
           </div>
@@ -217,10 +217,10 @@ export default function LiveBusMap({
 
       const icon = L.divIcon({
         className: "",
-        iconSize: [116, 52],
-        iconAnchor: [58, 38],
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
         html: `
-          <div style="display:flex;flex-direction:column;align-items:center;cursor:pointer;">
+          <div style="display:flex;flex-direction:column;align-items:center;cursor:pointer;transform:translate(-50%,calc(-100% + 10px));width:max-content;">
             <div style="background:${badgeColor};color:#ffffff;border:2px solid #ffffff;padding:3px 10px;border-radius:999px;font:800 11px system-ui;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.45);margin-bottom:4px;">
               Bus ${bus.busNumber} · ${bus.etaMinutes}m
             </div>

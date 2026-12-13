@@ -11,17 +11,17 @@ export const DIU_DSC_CAMPUS: GeoPoint = {
 };
 
 const AREA_COORDS: { keywords: string[]; point: GeoPoint }[] = [
-  { keywords: ["ecb", "cantonment", "kalshi"], point: { lat: 23.8240, lng: 90.3917, label: "ECB Chattor / Kalshi" } },
-  { keywords: ["dhanmondi", "sobhanbag", "kalabagan"], point: { lat: 23.7549, lng: 90.3765, label: "Dhanmondi / Sobhanbag" } },
-  { keywords: ["uttara", "house building", "azampur", "rajlokkhi"], point: { lat: 23.8759, lng: 90.3915, label: "Uttara" } },
-  { keywords: ["mirpur 10", "mirpur-10"], point: { lat: 23.8069, lng: 90.3687, label: "Mirpur 10" } },
+  { keywords: ["ecb", "cantonment", "kalshi"], point: { lat: 23.82258, lng: 90.39343, label: "ECB Chattar" } },
+  { keywords: ["dhanmondi", "sobhanbag", "kalabagan"], point: { lat: 23.75755, lng: 90.37542, label: "Dhanmondi / Sobhanbag" } },
+  { keywords: ["uttara", "house building", "azampur", "rajlokkhi"], point: { lat: 23.8682, lng: 90.4004, label: "Uttara Rajlokkhi" } },
+  { keywords: ["mirpur 10", "mirpur-10"], point: { lat: 23.80634, lng: 90.36867, label: "Mirpur 10" } },
   { keywords: ["mirpur 14", "mirpur-14"], point: { lat: 23.8034, lng: 90.3886, label: "Mirpur 14" } },
-  { keywords: ["sony", "mirpur 1", "mirpur-1", "mirpur"], point: { lat: 23.7956, lng: 90.3537, label: "Mirpur" } },
+  { keywords: ["sony", "mirpur 1", "mirpur-1", "mirpur"], point: { lat: 23.80049, lng: 90.35539, label: "Mirpur 1 / Sony" } },
   { keywords: ["technical", "gabtoli", "kallyanpur"], point: { lat: 23.7812, lng: 90.3514, label: "Technical / Gabtoli" } },
   { keywords: ["baipail", "baipayl"], point: { lat: 23.9475, lng: 90.2683, label: "Baipail" } },
   { keywords: ["nabinagar"], point: { lat: 23.9134, lng: 90.2591, label: "Nabinagar" } },
   { keywords: ["dhamrai"], point: { lat: 23.9108, lng: 90.2148, label: "Dhamrai Bus Stand" } },
-  { keywords: ["c&b"], point: { lat: 23.8835, lng: 90.2685, label: "C&B" } },
+  { keywords: ["c&b"], point: { lat: 23.86977, lng: 90.27080, label: "C&B / BPATC" } },
   { keywords: ["savar", "ashulia"], point: { lat: 23.8583, lng: 90.2667, label: "Savar" } },
   { keywords: ["tongi", "abdullahpur", "gazipura"], point: { lat: 23.8794, lng: 90.4005, label: "Tongi / Abdullahpur" } },
   { keywords: ["gazipur", "konabari", "chourasta"], point: { lat: 24.0023, lng: 90.3125, label: "Gazipur / Konabari" } },

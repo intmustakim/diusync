@@ -487,16 +487,16 @@ public class MainActivity extends Activity {
             rName = routes.get(routeSpinner.getSelectedItemPosition()).name;
         }
         String low = rName == null ? "" : rName.toLowerCase(Locale.US);
-        if (low.contains("ecb")) return new DestInfo(23.8240, 90.3917, "ECB Chattar");
-        if (low.contains("dhanmondi")) return new DestInfo(23.7549, 90.3765, "Dhanmondi");
-        if (low.contains("uttara")) return new DestInfo(23.8759, 90.3915, "Uttara");
-        if (low.contains("mirpur 10") || low.contains("mirpur-10")) return new DestInfo(23.8069, 90.3687, "Mirpur 10");
-        if (low.contains("sony") || low.contains("mirpur")) return new DestInfo(23.7956, 90.3537, "Mirpur");
+        if (low.contains("ecb")) return new DestInfo(23.82258, 90.39343, "ECB Chattar");
+        if (low.contains("dhanmondi")) return new DestInfo(23.75755, 90.37542, "Dhanmondi");
+        if (low.contains("uttara")) return new DestInfo(23.8682, 90.4004, "Uttara");
+        if (low.contains("mirpur 10") || low.contains("mirpur-10")) return new DestInfo(23.80634, 90.36867, "Mirpur 10");
+        if (low.contains("sony") || low.contains("mirpur")) return new DestInfo(23.80049, 90.35539, "Mirpur 1");
         if (low.contains("technical")) return new DestInfo(23.7812, 90.3514, "Technical");
         if (low.contains("baipail")) return new DestInfo(23.9475, 90.2683, "Baipail");
         if (low.contains("nabinagar")) return new DestInfo(23.9134, 90.2591, "Nabinagar");
         if (low.contains("dhamrai")) return new DestInfo(23.9108, 90.2148, "Dhamrai");
-        if (low.contains("c&b")) return new DestInfo(23.8835, 90.2685, "C&B");
+        if (low.contains("c&b")) return new DestInfo(23.86977, 90.27080, "C&B");
         if (low.contains("savar")) return new DestInfo(23.8583, 90.2667, "Savar");
         if (low.contains("tongi")) return new DestInfo(23.8794, 90.4005, "Tongi");
         if (low.contains("konabari") || low.contains("gazipur")) return new DestInfo(24.0023, 90.3125, "Konabari");
@@ -1009,7 +1009,7 @@ public class MainActivity extends Activity {
                 + "window.recenter=function(){follow=true;var rc=document.getElementById('rc');if(rc)rc.style.display='none';if(busPos){m.setView(busPos,Math.max(m.getZoom(),15),{animate:true});}else{m.setView(dest,14,{animate:true});}};"
                 + "function drawDest(){"
                 + "if(dm)dm.remove();"
-                + "var ic=L.divIcon({className:'',iconSize:[130,42],iconAnchor:[65,36],html:'<div style=\"display:flex;flex-direction:column;align-items:center;\"><div style=\"background:#141413;color:#fff;border:1.5px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font:700 10.5px system-ui;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.45);margin-bottom:3px;\">'+destLbl+'</div><div style=\"width:13px;height:13px;border-radius:999px;background:#141413;border:3px solid #fff;\"></div></div>'});"
+                + "var ic=L.divIcon({className:'',iconSize:[0,0],iconAnchor:[0,0],html:'<div style=\"display:flex;flex-direction:column;align-items:center;transform:translate(-50%,calc(-100% + 7px));width:max-content;\"><div style=\"background:#141413;color:#fff;border:1.5px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font:700 10.5px system-ui;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.45);margin-bottom:3px;\">'+destLbl+'</div><div style=\"width:13px;height:13px;border-radius:999px;background:#141413;border:3px solid #fff;\"></div></div>'});"
                 + "dm=L.marker(dest,{icon:ic}).addTo(m);"
                 + "}drawDest();"
                 + "window.setDestination=function(lat,lng,lbl){"
@@ -1030,8 +1030,8 @@ public class MainActivity extends Activity {
                 + "}"
                 + "window.updateBus=function(lat,lng,lbl,eta){"
                 + "var txt='Bus '+lbl+(eta>0?' · '+eta+'m':'');"
-                + "var ic=L.divIcon({className:'',iconSize:[110,50],iconAnchor:[55,36],"
-                + "html:'<div style=\"display:flex;flex-direction:column;align-items:center;\"><div style=\"background:#10b981;color:#fff;border:2px solid #fff;padding:3px 9px;border-radius:999px;font:800 10.5px system-ui;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.45);margin-bottom:3px;\">'+txt+'</div><div style=\"width:15px;height:15px;border-radius:999px;background:#10b981;border:2.5px solid #fff;box-shadow:0 0 12px rgba(16,185,129,.7);\"></div></div>'});"
+                + "var ic=L.divIcon({className:'',iconSize:[0,0],iconAnchor:[0,0],"
+                + "html:'<div style=\"display:flex;flex-direction:column;align-items:center;transform:translate(-50%,calc(-100% + 8px));width:max-content;\"><div style=\"background:#10b981;color:#fff;border:2px solid #fff;padding:3px 9px;border-radius:999px;font:800 10.5px system-ui;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.45);margin-bottom:3px;\">'+txt+'</div><div style=\"width:15px;height:15px;border-radius:999px;background:#10b981;border:2.5px solid #fff;box-shadow:0 0 12px rgba(16,185,129,.7);\"></div></div>'});"
                 + "if(!bm){bm=L.marker([lat,lng],{icon:ic}).addTo(m);busPos=[lat,lng];follow=true;m.setView(busPos,Math.max(m.getZoom(),15),{animate:true});}"
                 + "else{bm.setIcon(ic);var sLat=busPos[0],sLng=busPos[1],dLat=lat-sLat,dLng=lng-sLng;busPos=[lat,lng];"
                 + "if(Math.abs(dLat)>0.00001||Math.abs(dLng)>0.00001){if(animId)cancelAnimationFrame(animId);var t0=performance.now();"
