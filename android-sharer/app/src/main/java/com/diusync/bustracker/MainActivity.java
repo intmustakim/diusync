@@ -10,8 +10,10 @@ import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.graphics.Outline;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.view.ViewOutlineProvider;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
@@ -241,7 +243,14 @@ public class MainActivity extends Activity {
             }
         });
         mapWebView.loadDataWithBaseURL("https://www.diusync.com", buildLeafletHtml(), "text/html", "UTF-8", null);
-        mapCard.addView(mapWebView, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(300)));
+        mapWebView.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View view, Outline outline) {
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), dp(18));
+            }
+        });
+        mapWebView.setClipToOutline(true);
+        mapCard.addView(mapWebView, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(320)));
         root.addView(mapCard);
 
         // 3. Transport Page-Matched Control Card (.tr-mc / .tr-cd)
@@ -295,23 +304,36 @@ public class MainActivity extends Activity {
         TextView autoBtn = new TextView(this);
         autoBtn.setText("Auto GPS");
         autoBtn.setTextColor(Color.parseColor("#38BDF8"));
-        autoBtn.setTextSize(12f);
+        autoBtn.setTextSize(11.5f);
         autoBtn.setTypeface(null, Typeface.BOLD);
-        autoBtn.setPadding(dp(8), dp(10), dp(10), dp(4));
+        autoBtn.setPadding(dp(10), dp(5), dp(10), dp(5));
+        autoBtn.setBackground(makeRounded(Color.parseColor("#16232C"), Color.parseColor("#253A4A"), 10));
+        LinearLayout.LayoutParams autoLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        autoLp.rightMargin = dp(6);
+        autoLp.topMargin = dp(6);
+        autoLp.bottomMargin = dp(6);
         autoBtn.setOnClickListener(v -> {
             userManuallySelectedRoute = false;
             detectAndSelectRouteFromLocation(true);
         });
-        routeHdr.addView(autoBtn);
+        routeHdr.addView(autoBtn, autoLp);
 
         TextView refreshBtn = new TextView(this);
         refreshBtn.setText("Refresh");
-        refreshBtn.setTextColor(Color.parseColor("#10B981"));
-        refreshBtn.setTextSize(12f);
+        refreshBtn.setTextColor(Color.parseColor("#4ADE80"));
+        refreshBtn.setTextSize(11.5f);
         refreshBtn.setTypeface(null, Typeface.BOLD);
-        refreshBtn.setPadding(dp(8), dp(10), dp(4), dp(4));
+        refreshBtn.setPadding(dp(10), dp(5), dp(10), dp(5));
+        refreshBtn.setBackground(makeRounded(Color.parseColor("#16281E"), Color.parseColor("#234230"), 10));
+        LinearLayout.LayoutParams refLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        refLp.topMargin = dp(6);
+        refLp.bottomMargin = dp(6);
         refreshBtn.setOnClickListener(v -> fetchRoutesAndLocks());
-        routeHdr.addView(refreshBtn);
+        routeHdr.addView(refreshBtn, refLp);
         card.addView(routeHdr);
 
         routeSpinner = new Spinner(this);
@@ -553,7 +575,7 @@ public class MainActivity extends Activity {
             livePillText.setTextColor(Color.parseColor("#9B9B95"));
             btnAction.setText("Start Live Sharing · Bus " + getBusNumber());
             btnAction.setTextColor(Color.WHITE);
-            btnAction.setBackground(makeRounded(Color.parseColor("#10B981"), Color.TRANSPARENT, 14));
+            btnAction.setBackground(makeRounded(Color.parseColor("#16A34A"), Color.TRANSPARENT, 16));
         }
     }
 
@@ -686,7 +708,12 @@ public class MainActivity extends Activity {
             RouteItem item = new RouteItem();
             item.key = group + "_" + o.optInt("id");
             item.name = o.optString("name");
-            item.label = "[" + group + "] " + item.name;
+            String cleanName = item.name
+                    .replaceAll("(?i)^(?:Shuttle|Friday Schedule)\\s*:\\s*", "")
+                    .replaceAll("\\s*<>\\s*", " ↔ ")
+                    .replaceAll("\\s*>\\s*", " → ")
+                    .trim();
+            item.label = group + " · " + cleanName;
             out.add(item);
         }
     }
