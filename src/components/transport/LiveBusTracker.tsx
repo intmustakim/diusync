@@ -48,6 +48,15 @@ interface LiveBusTrackerProps {
 
 const ROUTE_STORAGE_KEY = "diusync_transport_fav_route_v2";
 
+function formatCleanRouteOption(name: string): string {
+  return name
+    .replace(/^(?:Shuttle|Friday Schedule)\s*:\s*/i, "")
+    .replace(/\s*<>\s*/g, " ↔ ")
+    .replace(/\s*>\s*/g, " → ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function LiveBusTracker({
   regularRoutes,
   shuttleRoutes,
@@ -283,7 +292,7 @@ export function LiveBusTracker({
                 <optgroup label="Regular">
                   {regularRoutes.map((r) => (
                     <option key={`Regular_${r.id}`} value={`Regular_${r.id}`}>
-                      [Regular] {r.name}
+                      {formatCleanRouteOption(r.name)}
                     </option>
                   ))}
                 </optgroup>
@@ -292,7 +301,7 @@ export function LiveBusTracker({
                 <optgroup label="Shuttle">
                   {shuttleRoutes.map((r) => (
                     <option key={`Shuttle_${r.id}`} value={`Shuttle_${r.id}`}>
-                      [Shuttle] {r.name}
+                      {formatCleanRouteOption(r.name)}
                     </option>
                   ))}
                 </optgroup>
@@ -301,7 +310,7 @@ export function LiveBusTracker({
                 <optgroup label="Friday">
                   {fridayRoutes.map((r) => (
                     <option key={`Friday_${r.id}`} value={`Friday_${r.id}`}>
-                      [Friday] {r.name}
+                      {formatCleanRouteOption(r.name)}
                     </option>
                   ))}
                 </optgroup>

@@ -13,6 +13,15 @@ interface NextBusCountdownProps {
 
 const STORAGE_KEY = "diusync_transport_fav_route_v2";
 
+function formatCleanRouteOption(name: string): string {
+  return name
+    .replace(/^(?:Shuttle|Friday Schedule)\s*:\s*/i, "")
+    .replace(/\s*<>\s*/g, " ↔ ")
+    .replace(/\s*>\s*/g, " → ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function parseMinutes(timeStr: string): number | null {
   if (!timeStr) return null;
   const trimmed = timeStr.trim();
@@ -232,7 +241,7 @@ export function NextBusCountdown({
                 <optgroup label="Regular">
                   {regularRoutes.map((route) => (
                     <option key={`Regular_${route.id}`} value={`Regular_${route.id}`}>
-                      [Regular] {route.name}
+                      {formatCleanRouteOption(route.name)}
                     </option>
                   ))}
                 </optgroup>
@@ -241,7 +250,7 @@ export function NextBusCountdown({
                 <optgroup label="Shuttle">
                   {shuttleRoutes.map((route) => (
                     <option key={`Shuttle_${route.id}`} value={`Shuttle_${route.id}`}>
-                      [Shuttle] {route.name}
+                      {formatCleanRouteOption(route.name)}
                     </option>
                   ))}
                 </optgroup>
@@ -250,7 +259,7 @@ export function NextBusCountdown({
                 <optgroup label="Friday">
                   {fridayRoutes.map((route) => (
                     <option key={`Friday_${route.id}`} value={`Friday_${route.id}`}>
-                      [Friday] {route.name}
+                      {formatCleanRouteOption(route.name)}
                     </option>
                   ))}
                 </optgroup>
