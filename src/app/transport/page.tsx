@@ -197,7 +197,7 @@ export default function TransportPage() {
                     <Accordion
                       type="single"
                       collapsible
-                      className="rl"
+                      className="tr-gr"
                     >
                       {data.data.regular_road.map((route, i) => (
                         <RouteCard key={route.id} route={route} index={i} formatTime={formatTime} />
@@ -217,7 +217,7 @@ export default function TransportPage() {
                     <Accordion
                       type="single"
                       collapsible
-                      className="rl"
+                      className="tr-gr"
                     >
                       {data.data.shuttle_road.map((route, i) => (
                         <RouteCard key={route.id} route={route} index={i} formatTime={formatTime} />
@@ -237,7 +237,7 @@ export default function TransportPage() {
                     <Accordion
                       type="single"
                       collapsible
-                      className="rl"
+                      className="tr-gr"
                     >
                       {data.data.friday_road.map((route, i) => (
                         <RouteCard key={route.id} route={route} index={i} formatTime={formatTime} />
@@ -256,12 +256,12 @@ export default function TransportPage() {
         </div>
 
         {/* Campus Commuter Guide */}
-        <section className="gd">
-          <div className="w">
+        <div className="w">
+          <div className="tr-gd">
             <GuideCards />
             <KeyGuidelines />
           </div>
-        </section>
+        </div>
       </main>
 
       <SiteFooter />

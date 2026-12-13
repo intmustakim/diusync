@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { Bus, Clock, MapPin, ArrowRightLeft } from "lucide-react";
+import { Bus, Clock, MapPin, ArrowLeftRight, ChevronDown } from "lucide-react";
 import type { Route } from "./RouteDetails";
 
 interface NextBusCountdownProps {
@@ -189,146 +189,134 @@ export function NextBusCountdown({
           .filter(Boolean);
 
   return (
-    <section
-      aria-label="Next Bus Live Countdown"
-      className="mb-6 rounded-[18px] border border-[var(--bd)] bg-[var(--sub)] p-4 sm:p-5"
-    >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[var(--pri)] text-[var(--onpri)]">
-            <Bus className="h-4 w-4" />
-          </div>
+    <div className="tr-cd" aria-label="Next Bus Live Countdown">
+      <div className="tr-l">
+        <div className="tr-lh">
+          <span className="tr-ic">
+            <Bus className="i" />
+          </span>
           <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold text-[var(--fg)]">Next Bus Countdown</h2>
-              <span className="inline-flex items-center gap-1 rounded-full border border-[var(--bd)] bg-[var(--bg)] px-2 py-0.5 text-[10px] font-semibold text-emerald-500">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-                LIVE
-              </span>
-            </div>
-            <p className="text-xs text-[var(--mut)]">
-              Select your route to track the next departure
-            </p>
+            <h2>
+              Next bus countdown<span className="tr-lv">LIVE</span>
+            </h2>
+            <p>Select your route to track the next departure</p>
+          </div>
+          <div className="tr-dr" role="group" aria-label="Direction">
+            <button
+              type="button"
+              aria-pressed={direction === "from_home"}
+              onClick={() => setDirection("from_home")}
+            >
+              To campus
+            </button>
+            <button
+              type="button"
+              aria-pressed={direction === "from_campus"}
+              onClick={() => setDirection("from_campus")}
+            >
+              <ArrowLeftRight className="i" />
+              From campus
+            </button>
           </div>
         </div>
 
-        {/* Direction Switch */}
-        <div className="inline-flex rounded-[10px] border border-[var(--bd)] bg-[var(--bg)] p-1 self-start sm:self-auto">
-          <button
-            type="button"
-            onClick={() => setDirection("from_home")}
-            className={`inline-flex items-center gap-1.5 rounded-[7px] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-              direction === "from_home"
-                ? "bg-[var(--pri)] text-[var(--onpri)]"
-                : "text-[var(--mut)] hover:text-[var(--fg)]"
-            }`}
-          >
-            To Campus
-          </button>
-          <button
-            type="button"
-            onClick={() => setDirection("from_campus")}
-            className={`inline-flex items-center gap-1.5 rounded-[7px] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-              direction === "from_campus"
-                ? "bg-[var(--pri)] text-[var(--onpri)]"
-                : "text-[var(--mut)] hover:text-[var(--fg)]"
-            }`}
-          >
-            <ArrowRightLeft className="h-3 w-3" />
-            From Campus
-          </button>
+        <div className="tr-f">
+          <label htmlFor="rs">Route</label>
+          <div className="tr-sw">
+            <select
+              id="rs"
+              value={selectedRoute._key}
+              onChange={(e) => handleSelectRoute(e.target.value)}
+            >
+              {regularRoutes.length > 0 && (
+                <optgroup label="Regular">
+                  {regularRoutes.map((route) => (
+                    <option key={`Regular_${route.id}`} value={`Regular_${route.id}`}>
+                      [Regular] {route.name}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              {shuttleRoutes.length > 0 && (
+                <optgroup label="Shuttle">
+                  {shuttleRoutes.map((route) => (
+                    <option key={`Shuttle_${route.id}`} value={`Shuttle_${route.id}`}>
+                      [Shuttle] {route.name}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              {fridayRoutes.length > 0 && (
+                <optgroup label="Friday">
+                  {fridayRoutes.map((route) => (
+                    <option key={`Friday_${route.id}`} value={`Friday_${route.id}`}>
+                      [Friday] {route.name}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+            </select>
+            <ChevronDown className="i" />
+          </div>
         </div>
+
+        {stopPreview.length > 0 && (
+          <div className="tr-sm">
+            <MapPin className="i" />
+            <span>{stopPreview.join(" → ")}</span>
+          </div>
+        )}
       </div>
 
-      {/* Route Selector + Countdown Display */}
-      <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <label
-            htmlFor="next-bus-route-select"
-            className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[var(--mut)]"
-          >
-            Route
-          </label>
-          <select
-            id="next-bus-route-select"
-            value={selectedRoute._key}
-            onChange={(e) => handleSelectRoute(e.target.value)}
-            className="w-full rounded-[10px] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2.5 text-xs font-medium text-[var(--fg)] outline-none focus:border-[var(--fg)]"
-          >
-            {allRoutes.map((route) => (
-              <option key={route._key} value={route._key}>
-                [{route._group}] {route.name}
-              </option>
-            ))}
-          </select>
-
-          {stopPreview.length > 0 && (
-            <div className="mt-2.5 flex items-start gap-1.5 text-[11px] text-[var(--mut)]">
-              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              <span className="line-clamp-2">{stopPreview.join(" → ")}</span>
+      <div className="tr-r">
+        {nowMs === null ? (
+          <>
+            <small>Calculating next departure…</small>
+            <div className="tr-cn">
+              <b>—</b>
             </div>
-          )}
-        </div>
-
-        <div className="lg:col-span-7 flex flex-col justify-between rounded-[12px] border border-[var(--bd)] bg-[var(--bg)] p-3.5 sm:p-4">
-          {nowMs === null ? (
-            <div className="flex items-center gap-2 text-xs text-[var(--mut)] py-3">
-              <Clock className="h-4 w-4 animate-spin" />
-              <span>Calculating next departure…</span>
-            </div>
-          ) : scheduleInfo?.nextBus ? (
-            <>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--mut)]">
-                    {scheduleInfo.daysAhead === 0
-                      ? "Next departure in"
-                      : scheduleInfo.isOffToday
-                      ? `Off today · Next bus (${scheduleInfo.nextDayName})`
-                      : scheduleInfo.daysAhead === 1
-                      ? "Last bus departed · Tomorrow first bus"
-                      : `Next service (${scheduleInfo.nextDayName})`}
-                  </span>
-                  <div className="mt-0.5 flex items-baseline gap-2.5">
-                    <span className="text-2xl font-extrabold tabular-nums tracking-tight text-[var(--fg)] sm:text-3xl">
-                      {formatCountdown(scheduleInfo.diffSeconds)}
-                    </span>
-                    <span className="inline-flex items-center gap-1 rounded-md border border-[var(--bd)] bg-[var(--sub)] px-2 py-0.5 text-xs font-bold text-[var(--fg)]">
-                      <Clock className="h-3 w-3" />
-                      {formatTime(scheduleInfo.nextBus.time)}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {scheduleInfo.upcoming.length > 1 && (
-                <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[var(--bd)] pt-2.5">
-                  <span className="text-[11px] font-medium text-[var(--mut)] mr-1">
-                    Upcoming:
-                  </span>
-                  {scheduleInfo.upcoming.map((u) => (
-                    <span
-                      key={u.id}
-                      className="rounded-md border border-[var(--bd)] bg-[var(--sub)] px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--fg)]"
-                    >
-                      {formatTime(u.time)}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="flex items-center gap-2 text-xs text-[var(--mut)] py-2">
-              <Clock className="h-4 w-4" />
+          </>
+        ) : scheduleInfo?.nextBus ? (
+          <>
+            <small>
+              {scheduleInfo.daysAhead === 0
+                ? "Next service today"
+                : scheduleInfo.daysAhead === 1
+                ? "Last bus departed · tomorrow first bus"
+                : `Route off today · next service`}
+            </small>
+            <div className="tr-cn">
+              <b>{formatCountdown(scheduleInfo.diffSeconds)}</b>
               <span>
-                No{" "}
-                {direction === "from_home" ? "To Campus" : "From Campus"}{" "}
-                departures listed for this route.
+                <Clock className="i" />
+                {formatTime(scheduleInfo.nextBus.time)}
               </span>
             </div>
-          )}
-        </div>
+            {scheduleInfo.upcoming.length > 0 && (
+              <div className="tr-up">
+                <em>
+                  {scheduleInfo.daysAhead > 1
+                    ? `${scheduleInfo.nextDayName} · `
+                    : scheduleInfo.daysAhead === 1
+                    ? "Tomorrow · "
+                    : ""}
+                  Upcoming:
+                </em>
+                {scheduleInfo.upcoming.slice(0, 3).map((u) => (
+                  <span key={u.id}>{formatTime(u.time)}</span>
+                ))}
+              </div>
+            )}
+          </>
+        ) : (
+          <>
+            <small>No service found</small>
+            <div className="tr-cn">
+              <b>—</b>
+            </div>
+          </>
+        )}
       </div>
-    </section>
+    </div>
   );
 }

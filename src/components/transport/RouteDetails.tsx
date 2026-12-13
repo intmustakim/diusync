@@ -41,7 +41,6 @@ interface RouteDetailsProps {
 }
 
 export function RouteDetails({ route, formatTime }: RouteDetailsProps) {
-  // Determine stops list from real data or derived from route name
   const stopNames =
     route.stops && route.stops.length > 0
       ? route.stops.map((s) => s.name)
@@ -52,60 +51,60 @@ export function RouteDetails({ route, formatTime }: RouteDetailsProps) {
 
   const toCampusTimes = route.schedules?.from_home || [];
   const fromCampusTimes = route.schedules?.from_campus || [];
-  const hasTimes = toCampusTimes.length > 0 || fromCampusTimes.length > 0;
   const hasMap = route.map_url && route.map_url !== "#";
 
   return (
-    <div className="rp">
+    <div className="tr-bd">
       {hasMap && (
-        <div className="col-span-full mb-1">
-          <a
-            href={route.map_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--fg)] bg-[var(--sub)] hover:border-[var(--mut)] border border-[var(--bd)] px-3 py-1.5 rounded-[8px] transition-colors"
-          >
-            <Map className="w-3.5 h-3.5 text-[var(--mut)]" /> View route on map
-          </a>
-        </div>
+        <a
+          href={route.map_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="tr-mp"
+        >
+          <Map className="i" />
+          View route on map
+        </a>
       )}
 
-      {/* Left column: Stops timeline */}
-      <div>
-        <h4>Stops</h4>
-        <ul className="stp">
-          {stopNames.map((stopName, idx) => (
-            <li key={idx}>{stopName}</li>
-          ))}
-        </ul>
-      </div>
+      <div className="tr-cols">
+        <div>
+          <h4>Stops</h4>
+          <ul className="tr-sp">
+            {stopNames.map((stopName, idx) => (
+              <li key={idx}>{stopName}</li>
+            ))}
+          </ul>
+        </div>
 
-      {/* Right column: Departure times */}
-      {hasTimes && (
-        <div className="tg2">
-          {toCampusTimes.length > 0 && (
-            <div>
-              <h4>To campus</h4>
-              <div className="tm">
+        <div>
+          <div className="tr-tw">
+            <h4>To campus</h4>
+            {toCampusTimes.length > 0 ? (
+              <div className="tr-tm">
                 {toCampusTimes.map((sch) => (
                   <span key={sch.id}>{formatTime(sch.time)}</span>
                 ))}
               </div>
-            </div>
-          )}
+            ) : (
+              <p className="tr-no">No service</p>
+            )}
+          </div>
 
-          {fromCampusTimes.length > 0 && (
-            <div>
-              <h4>From campus</h4>
-              <div className="tm">
+          <div className="tr-tw">
+            <h4>From campus</h4>
+            {fromCampusTimes.length > 0 ? (
+              <div className="tr-tm">
                 {fromCampusTimes.map((sch) => (
                   <span key={sch.id}>{formatTime(sch.time)}</span>
                 ))}
               </div>
-            </div>
-          )}
+            ) : (
+              <p className="tr-no">No service</p>
+            )}
+          </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

@@ -232,7 +232,7 @@ export default function LiveBusMap({
   }, [buses, selectedSlotKey, destination.lat, destination.lng]);
 
   return (
-    <div className="relative h-[360px] sm:h-[460px] w-full overflow-hidden rounded-[18px] border border-[var(--bd)] bg-[var(--bg)] shadow-inner">
+    <div className="relative h-full w-full overflow-hidden bg-[var(--sub)]">
       <div ref={containerRef} className="h-full w-full" />
     </div>
   );

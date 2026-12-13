@@ -15,9 +15,17 @@ function formatRouteTitle(name: string) {
   tokens.forEach((token, idx) => {
     if (idx > 0) elements.push(" ");
     if (token === "<>") {
-      elements.push(<i key={idx} className="ar">↔</i>);
+      elements.push(
+        <i key={idx} className="ar">
+          ↔
+        </i>
+      );
     } else if (token === ">") {
-      elements.push(<i key={idx} className="ar">→</i>);
+      elements.push(
+        <i key={idx} className="ar">
+          →
+        </i>
+      );
     } else {
       elements.push(token);
     }
@@ -42,29 +50,26 @@ export function RouteCard({ route, index, formatTime }: RouteCardProps) {
   const serviceLabel =
     route.service_name ||
     (prefix === "S"
-      ? "Shuttle Service"
+      ? "Shuttle service"
       : prefix === "F"
-      ? "Friday Service"
-      : "Regular Service");
+      ? "Friday service"
+      : "Regular service");
 
   return (
     <AccordionItem
       value={route.id.toString()}
-      className="rt border-b-0 overflow-hidden"
+      className="tr-c border-b-0 overflow-hidden"
     >
-      <AccordionTrigger className="rt-trigger hover:no-underline [&>svg:last-child]:hidden">
-        {/* Left: Route code tile */}
-        <span className="rn">{code}</span>
+      <AccordionTrigger className="tr-ch hover:no-underline [&>svg:last-child]:hidden">
+        <span className="tr-id">{code}</span>
 
-        {/* Middle: Route info */}
-        <span className="rx">
+        <span className="tr-title-wrap">
           <small>
             {serviceLabel} · {stopCount} {stopCount === 1 ? "stop" : "stops"}
           </small>
           <b>{formatRouteTitle(route.name)}</b>
         </span>
 
-        {/* Right: Chevron */}
         <ChevronDown className="i cv" strokeWidth={1.7} />
       </AccordionTrigger>
 
