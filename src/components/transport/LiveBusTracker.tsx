@@ -259,7 +259,7 @@ export function LiveBusTracker({
             aria-pressed={direction === "from_home"}
             onClick={() => setDirection("from_home")}
           >
-            To campus (→ DSC)
+            To campus
           </button>
           <button
             type="button"
@@ -267,7 +267,7 @@ export function LiveBusTracker({
             onClick={() => setDirection("from_campus")}
           >
             <ArrowLeftRight className="i" />
-            From campus (DSC → {campusReturnLabel})
+            From campus
           </button>
         </div>
       </div>

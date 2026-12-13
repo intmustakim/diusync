@@ -270,6 +270,8 @@
 
 .transport-page .tr-map {
   position: relative;
+  isolation: isolate;
+  z-index: 1;
   margin-top: 14px;
   height: 330px;
   border-radius: 24px;
@@ -959,6 +961,15 @@
 }
 
 @media (max-width: 699px) {
+  .transport-page .tr-mc {
+    display: flex;
+    flex-direction: column;
+  }
+  .transport-page .tr-map {
+    order: -1;
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
   .transport-page .tr-dr {
     margin-left: 0;
     width: 100%;
@@ -966,6 +977,28 @@
   .transport-page .tr-dr button {
     flex: 1;
     justify-content: center;
+    white-space: nowrap;
+  }
+  .transport-page .tr-mf {
+    gap: 8px;
+  }
+  .transport-page .tr-mf .w-msg {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .transport-page .tr-mf .tr-mb {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    padding: 0 10px;
+    gap: 6px;
+    font-size: 12px;
+    height: 40px;
+  }
+  .transport-page .tr-mf .tr-mb .i {
+    width: 15px;
+    height: 15px;
+    flex: none;
   }
 }
 
