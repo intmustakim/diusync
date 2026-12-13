@@ -4,7 +4,6 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import {
   Map,
-  MapPin,
   ChevronDown,
   ArrowLeftRight,
   Bus,
@@ -215,12 +214,6 @@ export function LiveBusTracker({
 
   if (!selectedRoute) return null;
 
-  const googleMapsDirUrl = selectedBusLive
-    ? `https://www.google.com/maps/dir/?api=1&origin=${selectedBusLive.lat},${selectedBusLive.lng}&destination=${destination.lat},${destination.lng}&travelmode=driving`
-    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-        `${selectedRoute.name} ${destination.label}`
-      )}`;
-
   const liveCount = busesForDirection.length;
   const mapBuses = busesForDirection.map((b) => {
     const isSel = selectedBusLive?.slotKey === b.slotKey;
@@ -369,23 +362,6 @@ export function LiveBusTracker({
       </div>
 
       <div className="tr-mf">
-        <span className="w-msg">
-          <MapPin className="i" />
-          <span>
-            {liveCount > 0
-              ? "Live positions are shared by passengers using the DIUSync Tracker app."
-              : "Waiting for a passenger on this route to share live from the DIUSync Tracker app."}
-          </span>
-        </span>
-        <a
-          className="tr-mb"
-          href={googleMapsDirUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Map className="i" />
-          Open in Google Maps
-        </a>
         <a
           className="tr-mb g"
           href="/downloads/diusync-bus-tracker.apk"

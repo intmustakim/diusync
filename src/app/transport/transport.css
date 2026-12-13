@@ -313,6 +313,7 @@
 .transport-page .tr-mf {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 10px;
   flex-wrap: wrap;
   margin-top: 14px;
@@ -970,6 +971,28 @@
     margin-top: 0;
     margin-bottom: 14px;
   }
+  .transport-page .tr-mh {
+    gap: 10px;
+    padding: 0;
+  }
+  .transport-page .tr-mh .tr-ic {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .transport-page .tr-mh > div:not(.tr-dr) {
+    flex: 1;
+    min-width: 0;
+  }
+  .transport-page .tr-mh h2 {
+    font-size: 16.5px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .transport-page .tr-mh p {
+    font-size: 12px;
+    line-height: 1.35;
+  }
   .transport-page .tr-dr {
     margin-left: 0;
     width: 100%;
@@ -979,26 +1002,49 @@
     justify-content: center;
     white-space: nowrap;
   }
-  .transport-page .tr-mf {
+  .transport-page .tr-mg {
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
+    margin-top: 12px;
   }
-  .transport-page .tr-mf .w-msg {
-    flex: 1 1 100%;
+  .transport-page .tr-mg > div {
     min-width: 0;
   }
-  .transport-page .tr-mf .tr-mb {
-    flex: 1 1 0;
-    min-width: 0;
-    justify-content: center;
-    padding: 0 10px;
-    gap: 6px;
-    font-size: 12px;
-    height: 40px;
+  .transport-page .tr-mg label {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .transport-page .tr-mf .tr-mb .i {
+  .transport-page .tr-sw select {
+    height: 46px;
+    padding: 0 28px 0 10px;
+    border-radius: 12px;
+    font-size: 12.5px;
+  }
+  .transport-page .tr-sw svg {
+    right: 9px;
     width: 15px;
     height: 15px;
-    flex: none;
+    margin-top: -7.5px;
+  }
+  .transport-page .tr-ab {
+    min-height: 46px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .transport-page .tr-mf {
+    padding: 0;
+  }
+  .transport-page .tr-mf .tr-mb {
+    width: 100%;
+    justify-content: center;
+    height: 44px;
+    font-size: 13px;
   }
 }
 
