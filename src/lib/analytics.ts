@@ -100,6 +100,8 @@ export interface AnalyticsSnapshot {
 export interface UseAnalyticsOptions {
   /** Load full daily history (admin dashboard only). Public pages use Edge-cached summary. */
   includeHistory?: boolean;
+  /** Subscribe to realtime online presence (1s updates) without loading full daily history. */
+  realtimeOnline?: boolean;
 }
 
 interface SummaryResponse {
@@ -207,6 +209,7 @@ function usePublicAnalyticsSummary(enabled: boolean): AnalyticsSnapshot {
  */
 export function useAnalytics(options: UseAnalyticsOptions = {}): AnalyticsSnapshot {
   const includeHistory = options.includeHistory === true;
+  const realtimeOnline = includeHistory || options.realtimeOnline === true;
   const publicSnapshot = usePublicAnalyticsSummary(!includeHistory);
 
   const { data: totals, loading: totalsLoading } = useDbValue<{
@@ -217,18 +220,34 @@ export function useAnalytics(options: UseAnalyticsOptions = {}): AnalyticsSnapsh
     Record<string, { views?: number; visitors?: number }>
   >(includeHistory ? "analytics/daily" : null);
   const { data: online } = useDbValue<Record<string, number>>(
-    includeHistory ? "analytics/online" : null,
+    realtimeOnline ? "analytics/online" : null,
   );
 
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  useEffect(() => {
+    if (!realtimeOnline) return;
+    const timer = setInterval(() => {
+      if (typeof document !== "undefined" && document.visibilityState !== "visible") {
+        return;
+      }
+      setNowMs(Date.now());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [realtimeOnline]);
+
+  const cutoff = nowMs - 120_000;
+  const liveOnlineNow = Object.values(online ?? {}).filter(
+    (stamp) => typeof stamp !== "number" || stamp > cutoff,
+  ).length;
+
   if (!includeHistory) {
-    return publicSnapshot;
+    return realtimeOnline
+      ? { ...publicSnapshot, onlineNow: online ? liveOnlineNow : publicSnapshot.onlineNow }
+      : publicSnapshot;
   }
 
   const today = dayKey();
-  const cutoff = Date.now() - 120_000;
-  const onlineNow = Object.values(online ?? {}).filter(
-    (stamp) => typeof stamp !== "number" || stamp > cutoff,
-  ).length;
+  const onlineNow = liveOnlineNow;
 
   const recent: AnalyticsDay[] = Object.entries(daily ?? {})
     .map(([date, value]) => ({

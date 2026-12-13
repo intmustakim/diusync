@@ -64,7 +64,7 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User; role:
   const [menuOpen, setMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
-  const analytics = useAnalytics();
+  const analytics = useAnalytics({ realtimeOnline: true });
   const { config } = useSiteConfig();
   const logoUrl = config.branding?.logoUrl || "/icon-192x192.png";
   const { draft, documentId } = useDraft();
