@@ -490,7 +490,7 @@ public class MainActivity extends Activity {
         if (low.contains("ecb")) return new DestInfo(23.82258, 90.39343, "ECB Chattar");
         if (low.contains("dhanmondi")) return new DestInfo(23.75755, 90.37542, "Dhanmondi");
         if (low.contains("uttara")) return new DestInfo(23.8682, 90.4004, "Uttara");
-        if (low.contains("mirpur 10") || low.contains("mirpur-10")) return new DestInfo(23.80634, 90.36867, "Mirpur 10");
+        if (low.contains("mirpur 10") || low.contains("mirpur-10")) return new DestInfo(23.8071, 90.3686, "Mirpur 10");
         if (low.contains("sony") || low.contains("mirpur")) return new DestInfo(23.80049, 90.35539, "Mirpur 1");
         if (low.contains("technical")) return new DestInfo(23.7812, 90.3514, "Technical");
         if (low.contains("baipail")) return new DestInfo(23.9475, 90.2683, "Baipail");
@@ -835,7 +835,7 @@ public class MainActivity extends Activity {
                 23.8226, // ECB Chattor
                 23.8350, // Kalshi Mor
                 23.8260, // Pallabi / Mirpur 12
-                23.8069, // Mirpur 10
+                23.8071, // Mirpur 10 Circle
                 23.7956, // Mirpur-1 Sony Cinema Hall
                 23.7812, // Technical / Gabtoli
                 23.9475, // Baipail

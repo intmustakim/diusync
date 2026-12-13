@@ -14,7 +14,7 @@ const AREA_COORDS: { keywords: string[]; point: GeoPoint }[] = [
   { keywords: ["ecb", "cantonment", "kalshi"], point: { lat: 23.82258, lng: 90.39343, label: "ECB Chattar" } },
   { keywords: ["dhanmondi", "sobhanbag", "kalabagan"], point: { lat: 23.75755, lng: 90.37542, label: "Dhanmondi / Sobhanbag" } },
   { keywords: ["uttara", "house building", "azampur", "rajlokkhi"], point: { lat: 23.8682, lng: 90.4004, label: "Uttara Rajlokkhi" } },
-  { keywords: ["mirpur 10", "mirpur-10"], point: { lat: 23.80634, lng: 90.36867, label: "Mirpur 10" } },
+  { keywords: ["mirpur 10", "mirpur-10"], point: { lat: 23.8071, lng: 90.3686, label: "Mirpur 10" } },
   { keywords: ["mirpur 14", "mirpur-14"], point: { lat: 23.8034, lng: 90.3886, label: "Mirpur 14" } },
   { keywords: ["sony", "mirpur 1", "mirpur-1", "mirpur"], point: { lat: 23.80049, lng: 90.35539, label: "Mirpur 1 / Sony" } },
   { keywords: ["technical", "gabtoli", "kallyanpur"], point: { lat: 23.7812, lng: 90.3514, label: "Technical / Gabtoli" } },
@@ -86,7 +86,7 @@ const BUS_CORRIDORS: { keywords: string[]; points: [number, number][] }[] = [
     points: [
       [23.82258, 90.39343], // ECB Chattar
       [23.8350, 90.3770],   // Kalshi Mor
-      [23.80634, 90.36867], // Mirpur 10
+      [23.8071, 90.3686],   // Mirpur 10 Circle
       [23.7956, 90.3541],   // Mazar Road / Beribadh
       [23.8688, 90.3534],   // Diabari / Beribadh
     ],
