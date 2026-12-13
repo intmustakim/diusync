@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useTheme } from "next-themes";
+import { LocateFixed } from "lucide-react";
 
 export interface MapBusPoint {
   slotKey: string;
@@ -24,6 +25,15 @@ interface LiveBusMapProps {
   roadPolyline: [number, number][];
 }
 
+// Restrict map viewport strictly to Dhaka Division
+const DHAKA_DIVISION_BOUNDS: L.LatLngBoundsExpression = [
+  [23.0, 89.6],
+  [24.6, 91.15],
+];
+
+// Rolls over every 7 days so browser/CDN fetches updated Google Maps tiles automatically
+const SEVEN_DAY_VERSION = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000));
+
 export default function LiveBusMap({
   buses,
   selectedSlotKey,
@@ -38,23 +48,33 @@ export default function LiveBusMap({
   const glowLineRef = useRef<L.Polyline | null>(null);
   const polylineRef = useRef<L.Polyline | null>(null);
   const animFramesRef = useRef<Map<string, number>>(new Map());
-  const hasFittedRef = useRef<string>("");
+  const followModeRef = useRef<boolean>(true);
+  const hasInitialFitRef = useRef<string>("");
 
+  const [isFollowing, setIsFollowing] = useState(true);
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
 
-  // Initialize Leaflet map once
+  // Initialize Leaflet map once (no +/- zoom buttons; pinch & wheel zoom enabled)
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
     const map = L.map(containerRef.current, {
       center: [destination.lat, destination.lng],
-      zoom: 13,
+      zoom: 14,
+      minZoom: 10,
+      maxZoom: 20,
+      maxBounds: DHAKA_DIVISION_BOUNDS,
+      maxBoundsViscosity: 0.9,
       zoomControl: false,
       attributionControl: false,
     });
 
-    L.control.zoom({ position: "bottomright" }).addTo(map);
+    map.on("dragstart", () => {
+      followModeRef.current = false;
+      setIsFollowing(false);
+    });
+
     mapRef.current = map;
 
     return () => {
@@ -66,17 +86,18 @@ export default function LiveBusMap({
     };
   }, []);
 
-  // Latest Google Maps tiles styled in Uber Dark / Pathao Light mode
+  // Latest Google Maps tiles (7-day auto-refresh) styled in Uber Dark / Pathao Light mode
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
 
     if (!tileLayerRef.current) {
       tileLayerRef.current = L.tileLayer(
-        "https://mt{s}.google.com/vt/lyrs=m&hl=en&x={x}&y={y}&z={z}",
+        `https://mt{s}.google.com/vt/lyrs=m&hl=en&x={x}&y={y}&z={z}&v=${SEVEN_DAY_VERSION}`,
         {
           subdomains: ["0", "1", "2", "3"],
           maxZoom: 20,
+          minZoom: 10,
         }
       ).addTo(map);
     }
@@ -84,8 +105,8 @@ export default function LiveBusMap({
     const tilePane = map.getPane("tilePane");
     if (tilePane) {
       tilePane.style.filter = isDark
-        ? "invert(93%) hue-rotate(180deg) saturate(0.75) contrast(1.08) brightness(0.92)"
-        : "saturate(0.98) contrast(1.03)";
+        ? "invert(94%) hue-rotate(180deg) saturate(0.55) contrast(1.05) brightness(0.90)"
+        : "saturate(0.96) contrast(1.04)";
     }
   }, [isDark]);
 
@@ -100,8 +121,8 @@ export default function LiveBusMap({
 
     const destIcon = L.divIcon({
       className: "",
-      iconSize: [130, 44],
-      iconAnchor: [65, 38],
+      iconSize: [140, 44],
+      iconAnchor: [70, 38],
       html: `
         <div style="display:flex;flex-direction:column;align-items:center;pointer-events:none;">
           <div style="background:#141413;color:#ffffff;border:1.5px solid rgba(255,255,255,.28);padding:4px 10px;border-radius:999px;font:700 11px system-ui;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.45);margin-bottom:4px;">
@@ -150,7 +171,7 @@ export default function LiveBusMap({
     }
   }, [roadPolyline]);
 
-  // Smoothly animate bus markers
+  // Smoothly animate bus markers & keep active bus locked in center (Uber/Pathao Follow Mode)
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -173,16 +194,16 @@ export default function LiveBusMap({
 
       const icon = L.divIcon({
         className: "",
-        iconSize: [110, 52],
-        iconAnchor: [55, 38],
+        iconSize: [116, 52],
+        iconAnchor: [58, 38],
         html: `
           <div style="display:flex;flex-direction:column;align-items:center;cursor:pointer;">
-            <div style="background:${badgeColor};color:#ffffff;border:2px solid #ffffff;padding:3px 9px;border-radius:999px;font:800 11px system-ui;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.45);margin-bottom:4px;">
+            <div style="background:${badgeColor};color:#ffffff;border:2px solid #ffffff;padding:3px 10px;border-radius:999px;font:800 11px system-ui;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.45);margin-bottom:4px;">
               Bus ${bus.busNumber} · ${bus.etaMinutes}m
             </div>
-            <div style="position:relative;display:flex;align-items:center;justify-content:center;width:18px;height:18px;">
-              ${isSelected ? `<span style="position:absolute;width:28px;height:28px;border-radius:999px;background:${badgeColor};opacity:0.35;"></span>` : ""}
-              <div style="width:15px;height:15px;border-radius:999px;background:${badgeColor};border:2.5px solid #ffffff;box-shadow:0 2px 8px rgba(0,0,0,.45);"></div>
+            <div style="position:relative;display:flex;align-items:center;justify-content:center;width:20px;height:20px;">
+              ${isSelected ? `<span style="position:absolute;width:32px;height:32px;border-radius:999px;background:${badgeColor};opacity:0.32;"></span>` : ""}
+              <div style="width:16px;height:16px;border-radius:999px;background:${badgeColor};border:2.5px solid #ffffff;box-shadow:0 2px 10px rgba(0,0,0,.5);"></div>
             </div>
           </div>
         `,
@@ -219,21 +240,61 @@ export default function LiveBusMap({
       }
     });
 
-    const fitKey = `${destination.lat},${destination.lng}_${buses.map((b) => b.slotKey).join(",")}`;
-    if (buses.length > 0 && hasFittedRef.current !== fitKey) {
-      hasFittedRef.current = fitKey;
-      const bounds = L.latLngBounds([[destination.lat, destination.lng]]);
-      buses.forEach((b) => bounds.extend([b.lat, b.lng]));
-      map.fitBounds(bounds, { padding: [55, 55], maxZoom: 15 });
-    } else if (buses.length === 0 && hasFittedRef.current !== fitKey) {
-      hasFittedRef.current = fitKey;
-      map.setView([destination.lat, destination.lng], 13);
+    const focusBus = buses.find((b) => b.slotKey === selectedSlotKey) || buses[0] || null;
+
+    if (focusBus) {
+      const firstKey = `${destination.lat},${destination.lng}_${focusBus.slotKey}`;
+      if (hasInitialFitRef.current !== firstKey) {
+        hasInitialFitRef.current = firstKey;
+        followModeRef.current = true;
+        setIsFollowing(true);
+        map.setView([focusBus.lat, focusBus.lng], Math.max(map.getZoom(), 15), {
+          animate: true,
+        });
+      } else if (followModeRef.current) {
+        map.panTo([focusBus.lat, focusBus.lng], {
+          animate: true,
+          duration: 0.8,
+          easeLinearity: 0.25,
+        });
+      }
+    } else {
+      const destKey = `dest_${destination.lat},${destination.lng}`;
+      if (hasInitialFitRef.current !== destKey) {
+        hasInitialFitRef.current = destKey;
+        map.setView([destination.lat, destination.lng], 14, { animate: true });
+      }
     }
   }, [buses, selectedSlotKey, destination.lat, destination.lng]);
+
+  const handleRecenter = () => {
+    const map = mapRef.current;
+    if (!map) return;
+    followModeRef.current = true;
+    setIsFollowing(true);
+    const focusBus = buses.find((b) => b.slotKey === selectedSlotKey) || buses[0];
+    if (focusBus) {
+      map.setView([focusBus.lat, focusBus.lng], Math.max(map.getZoom(), 15), {
+        animate: true,
+      });
+    } else {
+      map.setView([destination.lat, destination.lng], 14, { animate: true });
+    }
+  };
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[var(--sub)]">
       <div ref={containerRef} className="h-full w-full" />
+      {!isFollowing && (
+        <button
+          type="button"
+          onClick={handleRecenter}
+          className="absolute bottom-3 right-3 z-[450] inline-flex items-center gap-1.5 rounded-full border border-[var(--bd)] bg-[var(--card)]/95 px-3.5 py-2 text-xs font-bold text-[var(--fg)] shadow-lg backdrop-blur-md transition-transform hover:scale-105 cursor-pointer"
+        >
+          <LocateFixed className="h-3.5 w-3.5 text-emerald-500" />
+          Re-center
+        </button>
+      )}
     </div>
   );
 }
