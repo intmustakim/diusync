@@ -50,6 +50,7 @@ export default function LiveBusMap({
   const animFramesRef = useRef<Map<string, number>>(new Map());
   const followModeRef = useRef<boolean>(true);
   const hasInitialFitRef = useRef<string>("");
+  const hasFittedPathRef = useRef<string>("");
 
   const [isFollowing, setIsFollowing] = useState(true);
   const { resolvedTheme } = useTheme();
@@ -57,9 +58,10 @@ export default function LiveBusMap({
 
   // Initialize Leaflet map once (no +/- zoom buttons; pinch & wheel zoom enabled)
   useEffect(() => {
-    if (!containerRef.current || mapRef.current) return;
+    const el = containerRef.current;
+    if (!el || mapRef.current) return;
 
-    const map = L.map(containerRef.current, {
+    const map = L.map(el, {
       center: [destination.lat, destination.lng],
       zoom: 14,
       minZoom: 10,
@@ -77,7 +79,18 @@ export default function LiveBusMap({
 
     mapRef.current = map;
 
+    const timer = setTimeout(() => {
+      map.invalidateSize();
+    }, 120);
+
+    const ro = new ResizeObserver(() => {
+      map.invalidateSize();
+    });
+    ro.observe(el);
+
     return () => {
+      clearTimeout(timer);
+      ro.disconnect();
       animFramesRef.current.forEach((id) => cancelAnimationFrame(id));
       animFramesRef.current.clear();
       markersRef.current.clear();
@@ -105,7 +118,7 @@ export default function LiveBusMap({
     const tilePane = map.getPane("tilePane");
     if (tilePane) {
       tilePane.style.filter = isDark
-        ? "invert(94%) hue-rotate(180deg) saturate(0.55) contrast(1.05) brightness(0.90)"
+        ? "invert(94%) hue-rotate(180deg) saturate(0.45) contrast(1.06) brightness(0.88)"
         : "saturate(0.96) contrast(1.04)";
     }
   }, [isDark]);
@@ -138,7 +151,7 @@ export default function LiveBusMap({
     }).addTo(map);
   }, [destination.lat, destination.lng, destination.label]);
 
-  // Dual-layer glowing emerald OSRM road route line
+  // Dual-layer glowing emerald OSRM road route line & center path on first load
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -168,8 +181,18 @@ export default function LiveBusMap({
         lineJoin: "round",
         lineCap: "round",
       }).addTo(map);
+
+      const pathKey = `${selectedSlotKey}_${destination.lat},${destination.lng}`;
+      if (hasFittedPathRef.current !== pathKey && followModeRef.current) {
+        hasFittedPathRef.current = pathKey;
+        map.fitBounds(polylineRef.current.getBounds(), {
+          padding: [50, 50],
+          maxZoom: 15,
+          animate: true,
+        });
+      }
     }
-  }, [roadPolyline]);
+  }, [roadPolyline, selectedSlotKey, destination.lat, destination.lng]);
 
   // Smoothly animate bus markers & keep active bus locked in center (Uber/Pathao Follow Mode)
   useEffect(() => {
@@ -248,9 +271,11 @@ export default function LiveBusMap({
         hasInitialFitRef.current = firstKey;
         followModeRef.current = true;
         setIsFollowing(true);
-        map.setView([focusBus.lat, focusBus.lng], Math.max(map.getZoom(), 15), {
-          animate: true,
-        });
+        const bounds = L.latLngBounds([
+          [focusBus.lat, focusBus.lng],
+          [destination.lat, destination.lng],
+        ]);
+        map.fitBounds(bounds, { padding: [55, 55], maxZoom: 15, animate: true });
       } else if (followModeRef.current) {
         map.panTo([focusBus.lat, focusBus.lng], {
           animate: true,
@@ -289,10 +314,11 @@ export default function LiveBusMap({
         <button
           type="button"
           onClick={handleRecenter}
-          className="absolute bottom-3 right-3 z-[450] inline-flex items-center gap-1.5 rounded-full border border-[var(--bd)] bg-[var(--card)]/95 px-3.5 py-2 text-xs font-bold text-[var(--fg)] shadow-lg backdrop-blur-md transition-transform hover:scale-105 cursor-pointer"
+          aria-label="Re-center map"
+          title="Re-center"
+          className="absolute bottom-3 right-3 z-[450] flex h-10 w-10 items-center justify-center rounded-full border border-[var(--bd)] bg-[var(--card)]/95 text-[var(--fg)] shadow-lg backdrop-blur-md transition-transform hover:scale-105 cursor-pointer"
         >
-          <LocateFixed className="h-3.5 w-3.5 text-emerald-500" />
-          Re-center
+          <LocateFixed className="h-4 w-4 text-emerald-500" />
         </button>
       )}
     </div>

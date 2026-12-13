@@ -198,27 +198,27 @@ public class MainActivity extends Activity {
         titleCol.addView(title);
 
         TextView subtitle = new TextView(this);
-        subtitle.setText("Live Transport & Bus Sharer");
+        subtitle.setText("Campus transport · Live Tracker");
         subtitle.setTextColor(Color.parseColor("#9B9B95"));
         subtitle.setTextSize(12f);
         titleCol.addView(subtitle);
         header.addView(titleCol, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
         livePillText = new TextView(this);
-        livePillText.setText("READY");
-        livePillText.setTextColor(Color.parseColor("#10B981"));
+        livePillText.setText("● READY");
+        livePillText.setTextColor(Color.parseColor("#4ADE80"));
         livePillText.setTextSize(10.5f);
         livePillText.setTypeface(null, Typeface.BOLD);
         livePillText.setPadding(dp(11), dp(5), dp(11), dp(5));
-        livePillText.setBackground(makeRounded(Color.parseColor("#161615"), Color.parseColor("#2A2A28"), 20));
+        livePillText.setBackground(makeRounded(Color.parseColor("#16281E"), Color.parseColor("#2A2A28"), 20));
         header.addView(livePillText);
         root.addView(header);
 
-        // 2. LIVE MAP AT THE TOP (Pathao / Uber Hero Map Card)
+        // 2. LIVE MAP AT THE TOP (Transport Page Hero Map Card)
         LinearLayout mapCard = new LinearLayout(this);
         mapCard.setOrientation(LinearLayout.VERTICAL);
-        mapCard.setPadding(dp(8), dp(8), dp(8), dp(8));
-        mapCard.setBackground(makeRounded(Color.parseColor("#161615"), Color.parseColor("#2A2A28"), 20));
+        mapCard.setPadding(dp(10), dp(10), dp(10), dp(10));
+        mapCard.setBackground(makeRounded(Color.parseColor("#161615"), Color.parseColor("#2A2A28"), 24));
 
         mapWebView = new WebView(this);
         WebSettings ws = mapWebView.getSettings();
@@ -244,21 +244,21 @@ public class MainActivity extends Activity {
         mapCard.addView(mapWebView, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(300)));
         root.addView(mapCard);
 
-        // 3. DIUSync Homepage-Style Control Card (.cmd)
+        // 3. Transport Page-Matched Control Card (.tr-mc / .tr-cd)
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
         );
         cardLp.topMargin = dp(12);
-        card.setPadding(dp(16), dp(14), dp(16), dp(16));
-        card.setBackground(makeRounded(Color.parseColor("#161615"), Color.parseColor("#2A2A28"), 20));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
+        card.setBackground(makeRounded(Color.parseColor("#161615"), Color.parseColor("#2A2A28"), 24));
 
-        // Segmented Direction Switch (.seg style)
+        // Segmented Direction Switch (.tr-dr style)
         LinearLayout segWrap = new LinearLayout(this);
         segWrap.setOrientation(LinearLayout.HORIZONTAL);
         segWrap.setPadding(dp(4), dp(4), dp(4), dp(4));
-        segWrap.setBackground(makeRounded(Color.parseColor("#0E0E0D"), Color.parseColor("#2A2A28"), 14));
+        segWrap.setBackground(makeRounded(Color.parseColor("#222220"), Color.parseColor("#2A2A28"), 14));
         btnToCampus = makeToggleBtn("To Campus");
         btnFromCampus = makeToggleBtn("From Campus");
         btnToCampus.setOnClickListener(v -> {
@@ -315,8 +315,8 @@ public class MainActivity extends Activity {
         card.addView(routeHdr);
 
         routeSpinner = new Spinner(this);
-        routeSpinner.setBackground(makeRounded(Color.parseColor("#1F1F1D"), Color.parseColor("#3A3A36"), 12));
-        routeSpinner.setPadding(dp(12), dp(10), dp(12), dp(10));
+        routeSpinner.setBackground(makeRounded(Color.parseColor("#222220"), Color.parseColor("#2A2A28"), 16));
+        routeSpinner.setPadding(dp(14), dp(12), dp(14), dp(12));
         routeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> p, View v, int pos, long id) {
@@ -345,7 +345,7 @@ public class MainActivity extends Activity {
         busInput.setTextSize(14f);
         busInput.setSingleLine(true);
         busInput.setPadding(dp(14), dp(12), dp(14), dp(12));
-        busInput.setBackground(makeRounded(Color.parseColor("#1F1F1D"), Color.parseColor("#3A3A36"), 12));
+        busInput.setBackground(makeRounded(Color.parseColor("#222220"), Color.parseColor("#2A2A28"), 16));
         busInput.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -731,6 +731,18 @@ public class MainActivity extends Activity {
     @SuppressLint("MissingPermission")
     private void detectAndSelectRouteFromLocation(boolean forceAuto) {
         if (!hasLocationPerm()) return;
+
+        // On startup, only auto-select if no route was previously saved in local storage
+        if (!forceAuto) {
+            String savedKey = getSharedPreferences("diusync_bus", MODE_PRIVATE)
+                    .getString("savedRouteKey", "");
+            if (savedKey != null && !savedKey.isEmpty()) {
+                return;
+            }
+        } else {
+            statusText.setText("Detecting live GPS location…");
+        }
+
         if (LocationShareService.lastLat != 0.0 && LocationShareService.lastLng != 0.0) {
             applyAutoRouteSelection(LocationShareService.lastLat, LocationShareService.lastLng, forceAuto);
             if (!forceAuto) return;
@@ -741,19 +753,19 @@ public class MainActivity extends Activity {
             }
             if (locationManager == null) return;
 
-            Location bestLast = null;
-            List<String> providers = locationManager.getProviders(true);
-            for (String p : providers) {
-                try {
-                    Location l = locationManager.getLastKnownLocation(p);
-                    if (l != null && (bestLast == null || l.getTime() > bestLast.getTime())) {
-                        bestLast = l;
-                    }
-                } catch (Exception ignored) {}
-            }
-            if (bestLast != null) {
-                applyAutoRouteSelection(bestLast.getLatitude(), bestLast.getLongitude(), forceAuto);
-                if (!forceAuto && System.currentTimeMillis() - bestLast.getTime() < 120_000L) {
+            if (!forceAuto) {
+                Location bestLast = null;
+                List<String> providers = locationManager.getProviders(true);
+                for (String p : providers) {
+                    try {
+                        Location l = locationManager.getLastKnownLocation(p);
+                        if (l != null && (bestLast == null || l.getTime() > bestLast.getTime())) {
+                            bestLast = l;
+                        }
+                    } catch (Exception ignored) {}
+                }
+                if (bestLast != null && System.currentTimeMillis() - bestLast.getTime() < 120_000L) {
+                    applyAutoRouteSelection(bestLast.getLatitude(), bestLast.getLongitude(), false);
                     return;
                 }
             }
@@ -772,13 +784,13 @@ public class MainActivity extends Activity {
             };
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && locationManager.isProviderEnabled(LocationManager.FUSED_PROVIDER)) {
-                locationManager.requestLocationUpdates(LocationManager.FUSED_PROVIDER, 1000L, 0f, oneShotLocationListener, Looper.getMainLooper());
+                locationManager.requestLocationUpdates(LocationManager.FUSED_PROVIDER, 0L, 0f, oneShotLocationListener, Looper.getMainLooper());
             } else {
                 if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-                    locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, oneShotLocationListener, Looper.getMainLooper());
+                    locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0L, 0f, oneShotLocationListener, Looper.getMainLooper());
                 }
                 if (locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
-                    locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 1000L, 0f, oneShotLocationListener, Looper.getMainLooper());
+                    locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 0L, 0f, oneShotLocationListener, Looper.getMainLooper());
                 }
             }
         } catch (Exception ignored) {}
@@ -812,15 +824,20 @@ public class MainActivity extends Activity {
             return;
         }
 
-        // Known route origin/hub coordinates matched to route name keywords
+        // Known route origin & key stop coordinates matched to route name keywords
         final double[] anchorLats = {
-                23.7461, // Dhanmondi
-                23.8730, // Uttara
-                23.8915, // Tongi
-                23.8223, // ECB Chattor
+                23.7461, // Dhanmondi / Sobhanbag
+                23.7600, // Asad Gate
+                23.7745, // Shyamoli / Kallyanpur
+                23.8682, // Uttara Rajlokkhi
+                23.8693, // Uttara North Metro
+                23.8915, // Tongi College Gate
+                23.8226, // ECB Chattor
+                23.8350, // Kalshi Mor
+                23.8260, // Pallabi / Mirpur 12
                 23.8069, // Mirpur 10
                 23.7956, // Mirpur-1 Sony Cinema Hall
-                23.7808, // Technical Bus Stand
+                23.7812, // Technical / Gabtoli
                 23.9475, // Baipail
                 23.9134, // Nabinagar
                 23.9108, // Dhamrai
@@ -831,14 +848,16 @@ public class MainActivity extends Activity {
                 23.9985  // Konabari
         };
         final double[] anchorLngs = {
-                90.3742, 90.3880, 90.4023, 90.3910, 90.3687,
-                90.3537, 90.3522, 90.2683, 90.2591, 90.2148,
-                90.2667, 90.2685, 90.4998, 90.4316, 90.3150
+                90.3742, 90.3720, 90.3640, 90.4004, 90.3676, 90.4023,
+                90.3842, 90.3770, 90.3640, 90.3687, 90.3537, 90.3514,
+                90.2683, 90.2591, 90.2148, 90.2667, 90.2685, 90.4998,
+                90.4316, 90.3150
         };
         final String[] keywords = {
-                "dhanmondi", "uttara", "tongi", "ecb", "mirpur",
-                "sony", "technical", "baipail", "nabinagar", "dhamrai",
-                "savar", "c&b", "narayanganj", "mugha", "konabari"
+                "dhanmondi", "dhanmondi", "dhanmondi", "uttara", "uttara", "tongi",
+                "ecb", "ecb", "mirpur", "mirpur", "sony", "technical",
+                "baipail", "nabinagar", "dhamrai", "savar", "c&b", "narayanganj",
+                "mugha", "konabari"
         };
 
         int bestAnchor = 0;
@@ -975,10 +994,10 @@ public class MainActivity extends Activity {
                 + ".leaflet-tile-pane{filter:invert(94%) hue-rotate(180deg) saturate(0.55) contrast(1.05) brightness(0.90);}"
                 + ".eta-notch{position:fixed;top:10px;left:10px;z-index:999;background:rgba(14,14,13,.88);border:1px solid rgba(255,255,255,.15);color:#f3f3f0;padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;display:flex;align-items:center;gap:7px;backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.45);}"
                 + ".eta-dot{width:8px;height:8px;border-radius:999px;background:#10b981;box-shadow:0 0 8px #10b981;}"
-                + ".rc-btn{position:fixed;bottom:10px;right:10px;z-index:999;display:none;align-items:center;gap:6px;background:rgba(22,22,21,.95);border:1px solid rgba(255,255,255,.18);color:#f3f3f0;padding:7px 12px;border-radius:999px;font-size:11.5px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.45);}"
+                + ".rc-btn{position:fixed;bottom:10px;right:10px;z-index:999;display:none;align-items:center;justify-content:center;width:40px;height:40px;background:rgba(22,22,21,.95);border:1px solid rgba(255,255,255,.18);color:#10b981;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.45);}"
                 + "</style></head><body>"
                 + "<div class='eta-notch'><span class='eta-dot'></span><span id='ep'>DSC Campus</span></div>"
-                + "<button class='rc-btn' id='rc' onclick='recenter()'>Re-center</button>"
+                + "<button class='rc-btn' id='rc' onclick='recenter()' aria-label='Re-center'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><line x1='2' y1='12' x2='5' y2='12'/><line x1='19' y1='12' x2='22' y2='12'/><line x1='12' y1='2' x2='12' y2='5'/><line x1='12' y1='19' x2='12' y2='22'/><circle cx='12' cy='12' r='7'/><circle cx='12' cy='12' r='2'/></svg></button>"
                 + "<div id='m'></div><script>"
                 + "var dest=[23.8768,90.3204],destLbl='DSC Campus',follow=true;"
                 + "var dhakaBounds=[[23.0,89.6],[24.6,91.15]];"
@@ -986,7 +1005,7 @@ public class MainActivity extends Activity {
                 + "var wk=Math.floor(Date.now()/(7*24*60*60*1000));"
                 + "L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=en&x={x}&y={y}&z={z}&v='+wk,{subdomains:['0','1','2','3'],maxZoom:20,minZoom:10}).addTo(m);"
                 + "m.on('dragstart',function(){follow=false;var rc=document.getElementById('rc');if(rc)rc.style.display='inline-flex';});"
-                + "var dm=null,bm=null,busPos=null,glow=null,line=null,lastRouteAt=0,animId=null;"
+                + "var dm=null,bm=null,busPos=null,glow=null,line=null,lastRouteAt=0,animId=null,fittedRoute=false;"
                 + "window.recenter=function(){follow=true;var rc=document.getElementById('rc');if(rc)rc.style.display='none';if(busPos){m.setView(busPos,Math.max(m.getZoom(),15),{animate:true});}else{m.setView(dest,14,{animate:true});}};"
                 + "function drawDest(){"
                 + "if(dm)dm.remove();"
@@ -994,7 +1013,7 @@ public class MainActivity extends Activity {
                 + "dm=L.marker(dest,{icon:ic}).addTo(m);"
                 + "}drawDest();"
                 + "window.setDestination=function(lat,lng,lbl){"
-                + "dest=[lat,lng];destLbl=lbl||'Destination';lastRouteAt=0;drawDest();"
+                + "dest=[lat,lng];destLbl=lbl||'Destination';lastRouteAt=0;fittedRoute=false;drawDest();"
                 + "var ep=document.getElementById('ep');if(ep&&!busPos)ep.textContent=destLbl;"
                 + "if(busPos){fetchRoute(busPos[0],busPos[1]);}else{m.setView(dest,14);}"
                 + "};"
@@ -1006,6 +1025,7 @@ public class MainActivity extends Activity {
                 + "if(glow)glow.remove();if(line)line.remove();"
                 + "glow=L.polyline(pts,{color:'#10b981',weight:10,opacity:0.24,lineJoin:'round',lineCap:'round'}).addTo(m);"
                 + "line=L.polyline(pts,{color:'#10b981',weight:4.2,opacity:0.96,lineJoin:'round',lineCap:'round'}).addTo(m);"
+                + "if(!fittedRoute&&follow){fittedRoute=true;m.fitBounds(line.getBounds(),{padding:[45,45],maxZoom:15,animate:true});}"
                 + "}}).catch(function(){});"
                 + "}"
                 + "window.updateBus=function(lat,lng,lbl,eta){"

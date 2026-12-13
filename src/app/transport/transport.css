@@ -277,6 +277,11 @@
   background: var(--sub);
 }
 
+.transport-page .leaflet-container img.leaflet-tile {
+  max-width: none !important;
+  max-height: none !important;
+}
+
 .transport-page .tr-map .dsc {
   position: absolute;
   left: 12px;
