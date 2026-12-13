@@ -44,12 +44,22 @@ function writeLocal(key: string, value: string) {
   }
 }
 
+const ADMIN_PATH_PREFIXES = ["/main/system", "/control-room", "/security", "/admin"];
+
+export function isAdminRoutePath(pathname: string | null | undefined): boolean {
+  if (!pathname) return false;
+  return ADMIN_PATH_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+}
+
 /**
- * Counts one visit for the current page and keeps a realtime "online now"
- * presence marker alive while the page is open.
+ * Counts one visit for the current public page (views & unique daily/total visitors).
+ * Online presence is tracked globally for public pages via useTrackPublicOnline().
  */
 export function useTrackVisit() {
   useEffect(() => {
+    const pathname = typeof window !== "undefined" ? window.location.pathname : "";
+    if (isAdminRoutePath(pathname)) return;
+
     const date = dayKey();
 
     void bump("analytics/totals/views");
@@ -63,6 +73,18 @@ export function useTrackVisit() {
       writeLocal("diu-visitor-id", `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`);
       void bump("analytics/totals/visitors");
     }
+  }, []);
+}
+
+/**
+ * Tracks realtime "online now" presence ONLY for public website pages.
+ * Admin panel pages are excluded so the admin panel shows live website visitors.
+ */
+export function useTrackPublicOnline(pathname: string | null | undefined) {
+  const isPublic = !isAdminRoutePath(pathname);
+
+  useEffect(() => {
+    if (!isPublic) return;
 
     const sessionRef = push(ref(db, "analytics/online"));
     void set(sessionRef, serverTimestamp()).catch(() => undefined);
@@ -78,7 +100,7 @@ export function useTrackVisit() {
       clearInterval(heartbeat);
       void remove(sessionRef).catch(() => undefined);
     };
-  }, []);
+  }, [isPublic]);
 }
 
 export interface AnalyticsDay {

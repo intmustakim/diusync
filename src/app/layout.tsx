@@ -143,6 +143,7 @@ import { ThemeVars } from "@/components/ThemeVars";
 import { Suspense } from "react";
 import { GlobalMaintenanceGuard } from "@/components/maintenance/GlobalMaintenanceGuard";
 import { AccountRestrictionGuard } from "@/components/auth/AccountRestrictionGuard";
+import { PublicPresenceTracker } from "@/components/PublicPresenceTracker";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -297,6 +298,7 @@ export default function RootLayout({
                       <VersionNotifier />
                       <NotificationManager />
                       <AccountRestrictionGuard />
+                      <PublicPresenceTracker />
                     </GlobalMaintenanceGuard>
                   </Suspense>
                 </SplashScreen>
