@@ -41,7 +41,7 @@ class _LiveTrackScreenState extends State<LiveTrackScreen> {
 
   String _direction = 'from_home';
   bool _isRunning = false;
-  String _statusText = 'Idle · Ready to share';
+  String _statusText = 'Ready to broadcast live location';
   double _busLat = 0.0;
   double _busLng = 0.0;
   int _etaMins = -1;
@@ -113,7 +113,7 @@ class _LiveTrackScreenState extends State<LiveTrackScreen> {
       final res = await _svc.invokeMapMethod<String, dynamic>('getStatus');
       if (res == null || !mounted) return;
       final running = res['isRunning'] == true;
-      final status = (res['status'] ?? 'Idle · Ready to share').toString();
+      final status = (res['status'] ?? 'Ready to broadcast live location').toString();
       final lat = (res['lat'] as num?)?.toDouble() ?? 0.0;
       final lng = (res['lng'] as num?)?.toDouble() ?? 0.0;
       final eta = (res['etaMinutes'] as num?)?.toInt() ?? -1;
@@ -179,661 +179,588 @@ class _LiveTrackScreenState extends State<LiveTrackScreen> {
   void _maybeMoveCamera(double lat, double lng) {
     if (!_followMode) return;
     try {
-      _mapCtrl.move(LatLng(lat, lng), _mapCtrl.camera.zoom < 14.2 ? 15.0 : _mapCtrl.camera.zoom);
+      final d = _destination;
+      if (!_fittedRouteOnce) {
+        _fittedRouteOnce = true;
+        final bounds = LatLngBounds.fromPoints([
+          LatLng(lat, lng),
+          LatLng(d.lat, d.lng),
+        ]);
+        _mapCtrl.fitCamera(
+          CameraFit.bounds(bounds: bounds, padding: const EdgeInsets.all(64)),
+        );
+      } else {
+        _mapCtrl.move(LatLng(lat, lng), _mapCtrl.camera.zoom);
+      }
     } catch (_) {}
   }
 
   Future<void> _maybeFetchRoute(double lat, double lng) async {
     final now = DateTime.now();
-    if (now.difference(_lastRouteFetch).inSeconds < 10) return;
+    if (now.difference(_lastRouteFetch).inSeconds < 12) return;
     _lastRouteFetch = now;
-
-    final dest = _destination;
+    final d = _destination;
     final pts = await ApiService.fetchBusCorridorPolyline(
       fromLat: lat,
       fromLng: lng,
-      toLat: dest.lat,
-      toLng: dest.lng,
+      toLat: d.lat,
+      toLng: d.lng,
       routeName: widget.lockedRoute?.name ?? '',
       direction: _direction,
     );
-    if (!mounted || pts.isEmpty) return;
-
-    setState(() => _polyline = pts);
-    if (!_fittedRouteOnce && _followMode && pts.length >= 2) {
-      _fittedRouteOnce = true;
-      try {
-        _mapCtrl.fitCamera(
-          CameraFit.bounds(
-            bounds: LatLngBounds.fromPoints(pts),
-            padding: const EdgeInsets.all(42),
-            maxZoom: 15.0,
-          ),
-        );
-      } catch (_) {}
+    if (mounted && pts.isNotEmpty) {
+      setState(() => _polyline = pts);
     }
-  }
-
-  Future<void> _toggleSharing() async {
-    if (_isRunning) {
-      await _svc.invokeMethod('stopSharing');
-      widget.onSharingChanged(false);
-      setState(() {
-        _isRunning = false;
-        _statusText = 'Stopped';
-      });
-      return;
-    }
-
-    final route = widget.lockedRoute;
-    if (route == null) {
-      _showMsg('Loading your assigned route…');
-      return;
-    }
-
-    final locStatus = await Permission.locationWhenInUse.request();
-    if (!locStatus.isGranted) {
-      _showMsg('Location permission is required to share live bus GPS.');
-      return;
-    }
-    await Permission.notification.request();
-
-    if (_activeSlots.contains(_slotKey)) {
-      _showMsg('Bus $_busNumber is already booked by another passenger!');
-      return;
-    }
-
-    await _svc.invokeMethod('startSharing', {
-      'slotKey': _slotKey,
-      'routeKey': route.key,
-      'routeName': route.name,
-      'direction': _direction,
-      'busNumber': _busNumber,
-      'sessionId': widget.sessionId,
-    });
-    widget.onSharingChanged(true);
-    setState(() {
-      _isRunning = true;
-      _followMode = true;
-      _statusText = 'Starting GPS…';
-    });
   }
 
   void _recenter() {
     setState(() => _followMode = true);
+    final d = _destination;
     if (_busLat != 0.0 && _busLng != 0.0) {
-      _mapCtrl.move(LatLng(_busLat, _busLng), 15.0);
+      final bounds = LatLngBounds.fromPoints([
+        LatLng(_busLat, _busLng),
+        LatLng(d.lat, d.lng),
+      ]);
+      _mapCtrl.fitCamera(
+        CameraFit.bounds(bounds: bounds, padding: const EdgeInsets.all(64)),
+      );
     } else {
-      final d = _destination;
-      _mapCtrl.move(LatLng(d.lat, d.lng), 14.0);
+      _mapCtrl.move(LatLng(d.lat, d.lng), 15.0);
+    }
+  }
+
+  Future<void> _startSharing() async {
+    final r = widget.lockedRoute;
+    if (r == null) return;
+
+    final locStatus = await Permission.locationWhenInUse.request();
+    if (!locStatus.isGranted) {
+      if (!mounted) return;
+      _showMsg('Location permission is required to share live bus position.');
+      return;
+    }
+    await Permission.notification.request();
+
+    final d = _destination;
+    try {
+      await _svc.invokeMethod('startSharing', {
+        'slotKey': _slotKey,
+        'routeKey': r.key,
+        'routeName': r.cleanName,
+        'direction': _direction,
+        'busNumber': _busNumber,
+        'sessionId': widget.sessionId,
+        'destLat': d.lat,
+        'destLng': d.lng,
+        'destLabel': d.label,
+      });
+      setState(() {
+        _isRunning = true;
+        _followMode = true;
+        _fittedRouteOnce = false;
+        _statusText = 'Acquiring GPS signal...';
+      });
+      widget.onSharingChanged(true);
+    } on PlatformException catch (e) {
+      _showMsg(e.message ?? 'Could not start sharing.');
+    }
+  }
+
+  Future<void> _stopSharing() async {
+    try {
+      await _svc.invokeMethod('stopSharing');
+      setState(() {
+        _isRunning = false;
+        _statusText = 'Ready to broadcast live location';
+      });
+      widget.onSharingChanged(false);
+    } on PlatformException catch (e) {
+      _showMsg(e.message ?? 'Could not stop sharing.');
     }
   }
 
   void _showMsg(String msg) {
-    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(msg), backgroundColor: AppColors.surface),
+      SnackBar(
+        content: Text(msg, style: const TextStyle(color: AppColors.fg)),
+        backgroundColor: AppColors.surface,
+        behavior: SnackBarBehavior.floating,
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final r = widget.lockedRoute;
     final dest = _destination;
-    final areaShort = ApiService.resolveDestination(
-      widget.lockedRoute?.name ?? '',
-      'from_campus',
-    ).label;
+    final hasBus = _busLat != 0.0 && _busLng != 0.0;
+    final center = hasBus ? LatLng(_busLat, _busLng) : LatLng(dest.lat, dest.lng);
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
-      children: [
-        // 1. Header with Locked Route Pill + Live Badge
-        Row(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(11),
-              child: Image.asset('assets/logo.png', width: 38, height: 38),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'DIU Sync',
-                    style: TextStyle(
-                      color: AppColors.fg,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: -0.4,
+    return Scaffold(
+      backgroundColor: AppColors.bg,
+      body: Column(
+        children: [
+          // Top Full-Bleed Map Area (Uber / Pathao style)
+          Expanded(
+            child: Stack(
+              children: [
+                FlutterMap(
+                  mapController: _mapCtrl,
+                  options: MapOptions(
+                    initialCenter: center,
+                    initialZoom: 14.2,
+                    minZoom: 9.0,
+                    maxZoom: 19.0,
+                    cameraConstraint: CameraConstraint.contain(
+                      bounds: LatLngBounds(
+                        const LatLng(23.25, 89.70),
+                        const LatLng(24.30, 91.05),
+                      ),
                     ),
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      _showMsg('Route is locked. Change it anytime in Settings.');
+                    onPositionChanged: (pos, hasGesture) {
+                      if (hasGesture && _followMode) {
+                        setState(() => _followMode = false);
+                      }
                     },
+                  ),
+                  children: [
+                    TileLayer(
+                      urlTemplate:
+                          'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&v=$_weekEpoch',
+                      subdomains: const ['0', '1', '2', '3'],
+                      userAgentPackageName: 'com.diusync.diusync_bus_tracker',
+                      tileBuilder: (context, tileWidget, tile) {
+                        return ColorFiltered(
+                          colorFilter: _uberDarkFilter,
+                          child: tileWidget,
+                        );
+                      },
+                    ),
+                    if (_polyline.isNotEmpty)
+                      PolylineLayer(
+                        polylines: [
+                          Polyline(
+                            points: _polyline,
+                            strokeWidth: 5.5,
+                            color: AppColors.emerald,
+                          ),
+                        ],
+                      ),
+                    MarkerLayer(
+                      markers: [
+                        Marker(
+                          point: LatLng(dest.lat, dest.lng),
+                          width: 36,
+                          height: 36,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: AppColors.bg,
+                              shape: BoxShape.circle,
+                              border: Border.all(color: Colors.white, width: 3),
+                            ),
+                            child: const Center(
+                              child: Icon(
+                                Icons.flag_rounded,
+                                size: 16,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ),
+                        if (hasBus)
+                          Marker(
+                            point: LatLng(_busLat, _busLng),
+                            width: 44,
+                            height: 44,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: AppColors.emerald,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: Colors.white,
+                                  width: 2.5,
+                                ),
+                              ),
+                              child: const Icon(
+                                Icons.directions_bus_filled_rounded,
+                                color: Colors.white,
+                                size: 22,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+
+                // Floating Top Bar (Route Pill + Settings Button)
+                SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                     child: Row(
                       children: [
-                        const Icon(Icons.lock_rounded,
-                            color: AppColors.sky, size: 12),
-                        const SizedBox(width: 5),
                         Expanded(
-                          child: Text(
-                            widget.lockedRoute?.cleanName ?? 'Loading route…',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: AppColors.muted,
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w600,
+                          child: GestureDetector(
+                            onTap: widget.onOpenSettings,
+                            child: Container(
+                              height: 46,
+                              padding: const EdgeInsets.symmetric(horizontal: 14),
+                              decoration: BoxDecoration(
+                                color: AppColors.card,
+                                borderRadius: BorderRadius.circular(99),
+                                border: Border.all(color: AppColors.border),
+                              ),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 9,
+                                    height: 9,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: (_isRunning || hasBus)
+                                          ? AppColors.emerald
+                                          : AppColors.muted,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: Text(
+                                      r?.cleanName ?? 'No route assigned',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        color: AppColors.fg,
+                                        fontSize: 13.5,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  const Icon(
+                                    Icons.lock_outline_rounded,
+                                    size: 15,
+                                    color: AppColors.muted,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        GestureDetector(
+                          onTap: widget.onOpenSettings,
+                          child: Container(
+                            width: 46,
+                            height: 46,
+                            decoration: BoxDecoration(
+                              color: AppColors.card,
+                              shape: BoxShape.circle,
+                              border: Border.all(color: AppColors.border),
+                            ),
+                            child: const Icon(
+                              Icons.tune_rounded,
+                              color: AppColors.fg,
+                              size: 20,
                             ),
                           ),
                         ),
                       ],
                     ),
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-              decoration: BoxDecoration(
-                color: _isRunning ? AppColors.emeraldSoft : AppColors.surface,
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(
-                  color: _isRunning
-                      ? AppColors.emerald.withValues(alpha: 0.4)
-                      : AppColors.border,
                 ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 7,
-                    height: 7,
-                    decoration: BoxDecoration(
-                      color: _isRunning ? AppColors.emerald : AppColors.muted,
-                      shape: BoxShape.circle,
+
+                // Floating Re-center Button (Bottom Right of Map)
+                Positioned(
+                  right: 16,
+                  bottom: 16,
+                  child: GestureDetector(
+                    onTap: _recenter,
+                    child: Container(
+                      width: 46,
+                      height: 46,
+                      decoration: BoxDecoration(
+                        color: AppColors.card,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: Icon(
+                        Icons.my_location_rounded,
+                        size: 21,
+                        color: _followMode ? AppColors.emerald : AppColors.fg,
+                      ),
                     ),
                   ),
-                  const SizedBox(width: 6),
-                  Text(
-                    _isRunning ? 'LIVE' : 'READY',
-                    style: TextStyle(
-                      color: _isRunning ? AppColors.emerald : AppColors.muted,
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.8,
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
-        ),
-
-        const SizedBox(height: 14),
-
-        // 2. Live Map Card at the Top
-        Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: AppColors.card,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: AppColors.border),
           ),
-          child: SizedBox(
-            height: 300,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(18),
-              child: Stack(
-                children: [
-                  FlutterMap(
-                    mapController: _mapCtrl,
-                    options: MapOptions(
-                      initialCenter: LatLng(dest.lat, dest.lng),
-                      initialZoom: 14.0,
-                      minZoom: 10.0,
-                      maxZoom: 20.0,
-                      cameraConstraint: CameraConstraint.contain(
-                        bounds: LatLngBounds(
-                          const LatLng(23.0, 89.6),
-                          const LatLng(24.6, 91.15),
+
+          // Bottom Uber / Pathao Control Sheet
+          Container(
+            width: double.infinity,
+            decoration: const BoxDecoration(
+              color: AppColors.card,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+              border: Border(top: BorderSide(color: AppColors.border)),
+            ),
+            child: SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 38,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: AppColors.border,
+                          borderRadius: BorderRadius.circular(99),
                         ),
                       ),
-                      onPositionChanged: (pos, hasGesture) {
-                        if (hasGesture && _followMode) {
-                          setState(() => _followMode = false);
-                        }
-                      },
                     ),
-                    children: [
-                      ColorFiltered(
-                        colorFilter: _uberDarkFilter,
-                        child: TileLayer(
-                          urlTemplate:
-                              'https://mt{s}.google.com/vt/lyrs=m&hl=en&x={x}&y={y}&z={z}&v=$_weekEpoch',
-                          subdomains: const ['0', '1', '2', '3'],
-                          userAgentPackageName: 'com.diusync.diusync_bus_tracker',
-                        ),
+                    const SizedBox(height: 16),
+
+                    // Direction Toggle (To campus / From campus)
+                    Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.circular(14),
                       ),
-                      if (_polyline.length >= 2)
-                        PolylineLayer(
-                          polylines: [
-                            Polyline(
-                              points: _polyline,
-                              color: AppColors.emerald.withValues(alpha: 0.28),
-                              strokeWidth: 10,
-                            ),
-                            Polyline(
-                              points: _polyline,
-                              color: AppColors.emerald,
-                              strokeWidth: 4.2,
-                            ),
-                          ],
-                        ),
-                      MarkerLayer(
-                        markers: [
-                          // Destination Marker
-                          Marker(
-                            point: LatLng(dest.lat, dest.lng),
-                            width: 120,
-                            height: 46,
-                            alignment: Alignment.topCenter,
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 9, vertical: 3),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.bg,
-                                    borderRadius: BorderRadius.circular(999),
-                                    border: Border.all(
-                                        color: Colors.white.withValues(alpha: 0.28)),
-                                  ),
-                                  child: Text(
-                                    dest.label,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
+                      child: Row(
+                        children: [
+                          _dirButton('from_home', 'To campus', Icons.school_rounded),
+                          _dirButton(
+                            'from_campus',
+                            'From campus',
+                            Icons.swap_horiz_rounded,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+
+                    // Bus Number Selector Row (#1, #2, #3 + Custom Input)
+                    Row(
+                      children: [
+                        for (final numStr in ['1', '2', '3']) ...[
+                          _busChip(numStr),
+                          const SizedBox(width: 8),
+                        ],
+                        Expanded(
+                          child: SizedBox(
+                            height: 42,
+                            child: TextField(
+                              controller: _busCtrl,
+                              enabled: !_isRunning,
+                              onChanged: (_) => setState(() {}),
+                              style: const TextStyle(
+                                color: AppColors.fg,
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w700,
+                              ),
+                              decoration: InputDecoration(
+                                hintText: 'Bus #',
+                                hintStyle: const TextStyle(
+                                  color: AppColors.muted,
+                                  fontSize: 13,
                                 ),
-                                const SizedBox(height: 3),
-                                Container(
-                                  width: 12,
-                                  height: 12,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.bg,
-                                    shape: BoxShape.circle,
-                                    border: Border.all(color: Colors.white, width: 2.5),
-                                  ),
+                                prefixIcon: const Icon(
+                                  Icons.directions_bus_outlined,
+                                  size: 16,
+                                  color: AppColors.muted,
                                 ),
-                              ],
+                                filled: true,
+                                fillColor: AppColors.surface,
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 0,
+                                ),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: BorderSide.none,
+                                ),
+                              ),
                             ),
                           ),
-                          // Live Bus Marker
-                          if (_busLat != 0.0 && _busLng != 0.0)
-                            Marker(
-                              point: LatLng(_busLat, _busLng),
-                              width: 120,
-                              height: 52,
-                              alignment: Alignment.topCenter,
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 9, vertical: 3),
-                                    decoration: BoxDecoration(
-                                      color: AppColors.emerald,
-                                      borderRadius: BorderRadius.circular(999),
-                                      border: Border.all(color: Colors.white, width: 1.8),
-                                    ),
-                                    child: Text(
-                                      'Bus $_busNumber${_etaMins > 0 ? ' · ${_etaMins}m' : ''}',
-                                      maxLines: 1,
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 10.5,
-                                        fontWeight: FontWeight.w800,
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 3),
-                                  Container(
-                                    width: 15,
-                                    height: 15,
-                                    decoration: BoxDecoration(
-                                      color: AppColors.emerald,
-                                      shape: BoxShape.circle,
-                                      border: Border.all(color: Colors.white, width: 2.5),
-                                    ),
-                                  ),
-                                ],
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+
+                    // Live Status / ETA Summary Bar
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 12,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            _isRunning
+                                ? Icons.sensors_rounded
+                                : Icons.info_outline_rounded,
+                            size: 18,
+                            color: _isRunning
+                                ? AppColors.emerald
+                                : AppColors.muted,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              _isRunning
+                                  ? _statusText
+                                  : (_activeSlots.isNotEmpty
+                                      ? '${_activeSlots.length} active bus sharing on this route'
+                                      : 'Destination: ${dest.label}'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: AppColors.fg,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          if (_etaMins > 0)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 9,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.emeraldSoft,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                '$_etaMins min',
+                                style: const TextStyle(
+                                  color: AppColors.emerald,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
                             ),
                         ],
                       ),
-                    ],
-                  ),
-
-                  // Top-left HUD Notch
-                  Positioned(
-                    top: 10,
-                    left: 10,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: AppColors.bg.withValues(alpha: 0.90),
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 8,
-                            height: 8,
-                            decoration: const BoxDecoration(
-                              color: AppColors.emerald,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          const SizedBox(width: 7),
-                          Text(
-                            _busLat != 0.0
-                                ? 'Bus $_busNumber${_etaMins > 0 ? ' · ~${_etaMins}m → ${dest.label}' : ' · Live → ${dest.label}'}'
-                                : dest.label,
-                            style: const TextStyle(
-                              color: AppColors.fg,
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
                     ),
-                  ),
+                    const SizedBox(height: 14),
 
-                  // Bottom-right Icon-Only Re-center Button when dragged
-                  if (!_followMode)
-                    Positioned(
-                      bottom: 10,
-                      right: 10,
-                      child: GestureDetector(
-                        onTap: _recenter,
-                        child: Container(
-                          width: 40,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: AppColors.card.withValues(alpha: 0.95),
-                            shape: BoxShape.circle,
-                            border: Border.all(color: AppColors.border),
+                    // Primary Uber/Pathao Action CTA
+                    SizedBox(
+                      width: double.infinity,
+                      height: 54,
+                      child: ElevatedButton.icon(
+                        onPressed: _isRunning ? _stopSharing : _startSharing,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: _isRunning
+                              ? AppColors.crimson
+                              : AppColors.emerald,
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
                           ),
-                          child: const Icon(
-                            Icons.my_location_rounded,
-                            color: AppColors.emerald,
-                            size: 19,
+                        ),
+                        icon: Icon(
+                          _isRunning
+                              ? Icons.stop_circle_outlined
+                              : Icons.my_location_rounded,
+                          size: 20,
+                        ),
+                        label: Text(
+                          _isRunning
+                              ? 'Stop Sharing (Bus $_busNumber)'
+                              : 'Start Sharing Location',
+                          style: const TextStyle(
+                            fontSize: 15.5,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: -0.2,
                           ),
                         ),
                       ),
                     ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-
-        const SizedBox(height: 14),
-
-        // 3. Controls Card
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: AppColors.card,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: AppColors.border),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Segmented Direction Switch
-              Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AppColors.border),
-                ),
-                child: Row(
-                  children: [
-                    _dirBtn('To campus (→ DSC)', 'from_home'),
-                    const SizedBox(width: 4),
-                    _dirBtn('From campus (DSC → $areaShort)', 'from_campus'),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 14),
-
-              // Locked Route Info Row (links to Settings if user wants to change)
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text(
-                    'ASSIGNED ROUTE (LOCKED)',
-                    style: TextStyle(
-                      color: AppColors.muted,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.0,
-                    ),
-                  ),
-                  GestureDetector(
-                    onTap: widget.onOpenSettings,
-                    child: const Text(
-                      'Change in Settings →',
-                      style: TextStyle(
-                        color: AppColors.sky,
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AppColors.border),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(Icons.lock_rounded, color: AppColors.muted, size: 16),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        widget.lockedRoute?.displayLabel ?? 'Loading route…',
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: AppColors.fg,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 16),
-
-              // Bus Number Input + Quick Chips
-              const Text(
-                'BUS NUMBER / CODE',
-                style: TextStyle(
-                  color: AppColors.muted,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.0,
-                ),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: _busCtrl,
-                enabled: !_isRunning,
-                onChanged: (_) => setState(() {}),
-                style: const TextStyle(
-                  color: AppColors.fg,
-                  fontSize: 14.5,
-                  fontWeight: FontWeight.w700,
-                ),
-                decoration: InputDecoration(
-                  hintText: 'e.g. 1, 2, 12, Surjomukhi',
-                  hintStyle: const TextStyle(color: Color(0xFF6C6C67)),
-                  filled: true,
-                  fillColor: AppColors.surface,
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: AppColors.border),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: AppColors.border),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: AppColors.emerald),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-              Row(
-                children: ['1', '2', '3'].map((numStr) {
-                  final active = _busNumber == numStr;
-                  return Expanded(
-                    child: Padding(
-                      padding: EdgeInsets.only(right: numStr == '3' ? 0 : 8),
-                      child: GestureDetector(
-                        onTap: _isRunning
-                            ? null
-                            : () => setState(() => _busCtrl.text = numStr),
-                        child: Container(
-                          height: 38,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: active ? AppColors.fg : AppColors.surface,
-                            borderRadius: BorderRadius.circular(11),
-                            border: Border.all(
-                              color: active ? AppColors.fg : AppColors.border,
-                            ),
-                          ),
-                          child: Text(
-                            'Bus #$numStr',
-                            style: TextStyle(
-                              color: active ? AppColors.bg : AppColors.fg,
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  );
-                }).toList(),
-              ),
-
-              const SizedBox(height: 16),
-
-              // Primary CTA
-              SizedBox(
-                width: double.infinity,
-                height: 52,
-                child: ElevatedButton(
-                  onPressed: _toggleSharing,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor:
-                        _isRunning ? AppColors.coral : AppColors.emeraldCta,
-                    foregroundColor: Colors.white,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                  ),
-                  child: Text(
-                    _isRunning
-                        ? 'Stop Live Sharing'
-                        : 'Start Live Sharing · Bus $_busNumber',
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-              Center(
-                child: Text(
-                  _statusText,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: _isRunning ? AppColors.emerald : AppColors.muted,
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
-  Widget _dirBtn(String label, String val) {
-    final active = _direction == val;
+  Widget _dirButton(String key, String label, IconData icon) {
+    final active = _direction == key;
     return Expanded(
       child: GestureDetector(
         onTap: _isRunning
             ? null
             : () {
                 setState(() {
-                  _direction = val;
+                  _direction = key;
                   _fittedRouteOnce = false;
                   _polyline = [];
                 });
                 _pollLiveBuses();
               },
         child: Container(
-          height: 38,
-          alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(horizontal: 6),
+          height: 40,
           decoration: BoxDecoration(
-            color: active ? AppColors.fg : Colors.transparent,
+            color: active ? AppColors.ctaBg : Colors.transparent,
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: active ? AppColors.bg : AppColors.muted,
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-            ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                icon,
+                size: 16,
+                color: active ? AppColors.ctaFg : AppColors.muted,
+              ),
+              const SizedBox(width: 7),
+              Text(
+                label,
+                style: TextStyle(
+                  color: active ? AppColors.ctaFg : AppColors.muted,
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _busChip(String numStr) {
+    final active = _busCtrl.text.trim() == numStr;
+    return GestureDetector(
+      onTap: _isRunning ? null : () => setState(() => _busCtrl.text = numStr),
+      child: Container(
+        width: 44,
+        height: 42,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: active ? AppColors.ctaBg : AppColors.surface,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Text(
+          '#$numStr',
+          style: TextStyle(
+            color: active ? AppColors.ctaFg : AppColors.fg,
+            fontSize: 13.5,
+            fontWeight: FontWeight.w800,
           ),
         ),
       ),

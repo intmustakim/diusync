@@ -1,0 +1,3 @@
+-keep class com.diusync.diusync_bus_tracker.** { *; }
+-keep class io.flutter.** { *; }
+-dontwarn io.flutter.**
