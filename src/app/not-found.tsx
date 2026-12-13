@@ -1,7 +1,12 @@
-"use client";
-
+import type { Metadata } from "next";
 import Link from "next/link";
-import { Home, ArrowLeft, Search } from "lucide-react";
+import { Home, Search } from "lucide-react";
+import { NotFoundBackButton } from "@/components/NotFoundBackButton";
+
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  description: "The requested page could not be found on DIUSync.",
+};
 
 export default function NotFound() {
   return (
@@ -11,7 +16,9 @@ export default function NotFound() {
           <Search className="h-7 w-7" />
         </div>
 
-        <div className="text-[11px] font-semibold tracking-wider uppercase text-muted-foreground mb-2">Error 404</div>
+        <div className="text-[11px] font-semibold tracking-wider uppercase text-muted-foreground mb-2">
+          Error 404
+        </div>
         <h1 className="text-4xl sm:text-5xl font-black font-display tracking-tight text-foreground mb-3">
           Page Not Found
         </h1>
@@ -28,13 +35,7 @@ export default function NotFound() {
             Back to Home
           </Link>
 
-          <button
-            onClick={() => window.history?.back()}
-            className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-secondary hover:bg-secondary/80 border border-border text-foreground rounded-[8px] font-semibold text-xs transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Go Back
-          </button>
+          <NotFoundBackButton />
         </div>
       </div>
     </div>

@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://diusync.com';
+  const baseUrl = 'https://www.diusync.com';
   const currentDate = new Date();
 
   // Core public static hubs
@@ -17,7 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/routine/cse', priority: 0.9, changeFrequency: 'daily' },
     { path: '/routine/eee', priority: 0.85, changeFrequency: 'daily' },
     { path: '/coverpage', priority: 0.95, changeFrequency: 'daily' },
-    { path: '/questionbank', priority: 0.95, changeFrequency: 'daily' },
     { path: '/exams', priority: 0.95, changeFrequency: 'daily' },
     { path: '/exams/swe', priority: 0.9, changeFrequency: 'daily' },
     { path: '/exams/cse', priority: 0.9, changeFrequency: 'daily' },
@@ -44,7 +43,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
       // Information & Legal
       { path: '/about', priority: 0.8, changeFrequency: 'monthly' },
-      { path: '/contributors', priority: 0.75, changeFrequency: 'monthly' },
       { path: '/contributor', priority: 0.75, changeFrequency: 'monthly' },
       { path: '/contact', priority: 0.75, changeFrequency: 'monthly' },
       { path: '/feedback', priority: 0.7, changeFrequency: 'monthly' },
@@ -55,7 +53,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { path: '/privacy', priority: 0.5, changeFrequency: 'monthly' },
       { path: '/cookies', priority: 0.5, changeFrequency: 'monthly' },
       { path: '/dmca', priority: 0.5, changeFrequency: 'monthly' },
-      { path: '/privacy-policy', priority: 0.5, changeFrequency: 'monthly' },
     ];
 
   return routes.map((item) => ({

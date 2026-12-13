@@ -104,7 +104,9 @@ export async function GET(request: NextRequest) {
           totalDonations: Number.isFinite(Number(item.totalDonations))
             ? Number(item.totalDonations)
             : 0,
-          lastActive: String(item.lastActive ?? "").trim(),
+          lastActive: String(item.lastActive ?? "")
+            .trim()
+            .replace(/\b1\s+(second|minute|hour|day|week|month|year)s\b/gi, "1 $1"),
           university: String(item.university ?? "").trim(),
         });
       }

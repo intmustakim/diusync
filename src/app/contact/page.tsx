@@ -62,17 +62,15 @@ export default function ContactPage() {
   const contactData = config.contact || {};
   const recipientEmail = contactData.receiveEmail || contactData.email || "contact@diusync.com";
   const rawWhatsapp = contactData.whatsapp?.trim();
-  let whatsappUrl = "https://wa.me/mustakim.error";
+  let whatsappUrl = `mailto:${recipientEmail}`;
   if (rawWhatsapp) {
     const cleaned = rawWhatsapp.replace(/^h+ttp/i, "http").trim();
     if (cleaned.startsWith("http://") || cleaned.startsWith("https://")) {
       whatsappUrl = cleaned;
     } else if (cleaned.includes("wa.me/")) {
       whatsappUrl = `https://${cleaned.slice(cleaned.indexOf("wa.me/"))}`;
-    } else if (/^\+?[0-9]+$/.test(cleaned.replace(/\s+/g, ""))) {
+    } else if (/^\+?[0-9\s-]{7,}$/.test(cleaned)) {
       whatsappUrl = `https://wa.me/${cleaned.replace(/[^0-9]/g, "")}`;
-    } else if (cleaned) {
-      whatsappUrl = `https://wa.me/${cleaned}`;
     }
   }
   const whatsappDisplay = whatsappUrl;

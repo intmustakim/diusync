@@ -230,7 +230,7 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
 
                       {/* Shortcut to Community Channel */}
                       <Link
-                        href="/community/diu-notice"
+                        href="/academic"
                         onClick={onClose}
                         className="flex items-center justify-between p-3.5 rounded-2xl bg-primary/10 hover:bg-primary/15 border border-primary/20 text-xs font-semibold text-primary transition-all group"
                       >

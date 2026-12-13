@@ -60,7 +60,6 @@ export function NotificationManager() {
       });
 
       if (token) {
-        console.log("FCM: Token retrieved successfully. Subscribing to topics...");
 
         const topics = ["all_users"];
         if (savedRoutine?.department) {
@@ -80,8 +79,6 @@ export function NotificationManager() {
           if (!res.ok) {
             const text = await res.text();
             console.warn("FCM subscription notice:", text);
-          } else {
-            console.log(`FCM: Successfully registered & subscribed to topics: ${topics.join(", ")}`);
           }
         } catch (error) {
           console.warn("FCM register fetch error:", error);
@@ -92,7 +89,6 @@ export function NotificationManager() {
 
       // 3. Listen for foreground notifications
       return onMessage(messaging, (payload) => {
-        console.log("FCM: Foreground message received:", payload);
 
         // Set App Badge if supported
         if ("setAppBadge" in navigator && typeof navigator.setAppBadge === "function") {

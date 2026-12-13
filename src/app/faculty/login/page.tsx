@@ -282,13 +282,11 @@ export default function FacultyLoginPage() {
                   </div>
 
                   <a
-                    href="https://wa.me/mustakim.error"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 bg-[#25D366] text-white h-11 rounded-[8px] text-sm font-semibold hover:opacity-90 transition-opacity"
+                    href="mailto:contact@diusync.com"
+                    className="w-full flex items-center justify-center gap-2 bg-[var(--pri)] text-[var(--onpri)] h-11 rounded-[8px] text-sm font-semibold hover:opacity-90 transition-opacity"
                   >
                     <Phone className="w-4 h-4" />
-                    Contact Admin on WhatsApp
+                    Contact Admin (contact@diusync.com)
                   </a>
 
                   <button

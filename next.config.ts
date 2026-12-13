@@ -113,6 +113,36 @@ const nextConfig: NextConfig = {
         destination: '/favicon.png',
         permanent: true,
       },
+      {
+        source: '/privacy-policy',
+        destination: '/privacy',
+        permanent: true,
+      },
+      {
+        source: '/contributors',
+        destination: '/contributor',
+        permanent: true,
+      },
+      {
+        source: '/notebook',
+        destination: '/notes',
+        permanent: true,
+      },
+      {
+        source: '/merged-pdf',
+        destination: '/coverpage',
+        permanent: true,
+      },
+      {
+        source: '/docs',
+        destination: '/academic',
+        permanent: true,
+      },
+      {
+        source: '/docs-editor',
+        destination: '/coverpage',
+        permanent: true,
+      },
     ];
   },
   async headers() {

@@ -85,7 +85,7 @@ export const metadata: Metadata = {
   authors: [{ name: "DIUSync Team" }],
   creator: "DIUSync",
   publisher: "DIUSync",
-  metadataBase: new URL("https://diusync.com"),
+  metadataBase: new URL("https://www.diusync.com"),
   alternates: {
     canonical: '/',
   },
