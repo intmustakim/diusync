@@ -171,7 +171,9 @@ export function LiveBusTracker({
     const loadRoadEta = async () => {
       try {
         const res = await fetch(
-          `/api/transport/route-eta?fromLat=${selectedBusLive.lat}&fromLng=${selectedBusLive.lng}&toLat=${destination.lat}&toLng=${destination.lng}`,
+          `/api/transport/route-eta?fromLat=${selectedBusLive.lat}&fromLng=${selectedBusLive.lng}&toLat=${destination.lat}&toLng=${destination.lng}&routeName=${encodeURIComponent(
+            selectedRoute?.name || ""
+          )}&direction=${encodeURIComponent(direction)}`,
           { signal: controller.signal }
         );
         if (!res.ok) return;

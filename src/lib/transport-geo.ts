@@ -79,3 +79,87 @@ export function estimateEtaMinutes(distanceKm: number, speedKmh?: number | null)
   const roadDistance = distanceKm * 1.25;
   return Math.max(1, Math.round((roadDistance / effectiveSpeed) * 60));
 }
+
+const BUS_CORRIDORS: { keywords: string[]; points: [number, number][] }[] = [
+  {
+    keywords: ["ecb", "kalshi"],
+    points: [
+      [23.82258, 90.39343], // ECB Chattar
+      [23.8350, 90.3770],   // Kalshi Mor
+      [23.80634, 90.36867], // Mirpur 10
+      [23.7956, 90.3541],   // Mazar Road / Beribadh
+      [23.8688, 90.3534],   // Diabari / Beribadh
+    ],
+  },
+  {
+    keywords: ["dhanmondi", "sobhanbag"],
+    points: [
+      [23.75755, 90.37542], // Sobhanbag
+      [23.7745, 90.3659],   // Shyamoli
+      [23.7812, 90.3514],   // Technical
+      [23.7956, 90.3541],   // Mazar Road / Beribadh
+      [23.8688, 90.3534],   // Diabari / Beribadh
+    ],
+  },
+  {
+    keywords: ["uttara", "rajlokkhi"],
+    points: [
+      [23.8682, 90.4004],   // Uttara Rajlokkhi
+      [23.8745, 90.4001],   // House Building
+      [23.8693, 90.3676],   // Uttara North / Diabari
+      [23.8790, 90.3380],   // Birulia / Ashulia Highway
+    ],
+  },
+  {
+    keywords: ["tongi", "abdullahpur"],
+    points: [
+      [23.8915, 90.4023],   // Tongi College Gate
+      [23.8794, 90.4005],   // Abdullahpur
+      [23.8910, 90.3720],   // Kamarpara / Ashulia Rd
+      [23.8790, 90.3380],   // Birulia / Ashulia Rd
+    ],
+  },
+  {
+    keywords: ["mirpur", "sony", "technical"],
+    points: [
+      [23.80049, 90.35539], // Sony / Mirpur 1
+      [23.7812, 90.3514],   // Technical
+      [23.7956, 90.3541],   // Mazar Road / Beribadh
+      [23.8688, 90.3534],   // Diabari / Beribadh
+    ],
+  },
+  {
+    keywords: ["savar", "c&b", "baipail", "baipayl", "nabinagar", "dhamrai"],
+    points: [
+      [23.86977, 90.27080], // C&B / BPATC
+      [23.8732, 90.2950],   // Anwar Jang Sarak
+    ],
+  },
+];
+
+/**
+ * Returns major bus-accessible highway waypoints ahead of the bus so OSRM
+ * routes along main arterial roads rather than narrow residential lanes.
+ */
+export function getBusCorridorWaypoints(
+  routeName: string,
+  direction: "from_home" | "from_campus",
+  fromLat: number,
+  fromLng: number,
+  toLat: number,
+  toLng: number
+): [number, number][] {
+  const lower = (routeName || "").toLowerCase();
+  const corridor = BUS_CORRIDORS.find((c) => c.keywords.some((kw) => lower.includes(kw)));
+  if (!corridor) return [];
+
+  const ordered =
+    direction === "from_campus" ? [...corridor.points].reverse() : corridor.points;
+  const remainingDist = haversineKm(fromLat, fromLng, toLat, toLng);
+
+  return ordered.filter(([wLat, wLng]) => {
+    const distFromBus = haversineKm(fromLat, fromLng, wLat, wLng);
+    const distToDest = haversineKm(wLat, wLng, toLat, toLng);
+    return distFromBus > 0.45 && distToDest > 0.45 && distToDest < remainingDist - 0.3;
+  });
+}
