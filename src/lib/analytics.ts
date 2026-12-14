@@ -12,7 +12,7 @@ import { db } from "./firebase";
 import { useDbValue } from "./db";
 
 const ANALYTICS_SUMMARY_CACHE_KEY = "diusync_analytics_summary_v1";
-const SUMMARY_CACHE_TTL_MS = 15_000;
+const SUMMARY_CACHE_TTL_MS = 60_000;
 const HEARTBEAT_INTERVAL_MS = 90_000;
 
 /** Local calendar date, e.g. 2026-09-10. */
@@ -206,7 +206,7 @@ function usePublicAnalyticsSummary(enabled: boolean): AnalyticsSnapshot {
         return;
       }
       void loadSummary(true);
-    }, 15_000);
+    }, 60_000);
 
     return () => {
       active = false;

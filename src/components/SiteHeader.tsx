@@ -175,24 +175,26 @@ export function SiteHeader() {
           <nav className="links" id="nv" aria-label="Main">
             <Link
               href="/"
+              prefetch={false}
               className={cn((pathname === "/" || pathname === "/exams") && "on")}
             >
               Dashboard
             </Link>
-            <Link href={routineHref} className={cn(isRoutineActive && "on")}>
+            <Link href={routineHref} prefetch={false} className={cn(isRoutineActive && "on")}>
               Routine
             </Link>
-            <Link href="/academic" className={cn(isAcademicActive && "on")}>
+            <Link href="/academic" prefetch={false} className={cn(isAcademicActive && "on")}>
               Academic
             </Link>
-            <Link href="/notes" className={cn(pathname?.startsWith("/notes") && "on")}>
+            <Link href="/notes" prefetch={false} className={cn(pathname?.startsWith("/notes") && "on")}>
               Notes
             </Link>
-            <Link href="/empty-rooms" className={cn(isRoomsActive && "on")}>
+            <Link href="/empty-rooms" prefetch={false} className={cn(isRoomsActive && "on")}>
               Rooms
             </Link>
             <Link
               href="/menu"
+              prefetch={false}
               className={cn(isMenuActive && "on")}
               onClick={() => {
                 if (isMenuOpen) closeMenu();

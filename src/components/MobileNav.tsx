@@ -41,14 +41,14 @@ export function MobileNav() {
 
   return (
     <nav className="tb" aria-label="Quick navigation">
-      <Link href="/" className={cn(isHomeActive && "on")}>
+      <Link href="/" prefetch={false} className={cn(isHomeActive && "on")}>
         <svg className="i" viewBox="0 0 24 24">
           <path d="M3 11 12 3l9 8M5 10v10h14V10" />
         </svg>
         <span>Home</span>
       </Link>
 
-      <Link href={routineHref} className={cn(isRoutineActive && "on")}>
+      <Link href={routineHref} prefetch={false} className={cn(isRoutineActive && "on")}>
         <svg className="i" viewBox="0 0 24 24">
           <rect x="3" y="4" width="18" height="18" rx="2" />
           <path d="M16 2v4M8 2v4M3 10h18" />
@@ -56,14 +56,14 @@ export function MobileNav() {
         <span>Routine</span>
       </Link>
 
-      <Link href="/academic" className={cn(isAcademicActive && "on")}>
+      <Link href="/academic" prefetch={false} className={cn(isAcademicActive && "on")}>
         <svg className="i" viewBox="0 0 24 24">
           <path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5" />
         </svg>
         <span>Academic</span>
       </Link>
 
-      <Link href="/empty-rooms" className={cn(isRoomsActive && "on")}>
+      <Link href="/empty-rooms" prefetch={false} className={cn(isRoomsActive && "on")}>
         <svg className="i" viewBox="0 0 24 24">
           <path d="M4 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M2 21h20M12 12h.01" />
         </svg>
@@ -72,6 +72,7 @@ export function MobileNav() {
 
       <Link
         href="/menu"
+        prefetch={false}
         className={cn(isMenuActive && "on")}
         onClick={() => {
           if (isMenuOpen) closeMenu();

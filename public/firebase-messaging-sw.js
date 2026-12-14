@@ -88,3 +88,50 @@ self.addEventListener('notificationclose', function(event) {
     navigator.clearAppBadge().catch(console.error);
   }
 });
+
+// Cache immutable Next.js static chunks, fonts, and brand icons locally to minimize CDN requests
+const STATIC_CACHE = 'diusync-static-v1';
+
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((k) => k.startsWith('diusync-static-') && k !== STATIC_CACHE)
+          .map((k) => caches.delete(k))
+      )
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isImmutable =
+    url.pathname.startsWith('/_next/static/') ||
+    url.pathname.startsWith('/fonts/') ||
+    /^\/(icon-\d+x\d+\.png|favicon\.png|diu_official_logo\.png)$/i.test(url.pathname);
+
+  if (!isImmutable) return;
+
+  event.respondWith(
+    caches.open(STATIC_CACHE).then((cache) =>
+      cache.match(req).then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((res) => {
+          if (res && res.status === 200) {
+            cache.put(req, res.clone());
+          }
+          return res;
+        });
+      })
+    )
+  );
+});

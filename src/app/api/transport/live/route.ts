@@ -153,7 +153,7 @@ export async function GET(request: Request) {
         status: 200,
         headers: {
           ...rlHeaders,
-          "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+          "Cache-Control": "public, s-maxage=3, stale-while-revalidate=5",
         },
       }
     );

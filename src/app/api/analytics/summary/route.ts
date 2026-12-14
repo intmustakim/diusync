@@ -89,7 +89,7 @@ export async function GET(request: Request) {
       status: 200,
       headers: {
         ...rlHeaders,
-        "Cache-Control": "public, s-maxage=15, stale-while-revalidate=30",
+        "Cache-Control": "public, s-maxage=45, stale-while-revalidate=90",
       },
     }
   );

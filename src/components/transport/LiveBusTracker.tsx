@@ -146,12 +146,13 @@ export function LiveBusTracker({
 
   useEffect(() => {
     void fetchLiveBuses();
+    const intervalMs = liveBuses.length > 0 ? 5000 : 10000;
     const timer = setInterval(() => {
       if (typeof document !== "undefined" && document.visibilityState !== "visible") return;
       void fetchLiveBuses();
-    }, 2500);
+    }, intervalMs);
     return () => clearInterval(timer);
-  }, [fetchLiveBuses]);
+  }, [fetchLiveBuses, liveBuses.length]);
 
   const busesForDirection = useMemo(() => {
     return liveBuses.filter((b) => b.direction === direction);
