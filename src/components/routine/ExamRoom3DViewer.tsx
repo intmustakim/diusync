@@ -119,13 +119,23 @@ export default function ExamRoom3DViewer({
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      setTab("plan");
+      setInfoTitle("Top-down seat map (WebGL unavailable)");
+      setInfoText("3D acceleration is disabled on this browser, showing 2D room plan instead.");
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.1;
+    renderer.domElement.style.position = "absolute";
+    renderer.domElement.style.inset = "0";
     renderer.domElement.style.display = "block";
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
@@ -620,7 +630,13 @@ export default function ExamRoom3DViewer({
 
     const onWinResize = () => resize();
     window.addEventListener("resize", onWinResize);
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => resize())
+        : null;
+    ro?.observe(stage);
     resize();
+    requestAnimationFrame(() => resize());
 
     // Initial fly-in
     const portrait = stage.clientWidth < stage.clientHeight * 1.05;
@@ -671,6 +687,7 @@ export default function ExamRoom3DViewer({
 
     return () => {
       cancelAnimationFrame(rafId);
+      ro?.disconnect();
       window.removeEventListener("resize", onWinResize);
       renderer.domElement.removeEventListener("pointerdown", onPointerDown);
       renderer.domElement.removeEventListener("pointerup", onPointerUp);
