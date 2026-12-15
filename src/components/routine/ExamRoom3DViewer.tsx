@@ -1442,6 +1442,32 @@ export default function ExamRoom3DViewer({
         </button>
       </div>
 
+      {/* Static Column Strip (below tabs, above 3D viewport) */}
+      {sub !== "plan" && (
+        <div className="sm-colbar-wrap">
+          <div className="sm-colbar" aria-label="Room columns">
+            {Array.from({ length: roomConfig.cols }, (_, ci) => {
+              const colNum = ci + 1;
+              const seatsInCol = roomConfig.colSeats[colNum] || 0;
+              const isMine = seatsInCol > 0;
+              return (
+                <span
+                  key={colNum}
+                  className={`sm-colpill ${isMine ? "on" : ""}`}
+                  title={
+                    isMine
+                      ? `Column ${colNum} · ${seatsInCol} ${seatsInCol === 1 ? "seat" : "seats"}`
+                      : `Column ${colNum} · Other section`
+                  }
+                >
+                  C{colNum}
+                </span>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* 3D Canvas / Top Plan Viewport */}
       <div ref={viewWrapRef} className={`sm-vw ${expanded ? "fs" : ""}`}>
         <div className="sm-vt">
@@ -1564,29 +1590,7 @@ export default function ExamRoom3DViewer({
             )}
           </div>
         ) : (
-          <>
-            <canvas ref={canvasRef} id="cv" role="img" aria-label="3D view of the exam room" />
-            <div className="sm-colbar" aria-label="Room columns">
-              {Array.from({ length: roomConfig.cols }, (_, ci) => {
-                const colNum = ci + 1;
-                const seatsInCol = roomConfig.colSeats[colNum] || 0;
-                const isMine = seatsInCol > 0;
-                return (
-                  <span
-                    key={colNum}
-                    className={`sm-colpill ${isMine ? "on" : ""}`}
-                    title={
-                      isMine
-                        ? `Column ${colNum} · ${seatsInCol} ${seatsInCol === 1 ? "seat" : "seats"}`
-                        : `Column ${colNum} · Other section`
-                    }
-                  >
-                    C{colNum}
-                  </span>
-                );
-              })}
-            </div>
-          </>
+          <canvas ref={canvasRef} id="cv" role="img" aria-label="3D view of the exam room" />
         )}
       </div>
 
