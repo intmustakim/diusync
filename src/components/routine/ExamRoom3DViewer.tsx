@@ -53,6 +53,14 @@ interface CamState {
   ez: number;
 }
 
+function detectDarkMode(): boolean {
+  if (typeof document === "undefined") return true;
+  const root = document.documentElement;
+  if (root.dataset.theme === "light" || root.classList.contains("light")) return false;
+  if (root.dataset.theme === "dark" || root.classList.contains("dark")) return true;
+  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? true;
+}
+
 export default function ExamRoom3DViewer({
   room,
   courseName,
@@ -68,7 +76,26 @@ export default function ExamRoom3DViewer({
   const [sub, setSub] = useState<SubMode>("3d");
   const [expanded, setExpanded] = useState(false);
   const [selectedCell, setSelectedCell] = useState<string | null>(null);
+  const [infoHeadline, setInfoHeadline] = useState("Your columns are highlighted in teal & amber");
   const [copiedToast, setCopiedToast] = useState(false);
+  const [isDark, setIsDark] = useState<boolean>(() => detectDarkMode());
+
+  // Listen for Light / Dark theme changes in real time
+  useEffect(() => {
+    const sync = () => setIsDark(detectDarkMode());
+    sync();
+    const obs = new MutationObserver(sync);
+    obs.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "class"],
+    });
+    const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
+    mq?.addEventListener?.("change", sync);
+    return () => {
+      obs.disconnect();
+      mq?.removeEventListener?.("change", sync);
+    };
+  }, []);
 
   // Derive columns map and grid dimensions from real room data
   const roomConfig = useMemo(() => {
@@ -109,6 +136,7 @@ export default function ExamRoom3DViewer({
   useEffect(() => {
     setSelectedCell(null);
     setSub("3d");
+    setInfoHeadline("Your columns are highlighted in teal & amber");
   }, [room.room]);
 
   const engineRef = useRef<{
@@ -116,7 +144,7 @@ export default function ExamRoom3DViewer({
     resize: () => void;
   } | null>(null);
 
-  // Pure HTML5 Canvas 3D Engine (exact port of V3 from diu-sync-exam-seat-plan.html)
+  // Polished HTML5 Canvas 3D Engine (theme-aware Light & Dark)
   useEffect(() => {
     if (sub === "plan") {
       engineRef.current = null;
@@ -126,6 +154,54 @@ export default function ExamRoom3DViewer({
     if (!cv) return;
     const ctx = cv.getContext("2d");
     if (!ctx) return;
+
+    const pal = isDark
+      ? {
+          bgTop: "#111827",
+          bgBot: "#080b12",
+          tileA: "#1b2333",
+          tileB: "#141b28",
+          wallBack: "#222b3c",
+          wallLeft: "#2a3447",
+          wallRight: "#1e2636",
+          wallFront: "#1b2331",
+          win: "#9ec5f0",
+          door: "#a8672f",
+          doorFrame: "#6d421d",
+          boardFrame: "#64748b",
+          board: "#e9edf3",
+          podium: "#6b4423",
+          deskOther: "#4b5a70",
+          deskOtherFront: "#394559",
+          chairOther: "#3a4659",
+          paper: "#f3f4f6",
+          stroke: "rgba(0,0,0,.28)",
+          colOffBg: "#334155",
+          colOffFg: "#94a3b8",
+        }
+      : {
+          bgTop: "#eef3fa",
+          bgBot: "#dce6f4",
+          tileA: "#f1f5f9",
+          tileB: "#e2e8f0",
+          wallBack: "#f8fafc",
+          wallLeft: "#eef2f7",
+          wallRight: "#e2e8f0",
+          wallFront: "#dbe3ee",
+          win: "#bae6fd",
+          door: "#b47138",
+          doorFrame: "#7c4b22",
+          boardFrame: "#94a3b8",
+          board: "#ffffff",
+          podium: "#7c512b",
+          deskOther: "#cbd5e1",
+          deskOtherFront: "#94a3b8",
+          chairOther: "#94a3b8",
+          paper: "#ffffff",
+          stroke: "rgba(15,23,42,.14)",
+          colOffBg: "#cbd5e1",
+          colOffFg: "#334155",
+        };
 
     let raf = 0;
     let dirty = true;
@@ -163,7 +239,7 @@ export default function ExamRoom3DViewer({
 
     const shadeCol = (c: string, n: number[], k?: number) => {
       const r = hex(c);
-      let s = 0.5 + 0.5 * Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+      let s = 0.54 + 0.46 * Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
       s *= k || 1;
       return `rgb(${Math.min(255, (r[0] * s) | 0)},${Math.min(255, (r[1] * s) | 0)},${Math.min(
         255,
@@ -317,7 +393,7 @@ export default function ExamRoom3DViewer({
             [x + 1, 0, z],
           ],
           [0, 1, 0],
-          (i + j) % 2 ? "#1a2130" : "#141a27",
+          (i + j) % 2 ? pal.tileA : pal.tileB,
           { layer: 0 }
         );
       }
@@ -335,7 +411,7 @@ export default function ExamRoom3DViewer({
           ],
           [0, 1, 0],
           "#14b8a6",
-          { layer: 1, alpha: 0.32, k: 1.3 }
+          { layer: 1, alpha: isDark ? 0.3 : 0.22, k: 1.25 }
         );
       }
     }
@@ -349,7 +425,7 @@ export default function ExamRoom3DViewer({
         [hw, 0, -hd],
       ],
       [0, 0, 1],
-      "#222b3c",
+      pal.wallBack,
       { layer: 2 }
     );
     addFace(
@@ -360,7 +436,7 @@ export default function ExamRoom3DViewer({
         [-hw, 0, -hd],
       ],
       [1, 0, 0],
-      "#2a3447",
+      pal.wallLeft,
       { layer: 2 }
     );
     addFace(
@@ -371,7 +447,7 @@ export default function ExamRoom3DViewer({
         [hw, 0, hd],
       ],
       [-1, 0, 0],
-      "#1e2636",
+      pal.wallRight,
       { layer: 2 }
     );
     addFace(
@@ -382,7 +458,7 @@ export default function ExamRoom3DViewer({
         [-hw, 0, hd],
       ],
       [0, 0, -1],
-      "#1b2331",
+      pal.wallFront,
       { layer: 2 }
     );
 
@@ -393,51 +469,76 @@ export default function ExamRoom3DViewer({
     [-2.6, 0.1, 2.8].forEach((z) => {
       addFace(
         [
-          [-hw + 0.02, 1.4, z - 0.8],
-          [-hw + 0.02, 2.6, z - 0.8],
-          [-hw + 0.02, 2.6, z + 0.8],
-          [-hw + 0.02, 1.4, z + 0.8],
+          [-hw + 0.02, 1.34, z - 0.86],
+          [-hw + 0.02, 2.66, z - 0.86],
+          [-hw + 0.02, 2.66, z + 0.86],
+          [-hw + 0.02, 1.34, z + 0.86],
         ],
         [1, 0, 0],
-        "#9ec5f0",
+        pal.boardFrame,
+        { layer: 3 }
+      );
+      addFace(
+        [
+          [-hw + 0.03, 1.4, z - 0.8],
+          [-hw + 0.03, 2.6, z - 0.8],
+          [-hw + 0.03, 2.6, z + 0.8],
+          [-hw + 0.03, 1.4, z + 0.8],
+        ],
+        [1, 0, 0],
+        pal.win,
         { layer: 3, k: 1.15 }
       );
     });
 
-    // Door
+    // Door with frame
     addFace(
       [
-        [-hw + 0.02, 0, -hd + 0.6],
-        [-hw + 0.02, 2.3, -hd + 0.6],
-        [-hw + 0.02, 2.3, -hd + 1.8],
-        [-hw + 0.02, 0, -hd + 1.8],
+        [-hw + 0.02, 0, -hd + 0.54],
+        [-hw + 0.02, 2.36, -hd + 0.54],
+        [-hw + 0.02, 2.36, -hd + 1.86],
+        [-hw + 0.02, 0, -hd + 1.86],
       ],
       [1, 0, 0],
-      "#a8672f",
+      pal.doorFrame,
+      { layer: 3 }
+    );
+    addFace(
+      [
+        [-hw + 0.03, 0, -hd + 0.6],
+        [-hw + 0.03, 2.3, -hd + 0.6],
+        [-hw + 0.03, 2.3, -hd + 1.8],
+        [-hw + 0.03, 0, -hd + 1.8],
+      ],
+      [1, 0, 0],
+      pal.door,
       { layer: 3 }
     );
 
-    // Whiteboard
+    // Whiteboard Frame + Surface + Marker Tray
+    addBox(0, 1.77, -hd + 0.03, 5.4, 1.7, 0.04, pal.boardFrame, { layer: 3 });
     addFace(
       [
-        [-2.6, 1.0, -hd + 0.03],
-        [-2.6, 2.55, -hd + 0.03],
-        [2.6, 2.55, -hd + 0.03],
-        [2.6, 1.0, -hd + 0.03],
+        [-2.6, 1.0, -hd + 0.06],
+        [-2.6, 2.55, -hd + 0.06],
+        [2.6, 2.55, -hd + 0.06],
+        [2.6, 1.0, -hd + 0.06],
       ],
       [0, 0, 1],
-      "#e7e9ee",
-      { layer: 3, k: 1.2 }
+      pal.board,
+      { layer: 3, k: 1.1 }
     );
+    addBox(0, 0.92, -hd + 0.1, 3.6, 0.06, 0.14, pal.boardFrame, { layer: 3 });
     board = [
-      [-2.6, 2.55, -hd + 0.04],
-      [2.6, 2.55, -hd + 0.04],
-      [-2.6, 1.0, -hd + 0.04],
-      [2.6, 1.0, -hd + 0.04],
+      [-2.6, 2.55, -hd + 0.07],
+      [2.6, 2.55, -hd + 0.07],
+      [-2.6, 1.0, -hd + 0.07],
+      [2.6, 1.0, -hd + 0.07],
     ];
 
     // Teacher podium
-    addBox(3.7, 0.6, -hd + 1.0, 0.9, 1.2, 0.7, "#6b4423", { layer: 4 });
+    addBox(3.7, 0.6, -hd + 1.0, 0.9, 1.2, 0.7, pal.podium, { layer: 4 });
+    addBox(3.7, 1.23, -hd + 1.0, 1.02, 0.07, 0.8, pal.door, { layer: 4 });
 
     // Desks & Chairs
     for (let r = 1; r <= EXAM_ROWS; r++) {
@@ -450,9 +551,9 @@ export default function ExamRoom3DViewer({
         const tag = { c: cc, r, me, cx };
         const dim = !me;
 
-        const dk = me ? "#14b8a6" : cx ? "#21665f" : "#4b5a70";
-        const fp = me ? "#0f766e" : cx ? "#174b46" : "#394559";
-        const ch = me ? "#f59e0b" : cx ? "#6b7b92" : "#3a4659";
+        const dk = me ? "#14b8a6" : cx ? "#21665f" : pal.deskOther;
+        const fp = me ? "#0f766e" : cx ? "#174b46" : pal.deskOtherFront;
+        const ch = me ? "#f59e0b" : cx ? "#6b7b92" : pal.chairOther;
 
         addBox(xx, 0.74, zz, 1.25, 0.06, 0.8, dk, { layer: 5, seat: 1, tag, dim });
         addBox(xx, 0.38, zz - 0.34, 1.15, 0.72, 0.04, fp, { layer: 5, tag, dim });
@@ -462,7 +563,7 @@ export default function ExamRoom3DViewer({
         addBox(xx, 0.8, zz + 1.05, 0.62, 0.55, 0.06, ch, { layer: 5, dim, tag });
 
         if (me) {
-          addBox(xx, 0.79, zz, 0.5, 0.012, 0.36, "#f3f4f6", { layer: 5, tag });
+          addBox(xx, 0.79, zz, 0.5, 0.012, 0.36, pal.paper, { layer: 5, tag });
           assigned.push({ x: xx, z: zz, c: cc, r, n: assigned.length + 1 });
         }
       }
@@ -599,8 +700,8 @@ export default function ExamRoom3DViewer({
       frame();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const g = ctx.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, "#0e131d");
-      g.addColorStop(1, "#080b12");
+      g.addColorStop(0, pal.bgTop);
+      g.addColorStop(1, pal.bgBot);
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
       hits = [];
@@ -638,7 +739,7 @@ export default function ExamRoom3DViewer({
         ctx.fillStyle = selF && f2.top ? "#fbbf24" : f2.fill;
         ctx.fill();
         if (f2.layer >= 3) {
-          ctx.strokeStyle = "rgba(0,0,0,.28)";
+          ctx.strokeStyle = pal.stroke;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -671,13 +772,13 @@ export default function ExamRoom3DViewer({
           const oy = cy - uy * 0.5 - vy * 0.5;
 
           ctx.transform(ux / 520, uy / 520, vx / 155, vy / 155, ox, oy);
-          ctx.fillStyle = "#1f2937";
+          ctx.fillStyle = "#0f172a";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.font = "800 32px Geist, Arial, sans-serif";
           ctx.fillText(courseName, 260, 58, 440);
           ctx.font = "600 19px Geist, Arial, sans-serif";
-          ctx.fillStyle = "#4b5563";
+          ctx.fillStyle = "#475569";
           ctx.fillText(
             `${sectionLabel}${teacherCode ? ` · ${teacherCode}` : ""}${
               timeStr ? ` · ${timeStr}` : ""
@@ -697,14 +798,14 @@ export default function ExamRoom3DViewer({
         ctx.save();
         ctx.translate(p[0], p[1]);
         ctx.scale(1, 0.55);
-        ctx.fillStyle = l.on ? "#f59e0b" : "#334155";
+        ctx.fillStyle = l.on ? "#f59e0b" : pal.colOffBg;
         const w = 46 * s;
         const h = 26 * s;
         ctx.beginPath();
         if (ctx.roundRect) ctx.roundRect(-w / 2, -h / 2, w, h, h / 2);
         else ctx.rect(-w / 2, -h / 2, w, h);
         ctx.fill();
-        ctx.fillStyle = l.on ? "#1c1917" : "#94a3b8";
+        ctx.fillStyle = l.on ? "#1c1917" : pal.colOffFg;
         ctx.font = `800 ${13 * s}px Geist, Arial, sans-serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -719,7 +820,7 @@ export default function ExamRoom3DViewer({
         const p = proj([a.x, 1.1, a.z]);
         if (!p) return;
         const r = Math.max(7, Math.min(15, (F / p[2]) * 0.22));
-        ctx.fillStyle = "#0b0f17";
+        ctx.fillStyle = isDark ? "#0b0f17" : "#ffffff";
         ctx.beginPath();
         ctx.arc(p[0], p[1], r + 2, 0, 6.3);
         ctx.fill();
@@ -848,6 +949,11 @@ export default function ExamRoom3DViewer({
         const r = cv.getBoundingClientRect();
         const h = hitTest(e.clientX - r.left, e.clientY - r.top);
         sel = h ? { c: h.t.c, r: h.t.r } : null;
+        if (sel) {
+          setInfoHeadline(cellInfoText(`${sel.c}-${sel.r}`));
+        } else {
+          setInfoHeadline("Your columns are highlighted in teal & amber");
+        }
         kick();
       }
       down = null;
@@ -879,6 +985,7 @@ export default function ExamRoom3DViewer({
     engineRef.current = {
       reset: () => {
         sel = null;
+        setInfoHeadline("Your columns are highlighted in teal & amber");
         to(defaults(sub), 600);
       },
       resize: () => setTimeout(resize, 30),
@@ -894,7 +1001,7 @@ export default function ExamRoom3DViewer({
       cv.onpointercancel = null;
       engineRef.current = null;
     };
-  }, [sub, roomConfig, courseName, sectionLabel, teacherCode, timeStr]);
+  }, [sub, isDark, roomConfig, courseName, sectionLabel, teacherCode, timeStr]);
 
   const handleShare = async () => {
     const colTxt = roomConfig.mineCols.map((c) => `Col-${c}`).join(", ");
@@ -924,6 +1031,7 @@ export default function ExamRoom3DViewer({
           onClick={() => {
             setSub("3d");
             setSelectedCell(null);
+            setInfoHeadline("Your columns are highlighted in teal & amber");
           }}
         >
           <Box className="i" />
@@ -935,6 +1043,7 @@ export default function ExamRoom3DViewer({
           onClick={() => {
             setSub("mine");
             setSelectedCell(null);
+            setInfoHeadline("Your columns are highlighted in teal & amber");
           }}
         >
           <MapPin className="i" />
@@ -946,6 +1055,7 @@ export default function ExamRoom3DViewer({
           onClick={() => {
             setSub("pov");
             setSelectedCell(null);
+            setInfoHeadline("Your columns are highlighted in teal & amber");
           }}
         >
           <Eye className="i" />
@@ -1070,7 +1180,7 @@ export default function ExamRoom3DViewer({
       {/* Info + Share */}
       <div className="sm-in">
         <div>
-          <b>Your columns are highlighted in teal &amp; amber</b>
+          <b>{infoHeadline}</b>
         </div>
         <button type="button" className="sm-sh" onClick={handleShare}>
           {copiedToast ? <Check className="i" /> : <Share2 className="i" />}

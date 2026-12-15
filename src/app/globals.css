@@ -4586,17 +4586,18 @@ footer {
 .sm-vw {
   position: relative;
   margin-top: 14px;
-  border: 0;
+  border: 1px solid var(--bd);
   border-radius: 24px;
-  background: #0b0f17;
+  background: var(--sub);
   overflow: hidden;
-  color: #e5e7eb;
+  color: var(--fg);
 }
 .sm-vw.fs {
   position: fixed;
   inset: 0;
   z-index: 200;
   margin: 0;
+  border: 0;
   border-radius: 0;
 }
 .sm-vt {
@@ -4612,32 +4613,29 @@ footer {
 }
 .sm-vt .sm-c {
   pointer-events: auto;
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(148, 163, 184, 0.3);
-  color: #e5e7eb;
-}
-.sm-vt .sm-c.tl {
-  background: rgba(20, 184, 166, 0.18);
-  border: 1px solid rgba(20, 184, 166, 0.55);
-  color: #2dd4bf;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--bd);
+  color: var(--fg);
 }
 .sm-vt .sp {
   flex: 1;
 }
 .sm-vb {
   pointer-events: auto;
-  width: 42px;
-  height: 42px;
-  border: 1px solid rgba(148, 163, 184, 0.3);
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--bd);
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.85);
-  color: #e5e7eb;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--fg);
   display: grid;
   place-items: center;
   cursor: pointer;
 }
 .sm-vb:hover {
-  background: rgba(30, 41, 59, 0.95);
+  background: var(--card);
 }
 .sm-vb .i {
   width: 17px;
@@ -4667,16 +4665,21 @@ footer {
   gap: 8px;
   min-height: 34px;
   padding: 8px 14px;
-  border: 1px solid rgba(148, 163, 184, 0.3);
+  border: 1px solid var(--bd);
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.85);
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  backdrop-filter: blur(8px);
   font-size: 12.5px;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--mut);
   pointer-events: none;
 }
 .sm-vh.sel {
-  border-color: rgba(20, 184, 166, 0.6);
+  border-color: color-mix(in srgb, #14b8a6 55%, var(--bd));
+  color: #0f766e;
+}
+.dark .sm-vh.sel,
+:root[data-theme="dark"] .sm-vh.sel {
   color: #5eead4;
 }
 .sm-pl {
@@ -4686,12 +4689,12 @@ footer {
   height: 48px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  border: 1px solid var(--bd);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--card);
   font: 800 12px Geist, sans-serif;
   letter-spacing: 0.32em;
-  color: #e5e7eb;
+  color: var(--fg);
 }
 .sm-pr {
   display: grid;
@@ -4718,22 +4721,28 @@ footer {
 }
 .sm-cl {
   height: 42px;
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  border: 1px solid var(--bd);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  color: #94a3b8;
+  background: var(--card);
+  color: var(--mut);
   font: 700 12px Geist, sans-serif;
   cursor: pointer;
 }
 .sm-cl.cx {
-  border-color: rgba(20, 184, 166, 0.5);
+  border-color: color-mix(in srgb, #14b8a6 50%, var(--bd));
   border-style: dashed;
-  color: #5eead4;
-  background: rgba(20, 184, 166, 0.06);
+  color: #0f766e;
+  background: color-mix(in srgb, #14b8a6 8%, var(--card));
 }
 .sm-cl.me {
-  background: rgba(20, 184, 166, 0.28);
-  border: 1px solid rgba(20, 184, 166, 0.7);
+  background: color-mix(in srgb, #14b8a6 24%, var(--card));
+  border: 1px solid color-mix(in srgb, #14b8a6 65%, var(--bd));
+  color: #0f766e;
+}
+.dark .sm-cl.cx,
+:root[data-theme="dark"] .sm-cl.cx,
+.dark .sm-cl.me,
+:root[data-theme="dark"] .sm-cl.me {
   color: #5eead4;
 }
 .sm-cl.sel {
@@ -4746,7 +4755,7 @@ footer {
   display: grid;
   place-items: center;
   border-radius: 999px;
-  color: #94a3b8;
+  color: var(--mut);
   font: 700 12px Geist, sans-serif;
 }
 .sm-cn.on {
