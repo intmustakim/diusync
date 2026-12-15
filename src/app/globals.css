@@ -1867,8 +1867,22 @@ footer {
   max-width: 100%;
   padding: 5px 11px !important;
   border-radius: 10px !important;
+  background: var(--fld) !important;
   font-weight: 700 !important;
   transition: border-color 0.14s, background 0.14s;
+}
+@media (max-width: 899px) {
+  .rm2.exam-rm-btn {
+    width: 100%;
+    justify-self: stretch;
+    padding: 10px 14px !important;
+    border-radius: 12px !important;
+    margin-top: 4px;
+  }
+  .rm2.exam-rm-btn .exm-rm-pill,
+  .rm2.exam-rm-btn .exm-rm-soon-pill {
+    margin-left: auto;
+  }
 }
 .exam-rm-btn:hover {
   border-color: #0d9488;
