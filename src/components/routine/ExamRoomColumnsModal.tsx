@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import dynamic from "next/dynamic";
 import {
   X,
   DoorOpen,
@@ -13,9 +14,19 @@ import {
   ChevronRight,
   ArrowLeft,
   Armchair,
+  Box,
 } from "lucide-react";
 import type { ClassEntry } from "@/lib/types";
 import { formatTime } from "@/lib/normalize";
+
+const ExamRoom3DViewer = dynamic(() => import("./ExamRoom3DViewer"), {
+  ssr: false,
+  loading: () => (
+    <div className="exm-3d-loading">
+      <span>Loading 3D Exam Room...</span>
+    </div>
+  ),
+});
 
 export interface ExamColumnInfo {
   col: number;
@@ -122,6 +133,7 @@ export function ExamRoomColumnsModal({
 }) {
   const [mounted, setMounted] = useState(false);
   const [selectedRoomIdx, setSelectedRoomIdx] = useState<number | null>(null);
+  const [roomViewMode, setRoomViewMode] = useState<"columns" | "3d">("columns");
 
   useEffect(() => {
     setMounted(true);
@@ -130,6 +142,7 @@ export function ExamRoomColumnsModal({
   // Always start on Step 1 (Room List) whenever opening a different exam card
   useEffect(() => {
     setSelectedRoomIdx(null);
+    setRoomViewMode("columns");
   }, [item]);
 
   useEffect(() => {
@@ -348,6 +361,29 @@ export function ExamRoomColumnsModal({
                   All rooms
                 </button>
 
+                <div className="exm-view-switch" role="tablist" aria-label="Room layout mode">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={roomViewMode === "columns"}
+                    className={roomViewMode === "columns" ? "on" : ""}
+                    onClick={() => setRoomViewMode("columns")}
+                  >
+                    <Columns3 className="w-3.5 h-3.5" />
+                    <span>Columns</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={roomViewMode === "3d"}
+                    className={roomViewMode === "3d" ? "on" : ""}
+                    onClick={() => setRoomViewMode("3d")}
+                  >
+                    <Box className="w-3.5 h-3.5" />
+                    <span>3D Room</span>
+                  </button>
+                </div>
+
                 {rooms.length > 1 && (
                   <div className="exm-room-tabs" role="tablist" aria-label="Switch exam room">
                     {rooms.map((r, idx) => (
@@ -366,7 +402,19 @@ export function ExamRoomColumnsModal({
                 )}
               </div>
 
-              {renderColumnGrid(activeRoom)}
+              {roomViewMode === "3d" ? (
+                <ExamRoom3DViewer
+                  room={activeRoom}
+                  courseName={item.courseName || item.courseCode || "Exam Seat Plan"}
+                  courseCode={item.courseCode || undefined}
+                  sectionLabel={sectionLabel}
+                  teacherCode={showTeacher && teacherCode ? teacherCode : undefined}
+                  dateStr={dateStr ? `${item.day ? `${item.day}, ` : ""}${dateStr}` : undefined}
+                  timeStr={timeStr || undefined}
+                />
+              ) : (
+                renderColumnGrid(activeRoom)
+              )}
             </>
           ) : (
             /* Step 1: Room List First */
