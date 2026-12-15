@@ -752,16 +752,16 @@ export default function ExamRoom3DViewer({
         // Store front & back backrest quads for 3D "DIU" engraving
         chairBacks.push({
           front: [
-            [xx - 0.26, 1.02, zz + 0.542],
             [xx + 0.26, 1.02, zz + 0.542],
-            [xx - 0.26, 0.72, zz + 0.542],
+            [xx - 0.26, 1.02, zz + 0.542],
             [xx + 0.26, 0.72, zz + 0.542],
+            [xx - 0.26, 0.72, zz + 0.542],
           ],
           back: [
-            [xx + 0.26, 1.02, zz + 0.598],
             [xx - 0.26, 1.02, zz + 0.598],
-            [xx + 0.26, 0.72, zz + 0.598],
+            [xx + 0.26, 1.02, zz + 0.598],
             [xx - 0.26, 0.72, zz + 0.598],
+            [xx + 0.26, 0.72, zz + 0.598],
           ],
           me,
           dim,
