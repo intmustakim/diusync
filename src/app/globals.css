@@ -4355,13 +4355,16 @@ footer {
   font: 800 14.5px Geist, system-ui, sans-serif;
   cursor: pointer;
   white-space: nowrap;
+  transition: transform 0.14s, opacity 0.14s, background 0.14s, border-color 0.14s, box-shadow 0.14s;
 }
 .sm-ab.p {
   background: var(--pri);
   color: var(--onpri);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
 }
 .sm-ab.p:hover {
-  opacity: 0.88;
+  opacity: 0.92;
+  transform: translateY(-1px);
 }
 .sm-ab.s {
   border-color: var(--bd);
@@ -4370,7 +4373,8 @@ footer {
 }
 .sm-ab.s:hover {
   background: var(--sub);
-  border-color: var(--fg);
+  border-color: color-mix(in srgb, var(--fg) 40%, var(--bd));
+  transform: translateY(-1px);
 }
 .sm-ab .i {
   width: 16px;
@@ -4428,6 +4432,7 @@ footer {
 .sm-sg button[aria-pressed="true"] {
   background: var(--pri);
   color: var(--onpri);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
 }
 .sm-sg .i {
   width: 15px;
@@ -4448,16 +4453,21 @@ footer {
   flex: none;
   height: 40px;
   padding: 0 16px;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: 999px;
   background: var(--sub);
   color: var(--mut);
   font: 700 13.5px Geist, system-ui, sans-serif;
   cursor: pointer;
+  transition: background 0.14s, color 0.14s, transform 0.12s;
+}
+.sm-tb button:hover {
+  color: var(--fg);
 }
 .sm-tb button[aria-pressed="true"] {
   background: var(--pri);
   color: var(--onpri);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
 }
 .sm-cd {
   margin-top: 14px;
@@ -4465,6 +4475,7 @@ footer {
   border: 1.5px solid var(--bd);
   border-radius: 24px;
   background: var(--card);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
 }
 .sm-cdh {
   display: flex;
@@ -4521,8 +4532,9 @@ footer {
   font-weight: 700;
 }
 .sm-col.on {
-  border: 0;
+  border: 1.5px solid color-mix(in srgb, #14b8a6 42%, var(--bd));
   background: var(--sub);
+  box-shadow: 0 6px 18px rgba(20, 184, 166, 0.08);
 }
 .sm-col.on > b {
   background: #14b8a6;
