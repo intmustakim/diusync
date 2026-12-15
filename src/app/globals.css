@@ -4033,7 +4033,7 @@ footer {
   background: rgba(0, 0, 0, 0.62);
   backdrop-filter: blur(4px);
 }
-.sm {
+.sm[role="dialog"] {
   --cc: #fbbf24;
   position: fixed;
   z-index: 121;
@@ -4062,18 +4062,18 @@ footer {
     transform: translateY(0);
   }
 }
-.dark .sm,
-:root[data-theme="dark"] .sm {
+.dark .sm[role="dialog"],
+:root[data-theme="dark"] .sm[role="dialog"] {
   --sub: #21211f;
   --bd: #2e2e2b;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not(.light) .sm {
+  :root:not([data-theme="light"]):not(.light) .sm[role="dialog"] {
     --sub: #21211f;
     --bd: #2e2e2b;
   }
 }
-.sm::before {
+.sm[role="dialog"]::before {
   content: "";
   position: absolute;
   left: 0;
@@ -4083,7 +4083,7 @@ footer {
   background: var(--cc);
   z-index: 3;
 }
-.sm svg.i {
+.sm[role="dialog"] svg.i {
   width: 18px;
   height: 18px;
   flex: none;
@@ -4671,7 +4671,7 @@ footer {
   border: 0 !important;
   border-radius: 0 !important;
 }
-.sm:has(.sm-vw.fs) {
+.sm[role="dialog"]:has(.sm-vw.fs) {
   transform: none !important;
   animation: none !important;
   overflow: visible !important;
@@ -5027,7 +5027,7 @@ footer {
   height: 16px;
 }
 @media (min-width: 760px) {
-  .sm {
+  .sm[role="dialog"] {
     left: 50%;
     right: auto;
     bottom: auto;
