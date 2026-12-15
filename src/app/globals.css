@@ -2495,6 +2495,12 @@ footer {
     flex: 1;
     min-height: 0;
   }
+  .exm-room-item-right {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin-left: 0;
+  }
 }
 
 .exm-view-switch {

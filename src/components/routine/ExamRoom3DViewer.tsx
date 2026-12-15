@@ -980,6 +980,8 @@ export default function ExamRoom3DViewer({
         <div className="exm-3d-findbox">
           <div className="exm-3d-findrow">
             <input
+              id="exm-student-id"
+              name="studentId"
               value={studentId}
               onChange={(e) => setStudentId(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleFindSeat()}
