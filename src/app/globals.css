@@ -4028,6 +4028,17 @@ footer {
     transform: translateY(0);
   }
 }
+.dark .sm,
+:root[data-theme="dark"] .sm {
+  --sub: #21211f;
+  --bd: #2e2e2b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) .sm {
+    --sub: #21211f;
+    --bd: #2e2e2b;
+  }
+}
 .sm::before {
   content: "";
   position: absolute;
@@ -4198,6 +4209,25 @@ footer {
   background: var(--card);
   grid-template-columns: minmax(0, 1fr);
   transition: border-color 0.15s;
+  animation: smUp 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.sm-r:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.sm-r:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.sm-r:nth-child(4) {
+  animation-delay: 0.15s;
+}
+.sm-r:nth-child(5) {
+  animation-delay: 0.2s;
+}
+@keyframes smUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 }
 .sm-r:hover {
   border-color: var(--fg);
