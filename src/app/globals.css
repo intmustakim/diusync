@@ -4289,7 +4289,8 @@ footer {
 }
 .sm-mm {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   gap: 6px;
 }
 .sm-mm i {
@@ -4865,20 +4866,31 @@ footer {
   }
 }
 @media (max-width: 759px) {
+  .sm-h {
+    padding: 20px 16px 16px;
+  }
+  .sm-x {
+    width: 36px;
+    height: 36px;
+    top: 16px;
+    right: 14px;
+    border-radius: 10px;
+  }
   .sm-ch {
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
-    gap: 5px;
-    padding-right: 46px;
+    gap: 4px;
+    margin-right: 44px;
+    padding-right: 0;
   }
   .sm-ch::-webkit-scrollbar {
     display: none;
   }
   .sm-ch .sm-c {
-    height: 28px;
-    padding: 0 9px;
-    font-size: 11px;
+    height: 26px;
+    padding: 0 7px;
+    font-size: 10.5px;
     gap: 4px;
     white-space: nowrap;
     flex: none;
