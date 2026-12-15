@@ -2041,9 +2041,6 @@ footer {
   gap: 16px;
   background: var(--bg);
 }
-.exm-modal-body > * {
-  flex-shrink: 0;
-}
 
 .exm-list-head {
   display: flex;
@@ -2504,7 +2501,6 @@ footer {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  flex-shrink: 0;
 }
 .exm-3d-tabs {
   display: grid;
@@ -2547,20 +2543,11 @@ footer {
 .exm-3d-stage {
   position: relative;
   height: 360px;
-  min-height: 320px;
-  flex-shrink: 0;
   border-radius: 18px;
   border: 1px solid var(--bd);
   background: var(--sub);
   overflow: hidden;
   touch-action: none;
-}
-.exm-3d-stage canvas {
-  position: absolute;
-  inset: 0;
-  width: 100% !important;
-  height: 100% !important;
-  display: block;
 }
 @media (max-width: 767px) {
   .exm-3d-stage {
@@ -2616,11 +2603,16 @@ footer {
 :root[data-theme="dark"] .exm-3d-badge.accent {
   color: #34d399;
 }
-.exm-3d-expand {
+.exm-3d-stage-actions {
   margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   pointer-events: auto;
-  width: 36px;
-  height: 36px;
+}
+.exm-3d-expand {
+  width: 34px;
+  height: 34px;
   border-radius: 10px;
   border: 1px solid var(--bd);
   background: color-mix(in srgb, var(--card) 94%, transparent);
@@ -2711,7 +2703,7 @@ footer {
   align-content: start;
 }
 .exm-planseat {
-  min-height: 28px;
+  min-height: 30px;
   border-radius: 7px;
   border: 1px solid var(--bd);
   background: var(--sub);
@@ -2720,6 +2712,8 @@ footer {
   place-items: center;
   font-size: 10.5px;
   font-weight: 700;
+  cursor: pointer;
+  padding: 0;
 }
 .exm-planseat.mine {
   background: color-mix(in srgb, #10b981 20%, var(--sub));

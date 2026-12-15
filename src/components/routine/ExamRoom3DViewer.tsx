@@ -13,6 +13,7 @@ import {
   Share2,
   Check,
   DoorOpen,
+  RotateCcw,
 } from "lucide-react";
 import type { ExamRoomDetail } from "./ExamRoomColumnsModal";
 
@@ -119,23 +120,13 @@ export default function ExamRoom3DViewer({
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    } catch {
-      setTab("plan");
-      setInfoTitle("Top-down seat map (WebGL unavailable)");
-      setInfoText("3D acceleration is disabled on this browser, showing 2D room plan instead.");
-      return;
-    }
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.1;
-    renderer.domElement.style.position = "absolute";
-    renderer.domElement.style.inset = "0";
     renderer.domElement.style.display = "block";
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
@@ -156,8 +147,13 @@ export default function ExamRoom3DViewer({
     controls.autoRotate = !reduced;
     controls.autoRotateSpeed = 0.6;
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x6b7280, 0.95));
-    const sun = new THREE.DirectionalLight(0xfff5e6, 2.0);
+    const isDarkTheme =
+      typeof document !== "undefined" &&
+      (document.documentElement.classList.contains("dark") ||
+        document.documentElement.dataset.theme === "dark");
+
+    scene.add(new THREE.HemisphereLight(0xffffff, isDarkTheme ? 0x1e293b : 0x6b7280, isDarkTheme ? 0.85 : 0.95));
+    const sun = new THREE.DirectionalLight(0xfff5e6, isDarkTheme ? 1.85 : 2.0);
     sun.position.set(9, 14, 7);
     sun.castShadow = true;
     sun.shadow.mapSize.set(1024, 1024);
@@ -176,20 +172,20 @@ export default function ExamRoom3DViewer({
       new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0.04 });
 
     const M = {
-      floorEdge: mat(0x94a3b8, 0.9),
-      wall: mat(0xe2e8f0, 0.95),
-      wallSide: mat(0xd8e1ec, 0.95),
+      floorEdge: mat(isDarkTheme ? 0x334155 : 0x94a3b8, 0.9),
+      wall: mat(isDarkTheme ? 0x1e293b : 0xe2e8f0, 0.95),
+      wallSide: mat(isDarkTheme ? 0x172033 : 0xd8e1ec, 0.95),
       skirt: mat(0x0f172a, 0.8),
       door: mat(0x9a6432, 0.7),
       doorDark: mat(0x7c4f24, 0.7),
       boardFrame: mat(0x64748b, 0.45),
       podium: mat(0x5b4632, 0.65),
       podiumTop: mat(0x75593d, 0.6),
-      metal: mat(0x64748b, 0.4),
+      metal: mat(isDarkTheme ? 0x94a3b8 : 0x64748b, 0.4),
       deskMine: mat(0x0d9488, 0.42), // DIUSync teal/emerald
-      deskOther: mat(0xcbd5e1, 0.8),
+      deskOther: mat(isDarkTheme ? 0x334155 : 0xcbd5e1, 0.8),
       chairMine: mat(0xf59e0b, 0.48), // DIUSync amber
-      chairOther: mat(0x64748b, 0.65),
+      chairOther: mat(isDarkTheme ? 0x475569 : 0x64748b, 0.65),
       paper: mat(0xffffff, 0.9),
       gold: mat(0xf59e0b, 0.35),
       dark: mat(0x0f172a, 0.55),
@@ -244,9 +240,9 @@ export default function ExamRoom3DViewer({
 
     const floorTexture = () =>
       canvasTexture(512, 512, (g) => {
-        g.fillStyle = "#eef2f6";
+        g.fillStyle = isDarkTheme ? "#0f172a" : "#eef2f6";
         g.fillRect(0, 0, 512, 512);
-        g.strokeStyle = "#cbd5e1";
+        g.strokeStyle = isDarkTheme ? "#1e293b" : "#cbd5e1";
         g.lineWidth = 3;
         for (let i = 0; i <= 4; i++) {
           g.beginPath();
@@ -258,7 +254,7 @@ export default function ExamRoom3DViewer({
           g.lineTo(512, i * 128);
           g.stroke();
         }
-        g.fillStyle = "rgba(13,148,136,0.05)";
+        g.fillStyle = isDarkTheme ? "rgba(16,185,129,0.06)" : "rgba(13,148,136,0.05)";
         g.fillRect(0, 0, 128, 128);
         g.fillRect(256, 256, 128, 128);
         g.fillRect(128, 384, 128, 128);
@@ -474,6 +470,22 @@ export default function ExamRoom3DViewer({
       }
     }
 
+    // Row labels (R1..RN) on left aisle floor
+    for (let row = 1; row <= rows; row++) {
+      const rz = seatXZ(1, row).z;
+      const rlab = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.76, 0.38),
+        new THREE.MeshBasicMaterial({
+          map: labelTexture(`R${row}`, false),
+          transparent: true,
+          depthWrite: false,
+        })
+      );
+      rlab.rotation.x = -Math.PI / 2;
+      rlab.position.set(-W / 2 + 0.62, 0.02, rz + 0.15);
+      roomGroup.add(rlab);
+    }
+
     // Exact Seat Marker Pin
     const marker = new THREE.Group();
     const pin = new THREE.Group();
@@ -630,13 +642,7 @@ export default function ExamRoom3DViewer({
 
     const onWinResize = () => resize();
     window.addEventListener("resize", onWinResize);
-    const ro =
-      typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(() => resize())
-        : null;
-    ro?.observe(stage);
     resize();
-    requestAnimationFrame(() => resize());
 
     // Initial fly-in
     const portrait = stage.clientWidth < stage.clientHeight * 1.05;
@@ -687,7 +693,6 @@ export default function ExamRoom3DViewer({
 
     return () => {
       cancelAnimationFrame(rafId);
-      ro?.disconnect();
       window.removeEventListener("resize", onWinResize);
       renderer.domElement.removeEventListener("pointerdown", onPointerDown);
       renderer.domElement.removeEventListener("pointerup", onPointerUp);
@@ -870,14 +875,28 @@ export default function ExamRoom3DViewer({
               Col {roomConfig.mineCols.join(", ")}
             </span>
           )}
-          <button
-            type="button"
-            className="exm-3d-expand"
-            onClick={toggleExpand}
-            aria-label={expanded ? "Exit fullscreen 3D view" : "Expand 3D view"}
-          >
-            {expanded ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-          </button>
+          <div className="exm-3d-stage-actions">
+            {tab !== "plan" && (
+              <button
+                type="button"
+                className="exm-3d-expand"
+                onClick={() => switchTab(tab)}
+                aria-label="Reset camera view"
+                title="Reset camera view"
+              >
+                <RotateCcw className="w-4 h-4" />
+              </button>
+            )}
+            <button
+              type="button"
+              className="exm-3d-expand"
+              onClick={toggleExpand}
+              aria-label={expanded ? "Exit fullscreen 3D view" : "Expand 3D view"}
+              title={expanded ? "Exit fullscreen" : "Fullscreen 3D view"}
+            >
+              {expanded ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
 
         {/* Floating Exact Seat Label */}
@@ -914,13 +933,25 @@ export default function ExamRoom3DViewer({
                     const mine = isMineSeat(c, r);
                     const exact = exactSeat?.col === c && exactSeat?.row === r;
                     return (
-                      <div
+                      <button
+                        type="button"
                         key={`${c}-${r}`}
                         className={`exm-planseat ${mine ? "mine" : ""} ${exact ? "exact" : ""}`}
                         title={`Col-${c} Row ${r}`}
+                        onClick={() => {
+                          setExactSeat({ col: c, row: r });
+                          setSelectedCol(c);
+                          sceneApiRef.current?.highlightCol(c);
+                          setInfoTitle(`Selected: Room ${room.room} · Col-${c} · Row ${r}`);
+                          setInfoText(
+                            mine
+                              ? `${sectionLabel} · ${courseName}. Assigned seat in your section.`
+                              : `Col-${c} Row ${r} belongs to another section.`
+                          );
+                        }}
                       >
                         R{r}
-                      </div>
+                      </button>
                     );
                   });
                 })}
