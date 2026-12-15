@@ -37,14 +37,14 @@ export async function GET(
       return NextResponse.json({ error: 'Invalid file ID format' }, { status: 400 });
     }
 
-    const { 'Content-Security-Policy': _csp, ...safeHeaders } = SECURITY_HEADERS as Record<string, string>;
     const responseHeaders: Record<string, string> = {
-      ...safeHeaders,
       'Content-Type': 'application/pdf',
       'Content-Disposition': `inline; filename="${cleanId}.pdf"`,
-      'Cache-Control': 'public, max-age=3600',
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0',
       'Access-Control-Allow-Origin': '*',
-      'Content-Security-Policy': "default-src 'self'; object-src 'self' blob:; frame-ancestors 'self';",
+      ...SECURITY_HEADERS,
     };
 
     // 3. Check for 100% 1:1 Master Copy PDF only if explicitly requested (?master=1)
@@ -64,7 +64,7 @@ export async function GET(
     }
 
     // 4. Check in-memory processed cache (allow ?fresh=1 to force re-processing)
-    const cacheKey = `${cleanId}_v15_studio_smooth_standard_archive`;
+    const cacheKey = `${cleanId}_v16_studio_smooth_standard_archive`;
     if (req.nextUrl.searchParams.get('fresh') === '1') {
       pdfBufferCache.delete(cacheKey);
     }

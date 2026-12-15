@@ -499,43 +499,48 @@ export async function processAndWatermarkPdf(rawBytes: Uint8Array | Buffer): Pro
 
   // Fallback: If pdfjs extraction fails (e.g. serverless), draw full DIUSync branding & watermarks using pdf-lib
   try {
-    const doc = await PDFDocument.load(rawBytes);
+    const doc = await PDFDocument.load(rawBytes, { ignoreEncryption: true });
     const helvetica = await doc.embedFont(StandardFonts.Helvetica);
     const helveticaBold = await doc.embedFont(StandardFonts.HelveticaBold);
     for (const page of doc.getPages()) {
-      const { width, height } = page.getSize();
+      const box = page.getCropBox() || page.getMediaBox();
+      const bx = box.x || 0;
+      const by = box.y || 0;
+      const width = box.width;
+      const height = box.height;
+
       // 1. Top white header strip + divider
       page.drawRectangle({
-        x: 0,
-        y: height - 26,
+        x: bx,
+        y: by + height - 26,
         width: width,
         height: 26,
         color: rgb(1, 1, 1),
       });
       page.drawLine({
-        start: { x: 0, y: height - 26 },
-        end: { x: width, y: height - 26 },
+        start: { x: bx, y: by + height - 26 },
+        end: { x: bx + width, y: by + height - 26 },
         thickness: 0.75,
         color: rgb(0.886, 0.91, 0.941),
       });
       // Blue DIUSYNC badge
       page.drawRectangle({
-        x: 14,
-        y: height - 20,
+        x: bx + 14,
+        y: by + height - 20,
         width: 46,
         height: 13,
         color: rgb(0.145, 0.388, 0.922),
       });
       page.drawText('DIUSYNC', {
-        x: 19,
-        y: height - 16,
+        x: bx + 19,
+        y: by + height - 16,
         size: 7.5,
         font: helveticaBold,
         color: rgb(1, 1, 1),
       });
       page.drawText('Official Question Bank Archive', {
-        x: 66,
-        y: height - 16,
+        x: bx + 66,
+        y: by + height - 16,
         size: 7.5,
         font: helveticaBold,
         color: rgb(0.2, 0.255, 0.333),
@@ -543,17 +548,25 @@ export async function processAndWatermarkPdf(rawBytes: Uint8Array | Buffer): Pro
       const rightLabel = 'Daffodil International University · Verified Paper';
       const rightW = helvetica.widthOfTextAtSize(rightLabel, 7);
       page.drawText(rightLabel, {
-        x: Math.max(200, width - 14 - rightW),
-        y: height - 16,
+        x: bx + Math.max(200, width - 14 - rightW),
+        y: by + height - 16,
         size: 7,
         font: helvetica,
         color: rgb(0.58, 0.639, 0.722),
       });
 
-      // 2. Bottom trace bar
+      // 2. Bottom white trace bar
+      page.drawRectangle({
+        x: bx,
+        y: by,
+        width: width,
+        height: 18,
+        color: rgb(1, 1, 1),
+        opacity: 0.9,
+      });
       page.drawText('diusync.com  ·  Verified Academic Repository', {
-        x: 14,
-        y: 8,
+        x: bx + 14,
+        y: by + 6,
         size: 6,
         font: helvetica,
         color: rgb(0.392, 0.455, 0.545),
@@ -561,8 +574,8 @@ export async function processAndWatermarkPdf(rawBytes: Uint8Array | Buffer): Pro
       const botRight = 'Certified Clean Archival Copy  ·  Protected';
       const botRightW = helvetica.widthOfTextAtSize(botRight, 6);
       page.drawText(botRight, {
-        x: Math.max(200, width - 14 - botRightW),
-        y: 8,
+        x: bx + Math.max(200, width - 14 - botRightW),
+        y: by + 6,
         size: 6,
         font: helvetica,
         color: rgb(0.58, 0.639, 0.722),
@@ -570,16 +583,17 @@ export async function processAndWatermarkPdf(rawBytes: Uint8Array | Buffer): Pro
 
       // 3. Triple Diagonal Permanent Anti-Theft Watermark
       const wmText = 'DIUSYNC.COM  ·  OFFICIAL ARCHIVE';
-      const wmSize = 20;
+      const wmSize = Math.max(16, Math.min(22, width * 0.035));
       const wmW = helveticaBold.widthOfTextAtSize(wmText, wmSize);
-      for (const yRatio of [0.24, 0.5, 0.76]) {
+      const rad = (-25 * Math.PI) / 180;
+      for (const yRatio of [0.26, 0.52, 0.76]) {
         page.drawText(wmText, {
-          x: width * 0.5 - wmW * 0.42,
-          y: height * yRatio,
+          x: bx + width * 0.5 - (wmW * 0.5) * Math.cos(rad),
+          y: by + height * yRatio - (wmW * 0.5) * Math.sin(rad),
           size: wmSize,
           font: helveticaBold,
           color: rgb(0.118, 0.227, 0.541),
-          opacity: 0.08,
+          opacity: 0.13,
           rotate: degrees(-25),
         });
       }
