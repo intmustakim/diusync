@@ -1260,22 +1260,24 @@ export default function ExamRoom3DViewer({
       {/* 3D Canvas / Top Plan Viewport */}
       <div ref={viewWrapRef} className={`sm-vw ${expanded ? "fs" : ""}`}>
         <div className="sm-vt">
-          <span className="sm-c">
+          <span className="sm-c" style={{ whiteSpace: "nowrap" }}>
             <DoorOpen className="i" />
-            Room {room.room}
+            <span>Room {room.room}</span>
             {roomConfig.mineCols.length > 0 && (
               <span
+                className="sm-c-cols"
                 style={{
-                  marginLeft: 4,
-                  padding: "2px 7px",
+                  marginLeft: 2,
+                  padding: "2px 6px",
                   borderRadius: 999,
                   background: "rgba(20, 184, 166, 0.18)",
                   color: isDark ? "#5eead4" : "#0f766e",
-                  fontSize: 10.5,
-                  fontWeight: 700,
+                  fontSize: 10,
+                  fontWeight: 800,
+                  whiteSpace: "nowrap",
                 }}
               >
-                {roomConfig.mineCols.map((c) => `C${c}`).join(" · ")}
+                {roomConfig.mineCols.map((c) => `C${c}`).join("·")}
               </span>
             )}
           </span>
