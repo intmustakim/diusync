@@ -656,6 +656,17 @@ export default function ExamRoom3DViewer({
     addBox(3.52, 1.28, -hd + 1.02, 0.34, 0.02, 0.26, pal.paper, { layer: 4 });
     addBox(3.88, 1.28, -hd + 1.0, 0.32, 0.025, 0.24, "#334155", { layer: 4 });
     addBox(3.88, 1.39, -hd + 0.89, 0.32, 0.22, 0.02, "#1e293b", { layer: 4 });
+    addFace(
+      [
+        [3.74, 1.31, -hd + 0.91],
+        [3.74, 1.48, -hd + 0.91],
+        [4.02, 1.48, -hd + 0.91],
+        [4.02, 1.31, -hd + 0.91],
+      ],
+      [0, 0, 1],
+      "#38bdf8",
+      { layer: 4, k: 1.15 }
+    );
     addBox(3.7, 0.46, -hd + 0.48, 0.56, 0.07, 0.5, pal.chairOther, { layer: 4 });
     addBox(3.7, 0.78, -hd + 0.25, 0.56, 0.5, 0.06, pal.chairOther, { layer: 4 });
 
@@ -884,7 +895,11 @@ export default function ExamRoom3DViewer({
           ctx.fill();
           ctx.restore();
         }
-        if (f2.layer >= 3) {
+        if (f2.layer === 0) {
+          ctx.strokeStyle = isDark ? "rgba(255, 255, 255, 0.035)" : "rgba(15, 23, 42, 0.045)";
+          ctx.lineWidth = 0.75;
+          ctx.stroke();
+        } else if (f2.layer >= 3) {
           ctx.strokeStyle = selF && f2.top ? "#f59e0b" : hovF && f2.top ? "#14b8a6" : pal.stroke;
           ctx.lineWidth = selF && f2.top ? 2.4 : hovF && f2.top ? 1.8 : 1;
           ctx.stroke();
