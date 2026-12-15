@@ -130,7 +130,12 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ success: false, scanning: true, message: 'Scan in progress' }, { status: 202 });
     }
 
-    // 3. Trigger non-blocking background scan via Python & Gemini Vision
+    // 3. On Vercel serverless, Python pipeline cannot run locally
+    if (process.env.VERCEL === '1' || process.env.VERCEL === 'true') {
+      return NextResponse.json({ success: false, scanning: false, unavailable: true }, { status: 404 });
+    }
+
+    // 4. Trigger non-blocking background scan via Python & Gemini Vision
     try {
       activeScans.add(id);
       const { spawn } = require('child_process');

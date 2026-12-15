@@ -22,6 +22,7 @@ import { DigitalExamPaper } from "@/components/questionbank/DigitalExamPaper";
 import { downloadDigitalExamPdf } from "@/lib/download-exam-pdf";
 import { AudioRevisionPlayer } from "@/components/audio/AudioRevisionPlayer";
 import { generateQuestionBankAudioRevision } from "@/lib/audio-revision";
+import { MobilePdfCanvasViewer } from "@/components/questionbank/MobilePdfCanvasViewer";
 import "@/app/questionbank/qbank.css";
 
 interface QuestionPaperViewerProps {
@@ -88,6 +89,15 @@ export function QuestionPaperViewer({
   const [feedback, setFeedback] = useState<"up" | "down" | null>(null);
   const [isPdfDarkMode, setIsPdfDarkMode] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 899px), (pointer: coarse)");
+    const sync = () => setIsMobileViewport(mq.matches);
+    sync();
+    mq.addEventListener?.("change", sync);
+    return () => mq.removeEventListener?.("change", sync);
+  }, []);
   const [searchQuery, setSearchQuery] = useState("");
   const [isAudioRevisionOpen, setIsAudioRevisionOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -581,10 +591,17 @@ export function QuestionPaperViewer({
                   <div id="pdfv" className="qb-pdf">
                     <div className="qb-pp" id="pp">
                       {pdfFileUrl ? (
-                        <iframe
-                          src={`${pdfFileUrl}#toolbar=0&navpanes=0`}
-                          title="Question paper PDF"
-                        />
+                        isMobileViewport ? (
+                          <MobilePdfCanvasViewer
+                            url={pdfFileUrl}
+                            title={question.course?.name || "Question paper"}
+                          />
+                        ) : (
+                          <iframe
+                            src={`${pdfFileUrl}#toolbar=0&navpanes=0`}
+                            title="Question paper PDF"
+                          />
+                        )
                       ) : (
                         <div className="p-8 text-center text-muted-foreground">
                           <h4>{question.course?.name}</h4>

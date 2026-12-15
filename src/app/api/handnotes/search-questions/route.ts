@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { fetchCourseSearchIndex, fetchCourseQuestions, compareQuestionsByRecency, Course, QuestionSummary } from "@/lib/questionbank";
+import { fetchCourseSearchIndex, fetchCourseQuestions, fetchQuestionBankHome, compareQuestionsByRecency, Course, QuestionSummary } from "@/lib/questionbank";
 import { normalizeCourseCode, resolveCourseTitle } from "@/lib/course-catalog";
 import courseCatalog from "@/lib/course-catalog.json";
 
@@ -29,7 +29,37 @@ export async function GET(req: NextRequest) {
     const dept = (searchParams.get("dept") || searchParams.get("department") || "").trim().toUpperCase();
 
     if (!rawQ || rawQ.length < 2) {
-      return NextResponse.json({ success: true, questions: [] });
+      const homeData = await fetchQuestionBankHome();
+      const combined = [
+        ...(homeData.newestQuestions || []),
+        ...(homeData.popularQuestions || []),
+      ];
+      const seen = new Set<number>();
+      const questions: HandNoteQuestionItem[] = [];
+      for (const q of combined) {
+        if (!q?.id || seen.has(q.id)) continue;
+        seen.add(q.id);
+        const qDept = (q.department?.shortName || "DIU").toUpperCase();
+        if (dept && dept !== "ALL" && qDept !== dept) continue;
+        const cTitle = q.course?.name || "Question Paper";
+        questions.push({
+          id: q.id,
+          kind: "question",
+          title: cTitle,
+          courseCode: q.department?.shortName || "DIU",
+          courseTitle: cTitle,
+          department: q.department?.shortName || "DIU",
+          semester: q.semester?.name || "Exam",
+          examType: q.examType?.name || "Midterm / Final",
+          views: q.viewCount || 0,
+          fileType: "pdf",
+          createdAt: Date.now() - (q.id % 1000) * 86400000,
+          url: `/questionbank/${q.id}`,
+          submissionCount: q.submissionCounts?.published || 1,
+        });
+      }
+      questions.sort(compareQuestionsByRecency);
+      return NextResponse.json({ success: true, questions: questions.slice(0, 24) });
     }
 
     const normCode = normalizeCourseCode(rawQ);

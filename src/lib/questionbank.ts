@@ -197,14 +197,17 @@ if (typeof (Math as any).sumPrecise !== 'function') {
 }
 
 export async function processAndWatermarkPdf(rawBytes: Uint8Array | Buffer): Promise<Uint8Array> {
-  try {
-    const [pdfjs, sharpModule, { pathToFileURL }, { createRequire }] = await Promise.all([
-      // @ts-ignore
-      import('pdfjs-dist/legacy/build/pdf.mjs'),
-      import('sharp'),
-      import('url'),
-      import('module'),
-    ]);
+  // On Vercel Serverless, skip heavy multi-second rasterization to avoid timeouts/OOM and apply fast vector DIUSync watermark via pdf-lib
+  const isVercel = process.env.VERCEL === '1' || process.env.VERCEL === 'true';
+  if (!isVercel) {
+    try {
+      const [pdfjs, sharpModule, { pathToFileURL }, { createRequire }] = await Promise.all([
+        // @ts-ignore
+        import('pdfjs-dist/legacy/build/pdf.mjs'),
+        import('sharp'),
+        import('url'),
+        import('module'),
+      ]);
     const sharp = sharpModule.default || sharpModule;
 
     // Load native canvas module robustly from project root
@@ -493,47 +496,107 @@ export async function processAndWatermarkPdf(rawBytes: Uint8Array | Buffer): Pro
     if (newDoc.getPageCount() > 0) {
       return await newDoc.save();
     }
-  } catch (err) {
-    console.error('Error in universal watermark processor, falling back:', err);
+    } catch (err) {
+      console.error('Error in universal watermark processor, falling back:', err);
+    }
   }
 
-  // Fallback: If pdfjs extraction fails, draw DIUSync branding using standard pdf-lib
+  // Fast pure-JS pdf-lib vector watermarking (used on Vercel Serverless & as fallback)
   try {
-    const doc = await PDFDocument.load(rawBytes);
+    const doc = await PDFDocument.load(rawBytes, { ignoreEncryption: true });
     const helvetica = await doc.embedFont(StandardFonts.Helvetica);
     const helveticaBold = await doc.embedFont(StandardFonts.HelveticaBold);
     for (const page of doc.getPages()) {
       const { width, height } = page.getSize();
+
+      // Top white header bar + border
       page.drawRectangle({
         x: 0,
-        y: height - 23,
-        width: width,
-        height: 23,
+        y: height - 26,
+        width,
+        height: 26,
         color: rgb(1, 1, 1),
       });
       page.drawLine({
-        start: { x: 0, y: height - 23 },
-        end: { x: width, y: height - 23 },
-        thickness: 0.5,
-        color: rgb(0.824, 0.824, 0.824),
+        start: { x: 0, y: height - 26 },
+        end: { x: width, y: height - 26 },
+        thickness: 0.6,
+        color: rgb(0.886, 0.91, 0.941),
       });
-      page.drawText('diusync.com', {
-        x: 8.5,
-        y: height - 14.5,
-        size: 8,
+
+      // Blue DIUSYNC badge
+      page.drawRectangle({
+        x: 14,
+        y: height - 20,
+        width: 46,
+        height: 13,
+        color: rgb(0.145, 0.388, 0.922),
+      });
+      page.drawText('DIUSYNC', {
+        x: 19.5,
+        y: height - 16,
+        size: 7.5,
+        font: helveticaBold,
+        color: rgb(1, 1, 1),
+      });
+      page.drawText('Official Question Bank Archive', {
+        x: 66,
+        y: height - 16,
+        size: 7.5,
+        font: helveticaBold,
+        color: rgb(0.2, 0.255, 0.333),
+      });
+
+      const rightHdr = 'Daffodil International University · Verified Paper';
+      const rightHdrW = helvetica.widthOfTextAtSize(rightHdr, 7);
+      page.drawText(rightHdr, {
+        x: Math.max(200, width - 14 - rightHdrW),
+        y: height - 16,
+        size: 7,
         font: helvetica,
-        color: rgb(0.2, 0.2, 0.2),
+        color: rgb(0.58, 0.639, 0.722),
       });
 
-
-      page.drawText('diusync.com · Verified Question Bank', {
-        x: 8.5,
+      // Bottom white footer bar
+      page.drawRectangle({
+        x: 0,
+        y: 0,
+        width,
+        height: 18,
+        color: rgb(1, 1, 1),
+      });
+      page.drawText('diusync.com  ·  Verified Academic Repository', {
+        x: 14,
         y: 6.5,
-        size: 5.5,
+        size: 6,
         font: helvetica,
-        color: rgb(0.55, 0.55, 0.55),
-        opacity: 0.8,
+        color: rgb(0.392, 0.455, 0.545),
       });
+      const rightFtr = 'Certified Clean Archival Copy  ·  Protected';
+      const rightFtrW = helvetica.widthOfTextAtSize(rightFtr, 6);
+      page.drawText(rightFtr, {
+        x: Math.max(200, width - 14 - rightFtrW),
+        y: 6.5,
+        size: 6,
+        font: helvetica,
+        color: rgb(0.58, 0.639, 0.722),
+      });
+
+      // Triple diagonal watermark
+      const wmText = 'DIUSYNC.COM  ·  OFFICIAL ARCHIVE';
+      const wmSize = Math.max(16, Math.min(24, width * 0.036));
+      const wmWidth = helveticaBold.widthOfTextAtSize(wmText, wmSize);
+      for (const yRatio of [0.28, 0.52, 0.76]) {
+        page.drawText(wmText, {
+          x: width * 0.5 - wmWidth * 0.45,
+          y: height * yRatio,
+          size: wmSize,
+          font: helveticaBold,
+          color: rgb(0.118, 0.227, 0.541),
+          opacity: 0.085,
+          rotate: degrees(25),
+        });
+      }
     }
     return await doc.save();
   } catch (_e) {

@@ -164,15 +164,9 @@ export default function HandNotesPage() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Hidden Question Bank Search Integration: search questions when query >= 2 chars
+  // Open Question Bank Integration: load recent/popular questions on mount & search on query
   useEffect(() => {
     const q = search.trim();
-    if (q.length < 2) {
-      setSearchedQuestions([]);
-      setIsSearchingQuestions(false);
-      return;
-    }
-
     const controller = new AbortController();
     setIsSearchingQuestions(true);
 
@@ -194,7 +188,7 @@ export default function HandNotesPage() {
       } finally {
         setIsSearchingQuestions(false);
       }
-    }, 300);
+    }, q ? 300 : 0);
 
     return () => {
       clearTimeout(timer);
@@ -332,20 +326,19 @@ export default function HandNotesPage() {
     | { kind: "question"; data: HandNoteQuestionItem };
 
   const isSearchActive = search.trim().length >= 2;
+  const hasQuestions = searchedQuestions.length > 0;
 
   const displayItems = useMemo<DisplayItem[]>(() => {
     const noteItems: DisplayItem[] = filteredNotes.map((n) => ({ kind: "note", data: n }));
-    const questionItems: DisplayItem[] = isSearchActive
-      ? searchedQuestions
-          .filter(
-            (q) =>
-              selectedDept === "ALL" ||
-              q.department.toLowerCase() === selectedDept.toLowerCase()
-          )
-          .slice()
-          .sort(compareQuestionsByRecency)
-          .map((q) => ({ kind: "question", data: q }))
-      : [];
+    const questionItems: DisplayItem[] = searchedQuestions
+      .filter(
+        (q) =>
+          selectedDept === "ALL" ||
+          q.department.toLowerCase() === selectedDept.toLowerCase()
+      )
+      .slice()
+      .sort(compareQuestionsByRecency)
+      .map((q) => ({ kind: "question", data: q }));
 
     let combined: DisplayItem[] = [];
     if (resourceFilter === "notes") {
@@ -372,7 +365,7 @@ export default function HandNotesPage() {
     }
 
     return combined;
-  }, [filteredNotes, searchedQuestions, isSearchActive, resourceFilter, sortOrder, selectedDept]);
+  }, [filteredNotes, searchedQuestions, resourceFilter, sortOrder, selectedDept]);
 
   return (
     <div className="w-full flex-1">
@@ -485,13 +478,13 @@ export default function HandNotesPage() {
               </>
             ) : (
               <>
-                Available hand notes <span id="nx-n">({filteredNotes.length})</span>
+                Notes &amp; Questions <span id="nx-n">({displayItems.length})</span>
               </>
             )}
           </h2>
 
-          {/* Type Filter Pills when searching */}
-          {isSearchActive && (
+          {/* Type Filter Pills (always visible when questions or search active) */}
+          {(isSearchActive || hasQuestions) && (
             <div className="nt-res-pills" role="group" aria-label="Filter resource type">
               <button
                 type="button"
