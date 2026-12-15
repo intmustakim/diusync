@@ -433,7 +433,7 @@ export function ExamRoomColumnsModal({
                           </small>
                         </div>
                         {r.seats ? (
-                          <span className="sm-rs">
+                          <span className="sm-rs sm-rs-mob">
                             <b>{r.seats}</b> seats
                           </span>
                         ) : null}
@@ -446,6 +446,11 @@ export function ExamRoomColumnsModal({
                       </div>
 
                       <div className="sm-ra">
+                        {r.seats ? (
+                          <span className="sm-rs sm-rs-desk">
+                            <b>{r.seats}</b> seats
+                          </span>
+                        ) : null}
                         <button
                           type="button"
                           className="sm-ab p"
