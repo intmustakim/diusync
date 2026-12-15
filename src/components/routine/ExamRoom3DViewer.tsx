@@ -817,20 +817,9 @@ export default function ExamRoom3DViewer({
 
     for (let q = 1; q <= EXAM_COLS; q++) {
       const qx = X0 + (q - 1) * SX;
-      const qz0 = Z0 + (EXAM_ROWS - 1) * SZ + 1.04;
-      const qz1 = qz0 + 0.62;
+      const qz0 = Z0 + (EXAM_ROWS - 1) * SZ + 1.18;
+      const qz1 = qz0 + 0.56;
       const isColOn = !!colSeats[q];
-      addFace(
-        [
-          [qx - 0.58, 0.013, qz0],
-          [qx - 0.58, 0.013, qz1],
-          [qx + 0.58, 0.013, qz1],
-          [qx + 0.58, 0.013, qz0],
-        ],
-        [0, 1, 0],
-        isColOn ? "#f59e0b" : pal.colOffBg,
-        { layer: 1, alpha: isColOn ? 0.96 : 0.85, k: 1.05 }
-      );
       floorColCells.push({
         quad: [
           [qx - 0.58, 0.016, qz0],
@@ -1142,7 +1131,7 @@ export default function ExamRoom3DViewer({
         drawChairDIU(cb.back, [0, 0, 1], cb.me, cb.dim);
       });
 
-      // Perspective-mapped C1..C6 text flush inside each back-row floor tile cell
+      // Perspective-mapped rounded C1..C6 tile cells flush on the floor behind Row 4
       floorColCells.forEach((cell) => {
         const a = proj(cell.quad[0]);
         const b = proj(cell.quad[1]);
@@ -1151,21 +1140,6 @@ export default function ExamRoom3DViewer({
         if (!a || !b || !c || !d) return;
 
         ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(a[0], a[1]);
-        ctx.lineTo(b[0], b[1]);
-        ctx.lineTo(d[0], d[1]);
-        ctx.lineTo(c[0], c[1]);
-        ctx.closePath();
-        ctx.strokeStyle = cell.on
-          ? "rgba(255, 255, 255, 0.35)"
-          : isDark
-          ? "rgba(255, 255, 255, 0.1)"
-          : "rgba(15, 23, 42, 0.12)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.clip();
-
         const ux = (b[0] - a[0] + (d[0] - c[0])) / 2;
         const uy = (b[1] - a[1] + (d[1] - c[1])) / 2;
         const vx = (c[0] - a[0] + (d[0] - b[0])) / 2;
@@ -1176,8 +1150,23 @@ export default function ExamRoom3DViewer({
         const oy = cy - uy * 0.5 - vy * 0.5;
 
         ctx.transform(ux / 100, uy / 100, vx / 54, vy / 54, ox, oy);
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(2, 2, 96, 50, 18);
+        else ctx.rect(2, 2, 96, 50);
+        ctx.fillStyle = cell.on ? "#f59e0b" : pal.colOffBg;
+        ctx.globalAlpha = cell.on ? 0.96 : 0.88;
+        ctx.fill();
+        ctx.strokeStyle = cell.on
+          ? "rgba(255, 255, 255, 0.4)"
+          : isDark
+          ? "rgba(255, 255, 255, 0.14)"
+          : "rgba(15, 23, 42, 0.14)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.globalAlpha = 1;
         ctx.fillStyle = cell.on ? "#1c1917" : pal.colOffFg;
-        ctx.font = "800 30px Geist, Arial, sans-serif";
+        ctx.font = "800 28px Geist, Arial, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(cell.t, 50, 28);
