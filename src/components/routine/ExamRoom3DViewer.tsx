@@ -473,6 +473,10 @@ export default function ExamRoom3DViewer({
       { layer: 2 }
     );
 
+    // Warm DIU wood wainscoting along lower walls
+    addBox(-hw + 0.015, 0.56, 0, 0.03, 1.12, RD, pal.podium, { layer: 2, alpha: 0.48, k: 1.05 });
+    addBox(hw - 0.015, 0.56, 0, 0.03, 1.12, RD, pal.podium, { layer: 2, alpha: 0.48, k: 1.05 });
+
     // Amber top architectural trim, side wall beams, corner pillars & subtle baseboards
     addBox(0, RH - 0.06, -hd + 0.04, RW, 0.1, 0.08, "#f59e0b", { layer: 3, k: 1.1 });
     addBox(-hw + 0.04, RH - 0.06, 0, 0.08, 0.1, RD, pal.boardFrame, { layer: 3, k: 0.95 });
@@ -777,6 +781,17 @@ export default function ExamRoom3DViewer({
         });
 
         if (me) {
+          addFace(
+            [
+              [xx - 0.5, 0.012, zz - 0.42],
+              [xx - 0.5, 0.012, zz + 0.66],
+              [xx + 0.54, 0.012, zz + 0.66],
+              [xx + 0.54, 0.012, zz - 0.42],
+            ],
+            [0, 1, 0],
+            "#2dd4bf",
+            { layer: 1, alpha: isDark ? 0.22 : 0.16, k: 1.2 }
+          );
           addBox(xx + 0.14, 0.775, zz - 0.12, 0.38, 0.012, 0.46, pal.paper, { layer: 5, tag });
           addBox(xx + 0.26, 0.79, zz - 0.08, 0.025, 0.012, 0.2, "#f59e0b", { layer: 5, tag });
           assigned.push({ x: xx, z: zz + 0.1, c: cc, r, n: assigned.length + 1 });
@@ -1029,6 +1044,15 @@ export default function ExamRoom3DViewer({
             108,
             440
           );
+          // Subtle diagonal whiteboard gloss sheen
+          ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+          ctx.beginPath();
+          ctx.moveTo(20, 0);
+          ctx.lineTo(130, 0);
+          ctx.lineTo(50, 155);
+          ctx.lineTo(-40, 155);
+          ctx.closePath();
+          ctx.fill();
           ctx.restore();
         }
       }
