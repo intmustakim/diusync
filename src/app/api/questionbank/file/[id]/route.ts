@@ -37,14 +37,14 @@ export async function GET(
       return NextResponse.json({ error: 'Invalid file ID format' }, { status: 400 });
     }
 
+    const { 'Content-Security-Policy': _csp, ...safeHeaders } = SECURITY_HEADERS as Record<string, string>;
     const responseHeaders: Record<string, string> = {
+      ...safeHeaders,
       'Content-Type': 'application/pdf',
       'Content-Disposition': `inline; filename="${cleanId}.pdf"`,
-      'Cache-Control': 'no-cache, no-store, must-revalidate',
-      'Pragma': 'no-cache',
-      'Expires': '0',
+      'Cache-Control': 'public, max-age=3600',
       'Access-Control-Allow-Origin': '*',
-      ...SECURITY_HEADERS,
+      'Content-Security-Policy': "default-src 'self'; object-src 'self' blob:; frame-ancestors 'self';",
     };
 
     // 3. Check for 100% 1:1 Master Copy PDF only if explicitly requested (?master=1)
