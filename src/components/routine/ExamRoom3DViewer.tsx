@@ -439,6 +439,7 @@ export default function ExamRoom3DViewer({
       [-2.6, 2.55, -hd + 0.04],
       [2.6, 2.55, -hd + 0.04],
       [-2.6, 1.0, -hd + 0.04],
+      [2.6, 1.0, -hd + 0.04],
     ];
 
     // Teacher podium
@@ -655,29 +656,41 @@ export default function ExamRoom3DViewer({
         const a = proj(board[0]);
         const b = proj(board[1]);
         const c = proj(board[2]);
-        if (a && b && c && dot(vec(eye, board[0]), [0, 0, 1]) > 0) {
+        const d = proj(board[3]);
+        if (a && b && c && d && dot(vec(eye, board[0]), [0, 0, 1]) > 0) {
           ctx.save();
-          ctx.transform(
-            (b[0] - a[0]) / 520,
-            (b[1] - a[1]) / 520,
-            (c[0] - a[0]) / 155,
-            (c[1] - a[1]) / 155,
-            a[0],
-            a[1]
-          );
+          ctx.beginPath();
+          ctx.moveTo(a[0], a[1]);
+          ctx.lineTo(b[0], b[1]);
+          ctx.lineTo(d[0], d[1]);
+          ctx.lineTo(c[0], c[1]);
+          ctx.closePath();
+          ctx.clip();
+
+          const ux = (b[0] - a[0] + (d[0] - c[0])) / 2;
+          const uy = (b[1] - a[1] + (d[1] - c[1])) / 2;
+          const vx = (c[0] - a[0] + (d[0] - b[0])) / 2;
+          const vy = (c[1] - a[1] + (d[1] - b[1])) / 2;
+          const cx = (a[0] + b[0] + c[0] + d[0]) / 4;
+          const cy = (a[1] + b[1] + c[1] + d[1]) / 4;
+          const ox = cx - ux * 0.5 - vx * 0.5;
+          const oy = cy - uy * 0.5 - vy * 0.5;
+
+          ctx.transform(ux / 520, uy / 520, vx / 155, vy / 155, ox, oy);
           ctx.fillStyle = "#1f2937";
           ctx.textAlign = "center";
-          ctx.font = "800 34px Geist, Arial, sans-serif";
-          ctx.fillText(courseName, 260, 66, 480);
-          ctx.font = "600 20px Geist, Arial, sans-serif";
+          ctx.textBaseline = "middle";
+          ctx.font = "800 32px Geist, Arial, sans-serif";
+          ctx.fillText(courseName, 260, 58, 440);
+          ctx.font = "600 19px Geist, Arial, sans-serif";
           ctx.fillStyle = "#4b5563";
           ctx.fillText(
             `${sectionLabel}${teacherCode ? ` · ${teacherCode}` : ""}${
               timeStr ? ` · ${timeStr}` : ""
             }`,
             260,
-            108,
-            480
+            102,
+            440
           );
           ctx.restore();
         }
