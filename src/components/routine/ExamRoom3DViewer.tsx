@@ -475,7 +475,7 @@ export default function ExamRoom3DViewer({
     addBox(hw - 0.08, RH / 2, -hd + 0.08, 0.16, RH, 0.16, pal.boardFrame, { layer: 3, k: 0.95 });
     addBox(0, 0.06, -hd + 0.025, RW, 0.12, 0.05, pal.boardFrame, { layer: 3, k: 0.9 });
 
-    // Subtle front teaching zone mat under podium
+    // Subtle front teaching zone mat under podium + DIU center aisle border stripes
     addFace(
       [
         [2.75, 0.008, -hd + 0.25],
@@ -486,6 +486,29 @@ export default function ExamRoom3DViewer({
       [0, 1, 0],
       "#14b8a6",
       { layer: 1, alpha: isDark ? 0.16 : 0.12, k: 1.1 }
+    );
+    // Warm DIU terracotta aisle border lines
+    addFace(
+      [
+        [-0.95, 0.009, Z0 - 0.85],
+        [-0.95, 0.009, Z0 + (EXAM_ROWS - 1) * SZ + 1.35],
+        [-0.86, 0.009, Z0 + (EXAM_ROWS - 1) * SZ + 1.35],
+        [-0.86, 0.009, Z0 - 0.85],
+      ],
+      [0, 1, 0],
+      "#b45309",
+      { layer: 1, alpha: isDark ? 0.45 : 0.38, k: 1.1 }
+    );
+    addFace(
+      [
+        [0.86, 0.009, Z0 - 0.85],
+        [0.86, 0.009, Z0 + (EXAM_ROWS - 1) * SZ + 1.35],
+        [0.95, 0.009, Z0 + (EXAM_ROWS - 1) * SZ + 1.35],
+        [0.95, 0.009, Z0 - 0.85],
+      ],
+      [0, 1, 0],
+      "#b45309",
+      { layer: 1, alpha: isDark ? 0.45 : 0.38, k: 1.1 }
     );
     addBox(-hw + 0.025, 0.06, 0, 0.05, 0.12, RD, pal.boardFrame, { layer: 3, k: 0.9 });
     addBox(hw - 0.025, 0.06, 0, 0.05, 0.12, RD, pal.boardFrame, { layer: 3, k: 0.9 });
@@ -670,7 +693,7 @@ export default function ExamRoom3DViewer({
     addBox(3.7, 0.46, -hd + 0.48, 0.56, 0.07, 0.5, pal.chairOther, { layer: 4 });
     addBox(3.7, 0.78, -hd + 0.25, 0.56, 0.5, 0.06, pal.chairOther, { layer: 4 });
 
-    // Desks & Chairs
+    // Authentic DIU Tablet-Arm Exam Chairs
     for (let r = 1; r <= EXAM_ROWS; r++) {
       for (let cc = 1; cc <= EXAM_COLS; cc++) {
         const xx = X0 + (cc - 1) * SX;
@@ -681,34 +704,53 @@ export default function ExamRoom3DViewer({
         const tag = { c: cc, r, me, cx };
         const dim = !me;
 
-        const dk = me ? "#14b8a6" : cx ? "#21665f" : pal.deskOther;
-        const fp = me ? "#0f766e" : cx ? "#174b46" : pal.deskOtherFront;
-        const ch = me ? "#f59e0b" : cx ? "#6b7b92" : pal.chairOther;
+        const padCol = me ? "#0f766e" : cx ? "#1e4b47" : "#1e293b";
+        const seatWood = me ? "#14b8a6" : cx ? "#21665f" : isDark ? "#b87a35" : "#d49547";
+        const backWood = me ? "#f59e0b" : cx ? "#6b7b92" : isDark ? "#c4843b" : "#dda153";
+        const frameCol = isDark ? "#111827" : "#334155";
+        const rackCol = isDark ? "#1f2937" : "#475569";
 
         // Soft floor contact shadow
         addFace(
           [
-            [xx - 0.68, 0.006, zz - 0.44],
-            [xx - 0.68, 0.006, zz + 1.12],
-            [xx + 0.68, 0.006, zz + 1.12],
-            [xx + 0.68, 0.006, zz - 0.44],
+            [xx - 0.56, 0.006, zz - 0.52],
+            [xx - 0.56, 0.006, zz + 0.72],
+            [xx + 0.62, 0.006, zz + 0.72],
+            [xx + 0.62, 0.006, zz - 0.52],
           ],
           [0, 1, 0],
           "#000000",
-          { layer: 1, alpha: isDark ? 0.24 : 0.1, k: 1 }
+          { layer: 1, alpha: isDark ? 0.25 : 0.11, k: 1 }
         );
 
-        addBox(xx, 0.74, zz, 1.25, 0.06, 0.8, dk, { layer: 5, seat: 1, tag, dim });
-        addBox(xx, 0.38, zz - 0.34, 1.15, 0.72, 0.04, fp, { layer: 5, tag, dim });
-        addBox(xx - 0.57, 0.37, zz + 0.05, 0.05, 0.72, 0.6, fp, { layer: 5, dim });
-        addBox(xx + 0.57, 0.37, zz + 0.05, 0.05, 0.72, 0.6, fp, { layer: 5, dim });
-        addBox(xx, 0.46, zz + 0.8, 0.62, 0.07, 0.55, ch, { layer: 5, dim, tag });
-        addBox(xx, 0.8, zz + 1.05, 0.62, 0.55, 0.06, ch, { layer: 5, dim, tag });
+        // 4 slim dark-steel chair legs + under-seat book rack
+        addBox(xx - 0.27, 0.22, zz + 0.06, 0.045, 0.44, 0.045, frameCol, { layer: 5, dim });
+        addBox(xx + 0.27, 0.22, zz + 0.06, 0.045, 0.44, 0.045, frameCol, { layer: 5, dim });
+        addBox(xx - 0.27, 0.22, zz + 0.54, 0.045, 0.44, 0.045, frameCol, { layer: 5, dim });
+        addBox(xx + 0.27, 0.22, zz + 0.54, 0.045, 0.44, 0.045, frameCol, { layer: 5, dim });
+        addBox(xx, 0.21, zz + 0.3, 0.52, 0.025, 0.44, rackCol, { layer: 5, dim });
+
+        // DIU wooden seat pan
+        addBox(xx, 0.46, zz + 0.3, 0.62, 0.055, 0.56, seatWood, { layer: 5, seat: 1, tag, dim });
+
+        // 2 slim metal backrest uprights + horizontal wooden backrest
+        addBox(xx - 0.24, 0.68, zz + 0.56, 0.04, 0.44, 0.04, frameCol, { layer: 5, dim });
+        addBox(xx + 0.24, 0.68, zz + 0.56, 0.04, 0.44, 0.04, frameCol, { layer: 5, dim });
+        addBox(xx, 0.86, zz + 0.57, 0.62, 0.25, 0.05, backWood, { layer: 5, dim, tag });
+
+        // Right-side metal arm support + dark tablet-arm writing pad
+        addBox(xx + 0.3, 0.6, zz + 0.1, 0.045, 0.26, 0.05, frameCol, { layer: 5, dim });
+        addBox(xx + 0.14, 0.74, zz - 0.12, 0.54, 0.045, 0.68, padCol, {
+          layer: 5,
+          seat: 1,
+          tag,
+          dim,
+        });
 
         if (me) {
-          addBox(xx, 0.79, zz, 0.5, 0.012, 0.36, pal.paper, { layer: 5, tag });
-          addBox(xx + 0.16, 0.805, zz + 0.04, 0.03, 0.012, 0.2, "#14b8a6", { layer: 5, tag });
-          assigned.push({ x: xx, z: zz, c: cc, r, n: assigned.length + 1 });
+          addBox(xx + 0.14, 0.775, zz - 0.12, 0.38, 0.012, 0.46, pal.paper, { layer: 5, tag });
+          addBox(xx + 0.26, 0.79, zz - 0.08, 0.025, 0.012, 0.2, "#f59e0b", { layer: 5, tag });
+          assigned.push({ x: xx, z: zz + 0.1, c: cc, r, n: assigned.length + 1 });
         }
       }
     }
