@@ -261,6 +261,11 @@ export default function ExamRoom3DViewer({
       me: boolean;
       dim: boolean;
     }[] = [];
+    const floorColCells: {
+      quad: number[][];
+      t: string;
+      on: boolean;
+    }[] = [];
     let board: number[][] | null = null;
 
     const addFace = (
@@ -811,11 +816,36 @@ export default function ExamRoom3DViewer({
     }
 
     for (let q = 1; q <= EXAM_COLS; q++) {
+      const qx = X0 + (q - 1) * SX;
+      const qz0 = Z0 + (EXAM_ROWS - 1) * SZ + 1.04;
+      const qz1 = qz0 + 0.62;
+      const isColOn = !!colSeats[q];
+      addFace(
+        [
+          [qx - 0.58, 0.013, qz0],
+          [qx - 0.58, 0.013, qz1],
+          [qx + 0.58, 0.013, qz1],
+          [qx + 0.58, 0.013, qz0],
+        ],
+        [0, 1, 0],
+        isColOn ? "#f59e0b" : pal.colOffBg,
+        { layer: 1, alpha: isColOn ? 0.96 : 0.85, k: 1.05 }
+      );
+      floorColCells.push({
+        quad: [
+          [qx - 0.58, 0.016, qz0],
+          [qx + 0.58, 0.016, qz0],
+          [qx - 0.58, 0.016, qz1],
+          [qx + 0.58, 0.016, qz1],
+        ],
+        t: `C${q}`,
+        on: isColOn,
+      });
       labels.push({
-        x: X0 + (q - 1) * SX,
+        x: qx,
         z: Z0 + (EXAM_ROWS - 1) * SZ + 1.75,
         t: `C${q}`,
-        on: !!colSeats[q],
+        on: isColOn,
       });
     }
 
@@ -1110,6 +1140,48 @@ export default function ExamRoom3DViewer({
       chairBacks.forEach((cb) => {
         drawChairDIU(cb.front, [0, 0, -1], cb.me, cb.dim);
         drawChairDIU(cb.back, [0, 0, 1], cb.me, cb.dim);
+      });
+
+      // Perspective-mapped C1..C6 text flush inside each back-row floor tile cell
+      floorColCells.forEach((cell) => {
+        const a = proj(cell.quad[0]);
+        const b = proj(cell.quad[1]);
+        const c = proj(cell.quad[2]);
+        const d = proj(cell.quad[3]);
+        if (!a || !b || !c || !d) return;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(a[0], a[1]);
+        ctx.lineTo(b[0], b[1]);
+        ctx.lineTo(d[0], d[1]);
+        ctx.lineTo(c[0], c[1]);
+        ctx.closePath();
+        ctx.strokeStyle = cell.on
+          ? "rgba(255, 255, 255, 0.35)"
+          : isDark
+          ? "rgba(255, 255, 255, 0.1)"
+          : "rgba(15, 23, 42, 0.12)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.clip();
+
+        const ux = (b[0] - a[0] + (d[0] - c[0])) / 2;
+        const uy = (b[1] - a[1] + (d[1] - c[1])) / 2;
+        const vx = (c[0] - a[0] + (d[0] - b[0])) / 2;
+        const vy = (c[1] - a[1] + (d[1] - b[1])) / 2;
+        const cx = (a[0] + b[0] + c[0] + d[0]) / 4;
+        const cy = (a[1] + b[1] + c[1] + d[1]) / 4;
+        const ox = cx - ux * 0.5 - vx * 0.5;
+        const oy = cy - uy * 0.5 - vy * 0.5;
+
+        ctx.transform(ux / 100, uy / 100, vx / 54, vy / 54, ox, oy);
+        ctx.fillStyle = cell.on ? "#1c1917" : pal.colOffFg;
+        ctx.font = "800 30px Geist, Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(cell.t, 50, 28);
+        ctx.restore();
       });
 
       // Subtle Row labels along the left aisle
@@ -1564,31 +1636,7 @@ export default function ExamRoom3DViewer({
             )}
           </div>
         ) : (
-          <>
-            <canvas ref={canvasRef} id="cv" role="img" aria-label="3D view of the exam room" />
-            <div className="sm-colbar-cell" aria-label="Room columns">
-              <div className="sm-colbar">
-                {Array.from({ length: roomConfig.cols }, (_, ci) => {
-                  const colNum = ci + 1;
-                  const seatsInCol = roomConfig.colSeats[colNum] || 0;
-                  const isMine = seatsInCol > 0;
-                  return (
-                    <span
-                      key={colNum}
-                      className={`sm-colpill ${isMine ? "on" : ""}`}
-                      title={
-                        isMine
-                          ? `Column ${colNum} · ${seatsInCol} ${seatsInCol === 1 ? "seat" : "seats"}`
-                          : `Column ${colNum} · Other section`
-                      }
-                    >
-                      C{colNum}
-                    </span>
-                  );
-                })}
-              </div>
-            </div>
-          </>
+          <canvas ref={canvasRef} id="cv" role="img" aria-label="3D view of the exam room" />
         )}
       </div>
 
