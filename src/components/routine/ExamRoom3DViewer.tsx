@@ -716,8 +716,6 @@ export default function ExamRoom3DViewer({
       "#38bdf8",
       { layer: 4, k: 1.15 }
     );
-    addBox(3.7, 0.46, -hd + 0.48, 0.56, 0.07, 0.5, pal.chairOther, { layer: 4 });
-    addBox(3.7, 0.78, -hd + 0.25, 0.56, 0.5, 0.06, pal.chairOther, { layer: 4 });
 
     // Authentic DIU Tablet-Arm Exam Chairs
     for (let r = 1; r <= EXAM_ROWS; r++) {
