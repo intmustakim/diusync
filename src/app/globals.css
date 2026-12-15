@@ -4460,8 +4460,8 @@ footer {
 .sm-cs {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(104px, 1fr);
-  gap: 8px;
+  grid-auto-columns: minmax(136px, 1fr);
+  gap: 10px;
   margin-top: 16px;
   overflow-x: auto;
   padding-bottom: 4px;

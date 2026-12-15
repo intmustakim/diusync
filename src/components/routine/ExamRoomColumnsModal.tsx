@@ -218,7 +218,8 @@ export function ExamRoomColumnsModal({
           </b>
           {roomObj.columns.length > 0 && (
             <span className="sm-c tl">
-              Your columns: {roomObj.columns.map((c) => `Col-${c.col}`).join(", ")}
+              <span className="hidden sm:inline">Your columns:&nbsp;</span>
+              {roomObj.columns.map((c) => `Col-${c.col}`).join(", ")}
             </span>
           )}
           {roomObj.seats ? <em>{roomObj.seats} seats</em> : null}
