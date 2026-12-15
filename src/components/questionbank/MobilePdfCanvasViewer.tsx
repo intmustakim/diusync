@@ -60,7 +60,7 @@ export function MobilePdfCanvasViewer({ url, title }: MobilePdfCanvasViewerProps
         setNumPages(doc.numPages);
         setLoading(false);
 
-        const wrapWidth = Math.max(280, (container?.clientWidth || window.innerWidth - 32) - 16);
+        const wrapWidth = Math.min(820, Math.max(280, (container?.clientWidth || window.innerWidth - 32) - 16));
         const dpr = Math.min(2, window.devicePixelRatio || 1);
 
         for (let pageNum = 1; pageNum <= doc.numPages; pageNum++) {

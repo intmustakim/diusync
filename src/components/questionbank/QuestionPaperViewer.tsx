@@ -89,15 +89,6 @@ export function QuestionPaperViewer({
   const [feedback, setFeedback] = useState<"up" | "down" | null>(null);
   const [isPdfDarkMode, setIsPdfDarkMode] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [isMobileViewport, setIsMobileViewport] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 899px), (pointer: coarse)");
-    const sync = () => setIsMobileViewport(mq.matches);
-    sync();
-    mq.addEventListener?.("change", sync);
-    return () => mq.removeEventListener?.("change", sync);
-  }, []);
   const [searchQuery, setSearchQuery] = useState("");
   const [isAudioRevisionOpen, setIsAudioRevisionOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -591,17 +582,10 @@ export function QuestionPaperViewer({
                   <div id="pdfv" className="qb-pdf">
                     <div className="qb-pp" id="pp">
                       {pdfFileUrl ? (
-                        isMobileViewport ? (
-                          <MobilePdfCanvasViewer
-                            url={pdfFileUrl}
-                            title={question.course?.name || "Question paper"}
-                          />
-                        ) : (
-                          <iframe
-                            src={`${pdfFileUrl}#toolbar=0&navpanes=0`}
-                            title="Question paper PDF"
-                          />
-                        )
+                        <MobilePdfCanvasViewer
+                          url={pdfFileUrl}
+                          title={question.course?.name || "Question paper"}
+                        />
                       ) : (
                         <div className="p-8 text-center text-muted-foreground">
                           <h4>{question.course?.name}</h4>
