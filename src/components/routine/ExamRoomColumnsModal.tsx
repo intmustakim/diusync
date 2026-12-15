@@ -433,11 +433,22 @@ export function ExamRoomColumnsModal({
                 {rooms.map((r, idx) => {
                   const colCount = r.columns.length;
                   return (
-                    <button
+                    <div
                       key={`${r.room}-${idx}`}
-                      type="button"
+                      role="button"
+                      tabIndex={0}
                       className="exm-room-item"
-                      onClick={() => setSelectedRoomIdx(idx)}
+                      onClick={() => {
+                        setRoomViewMode("columns");
+                        setSelectedRoomIdx(idx);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setRoomViewMode("columns");
+                          setSelectedRoomIdx(idx);
+                        }
+                      }}
                     >
                       <div className="exm-room-item-ic">
                         <DoorOpen className="w-5 h-5" />
@@ -454,13 +465,25 @@ export function ExamRoomColumnsModal({
                       </div>
                       <div className="exm-room-item-right">
                         {r.seats ? <span className="exm-item-seats">{r.seats} seats</span> : null}
-                        <span className="exm-item-go">
+                        <button
+                          type="button"
+                          className="exm-item-3d"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setRoomViewMode("3d");
+                            setSelectedRoomIdx(idx);
+                          }}
+                        >
                           <Box className="w-3.5 h-3.5" />
-                          <span>3D &amp; Columns</span>
+                          <span>3D Room</span>
+                        </button>
+                        <span className="exm-item-go">
+                          <Columns3 className="w-3.5 h-3.5" />
+                          <span>View columns</span>
                           <ChevronRight className="w-4 h-4" />
                         </span>
                       </div>
-                    </button>
+                    </div>
                   );
                 })}
               </div>
