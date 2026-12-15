@@ -1,27 +1,24 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import {
   Box,
   MapPin,
   Eye,
   Grid3X3,
-  Columns3,
   Maximize2,
   Minimize2,
+  Share2,
+  Check,
   DoorOpen,
   RotateCcw,
 } from "lucide-react";
 import type { ExamRoomDetail } from "./ExamRoomColumnsModal";
 
-export type RoomViewTab = "room" | "mycols" | "pov" | "plan" | "columns";
+type SubMode = "3d" | "mine" | "pov" | "plan";
 
 interface ExamRoom3DViewerProps {
   room: ExamRoomDetail;
-  tab: RoomViewTab;
-  onTabChange: (tab: RoomViewTab) => void;
   courseName: string;
   courseCode?: string;
   sectionLabel: string;
@@ -30,13 +27,34 @@ interface ExamRoom3DViewerProps {
   timeStr?: string;
 }
 
-const COL_GAP = 1.42;
-const ROW_GAP = 1.34;
+interface Face3D {
+  v: number[][];
+  n: number[];
+  fill: string;
+  layer: number;
+  alpha: number;
+  tag?: { c: number; r: number; me: boolean; cx: boolean };
+  dim?: boolean;
+  c: number[];
+  top?: boolean;
+}
+
+interface CamState {
+  fp: number;
+  tx: number;
+  ty: number;
+  tz: number;
+  yaw: number;
+  pitch: number;
+  dist: number;
+  f: number;
+  ex: number;
+  ey: number;
+  ez: number;
+}
 
 export default function ExamRoom3DViewer({
   room,
-  tab,
-  onTabChange,
   courseName,
   courseCode,
   sectionLabel,
@@ -44,813 +62,1044 @@ export default function ExamRoom3DViewer({
   dateStr,
   timeStr,
 }: ExamRoom3DViewerProps) {
-  const stageRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const viewWrapRef = useRef<HTMLDivElement | null>(null);
 
+  const [sub, setSub] = useState<SubMode>("3d");
   const [expanded, setExpanded] = useState(false);
-  const [selectedCol, setSelectedCol] = useState<number>(0);
-  const [infoTitle, setInfoTitle] = useState("Your columns are highlighted in blue & gold");
-  const [infoText, setInfoText] = useState(
-    "Tap any desk or column in the room to see its seat details and course info."
+  const [selectedCell, setSelectedCell] = useState<string | null>(null);
+  const [seatHint, setSeatHint] = useState<string>(
+    "Drag to rotate · Pinch or scroll to zoom · Tap any desk"
   );
+  const [isHintSelected, setIsHintSelected] = useState(false);
+  const [copiedToast, setCopiedToast] = useState(false);
 
-  // Derive room dimensions from real DIUSync room data
+  // Derive columns map and grid dimensions from real room data
   const roomConfig = useMemo(() => {
-    const colSeatsMap = new Map<number, number>();
+    const colSeats: Record<number, number> = {};
     for (const c of room.columns) {
-      colSeatsMap.set(c.col, (colSeatsMap.get(c.col) || 0) + c.seats);
+      colSeats[c.col] = (colSeats[c.col] || 0) + c.seats;
     }
-    const mineCols = Array.from(colSeatsMap.entries())
-      .filter(([, s]) => s > 0)
-      .map(([c]) => c)
+    const mineCols = Object.keys(colSeats)
+      .map(Number)
+      .filter((c) => colSeats[c] > 0)
       .sort((a, b) => a - b);
 
     const maxColInData = mineCols.length > 0 ? Math.max(...mineCols) : 4;
     const cols = Math.max(6, maxColInData % 2 === 1 ? maxColInData + 1 : maxColInData);
+    const maxSeats = mineCols.length > 0 ? Math.max(...mineCols.map((c) => colSeats[c])) : 4;
+    const rows = Math.min(8, Math.max(4, maxSeats || 4));
 
-    const maxSeatsInCol =
-      mineCols.length > 0 ? Math.max(...mineCols.map((c) => colSeatsMap.get(c) || 0)) : 5;
-    const rows = Math.min(8, Math.max(3, maxSeatsInCol || 5));
-
-    return { cols, rows, mineCols, colSeatsMap };
+    return { cols, rows, mineCols, colSeats };
   }, [room]);
 
-  const isMineSeat = (col: number, row: number) => {
-    const count = roomConfig.colSeatsMap.get(col) || 0;
-    return count > 0 && row <= count;
+  const cellInfoText = (key: string) => {
+    const [cStr, rStr] = key.split("-");
+    const c = Number(cStr);
+    const r = Number(rStr);
+    const n = roomConfig.colSeats[c] || 0;
+    if (n && r <= n) {
+      return `Your seat · Col ${c} · Row ${r} · ${sectionLabel}${
+        teacherCode ? ` (${teacherCode})` : ""
+      }`;
+    }
+    if (n) {
+      return `Col ${c} · Row ${r} · Free in your column`;
+    }
+    return `Other section · Col ${c} · Row ${r}`;
   };
 
-  const stateRef = useRef({
-    tab: "room" as RoomViewTab,
-    touched: false,
-  });
-  stateRef.current.tab = tab;
-
-  const sceneApiRef = useRef<{
-    flyTo: (pos: THREE.Vector3, target: THREE.Vector3, dur?: number) => void;
-    resize: () => void;
-    highlightCol: (col: number) => void;
-    setAutoRotate: (on: boolean) => void;
-    dims: { W: number; D: number; H: number };
-    seatPos: Record<string, { x: number; z: number; mine: boolean }>;
-  } | null>(null);
-
+  // Reset state when room changes
   useEffect(() => {
-    setSelectedCol(0);
-    setInfoTitle("Your columns are highlighted in blue & gold");
-    setInfoText("Tap any desk or column in the room to see its seat details and course info.");
+    setSelectedCell(null);
+    setSub("3d");
+    setIsHintSelected(false);
+    setSeatHint("Drag to rotate · Pinch or scroll to zoom · Tap any desk");
   }, [room.room]);
 
-  // Build Three.js Scene matching diusync-3d-exam-room.html
+  const engineRef = useRef<{
+    reset: () => void;
+    resize: () => void;
+  } | null>(null);
+
+  // Pure HTML5 Canvas 3D Engine (exact port of V3 from diu-sync-exam-seat-plan.html)
   useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
+    if (sub === "plan") {
+      engineRef.current = null;
+      return;
+    }
+    const cv = canvasRef.current;
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    if (!ctx) return;
 
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+    let dirty = true;
+    let W = 0;
+    let H = 0;
+    let dpr = 1;
+    let sel: { c: number; r: number } | null = null;
+    let anim: {
+      t0: number;
+      dur: number;
+      from: CamState;
+      to: Partial<CamState>;
+    } | null = null;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFShadowMap;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
-    renderer.domElement.style.display = "block";
-    renderer.domElement.style.width = "100%";
-    renderer.domElement.style.height = "100%";
-    stage.insertBefore(renderer.domElement, stage.firstChild);
+    const { cols: EXAM_COLS, rows: EXAM_ROWS, colSeats } = roomConfig;
+    const SX = 1.8;
+    const SZ = 1.9;
+    const RW = Math.max(12, EXAM_COLS * SX + 1.2);
+    const RD = Math.max(11, EXAM_ROWS * SZ + 3.4);
+    const RH = 3.2;
+    const X0 = -((EXAM_COLS - 1) * SX) / 2;
+    const Z0 = -((EXAM_ROWS - 1) * SZ) / 2 + 0.2;
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 120);
-    camera.position.set(16, 15, 20);
+    const hex = (c: string) => [
+      parseInt(c.slice(1, 3), 16),
+      parseInt(c.slice(3, 5), 16),
+      parseInt(c.slice(5, 7), 16),
+    ];
 
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.07;
-    controls.minDistance = 3.2;
-    controls.maxDistance = 30;
-    controls.maxPolarAngle = 1.48;
-    controls.minPolarAngle = 0.12;
-    controls.target.set(0, 0.4, 0.4);
-    controls.autoRotate = !reduced;
-    controls.autoRotateSpeed = 0.65;
+    const LIGHT = (() => {
+      const v = [-0.35, 0.85, 0.4];
+      const l = Math.hypot(v[0], v[1], v[2]);
+      return v.map((x) => x / l);
+    })();
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x8fa5c4, 0.95));
-    const sun = new THREE.DirectionalLight(0xfff2dd, 2.1);
-    sun.position.set(9, 14, 7);
-    sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
-    sun.shadow.camera.left = -12;
-    sun.shadow.camera.right = 12;
-    sun.shadow.camera.top = 12;
-    sun.shadow.camera.bottom = -12;
-    sun.shadow.bias = -0.0004;
-    scene.add(sun);
-
-    const fill = new THREE.DirectionalLight(0xdbe8ff, 0.55);
-    fill.position.set(-8, 7, -6);
-    scene.add(fill);
-
-    const mat = (c: number, r = 0.75) =>
-      new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0.04 });
-
-    // Exact prototype material palette
-    const M = {
-      floorEdge: mat(0xb9c6da, 0.9),
-      wall: mat(0xe8edf5, 0.95),
-      wallSide: mat(0xdde5f0, 0.95),
-      skirt: mat(0x0d1b31, 0.8),
-      door: mat(0x9a6432, 0.7),
-      doorDark: mat(0x7c4f24, 0.7),
-      boardFrame: mat(0x8b98ad, 0.45),
-      podium: mat(0x5b4632, 0.65),
-      podiumTop: mat(0x75593d, 0.6),
-      metal: mat(0x66748c, 0.4),
-      deskMine: mat(0x2b6ff2, 0.42),
-      deskOther: mat(0xd9cdb4, 0.8),
-      chairMine: mat(0xf0b43c, 0.5),
-      chairOther: mat(0x7d8aa0, 0.65),
-      paper: mat(0xffffff, 0.9),
-      gold: mat(0xf0b43c, 0.35),
-      navy: mat(0x0d1b31, 0.55),
+    const shadeCol = (c: string, n: number[], k?: number) => {
+      const r = hex(c);
+      let s = 0.5 + 0.5 * Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+      s *= k || 1;
+      return `rgb(${Math.min(255, (r[0] * s) | 0)},${Math.min(255, (r[1] * s) | 0)},${Math.min(
+        255,
+        (r[2] * s) | 0
+      )})`;
     };
-    M.metal.metalness = 0.55;
-    M.boardFrame.metalness = 0.4;
 
-    const G = {
-      deskTop: new THREE.BoxGeometry(0.86, 0.055, 0.56),
-      deskSide: new THREE.BoxGeometry(0.045, 0.72, 0.5),
-      deskBar: new THREE.BoxGeometry(0.78, 0.05, 0.045),
-      chairSeat: new THREE.BoxGeometry(0.5, 0.05, 0.48),
-      chairBack: new THREE.BoxGeometry(0.5, 0.52, 0.045),
-      chairLeg: new THREE.BoxGeometry(0.04, 0.46, 0.04),
-      paper: new THREE.BoxGeometry(0.34, 0.012, 0.44),
+    const faces: Face3D[] = [];
+    const labels: { x: number; z: number; t: string; on: boolean }[] = [];
+    const assigned: { x: number; z: number; c: number; r: number; n: number }[] = [];
+    let board: number[][] | null = null;
+
+    const addFace = (
+      v: number[][],
+      n: number[],
+      c: string,
+      o: {
+        layer?: number;
+        alpha?: number;
+        k?: number;
+        tag?: Face3D["tag"];
+        dim?: boolean;
+        top?: boolean;
+        seat?: number;
+      } = {}
+    ) => {
+      let cx = 0;
+      let cy = 0;
+      let cz = 0;
+      v.forEach((p) => {
+        cx += p[0];
+        cy += p[1];
+        cz += p[2];
+      });
+      faces.push({
+        v,
+        n,
+        fill: shadeCol(c, n, o.k),
+        layer: o.layer ?? 2,
+        alpha: o.alpha == null ? 1 : o.alpha,
+        tag: o.tag,
+        dim: o.dim,
+        c: [cx / 4, cy / 4, cz / 4],
+        top: o.top,
+      });
     };
 
     const addBox = (
-      geo: THREE.BufferGeometry,
-      material: THREE.Material,
-      x: number,
-      y: number,
-      z: number,
-      parent: THREE.Object3D,
-      shadow = true
-    ) => {
-      const m = new THREE.Mesh(geo, material);
-      m.position.set(x, y, z);
-      if (shadow) {
-        m.castShadow = true;
-        m.receiveShadow = true;
-      }
-      parent.add(m);
-      return m;
-    };
-
-    const canvasTexture = (
+      cx: number,
+      cy: number,
+      cz: number,
       w: number,
       h: number,
-      draw: (g: CanvasRenderingContext2D, w: number, h: number) => void
+      d: number,
+      c: string,
+      o: {
+        layer?: number;
+        alpha?: number;
+        k?: number;
+        tag?: Face3D["tag"];
+        dim?: boolean;
+        seat?: number;
+      } = {}
     ) => {
-      const c = document.createElement("canvas");
-      c.width = w;
-      c.height = h;
-      const ctx = c.getContext("2d");
-      if (ctx) draw(ctx, w, h);
-      const t = new THREE.CanvasTexture(c);
-      t.colorSpace = THREE.SRGBColorSpace;
-      t.anisotropy = 4;
-      return t;
+      const x0 = cx - w / 2;
+      const x1 = cx + w / 2;
+      const y0 = cy - h / 2;
+      const y1 = cy + h / 2;
+      const z0 = cz - d / 2;
+      const z1 = cz + d / 2;
+      addFace(
+        [
+          [x1, y0, z0],
+          [x1, y1, z0],
+          [x1, y1, z1],
+          [x1, y0, z1],
+        ],
+        [1, 0, 0],
+        c,
+        o
+      );
+      addFace(
+        [
+          [x0, y0, z1],
+          [x0, y1, z1],
+          [x0, y1, z0],
+          [x0, y0, z0],
+        ],
+        [-1, 0, 0],
+        c,
+        o
+      );
+      addFace(
+        [
+          [x0, y1, z0],
+          [x0, y1, z1],
+          [x1, y1, z1],
+          [x1, y1, z0],
+        ],
+        [0, 1, 0],
+        c,
+        { ...o, top: !!(o && o.seat) }
+      );
+      addFace(
+        [
+          [x0, y0, z1],
+          [x0, y0, z0],
+          [x1, y0, z0],
+          [x1, y0, z1],
+        ],
+        [0, -1, 0],
+        c,
+        o
+      );
+      addFace(
+        [
+          [x1, y0, z1],
+          [x1, y1, z1],
+          [x0, y1, z1],
+          [x0, y0, z1],
+        ],
+        [0, 0, 1],
+        c,
+        o
+      );
+      addFace(
+        [
+          [x0, y0, z0],
+          [x0, y1, z0],
+          [x1, y1, z0],
+          [x1, y0, z0],
+        ],
+        [0, 0, -1],
+        c,
+        o
+      );
     };
 
-    const floorTexture = () =>
-      canvasTexture(512, 512, (g) => {
-        g.fillStyle = "#eef1f6";
-        g.fillRect(0, 0, 512, 512);
-        g.strokeStyle = "#ccd6e4";
-        g.lineWidth = 3;
-        for (let i = 0; i <= 4; i++) {
-          g.beginPath();
-          g.moveTo(i * 128, 0);
-          g.lineTo(i * 128, 512);
-          g.stroke();
-          g.beginPath();
-          g.moveTo(0, i * 128);
-          g.lineTo(512, i * 128);
-          g.stroke();
-        }
-        g.fillStyle = "rgba(43,111,242,0.045)";
-        g.fillRect(0, 0, 128, 128);
-        g.fillRect(256, 256, 128, 128);
-        g.fillRect(128, 384, 128, 128);
-      });
-
-    const boardTexture = () =>
-      canvasTexture(1024, 384, (g, w) => {
-        g.fillStyle = "#fdfefe";
-        g.fillRect(0, 0, w, 384);
-        g.fillStyle = "#0d1b31";
-        g.font = "800 44px system-ui, sans-serif";
-        g.textAlign = "center";
-        const title = courseName.length > 34 ? `${courseName.slice(0, 32)}…` : courseName;
-        g.fillText(title || "Exam Seat Plan", w / 2, 86);
-        g.fillStyle = "#d99a1f";
-        g.fillRect(w / 2 - 190, 112, 380, 7);
-        g.fillStyle = "#5b6b84";
-        g.font = "700 32px system-ui, sans-serif";
-        g.fillText(
-          `${courseCode ? `${courseCode} · ` : ""}${sectionLabel}${teacherCode ? ` · ${teacherCode}` : ""}`,
-          w / 2,
-          182
+    // Build Classroom Scene
+    const hw = RW / 2;
+    const hd = RD / 2;
+    for (let i = 0; i < Math.floor(RW); i++) {
+      for (let j = 0; j < Math.floor(RD); j++) {
+        const x = -hw + i;
+        const z = -hd + j;
+        addFace(
+          [
+            [x, 0, z],
+            [x, 0, z + 1],
+            [x + 1, 0, z + 1],
+            [x + 1, 0, z],
+          ],
+          [0, 1, 0],
+          (i + j) % 2 ? "#1a2130" : "#141a27",
+          { layer: 0 }
         );
-        g.font = "600 28px system-ui, sans-serif";
-        g.fillStyle = "#8494ab";
-        g.fillText(`Room ${room.room} · Please sit in your assigned column`, w / 2, 248);
-        if (dateStr || timeStr) {
-          g.fillText(`${dateStr || ""}${dateStr && timeStr ? " · " : ""}${timeStr || ""}`, w / 2, 302);
-        }
-      });
-
-    const labelTexture = (text: string, mine: boolean) =>
-      canvasTexture(220, 110, (g, w, h) => {
-        g.clearRect(0, 0, w, h);
-        g.beginPath();
-        g.roundRect(6, 8, w - 12, h - 16, 52);
-        g.fillStyle = mine ? "#f0b43c" : "#5b6b84";
-        g.fill();
-        g.fillStyle = mine ? "#0d1b31" : "#ffffff";
-        g.font = "900 52px system-ui, sans-serif";
-        g.textAlign = "center";
-        g.textBaseline = "middle";
-        g.fillText(text, w / 2, h / 2 + 3);
-      });
-
-    const roomGroup = new THREE.Group();
-    scene.add(roomGroup);
-
-    const { cols, rows, mineCols } = roomConfig;
-    const W = cols * COL_GAP + 2.6;
-    const D = rows * ROW_GAP + 4.4;
-    const H = 3.6;
-
-    const seatXZ = (col: number, row: number) => ({
-      x: (col - (cols + 1) / 2) * COL_GAP,
-      z: (row - (rows + 1) / 2) * ROW_GAP + 0.55,
-    });
-
-    const ft = floorTexture();
-    ft.wrapS = ft.wrapT = THREE.RepeatWrapping;
-    ft.repeat.set(Math.round(W / 2.2), Math.round(D / 2.2));
-    const floor = new THREE.Mesh(new THREE.BoxGeometry(W, 0.22, D), [
-      M.floorEdge,
-      M.floorEdge,
-      new THREE.MeshStandardMaterial({ map: ft, roughness: 0.9 }),
-      M.floorEdge,
-      M.floorEdge,
-      M.floorEdge,
-    ]);
-    floor.position.y = -0.11;
-    floor.receiveShadow = true;
-    roomGroup.add(floor);
-
-    const front = addBox(new THREE.BoxGeometry(W, H, 0.18), M.wall, 0, H / 2, -D / 2 - 0.09, roomGroup, false);
-    front.receiveShadow = true;
-    const left = addBox(new THREE.BoxGeometry(0.18, H, D), M.wallSide, -W / 2 - 0.09, H / 2, 0, roomGroup, false);
-    left.receiveShadow = true;
-    addBox(new THREE.BoxGeometry(W, 0.22, 0.05), M.skirt, 0, 0.11, -D / 2 + 0.03, roomGroup, false);
-    addBox(new THREE.BoxGeometry(0.05, 0.22, D), M.skirt, -W / 2 + 0.03, 0.11, 0, roomGroup, false);
-    addBox(new THREE.BoxGeometry(W, 0.09, 0.03), M.gold, 0, H - 0.35, -D / 2 + 0.02, roomGroup, false);
-
-    const bw = Math.min(W * 0.52, 6.4);
-    addBox(new THREE.BoxGeometry(bw + 0.16, 1.86, 0.07), M.boardFrame, 0.4, 1.95, -D / 2 + 0.05, roomGroup, false);
-    const board = new THREE.Mesh(
-      new THREE.PlaneGeometry(bw, 1.72),
-      new THREE.MeshStandardMaterial({ map: boardTexture(), roughness: 0.3 })
-    );
-    board.position.set(0.4, 1.95, -D / 2 + 0.1);
-    roomGroup.add(board);
-    addBox(new THREE.BoxGeometry(bw * 0.7, 0.05, 0.12), M.boardFrame, 0.4, 0.98, -D / 2 + 0.12, roomGroup, false);
-
-    const clock = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.06, 32), M.navy);
-    clock.rotation.x = Math.PI / 2;
-    clock.position.set(-W / 2 + 1.1, 2.9, -D / 2 + 0.08);
-    roomGroup.add(clock);
-    const face = new THREE.Mesh(new THREE.CircleGeometry(0.25, 32), M.paper);
-    face.position.set(-W / 2 + 1.1, 2.9, -D / 2 + 0.12);
-    roomGroup.add(face);
-
-    const doorZ = -D / 2 + 1.35;
-    addBox(new THREE.BoxGeometry(0.08, 2.5, 1.14), M.doorDark, -W / 2 + 0.03, 1.25, doorZ, roomGroup, false);
-    addBox(new THREE.BoxGeometry(0.06, 2.34, 0.98), M.door, -W / 2 + 0.07, 1.17, doorZ, roomGroup, false);
-    addBox(new THREE.BoxGeometry(0.04, 0.72, 0.62), M.doorDark, -W / 2 + 0.11, 1.72, doorZ, roomGroup, false);
-    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 12), M.gold);
-    knob.position.set(-W / 2+0.16, 1.1, doorZ + 0.36);
-    roomGroup.add(knob);
-
-    for (let wi = 0; wi < 3; wi++) {
-      const wz = -D / 2 + 3.4 + wi * ((D - 4.6) / 2);
-      if (wz > D / 2 - 1) break;
-      const win = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.7, 1.25),
-        new THREE.MeshStandardMaterial({
-          color: 0xbfe0f7,
-          roughness: 0.15,
-          metalness: 0.1,
-          emissive: 0x9fc8ea,
-          emissiveIntensity: 0.35,
-        })
-      );
-      win.rotation.y = Math.PI / 2;
-      win.position.set(-W / 2 + 0.02, 2.25, wz);
-      roomGroup.add(win);
-      addBox(new THREE.BoxGeometry(0.04, 1.33, 0.06), M.boardFrame, -W / 2 + 0.03, 2.25, wz, roomGroup, false);
-    }
-
-    const pod = new THREE.Group();
-    pod.position.set(0.4, 0, -D / 2 + 1.55);
-    roomGroup.add(pod);
-    addBox(new THREE.BoxGeometry(0.72, 1.08, 0.55), M.podium, 0, 0.54, 0, pod);
-    const ptop = addBox(new THREE.BoxGeometry(0.86, 0.06, 0.68), M.podiumTop, 0, 1.13, 0, pod);
-    ptop.rotation.x = -0.14;
-    const ppaper = addBox(new THREE.BoxGeometry(0.5, 0.03, 0.36), M.paper, 0, 1.19, 0.02, pod, false);
-    ppaper.rotation.x = -0.14;
-
-    const seatMeshes: THREE.Object3D[] = [];
-    const colStrips: Record<number, THREE.Mesh> = {};
-    const seatPos: Record<string, { x: number; z: number; mine: boolean }> = {};
-
-    for (let col = 1; col <= cols; col++) {
-      const cx = seatXZ(col, 1).x;
-      const colMine = mineCols.includes(col);
-      const strip = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.18, rows * ROW_GAP + 0.7),
-        new THREE.MeshBasicMaterial({
-          color: colMine ? 0xf0b43c : 0x8fa2bd,
-          transparent: true,
-          opacity: colMine ? 0.2 : 0.07,
-          depthWrite: false,
-        })
-      );
-      strip.rotation.x = -Math.PI / 2;
-      strip.position.set(cx, 0.012, 0.55);
-      strip.userData = { col, baseOpacity: colMine ? 0.2 : 0.07 };
-      roomGroup.add(strip);
-      colStrips[col] = strip;
-
-      const lab = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.92, 0.46),
-        new THREE.MeshBasicMaterial({
-          map: labelTexture(`C${col}`, colMine),
-          transparent: true,
-          depthWrite: false,
-        })
-      );
-      lab.rotation.x = -Math.PI / 2;
-      lab.position.set(cx, 0.02, D / 2 - 0.42);
-      lab.userData = { col, row: 0 };
-      roomGroup.add(lab);
-      seatMeshes.push(lab);
-
-      for (let row = 1; row <= rows; row++) {
-        const p = seatXZ(col, row);
-        const mine = isMineSeat(col, row);
-        const g = new THREE.Group();
-        g.position.set(p.x, 0, p.z);
-        roomGroup.add(g);
-
-        addBox(G.deskTop, mine ? M.deskMine : M.deskOther, 0, 0.74, 0, g);
-        addBox(G.deskSide, M.metal, -0.39, 0.37, 0, g);
-        addBox(G.deskSide, M.metal, 0.39, 0.37, 0, g);
-        addBox(G.deskBar, M.metal, 0, 0.14, 0.22, g);
-        if (mine) addBox(G.paper, M.paper, 0, 0.778, 0, g, false);
-
-        addBox(G.chairSeat, mine ? M.chairMine : M.chairOther, 0, 0.46, 0.58, g);
-        const back = addBox(G.chairBack, mine ? M.chairMine : M.chairOther, 0, 0.82, 0.82, g);
-        back.rotation.x = 0.09;
-        for (const [lx, lz] of [
-          [-0.21, 0.38],
-          [0.21, 0.38],
-          [-0.21, 0.78],
-          [0.21, 0.78],
-        ]) {
-          addBox(G.chairLeg, M.metal, lx, 0.23, lz, g);
-        }
-
-        g.traverse((o) => {
-          if ((o as THREE.Mesh).isMesh) {
-            o.userData.col = col;
-            o.userData.row = row;
-            seatMeshes.push(o);
-          }
-        });
-        seatPos[`${col},${row}`] = { x: p.x, z: p.z, mine };
       }
     }
 
-    // Row labels (R1..RN)
-    for (let row = 1; row <= rows; row++) {
-      const rz = seatXZ(1, row).z;
-      const rlab = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.76, 0.38),
-        new THREE.MeshBasicMaterial({
-          map: labelTexture(`R${row}`, false),
-          transparent: true,
-          depthWrite: false,
-        })
-      );
-      rlab.rotation.x = -Math.PI / 2;
-      rlab.position.set(-W / 2 + 0.62, 0.02, rz + 0.15);
-      roomGroup.add(rlab);
+    for (let c = 1; c <= EXAM_COLS; c++) {
+      if (colSeats[c]) {
+        const xc = X0 + (c - 1) * SX;
+        addFace(
+          [
+            [xc - 0.9, 0.01, Z0 - 0.7],
+            [xc - 0.9, 0.01, Z0 + (EXAM_ROWS - 1) * SZ + 1.3],
+            [xc + 0.9, 0.01, Z0 + (EXAM_ROWS - 1) * SZ + 1.3],
+            [xc + 0.9, 0.01, Z0 - 0.7],
+          ],
+          [0, 1, 0],
+          "#14b8a6",
+          { layer: 1, alpha: 0.32, k: 1.3 }
+        );
+      }
     }
 
-    let tween: {
-      t0: number;
-      dur: number;
-      p0: THREE.Vector3;
-      p1: THREE.Vector3;
-      g0: THREE.Vector3;
-      g1: THREE.Vector3;
-    } | null = null;
+    // Walls
+    addFace(
+      [
+        [-hw, 0, -hd],
+        [-hw, RH, -hd],
+        [hw, RH, -hd],
+        [hw, 0, -hd],
+      ],
+      [0, 0, 1],
+      "#222b3c",
+      { layer: 2 }
+    );
+    addFace(
+      [
+        [-hw, 0, hd],
+        [-hw, RH, hd],
+        [-hw, RH, -hd],
+        [-hw, 0, -hd],
+      ],
+      [1, 0, 0],
+      "#2a3447",
+      { layer: 2 }
+    );
+    addFace(
+      [
+        [hw, 0, -hd],
+        [hw, RH, -hd],
+        [hw, RH, hd],
+        [hw, 0, hd],
+      ],
+      [-1, 0, 0],
+      "#1e2636",
+      { layer: 2 }
+    );
+    addFace(
+      [
+        [hw, 0, hd],
+        [hw, RH, hd],
+        [-hw, RH, hd],
+        [-hw, 0, hd],
+      ],
+      [0, 0, -1],
+      "#1b2331",
+      { layer: 2 }
+    );
 
-    const flyTo = (pos: THREE.Vector3, target: THREE.Vector3, dur = 950) => {
-      tween = {
-        t0: performance.now(),
-        dur: reduced ? 1 : dur,
-        p0: camera.position.clone(),
-        p1: pos.clone(),
-        g0: controls.target.clone(),
-        g1: target.clone(),
+    // Amber top stripe
+    addBox(0, RH - 0.06, -hd + 0.04, RW, 0.1, 0.08, "#f59e0b", { layer: 3, k: 1.1 });
+
+    // Windows
+    [-2.6, 0.1, 2.8].forEach((z) => {
+      addFace(
+        [
+          [-hw + 0.02, 1.4, z - 0.8],
+          [-hw + 0.02, 2.6, z - 0.8],
+          [-hw + 0.02, 2.6, z + 0.8],
+          [-hw + 0.02, 1.4, z + 0.8],
+        ],
+        [1, 0, 0],
+        "#9ec5f0",
+        { layer: 3, k: 1.15 }
+      );
+    });
+
+    // Door
+    addFace(
+      [
+        [-hw + 0.02, 0, -hd + 0.6],
+        [-hw + 0.02, 2.3, -hd + 0.6],
+        [-hw + 0.02, 2.3, -hd + 1.8],
+        [-hw + 0.02, 0, -hd + 1.8],
+      ],
+      [1, 0, 0],
+      "#a8672f",
+      { layer: 3 }
+    );
+
+    // Whiteboard
+    addFace(
+      [
+        [-2.6, 1.0, -hd + 0.03],
+        [-2.6, 2.55, -hd + 0.03],
+        [2.6, 2.55, -hd + 0.03],
+        [2.6, 1.0, -hd + 0.03],
+      ],
+      [0, 0, 1],
+      "#e7e9ee",
+      { layer: 3, k: 1.2 }
+    );
+    board = [
+      [-2.6, 2.55, -hd + 0.04],
+      [2.6, 2.55, -hd + 0.04],
+      [-2.6, 1.0, -hd + 0.04],
+    ];
+
+    // Teacher podium
+    addBox(3.7, 0.6, -hd + 1.0, 0.9, 1.2, 0.7, "#6b4423", { layer: 4 });
+
+    // Desks & Chairs
+    for (let r = 1; r <= EXAM_ROWS; r++) {
+      for (let cc = 1; cc <= EXAM_COLS; cc++) {
+        const xx = X0 + (cc - 1) * SX;
+        const zz = Z0 + (r - 1) * SZ;
+        const n = colSeats[cc] || 0;
+        const me = !!(n && r <= n);
+        const cx = !!(n && !me);
+        const tag = { c: cc, r, me, cx };
+        const dim = !me;
+
+        const dk = me ? "#14b8a6" : cx ? "#21665f" : "#4b5a70";
+        const fp = me ? "#0f766e" : cx ? "#174b46" : "#394559";
+        const ch = me ? "#f59e0b" : cx ? "#6b7b92" : "#3a4659";
+
+        addBox(xx, 0.74, zz, 1.25, 0.06, 0.8, dk, { layer: 5, seat: 1, tag, dim });
+        addBox(xx, 0.38, zz - 0.34, 1.15, 0.72, 0.04, fp, { layer: 5, tag, dim });
+        addBox(xx - 0.57, 0.37, zz + 0.05, 0.05, 0.72, 0.6, fp, { layer: 5, dim });
+        addBox(xx + 0.57, 0.37, zz + 0.05, 0.05, 0.72, 0.6, fp, { layer: 5, dim });
+        addBox(xx, 0.46, zz + 0.8, 0.62, 0.07, 0.55, ch, { layer: 5, dim, tag });
+        addBox(xx, 0.8, zz + 1.05, 0.62, 0.55, 0.06, ch, { layer: 5, dim, tag });
+
+        if (me) {
+          addBox(xx, 0.79, zz, 0.5, 0.012, 0.36, "#f3f4f6", { layer: 5, tag });
+          assigned.push({ x: xx, z: zz, c: cc, r, n: assigned.length + 1 });
+        }
+      }
+    }
+
+    for (let q = 1; q <= EXAM_COLS; q++) {
+      labels.push({
+        x: X0 + (q - 1) * SX,
+        z: Z0 + (EXAM_ROWS - 1) * SZ + 1.75,
+        t: `C${q}`,
+        on: !!colSeats[q],
+      });
+    }
+
+    const defaults = (m: SubMode): CamState => {
+      if (m === "mine" && assigned.length) {
+        let sx = 0;
+        let sz = 0;
+        assigned.forEach((p) => {
+          sx += p.x;
+          sz += p.z;
+        });
+        return {
+          fp: 0,
+          tx: sx / assigned.length,
+          ty: 0.8,
+          tz: sz / assigned.length,
+          yaw: 0.5,
+          pitch: 1.0,
+          dist: Math.max(9, assigned.length * 0.55 + 7),
+          f: 1,
+          ex: 0,
+          ey: 0,
+          ez: 0,
+        };
+      }
+      if (m === "pov" && assigned.length) {
+        const p = assigned[0];
+        const ez = p.z + 1.35;
+        const yw = Math.atan2(-p.x * 0.7, ez + RD / 2 - 0.4);
+        const pt = Math.atan2(1.75 - 1.4, ez + RD / 2);
+        return {
+          fp: 1,
+          ex: p.x,
+          ey: 1.4,
+          ez,
+          yaw: yw,
+          pitch: pt * 0.8,
+          f: 0.8,
+          tx: 0,
+          ty: 0,
+          tz: 0,
+          dist: 0,
+        };
+      }
+      return {
+        fp: 0,
+        tx: 0,
+        ty: 0.9,
+        tz: 0.3,
+        yaw: 0.62,
+        pitch: 0.55,
+        dist: 14.2,
+        f: 1,
+        ex: 0,
+        ey: 0,
+        ez: 0,
       };
-      controls.autoRotate = false;
+    };
+
+    const cam: CamState = defaults(sub);
+
+    const vec = (a: number[], b: number[]) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    const dot = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const cr = (a: number[], b: number[]) => [
+      a[1] * b[2] - a[2] * b[1],
+      a[2] * b[0] - a[0] * b[2],
+      a[0] * b[1] - a[1] * b[0],
+    ];
+    const nm = (a: number[]) => {
+      const l = Math.hypot(a[0], a[1], a[2]) || 1;
+      return [a[0] / l, a[1] / l, a[2] / l];
+    };
+
+    let eye = [0, 0, 0];
+    let fw = [0, 0, -1];
+    let rt = [1, 0, 0];
+    let up = [0, 1, 0];
+    let F = 400;
+    let hits: { p: number[][]; t: NonNullable<Face3D["tag"]>; z: number }[] = [];
+
+    const frame = () => {
+      const cp = Math.cos(cam.pitch);
+      const sp = Math.sin(cam.pitch);
+      if (cam.fp) {
+        eye = [cam.ex, cam.ey, cam.ez];
+        fw = [Math.sin(cam.yaw) * cp, sp, -Math.cos(cam.yaw) * cp];
+      } else {
+        eye = [
+          cam.tx + cam.dist * cp * Math.sin(cam.yaw),
+          cam.ty + cam.dist * sp,
+          cam.tz + cam.dist * cp * Math.cos(cam.yaw),
+        ];
+        fw = nm(vec([cam.tx, cam.ty, cam.tz], eye));
+      }
+      rt = nm(cr(fw, [0, 1, 0]));
+      up = cr(rt, fw);
+      F = H * 0.95 * cam.f;
+    };
+
+    const proj = (p: number[]) => {
+      const v = vec(p, eye);
+      const z = dot(v, fw);
+      if (z < 0.25) return null;
+      return [W / 2 + (dot(v, rt) / z) * F, H / 2 - (dot(v, up) / z) * F, z];
+    };
+
+    const inPoly = (pt: number[], poly: number[][]) => {
+      let c = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const a = poly[i];
+        const b = poly[j];
+        if (
+          a[1] > pt[1] !== b[1] > pt[1] &&
+          pt[0] < ((b[0] - a[0]) * (pt[1] - a[1])) / (b[1] - a[1]) + a[0]
+        ) {
+          c = !c;
+        }
+      }
+      return c;
+    };
+
+    const draw = () => {
+      frame();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, "#0e131d");
+      g.addColorStop(1, "#080b12");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      hits = [];
+
+      const list: (Face3D & { d?: number })[] = [];
+      for (let i = 0; i < faces.length; i++) {
+        const f = faces[i];
+        const toVec = vec(eye, f.c);
+        if (dot(f.n, toVec) <= 0) continue;
+        list.push({ ...f, d: Math.hypot(toVec[0], toVec[1], toVec[2]) });
+      }
+      list.sort((a, b) => a.layer - b.layer || (a.layer >= 5 ? (b.d || 0) - (a.d || 0) : 0));
+
+      for (let k = 0; k < list.length; k++) {
+        const f2 = list[k];
+        const pts: number[][] = [];
+        let ok = true;
+        for (let m = 0; m < 4; m++) {
+          const p = proj(f2.v[m]);
+          if (!p) {
+            ok = false;
+            break;
+          }
+          pts.push(p);
+        }
+        if (!ok) continue;
+
+        const dm = sub === "mine" && f2.dim;
+        const selF = sel && f2.tag && f2.tag.c === sel.c && f2.tag.r === sel.r;
+        ctx.globalAlpha = f2.alpha * (dm ? 0.3 : 1);
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let q = 1; q < 4; q++) ctx.lineTo(pts[q][0], pts[q][1]);
+        ctx.closePath();
+        ctx.fillStyle = selF && f2.top ? "#fbbf24" : f2.fill;
+        ctx.fill();
+        if (f2.layer >= 3) {
+          ctx.strokeStyle = "rgba(0,0,0,.28)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        if (f2.top && f2.tag) hits.push({ p: pts, t: f2.tag, z: f2.d || 0 });
+      }
+      ctx.globalAlpha = 1;
+
+      if (board) {
+        const a = proj(board[0]);
+        const b = proj(board[1]);
+        const c = proj(board[2]);
+        if (a && b && c && dot(vec(eye, board[0]), [0, 0, 1]) > 0) {
+          ctx.save();
+          ctx.transform(
+            (b[0] - a[0]) / 520,
+            (b[1] - a[1]) / 520,
+            (c[0] - a[0]) / 155,
+            (c[1] - a[1]) / 155,
+            a[0],
+            a[1]
+          );
+          ctx.fillStyle = "#1f2937";
+          ctx.textAlign = "center";
+          ctx.font = "800 34px Geist, Arial, sans-serif";
+          ctx.fillText(courseName, 260, 66, 480);
+          ctx.font = "600 20px Geist, Arial, sans-serif";
+          ctx.fillStyle = "#4b5563";
+          ctx.fillText(
+            `${sectionLabel}${teacherCode ? ` · ${teacherCode}` : ""}${
+              timeStr ? ` · ${timeStr}` : ""
+            }`,
+            260,
+            108,
+            480
+          );
+          ctx.restore();
+        }
+      }
+
+      labels.forEach((l) => {
+        const p = proj([l.x, 0.02, l.z]);
+        if (!p) return;
+        const s = Math.max(0.6, Math.min(1.4, F / (p[2] * 38)));
+        ctx.save();
+        ctx.translate(p[0], p[1]);
+        ctx.scale(1, 0.55);
+        ctx.fillStyle = l.on ? "#f59e0b" : "#334155";
+        const w = 46 * s;
+        const h = 26 * s;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(-w / 2, -h / 2, w, h, h / 2);
+        else ctx.rect(-w / 2, -h / 2, w, h);
+        ctx.fill();
+        ctx.fillStyle = l.on ? "#1c1917" : "#94a3b8";
+        ctx.font = `800 ${13 * s}px Geist, Arial, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.scale(1, 1 / 0.55);
+        ctx.fillText(l.t, 0, 0);
+        ctx.restore();
+      });
+
+      assigned.forEach((a) => {
+        const distToSeat = Math.hypot(eye[0] - a.x, eye[1], eye[2] - a.z) || 1;
+        if (sub === "3d" && F / distToSeat < 30) return;
+        const p = proj([a.x, 1.1, a.z]);
+        if (!p) return;
+        const r = Math.max(7, Math.min(15, (F / p[2]) * 0.22));
+        ctx.fillStyle = "#0b0f17";
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], r + 2, 0, 6.3);
+        ctx.fill();
+        ctx.fillStyle = "#14b8a6";
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], r, 0, 6.3);
+        ctx.fill();
+        ctx.fillStyle = "#04201d";
+        ctx.font = `800 ${Math.round(r * 1.05)}px Geist, Arial, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(String(a.n), p[0], p[1] + 0.5);
+      });
+    };
+
+    const loop = () => {
+      raf = 0;
+      if (anim) {
+        const t = Math.min(1, (performance.now() - anim.t0) / anim.dur);
+        const e = 1 - Math.pow(1 - t, 3);
+        (["tx", "ty", "tz", "yaw", "pitch", "dist", "f", "ex", "ey", "ez"] as const).forEach(
+          (k) => {
+            if (anim!.to[k] != null && anim!.from[k] != null) {
+              cam[k] = anim!.from[k] + (anim!.to[k]! - anim!.from[k]) * e;
+            }
+          }
+        );
+        if (t >= 1) {
+          Object.assign(cam, anim.to);
+          anim = null;
+        }
+        dirty = true;
+      }
+      if (dirty) {
+        dirty = false;
+        draw();
+      }
+      if (anim || dirty) raf = requestAnimationFrame(loop);
+    };
+
+    const kick = () => {
+      dirty = true;
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+
+    const to = (d: Partial<CamState>, dur = 500) => {
+      anim = { t0: performance.now(), dur, from: { ...cam }, to: d };
+      if (d.fp != null) cam.fp = d.fp;
+      kick();
     };
 
     const resize = () => {
-      const w = stage.clientWidth;
-      const h = stage.clientHeight;
-      if (!w || !h) return;
-      renderer.setSize(w, h);
-      camera.aspect = w / h;
-      camera.fov = camera.aspect < 0.85 ? 56 : 44;
-      camera.updateProjectionMatrix();
+      const r = cv.getBoundingClientRect();
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = Math.max(200, r.width);
+      H = Math.max(200, r.height);
+      cv.width = W * dpr;
+      cv.height = H * dpr;
+      kick();
     };
 
-    const highlightCol = (col: number) => {
-      Object.keys(colStrips).forEach((k) => {
-        const s = colStrips[Number(k)];
-        (s.material as THREE.MeshBasicMaterial).opacity =
-          Number(k) === col ? 0.42 : (s.userData.baseOpacity as number);
+    const hitTest = (x: number, y: number) => {
+      let best: (typeof hits)[number] | null = null;
+      hits.forEach((h) => {
+        if (inPoly([x, y], h.p) && (!best || h.z < best.z)) best = h;
       });
+      return best as (typeof hits)[number] | null;
     };
 
-    sceneApiRef.current = {
-      flyTo,
-      resize,
-      highlightCol,
-      setAutoRotate: (on: boolean) => {
-        controls.autoRotate = !reduced && on;
-      },
-      dims: { W, D, H },
-      seatPos,
+    // Pointer / Pinch / Wheel controls
+    const pts: Record<number, [number, number]> = {};
+    let down: { x: number; y: number; t: number; moved: number } | null = null;
+    let pinch = 0;
+
+    const zoom = (k: number) => {
+      if (cam.fp) cam.f = Math.max(0.8, Math.min(3, cam.f / k));
+      else cam.dist = Math.max(7, Math.min(30, cam.dist * k));
+      kick();
     };
 
-    const ray = new THREE.Raycaster();
-    let downAt: { x: number; y: number } | null = null;
-    const onPointerDown = (e: PointerEvent) => {
-      downAt = { x: e.clientX, y: e.clientY };
-      if (!stateRef.current.touched) {
-        stateRef.current.touched = true;
-        controls.autoRotate = false;
+    cv.onpointerdown = (e) => {
+      cv.setPointerCapture(e.pointerId);
+      pts[e.pointerId] = [e.clientX, e.clientY];
+      down = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 };
+      anim = null;
+      const keys = Object.keys(pts);
+      if (keys.length === 2) {
+        const a = pts[Number(keys[0])];
+        const b = pts[Number(keys[1])];
+        pinch = Math.hypot(a[0] - b[0], a[1] - b[1]);
       }
     };
+
+    cv.onpointermove = (e) => {
+      if (!pts[e.pointerId]) return;
+      const px = pts[e.pointerId];
+      const dx = e.clientX - px[0];
+      const dy = e.clientY - px[1];
+      pts[e.pointerId] = [e.clientX, e.clientY];
+      const keys = Object.keys(pts);
+      if (keys.length === 2) {
+        const a = pts[Number(keys[0])];
+        const b = pts[Number(keys[1])];
+        const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (pinch) zoom(pinch / d);
+        pinch = d;
+        if (down) down.moved = 99;
+        return;
+      }
+      if (down) down.moved += Math.abs(dx) + Math.abs(dy);
+      if (cam.fp) {
+        cam.yaw = Math.max(-1.3, Math.min(1.3, cam.yaw + dx * 0.005));
+        cam.pitch = Math.max(-0.6, Math.min(0.5, cam.pitch + dy * 0.004));
+      } else {
+        cam.yaw -= dx * 0.009;
+        cam.pitch = Math.max(0.12, Math.min(1.4, cam.pitch + dy * 0.007));
+      }
+      kick();
+    };
+
     const onPointerUp = (e: PointerEvent) => {
-      if (!downAt) return;
-      const moved = Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y);
-      downAt = null;
-      if (moved > 7 || stateRef.current.tab === "plan") return;
-      const rect = renderer.domElement.getBoundingClientRect();
-      const ndc = new THREE.Vector2(
-        ((e.clientX - rect.left) / rect.width) * 2 - 1,
-        -((e.clientY - rect.top) / rect.height) * 2 + 1
-      );
-      ray.setFromCamera(ndc, camera);
-      const hits = ray.intersectObjects(seatMeshes, false);
-      if (hits.length > 0) {
-        const u = hits[0].object.userData;
-        const col = Number(u.col);
-        const row = Number(u.row || 0);
-        setSelectedCol(col);
-        highlightCol(col);
-        const seatCount = roomConfig.colSeatsMap.get(col) || 0;
-        if (row > 0 && isMineSeat(col, row)) {
-          setInfoTitle(`Column ${col} · Row ${row} — your section`);
-          setInfoText(
-            `${sectionLabel} · ${courseName} · Room ${room.room}. ${seatCount} seats in this column belong to your section.`
-          );
-        } else if (seatCount > 0) {
-          setInfoTitle(`Column ${col} · ${sectionLabel} · ${seatCount} seats`);
-          setInfoText(
-            `${courseName} — your section's column, marked with gold chairs and blue desks (Rows 1–${seatCount}).`
-          );
+      const was = pts[e.pointerId];
+      delete pts[e.pointerId];
+      pinch = 0;
+      if (down && was && down.moved < 7 && performance.now() - down.t < 500) {
+        const r = cv.getBoundingClientRect();
+        const h = hitTest(e.clientX - r.left, e.clientY - r.top);
+        sel = h ? { c: h.t.c, r: h.t.r } : null;
+        if (sel) {
+          setIsHintSelected(true);
+          setSeatHint(cellInfoText(`${sel.c}-${sel.r}`));
         } else {
-          setInfoTitle(`Column ${col} · Other Section`);
-          setInfoText(
-            `This column belongs to another section. Your columns: ${
-              mineCols.length > 0 ? mineCols.map((c) => `Col-${c}`).join(", ") : "—"
-            }.`
+          setIsHintSelected(false);
+          setSeatHint(
+            sub === "pov"
+              ? "Drag to look around · Scroll to zoom · Tap any desk"
+              : "Drag to rotate · Pinch or scroll to zoom · Tap any desk"
           );
         }
+        kick();
       }
+      down = null;
     };
 
-    renderer.domElement.addEventListener("pointerdown", onPointerDown);
-    renderer.domElement.addEventListener("pointerup", onPointerUp);
+    cv.onpointerup = onPointerUp;
+    cv.onpointercancel = (e) => {
+      delete pts[e.pointerId];
+      down = null;
+    };
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      zoom(e.deltaY > 0 ? 1.1 : 1 / 1.1);
+    };
+    cv.addEventListener("wheel", onWheel, { passive: false });
 
-    const onWinResize = () => resize();
-    window.addEventListener("resize", onWinResize);
+    if (sub === "3d") {
+      cam.yaw = 0.62 - 0.5;
+      cam.dist = 20;
+      kick();
+      setTimeout(() => {
+        if (canvasRef.current) to(defaults("3d"), 700);
+      }, 30);
+    }
+
     resize();
+    window.addEventListener("resize", resize);
 
-    const portrait = stage.clientWidth < stage.clientHeight * 1.05;
-    const dist = portrait ? 1.38 : 1.1;
-    flyTo(
-      new THREE.Vector3(W * 0.78 * dist, W * 0.72 * dist, D * 0.92 * dist),
-      new THREE.Vector3(0, 0.3, 0.5),
-      950
-    );
-
-    let rafId = 0;
-    const animate = () => {
-      rafId = requestAnimationFrame(animate);
-      const now = performance.now();
-      if (tween) {
-        const k = Math.min(1, (now - tween.t0) / tween.dur);
-        const e = 1 - Math.pow(1 - k, 3);
-        camera.position.lerpVectors(tween.p0, tween.p1, e);
-        controls.target.lerpVectors(tween.g0, tween.g1, e);
-        if (k >= 1) tween = null;
-      }
-      controls.update();
-      renderer.render(scene, camera);
+    engineRef.current = {
+      reset: () => {
+        sel = null;
+        setIsHintSelected(false);
+        setSeatHint(
+          sub === "pov"
+            ? "Drag to look around · Scroll to zoom · Tap any desk"
+            : "Drag to rotate · Pinch or scroll to zoom · Tap any desk"
+        );
+        to(defaults(sub), 600);
+      },
+      resize: () => setTimeout(resize, 30),
     };
-    animate();
 
     return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", onWinResize);
-      renderer.domElement.removeEventListener("pointerdown", onPointerDown);
-      renderer.domElement.removeEventListener("pointerup", onPointerUp);
-      controls.dispose();
-      renderer.dispose();
-      if (renderer.domElement.parentNode === stage) {
-        stage.removeChild(renderer.domElement);
-      }
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("resize", resize);
+      cv.removeEventListener("wheel", onWheel);
+      cv.onpointerdown = null;
+      cv.onpointermove = null;
+      cv.onpointerup = null;
+      cv.onpointercancel = null;
+      engineRef.current = null;
     };
-  }, [roomConfig, room.room, courseName, courseCode, sectionLabel, teacherCode, dateStr, timeStr]);
+  }, [sub, roomConfig, courseName, sectionLabel, teacherCode, timeStr]);
 
-  // Camera transitions on tab change
-  useEffect(() => {
-    const api = sceneApiRef.current;
-    const stage = stageRef.current;
-    if (!api || !stage) return;
-
-    setTimeout(() => api.resize(), 40);
-
-    if (tab === "room") {
-      const portrait = stage.clientWidth < stage.clientHeight * 1.05;
-      const dist = portrait ? 1.38 : 1.1;
-      api.flyTo(
-        new THREE.Vector3(api.dims.W * 0.78 * dist, api.dims.W * 0.72 * dist, api.dims.D * 0.92 * dist),
-        new THREE.Vector3(0, 0.3, 0.5)
-      );
-      if (!stateRef.current.touched) {
-        setTimeout(() => {
-          if (stateRef.current.tab === "room" && !stateRef.current.touched) {
-            api.setAutoRotate(true);
-          }
-        }, 1000);
+  const handleShare = async () => {
+    const colTxt = roomConfig.mineCols.map((c) => `Col-${c}`).join(", ");
+    const txt = `${courseCode ? `${courseCode} · ` : ""}${sectionLabel} · Room ${
+      room.room
+    } · ${colTxt}\n${dateStr || ""}${dateStr && timeStr ? ", " : ""}${timeStr || ""}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: `${courseName} seat plan`, text: txt, url: window.location.href });
+      } else {
+        await navigator.clipboard.writeText(`${txt}\n${window.location.href}`);
+        setCopiedToast(true);
+        setTimeout(() => setCopiedToast(false), 2400);
       }
-    } else if (tab === "mycols") {
-      const cols = roomConfig.mineCols.length > 0 ? roomConfig.mineCols : [2];
-      const midCol = cols[Math.floor(cols.length / 2)];
-      const midRow = Math.ceil(roomConfig.rows / 2);
-      const mp = api.seatPos[`${midCol},${midRow}`];
-      if (mp) {
-        api.flyTo(
-          new THREE.Vector3(mp.x + 4.6, 5.6, mp.z + 7.4),
-          new THREE.Vector3(mp.x - 0.6, 0.5, mp.z - 0.4)
-        );
-      }
-    } else if (tab === "pov") {
-      const cols = roomConfig.mineCols.length > 0 ? roomConfig.mineCols : [2];
-      const seat = {
-        col: cols[Math.min(1, cols.length - 1)],
-        row: Math.min(3, roomConfig.rows),
-      };
-      const p = api.seatPos[`${seat.col},${seat.row}`];
-      if (p) {
-        api.flyTo(
-          new THREE.Vector3(p.x, 1.32, p.z + 0.72),
-          new THREE.Vector3(0.4, 1.75, -api.dims.D / 2),
-          1150
-        );
-      }
-    } else {
-      api.setAutoRotate(false);
+    } catch {
+      // ignore
     }
-  }, [tab, roomConfig]);
-
-  const toggleExpand = () => {
-    const next = !expanded;
-    setExpanded(next);
-    setTimeout(() => sceneApiRef.current?.resize(), 60);
   };
 
   return (
-    <div className="exm-p-stagecol">
-      <div className="exm-p-card exm-p-stagecard">
-        <div
-          ref={stageRef}
-          className={`exm-p-stage ${expanded ? "expanded" : ""} ${tab === "plan" ? "showplan" : ""}`}
+    <div className="sm-3d-wrap">
+      {/* 4 Sub-mode Tabs */}
+      <div className="sm-sub" role="group" aria-label="3D mode">
+        <button
+          type="button"
+          aria-pressed={sub === "3d"}
+          onClick={() => {
+            setSub("3d");
+            setSelectedCell(null);
+            setIsHintSelected(false);
+            setSeatHint("Drag to rotate · Pinch or scroll to zoom · Tap any desk");
+          }}
         >
-          <div className="exm-p-badges">
-            <span className="exm-p-badge">
-              <DoorOpen className="w-4 h-4" />
-              Room {room.room}
-            </span>
-            {roomConfig.mineCols.length > 0 && (
-              <span className="exm-p-badge gold">
-                Your Col {roomConfig.mineCols.join(", ")}
-              </span>
-            )}
-            <div className="exm-p-stage-actions">
-              {tab !== "plan" && (
-                <button
-                  type="button"
-                  className="exm-p-expandbtn"
-                  onClick={() => {
-                    onTabChange(tab);
-                    const api = sceneApiRef.current;
-                    const stage = stageRef.current;
-                    if (api && stage && tab === "room") {
-                      const portrait = stage.clientWidth < stage.clientHeight * 1.05;
-                      const dist = portrait ? 1.38 : 1.1;
-                      api.flyTo(
-                        new THREE.Vector3(
-                          api.dims.W * 0.78 * dist,
-                          api.dims.W * 0.72 * dist,
-                          api.dims.D * 0.92 * dist
-                        ),
-                        new THREE.Vector3(0, 0.3, 0.5)
-                      );
-                    }
-                  }}
-                  aria-label="Reset camera view"
-                >
-                  <RotateCcw className="w-4 h-4" />
-                </button>
-              )}
-              <button
-                type="button"
-                className="exm-p-expandbtn"
-                onClick={toggleExpand}
-                aria-label={expanded ? "Exit fullscreen 3D view" : "Expand 3D view fullscreen"}
-              >
-                {expanded ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-              </button>
-            </div>
-          </div>
+          <Box className="i" />
+          <span>3D room</span>
+        </button>
+        <button
+          type="button"
+          aria-pressed={sub === "mine"}
+          onClick={() => {
+            setSub("mine");
+            setSelectedCell(null);
+            setIsHintSelected(false);
+            setSeatHint("Drag to rotate · Pinch or scroll to zoom · Tap any desk");
+          }}
+        >
+          <MapPin className="i" />
+          <span>My columns</span>
+        </button>
+        <button
+          type="button"
+          aria-pressed={sub === "pov"}
+          onClick={() => {
+            setSub("pov");
+            setSelectedCell(null);
+            setIsHintSelected(false);
+            setSeatHint("Drag to look around · Scroll to zoom · Tap any desk");
+          }}
+        >
+          <Eye className="i" />
+          <span>Front POV</span>
+        </button>
+        <button
+          type="button"
+          aria-pressed={sub === "plan"}
+          onClick={() => {
+            setSub("plan");
+            setSelectedCell(null);
+          }}
+        >
+          <Grid3X3 className="i" />
+          <span>Top plan</span>
+        </button>
+      </div>
 
-          <div className="exm-p-hint">
-            {tab === "pov"
-              ? "Drag to look around · Pinch to zoom"
-              : tab === "mycols"
-              ? "Your section is blue & gold · Tap any seat"
-              : "Drag to rotate · Pinch or scroll to zoom · Tap a seat"}
-          </div>
+      {/* 3D Canvas / Top Plan Viewport */}
+      <div ref={viewWrapRef} className={`sm-vw ${expanded ? "fs" : ""}`}>
+        <div className="sm-vt">
+          <span className="sm-c">
+            <DoorOpen className="i" />
+            Room {room.room}
+          </span>
+          {roomConfig.mineCols.length > 0 && (
+            <span className="sm-c tl">Col {roomConfig.mineCols.join(", ")}</span>
+          )}
+          <span className="sp" />
+          {sub !== "plan" && (
+            <button
+              type="button"
+              className="sm-vb"
+              aria-label="Reset view"
+              onClick={() => engineRef.current?.reset()}
+            >
+              <RotateCcw className="i" />
+            </button>
+          )}
+          <button
+            type="button"
+            className="sm-vb"
+            aria-label="Fullscreen"
+            onClick={() => {
+              setExpanded((v) => !v);
+              engineRef.current?.resize();
+            }}
+          >
+            {expanded ? <Minimize2 className="i" /> : <Maximize2 className="i" />}
+          </button>
+        </div>
 
-          {tab === "plan" && (
-            <div className="exm-p-topplan">
-              <div className="exm-p-boardbar">WHITEBOARD</div>
-              <div className="exm-p-planwrap">
-                <div className="exm-p-doorcol">
-                  <div className="exm-p-door">DOOR</div>
-                </div>
+        {sub === "plan" ? (
+          <div className="sm-pl" style={{ paddingTop: 64 }}>
+            <div className="sm-bd2">WHITEBOARD</div>
+            <div className="sm-pr">
+              <div className="sm-dr">DOOR</div>
+              <div>
                 <div
-                  className="exm-p-plangrid"
-                  style={{ gridTemplateColumns: `repeat(${roomConfig.cols}, 1fr)` }}
+                  className="sm-gd"
+                  style={{ gridTemplateColumns: `repeat(${roomConfig.cols}, minmax(0, 1fr))` }}
                 >
                   {Array.from({ length: roomConfig.rows }, (_, ri) => {
-                    const r = ri + 1;
+                    const row = ri + 1;
                     return Array.from({ length: roomConfig.cols }, (__, ci) => {
                       const c = ci + 1;
-                      const mine = isMineSeat(c, r);
-                      const isSel = selectedCol === c && mine;
+                      const n = roomConfig.colSeats[c] || 0;
+                      const cls = n ? (row <= n ? "me" : "cx") : "";
+                      const key = `${c}-${row}`;
                       return (
                         <button
+                          key={key}
                           type="button"
-                          key={`${c}-${r}`}
-                          className={`exm-p-planseat ${mine ? "mine" : ""} ${isSel ? "exact" : ""}`}
-                          title={`Column ${c} Row ${r}`}
-                          onClick={() => {
-                            setSelectedCol(c);
-                            sceneApiRef.current?.highlightCol(c);
-                            setInfoTitle(`Column ${c} · Row ${r}`);
-                            setInfoText(
-                              mine
-                                ? `${sectionLabel} · ${courseName} · Room ${room.room}`
-                                : `Column ${c} belongs to another section.`
-                            );
-                          }}
+                          className={`sm-cl ${cls} ${selectedCell === key ? "sel" : ""}`}
+                          aria-label={`Column ${c} row ${row}`}
+                          onClick={() => setSelectedCell(key)}
                         >
-                          R{r}
+                          R{row}
                         </button>
                       );
                     });
                   })}
                 </div>
-              </div>
-              <div
-                className="exm-p-plancols"
-                style={{ gridTemplateColumns: `repeat(${roomConfig.cols}, 1fr)` }}
-              >
-                {Array.from({ length: roomConfig.cols }, (_, ci) => {
-                  const c = ci + 1;
-                  const isMineCol = roomConfig.mineCols.includes(c);
-                  return (
-                    <span key={c} className={isMineCol ? "mine" : ""}>
-                      C{c}
-                    </span>
-                  );
-                })}
+                <div
+                  className="sm-gd"
+                  style={{ gridTemplateColumns: `repeat(${roomConfig.cols}, minmax(0, 1fr))` }}
+                >
+                  {Array.from({ length: roomConfig.cols }, (_, ci) => {
+                    const c2 = ci + 1;
+                    return (
+                      <div key={c2} className={`sm-cn ${roomConfig.colSeats[c2] ? "on" : ""}`}>
+                        C{c2}
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
-          )}
-        </div>
-
-        {/* Tucked Info Card matching prototype */}
-        <div className="exm-p-infocard">
-          <div className="exm-p-infodot">
-            <MapPin className="w-5 h-5" />
+            {selectedCell && (
+              <div
+                className="sm-vh sel"
+                style={{ position: "static", marginTop: 14, display: "flex", pointerEvents: "auto" }}
+              >
+                {cellInfoText(selectedCell)}
+              </div>
+            )}
           </div>
-          <div>
-            <h3>{infoTitle}</h3>
-            <p>{infoText}</p>
-          </div>
-        </div>
+        ) : (
+          <>
+            <canvas ref={canvasRef} id="cv" role="img" aria-label="3D view of the exam room" />
+            <div className={`sm-vh ${isHintSelected ? "sel" : ""}`}>{seatHint}</div>
+          </>
+        )}
       </div>
 
-      {/* Prototype Floating Navy & Gold Tabbar */}
-      <nav className="exm-p-tabbar" role="tablist" aria-label="Room views">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "room"}
-          className="exm-p-tab"
-          onClick={() => onTabChange("room")}
-        >
-          <Box className="w-[18px] h-[18px]" />
-          <span>3D Room</span>
+      {/* Legend */}
+      <div className="sm-lg">
+        <span>
+          <i style={{ background: "#14b8a6" }} />
+          Your columns
+        </span>
+        <span>
+          <i style={{ background: "#64748b" }} />
+          Other section
+        </span>
+      </div>
+
+      {/* Info + Share */}
+      <div className="sm-in">
+        <div>
+          <b>Your columns are highlighted in teal &amp; amber</b>
+          <small>Tap any desk or column in the room to inspect its seat details.</small>
+        </div>
+        <button type="button" className="sm-sh" onClick={handleShare}>
+          {copiedToast ? <Check className="i" /> : <Share2 className="i" />}
+          <span>{copiedToast ? "Copied" : "Share"}</span>
         </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "mycols"}
-          className="exm-p-tab"
-          onClick={() => onTabChange("mycols")}
-        >
-          <MapPin className="w-[18px] h-[18px]" />
-          <span>My Cols</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "pov"}
-          className="exm-p-tab"
-          onClick={() => onTabChange("pov")}
-        >
-          <Eye className="w-[18px] h-[18px]" />
-          <span>Front POV</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "plan"}
-          className="exm-p-tab"
-          onClick={() => onTabChange("plan")}
-        >
-          <Grid3X3 className="w-[18px] h-[18px]" />
-          <span>Top Plan</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "columns"}
-          className="exm-p-tab"
-          onClick={() => onTabChange("columns")}
-        >
-          <Columns3 className="w-[18px] h-[18px]" />
-          <span>Columns</span>
-        </button>
-      </nav>
+      </div>
     </div>
   );
 }

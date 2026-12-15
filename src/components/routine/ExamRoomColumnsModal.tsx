@@ -11,22 +11,18 @@ import {
   Users,
   Columns3,
   ShieldCheck,
+  ChevronRight,
+  ArrowLeft,
   Armchair,
-  Share2,
-  Check,
   Box,
-  MapPin,
-  Eye,
-  Grid3X3,
 } from "lucide-react";
 import type { ClassEntry } from "@/lib/types";
 import { formatTime } from "@/lib/normalize";
-import type { RoomViewTab } from "./ExamRoom3DViewer";
 
 const ExamRoom3DViewer = dynamic(() => import("./ExamRoom3DViewer"), {
   ssr: false,
   loading: () => (
-    <div className="exm-p-card exm-p-stage exm-p-loading">
+    <div className="exm-3d-loading">
       <span>Loading 3D Exam Room...</span>
     </div>
   ),
@@ -136,18 +132,17 @@ export function ExamRoomColumnsModal({
   onClose: () => void;
 }) {
   const [mounted, setMounted] = useState(false);
-  const [selectedRoomIdx, setSelectedRoomIdx] = useState<number>(0);
-  const [viewTab, setViewTab] = useState<RoomViewTab>("room");
-  const [copied, setCopied] = useState(false);
+  const [selectedRoomIdx, setSelectedRoomIdx] = useState<number | null>(null);
+  const [roomViewMode, setRoomViewMode] = useState<"columns" | "3d">("columns");
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
+  // Always start on Step 1 (Room List) whenever opening a different exam card
   useEffect(() => {
-    setSelectedRoomIdx(0);
-    setViewTab("room");
-    setCopied(false);
+    setSelectedRoomIdx(null);
+    setRoomViewMode("columns");
   }, [item]);
 
   useEffect(() => {
@@ -156,7 +151,13 @@ export function ExamRoomColumnsModal({
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        if (selectedRoomIdx !== null) {
+          setSelectedRoomIdx(null);
+        } else {
+          onClose();
+        }
+      }
     };
     window.addEventListener("keydown", onKeyDown);
 
@@ -164,7 +165,7 @@ export function ExamRoomColumnsModal({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [item, onClose]);
+  }, [item, selectedRoomIdx, onClose]);
 
   if (!mounted || !item) return null;
 
@@ -179,7 +180,7 @@ export function ExamRoomColumnsModal({
     rawAny.section ||
     (item.batch && item.section ? `${item.batch}_${item.section}` : item.batch || "Section");
   const teacherCode = item.facultyCode || item.teacherInitials || item.teacher;
-  const showTeacher = Boolean(teacherCode && teacherCode !== "TBA");
+  const showTeacher = teacherCode && teacherCode !== "TBA";
   const approvedBy = rawAny.approvedBy as string | undefined;
   const totalSeats =
     typeof rawAny.total === "number"
@@ -192,31 +193,15 @@ export function ExamRoomColumnsModal({
       ? `${formatTime(item.startTime)} – ${formatTime(item.endTime)}`
       : rawAny.slotTime || "";
 
-  const activeRoom = rooms[selectedRoomIdx] || rooms[0] || null;
+  const activeRoom =
+    selectedRoomIdx !== null && rooms[selectedRoomIdx] ? rooms[selectedRoomIdx] : null;
 
-  const handleShareSummary = async () => {
-    if (!activeRoom) return;
-    const colsText =
-      activeRoom.columns.length > 0
-        ? `Columns: ${activeRoom.columns.map((c) => `Col-${c.col} (${c.seats})`).join(", ")}`
-        : "Column breakdown TBA";
-    const text = `${item.courseCode ? `${item.courseCode} — ` : ""}${item.courseName || "Exam"}\n${
-      dateStr ? `${item.day ? `${item.day}, ` : ""}${dateStr}` : ""
-    }${timeStr ? ` · ${timeStr}` : ""}\n${normalizeRoomLabel(activeRoom.room)} · ${colsText}\nSection: ${sectionLabel}\n— via DIUSync`;
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2400);
-    } catch {
-      // ignore
-    }
-  };
-
-  const renderColumnsView = (roomObj: ExamRoomDetail) => {
+  const renderColumnGrid = (roomObj: ExamRoomDetail) => {
     const colsMap = new Map<number, number>();
     for (const c of roomObj.columns) {
       colsMap.set(c.col, (colsMap.get(c.col) || 0) + c.seats);
     }
+
     const maxColInData =
       roomObj.columns.length > 0 ? Math.max(...roomObj.columns.map((c) => c.col)) : 0;
     const totalColsToShow =
@@ -225,282 +210,180 @@ export function ExamRoomColumnsModal({
         : 0;
 
     return (
-      <div className="exm-p-stagecol">
-        <div className="exm-p-card exm-p-pad">
-          <div className="exm-p-colhd">
-            <div className="exm-p-colname">
-              <DoorOpen className="w-4 h-4" />
-              <span>{normalizeRoomLabel(roomObj.room)}</span>
-            </div>
-            {roomObj.columns.length > 0 && (
-              <span className="exm-p-colpill">
-                Your columns: {roomObj.columns.map((c) => `Col-${c.col}`).join(", ")}
-              </span>
-            )}
-          </div>
-
-          {totalColsToShow > 0 ? (
-            <div className="exm-p-colsgrid">
-              {Array.from({ length: totalColsToShow }, (_, i) => i + 1).map((colNum) => {
-                const seatCount = colsMap.get(colNum);
-                const isActive = typeof seatCount === "number" && seatCount > 0;
-                return (
-                  <div key={colNum} className={`exm-p-colcard ${isActive ? "active" : "empty"}`}>
-                    <div className="exm-p-colbar" />
-                    <div className="exm-p-coltitle">Col-{colNum}</div>
-                    {isActive ? (
-                      <>
-                        <div className="exm-p-colbody">
-                          {item.courseCode && <span className="exm-p-colcode">{item.courseCode}</span>}
-                          <p>{sectionLabel}</p>
-                        </div>
-                        <div className="exm-p-colfoot">
-                          <b>{seatCount}</b>
-                          <small>{seatCount === 1 ? "seat" : "seats"}</small>
-                        </div>
-                      </>
-                    ) : (
-                      <div className="exm-p-colempty">—</div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="exm-p-nocols">
-              Column-by-column breakdown is not provided for this room.
-            </div>
+      <div className="sm-cd">
+        <div className="sm-cdh">
+          <b>
+            <DoorOpen className="i" />
+            {normalizeRoomLabel(roomObj.room)}
+          </b>
+          {roomObj.columns.length > 0 && (
+            <span className="sm-c tl">
+              Your columns: {roomObj.columns.map((c) => `Col-${c.col}`).join(", ")}
+            </span>
           )}
+          {roomObj.seats ? <em>{roomObj.seats} seats</em> : null}
         </div>
 
-        <nav className="exm-p-tabbar" role="tablist" aria-label="Room views">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={false}
-            className="exm-p-tab"
-            onClick={() => setViewTab("room")}
-          >
-            <Box className="w-[18px] h-[18px]" />
-            <span>3D Room</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={false}
-            className="exm-p-tab"
-            onClick={() => setViewTab("mycols")}
-          >
-            <MapPin className="w-[18px] h-[18px]" />
-            <span>My Cols</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={false}
-            className="exm-p-tab"
-            onClick={() => setViewTab("pov")}
-          >
-            <Eye className="w-[18px] h-[18px]" />
-            <span>Front POV</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={false}
-            className="exm-p-tab"
-            onClick={() => setViewTab("plan")}
-          >
-            <Grid3X3 className="w-[18px] h-[18px]" />
-            <span>Top Plan</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={true}
-            className="exm-p-tab"
-            onClick={() => setViewTab("columns")}
-          >
-            <Columns3 className="w-[18px] h-[18px]" />
-            <span>Columns</span>
-          </button>
-        </nav>
+        {totalColsToShow > 0 ? (
+          <div className="sm-cs">
+            {Array.from({ length: totalColsToShow }, (_, i) => i + 1).map((colNum) => {
+              const seatCount = colsMap.get(colNum);
+              const isActive = typeof seatCount === "number" && seatCount > 0;
+
+              if (!isActive) {
+                return (
+                  <div key={colNum} className="sm-col">
+                    <b>Col-{colNum}</b>
+                    <div className="bd" />
+                  </div>
+                );
+              }
+
+              return (
+                <div key={colNum} className="sm-col on">
+                  <b>Col-{colNum}</b>
+                  <div className="bd">
+                    {item.courseName || "Course"}
+                    <br />
+                    {item.courseCode && <i>{item.courseCode}</i>}
+                    <p>
+                      {sectionLabel}{" "}
+                      {showTeacher ? <span>({teacherCode})</span> : null}
+                    </p>
+                  </div>
+                  <div className="ft">
+                    <b>{seatCount}</b>
+                    {seatCount === 1 ? "seat" : "seats"}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="exm-no-cols">
+            Column-by-column breakdown is not provided for this room.
+          </div>
+        )}
       </div>
     );
   };
 
   return createPortal(
-    <div
-      className="exm-modal-bd"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="exm-modal-title"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div className="exm-modal exm-p-modal">
-        <div className="exm-p-scroll">
-          {/* Prototype Top Navy Band */}
-          <header className="exm-p-topband">
-            <div className="exm-p-brandrow">
-              <div className="exm-p-brandmark" aria-hidden="true">
-                D
+    <>
+      <div className="msc on" onClick={onClose} aria-hidden="true" />
+      <div
+        className="sm on"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="exm-modal-title"
+      >
+        {/* Modal Header */}
+        <div className="sm-h">
+          <div className="sm-ch">
+            {item.courseCode && <span className="sm-c am">{item.courseCode}</span>}
+            {sectionLabel && (
+              <span className="sm-c">
+                <Users className="i" />
+                {sectionLabel}
+              </span>
+            )}
+            {showTeacher && <span className="sm-c">Teacher: {teacherCode}</span>}
+            {totalSeats > 0 && <span className="sm-c tl">{totalSeats} seats total</span>}
+          </div>
+
+          <h2 id="exm-modal-title">
+            {item.courseName || item.courseCode || "Exam Seat Plan"}
+          </h2>
+
+          <div className="sm-dt">
+            {dateStr && (
+              <span>
+                <Calendar className="i" />
+                {item.day ? `${item.day}, ` : ""}
+                {dateStr}
+              </span>
+            )}
+            {timeStr && (
+              <span>
+                <Clock className="i" />
+                {timeStr}
+              </span>
+            )}
+          </div>
+
+          <button
+            type="button"
+            className="sm-x"
+            onClick={onClose}
+            aria-label="Close seat plan modal"
+          >
+            <X className="i" />
+          </button>
+        </div>
+
+        {/* Modal Body */}
+        <div className="sm-b">
+          {isSeatPlanPending ? (
+            <div className="exm-pending-card">
+              <div className="exm-pending-icon">
+                <Armchair className="w-6 h-6" />
               </div>
-              <div>
-                <div className="exm-p-brandname">
-                  DIU<span>Sync</span>
+              <h4>Seat Plan Coming Soon</h4>
+              <p>{seatPlanStatus}</p>
+              <span className="exm-pending-note">
+                Once the department publishes the seat plan, room numbers and seat columns will appear here automatically.
+              </span>
+            </div>
+          ) : activeRoom ? (
+            <>
+              <div className="sm-bar">
+                <button
+                  type="button"
+                  className="sm-bk"
+                  onClick={() => setSelectedRoomIdx(null)}
+                >
+                  <ArrowLeft className="i" />
+                  All rooms
+                </button>
+
+                <div className="sm-sg" role="group" aria-label="View">
+                  <button
+                    type="button"
+                    aria-pressed={roomViewMode === "columns"}
+                    onClick={() => setRoomViewMode("columns")}
+                  >
+                    <Columns3 className="i" />
+                    Columns
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={roomViewMode === "3d"}
+                    onClick={() => setRoomViewMode("3d")}
+                  >
+                    <Box className="i" />
+                    3D room
+                  </button>
                 </div>
-                <div className="exm-p-brandsub">Exam Seat Plan · 3D Room</div>
               </div>
-              <button
-                type="button"
-                className="exm-p-close"
-                onClick={onClose}
-                aria-label="Close seat plan modal"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
 
-            <div className="exm-p-chips">
-              {item.courseCode && <span className="exm-p-chip final">{item.courseCode}</span>}
-              {sectionLabel && <span className="exm-p-chip term">{sectionLabel}</span>}
-              {showTeacher && <span className="exm-p-chip term">Teacher: {teacherCode}</span>}
-              {totalSeats > 0 && <span className="exm-p-chip term">{totalSeats} seats total</span>}
-            </div>
-
-            <h2 id="exm-modal-title" className="exm-p-h1">
-              {item.courseName || item.courseCode || "Exam Seat Plan"}
-            </h2>
-            <p className="exm-p-lede">
-              See your room, your column, and your classroom layout before you walk into the exam hall. Drag to spin the room around.
-            </p>
-          </header>
-
-          {isSeatPlanPending || !activeRoom ? (
-            <div className="exm-p-card exm-p-pad" style={{ marginTop: 16 }}>
-              <div className="exm-pending-card">
-                <div className="exm-pending-icon">
-                  <Armchair className="w-6 h-6" />
-                </div>
-                <h4>Seat Plan Coming Soon</h4>
-                <p>{seatPlanStatus}</p>
-                <span className="exm-pending-note">
-                  Once the department publishes the seat plan, room numbers and 3D seat columns will appear here automatically.
-                </span>
-              </div>
-            </div>
-          ) : (
-            <div className="exm-p-layout">
-              {/* Left Sidebar */}
-              <div className="exm-p-sidecol">
-                <section className="exm-p-card exm-p-pad" aria-label="Exam details">
-                  <h3 className="exm-p-h2">Exam Details</h3>
-                  <div className="exm-p-details">
-                    <div className="exm-p-detail">
-                      <div className="exm-p-dicon">
-                        <Calendar className="w-[18px] h-[18px]" />
-                      </div>
-                      <div>
-                        <div className="exm-p-dlabel">Date</div>
-                        <div className="exm-p-dvalue">{dateStr || "TBA"}</div>
-                      </div>
-                    </div>
-                    <div className="exm-p-detail">
-                      <div className="exm-p-dicon">
-                        <Clock className="w-[18px] h-[18px]" />
-                      </div>
-                      <div>
-                        <div className="exm-p-dlabel">Time</div>
-                        <div className="exm-p-dvalue">{timeStr || "TBA"}</div>
-                      </div>
-                    </div>
-                    <div className="exm-p-detail">
-                      <div className="exm-p-dicon">
-                        <Users className="w-[18px] h-[18px]" />
-                      </div>
-                      <div>
-                        <div className="exm-p-dlabel">Section</div>
-                        <div className="exm-p-dvalue">{sectionLabel}</div>
-                      </div>
-                    </div>
-                    <div className="exm-p-detail">
-                      <div className="exm-p-dicon">
-                        <DoorOpen className="w-[18px] h-[18px]" />
-                      </div>
-                      <div>
-                        <div className="exm-p-dlabel">Rooms</div>
-                        <div className="exm-p-dvalue">
-                          {rooms.length} ({totalSeats} seats)
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-
-                <section className="exm-p-card exm-p-pad" aria-label="Seat plan details">
-                  <h3 className="exm-p-h2">Seat Plan Details</h3>
-                  <div className="exm-p-rooms" role="group" aria-label="Choose exam room">
-                    {rooms.map((r, idx) => {
-                      const active = idx === selectedRoomIdx;
-                      return (
-                        <button
-                          key={`${r.room}-${idx}`}
-                          type="button"
-                          className="exm-p-roomchip"
-                          aria-pressed={active}
-                          onClick={() => setSelectedRoomIdx(idx)}
-                        >
-                          <span>
-                            <span className="tick">✓ </span>
-                            {r.room.replace(/^room\s+/i, "")}
-                          </span>
-                          <small>{r.seats ? `${r.seats} seats` : "Room"}</small>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="exm-p-legend">
-                    <span>
-                      <i className="sw-mine" />
-                      Your section
-                    </span>
-                    <span>
-                      <i className="sw-other" />
-                      Other sections
-                    </span>
-                  </div>
-
-                  <div className="exm-p-actions">
-                    <button type="button" className="exm-p-sharebtn" onClick={handleShareSummary}>
-                      {copied ? (
-                        <Check className="w-[18px] h-[18px]" />
-                      ) : (
-                        <Share2 className="w-[18px] h-[18px]" />
-                      )}
-                      <span>{copied ? "Seat summary copied" : "Share seat summary"}</span>
+              {rooms.length > 1 && (
+                <div className="sm-tb" role="group" aria-label="Room">
+                  {rooms.map((r, idx) => (
+                    <button
+                      key={`${r.room}-${idx}`}
+                      type="button"
+                      aria-pressed={idx === selectedRoomIdx}
+                      onClick={() => setSelectedRoomIdx(idx)}
+                    >
+                      {normalizeRoomLabel(r.room)}
                     </button>
-                  </div>
+                  ))}
+                </div>
+              )}
 
-                  {approvedBy && (
-                    <div className="exm-p-approved">
-                      <ShieldCheck className="w-3.5 h-3.5" />
-                      <span>Approved by {approvedBy}</span>
-                    </div>
-                  )}
-                </section>
-              </div>
-
-              {/* Right Interactive 3D / Columns Stage */}
-              {viewTab === "columns" ? (
-                renderColumnsView(activeRoom)
-              ) : (
+              {roomViewMode === "3d" ? (
                 <ExamRoom3DViewer
                   room={activeRoom}
-                  tab={viewTab}
-                  onTabChange={setViewTab}
                   courseName={item.courseName || item.courseCode || "Exam Seat Plan"}
                   courseCode={item.courseCode || undefined}
                   sectionLabel={sectionLabel}
@@ -508,12 +391,100 @@ export function ExamRoomColumnsModal({
                   dateStr={dateStr ? `${item.day ? `${item.day}, ` : ""}${dateStr}` : undefined}
                   timeStr={timeStr || undefined}
                 />
+              ) : (
+                renderColumnGrid(activeRoom)
               )}
+            </>
+          ) : (
+            <>
+              <div className="sm-t">
+                <h3>
+                  <DoorOpen className="i" />
+                  Select a room
+                </h3>
+                <span className="sm-ct">
+                  {rooms.length} {rooms.length === 1 ? "room" : "rooms"}
+                </span>
+              </div>
+              <p className="sm-sb">Choose a room to see your column seat layout.</p>
+
+              <div className="sm-rl">
+                {rooms.map((r, idx) => {
+                  const colCount = r.columns.length;
+                  const activeColSet = new Set(r.columns.filter((c) => c.seats > 0).map((c) => c.col));
+                  const maxC = r.columns.length > 0 ? Math.max(6, ...r.columns.map((c) => c.col)) : 6;
+                  const prefix = r.room.replace(/^room\s+/i, "").split("-")[0] || r.room;
+
+                  return (
+                    <div key={`${r.room}-${idx}`} className="sm-r">
+                      <div className="sm-rt">
+                        <span className="sm-ri">
+                          <b>{prefix}</b>
+                        </span>
+                        <div style={{ minWidth: 0 }}>
+                          <b>{normalizeRoomLabel(r.room)}</b>
+                          <small>
+                            {colCount > 0
+                              ? `${colCount} active ${colCount === 1 ? "column" : "columns"} · ${r.columns
+                                  .map((c) => `Col-${c.col}`)
+                                  .join(", ")}`
+                              : "Tap to view room details"}
+                          </small>
+                        </div>
+                        {r.seats ? (
+                          <span className="sm-rs">
+                            <b>{r.seats}</b> seats
+                          </span>
+                        ) : null}
+                      </div>
+
+                      <div className="sm-mm" aria-hidden="true">
+                        {Array.from({ length: maxC }, (_, i) => i + 1).map((c) => (
+                          <i key={c} className={activeColSet.has(c) ? "on" : ""} title={`Col-${c}`} />
+                        ))}
+                      </div>
+
+                      <div className="sm-ra">
+                        <button
+                          type="button"
+                          className="sm-ab p"
+                          onClick={() => {
+                            setRoomViewMode("3d");
+                            setSelectedRoomIdx(idx);
+                          }}
+                        >
+                          <Box className="i" />
+                          3D room
+                        </button>
+                        <button
+                          type="button"
+                          className="sm-ab s"
+                          onClick={() => {
+                            setRoomViewMode("columns");
+                            setSelectedRoomIdx(idx);
+                          }}
+                        >
+                          <Columns3 className="i" />
+                          View columns
+                          <ChevronRight className="i" />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
+
+          {!isSeatPlanPending && approvedBy && (
+            <div className="sm-ft">
+              <ShieldCheck className="i" />
+              <span>Approved by {approvedBy}</span>
             </div>
           )}
         </div>
       </div>
-    </div>,
+    </>,
     document.body
   );
 }
