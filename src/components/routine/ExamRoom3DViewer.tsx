@@ -1112,32 +1112,6 @@ export default function ExamRoom3DViewer({
         drawChairDIU(cb.back, [0, 0, 1], cb.me, cb.dim);
       });
 
-      // Upright crisp column badges behind the back row of each column
-      labels.forEach((l) => {
-        const p = proj([l.x, 0.18, l.z - 0.35]);
-        if (!p) return;
-        const s = Math.max(0.68, Math.min(1.18, F / (p[2] * 40)));
-        ctx.save();
-        ctx.translate(p[0], p[1]);
-        const w = 38 * s;
-        const h = 22 * s;
-        ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
-        ctx.shadowBlur = 6;
-        ctx.shadowOffsetY = 2;
-        ctx.fillStyle = l.on ? "#f59e0b" : pal.colOffBg;
-        ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(-w / 2, -h / 2, w, h, h / 2);
-        else ctx.rect(-w / 2, -h / 2, w, h);
-        ctx.fill();
-        ctx.shadowColor = "transparent";
-        ctx.fillStyle = l.on ? "#1c1917" : pal.colOffFg;
-        ctx.font = `800 ${11.5 * s}px Geist, Arial, sans-serif`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(l.t, 0, 0.5);
-        ctx.restore();
-      });
-
       // Subtle Row labels along the left aisle
       for (let rr = 1; rr <= EXAM_ROWS; rr++) {
         const rp = proj([X0 - 1.15, 0.02, Z0 + (rr - 1) * SZ]);
@@ -1590,7 +1564,31 @@ export default function ExamRoom3DViewer({
             )}
           </div>
         ) : (
-          <canvas ref={canvasRef} id="cv" role="img" aria-label="3D view of the exam room" />
+          <>
+            <canvas ref={canvasRef} id="cv" role="img" aria-label="3D view of the exam room" />
+            <div className="sm-colbar-cell" aria-label="Room columns">
+              <div className="sm-colbar">
+                {Array.from({ length: roomConfig.cols }, (_, ci) => {
+                  const colNum = ci + 1;
+                  const seatsInCol = roomConfig.colSeats[colNum] || 0;
+                  const isMine = seatsInCol > 0;
+                  return (
+                    <span
+                      key={colNum}
+                      className={`sm-colpill ${isMine ? "on" : ""}`}
+                      title={
+                        isMine
+                          ? `Column ${colNum} · ${seatsInCol} ${seatsInCol === 1 ? "seat" : "seats"}`
+                          : `Column ${colNum} · Other section`
+                      }
+                    >
+                      C{colNum}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          </>
         )}
       </div>
 
