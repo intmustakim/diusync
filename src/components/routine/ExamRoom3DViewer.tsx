@@ -564,7 +564,7 @@ export default function ExamRoom3DViewer({
     addBox(-0.8, 0.97, -hd + 0.12, 0.18, 0.035, 0.06, "#14b8a6", { layer: 4, k: 1.1 });
     addBox(-0.55, 0.97, -hd + 0.12, 0.18, 0.035, 0.06, "#f59e0b", { layer: 4, k: 1.1 });
     addBox(0.65, 0.98, -hd + 0.12, 0.24, 0.05, 0.09, "#334155", { layer: 4 });
-    // Wall clock next to whiteboard
+    // Wall clock next to whiteboard + hands
     addBox(3.45, 2.35, -hd + 0.04, 0.52, 0.52, 0.05, pal.boardFrame, { layer: 3 });
     addFace(
       [
@@ -577,6 +577,49 @@ export default function ExamRoom3DViewer({
       pal.board,
       { layer: 3, k: 1.1 }
     );
+    addBox(3.45, 2.41, -hd + 0.08, 0.025, 0.14, 0.015, "#0f172a", { layer: 4 });
+    addBox(3.51, 2.35, -hd + 0.08, 0.12, 0.025, 0.015, "#14b8a6", { layer: 4 });
+
+    // Overhead split AC unit above whiteboard
+    addBox(0, RH - 0.36, -hd + 0.14, 1.8, 0.24, 0.22, pal.paper, { layer: 3, k: 1.05 });
+    addBox(0, RH - 0.43, -hd + 0.24, 1.56, 0.04, 0.03, "#14b8a6", { layer: 4, k: 1.1 });
+
+    // Right wall notice board with pinned cards
+    addBox(hw - 0.03, 1.85, -0.4, 0.05, 1.35, 2.3, pal.boardFrame, { layer: 3 });
+    addFace(
+      [
+        [hw - 0.06, 1.24, -1.48],
+        [hw - 0.06, 2.46, -1.48],
+        [hw - 0.06, 2.46, 0.68],
+        [hw - 0.06, 1.24, 0.68],
+      ],
+      [-1, 0, 0],
+      pal.podium,
+      { layer: 3, k: 1.08 }
+    );
+    addFace(
+      [
+        [hw - 0.07, 1.68, -1.25],
+        [hw - 0.07, 2.26, -1.25],
+        [hw - 0.07, 2.26, -0.58],
+        [hw - 0.07, 1.68, -0.58],
+      ],
+      [-1, 0, 0],
+      pal.paper,
+      { layer: 4, k: 1.05 }
+    );
+    addFace(
+      [
+        [hw - 0.07, 1.56, -0.35],
+        [hw - 0.07, 2.22, -0.35],
+        [hw - 0.07, 2.22, 0.42],
+        [hw - 0.07, 1.56, 0.42],
+      ],
+      [-1, 0, 0],
+      "#14b8a6",
+      { layer: 4, k: 1.08 }
+    );
+
     board = [
       [-2.6, 2.55, -hd + 0.07],
       [2.6, 2.55, -hd + 0.07],
@@ -584,10 +627,13 @@ export default function ExamRoom3DViewer({
       [2.6, 1.0, -hd + 0.07],
     ];
 
-    // Teacher podium + exam booklet
+    // Teacher podium + exam booklet + teacher chair
     addBox(3.7, 0.6, -hd + 1.0, 0.9, 1.2, 0.7, pal.podium, { layer: 4 });
     addBox(3.7, 1.23, -hd + 1.0, 1.02, 0.07, 0.8, pal.door, { layer: 4 });
+    addBox(3.7, 0.92, -hd + 1.36, 0.72, 0.05, 0.02, "#f59e0b", { layer: 4, k: 1.1 });
     addBox(3.68, 1.28, -hd + 0.98, 0.44, 0.02, 0.32, pal.paper, { layer: 4 });
+    addBox(3.7, 0.46, -hd + 0.48, 0.56, 0.07, 0.5, pal.chairOther, { layer: 4 });
+    addBox(3.7, 0.78, -hd + 0.25, 0.56, 0.5, 0.06, pal.chairOther, { layer: 4 });
 
     // Desks & Chairs
     for (let r = 1; r <= EXAM_ROWS; r++) {
@@ -767,6 +813,11 @@ export default function ExamRoom3DViewer({
       g.addColorStop(1, pal.bgBot);
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
+      const rg = ctx.createRadialGradient(W * 0.5, H * 0.44, 16, W * 0.5, H * 0.48, Math.max(W, H) * 0.62);
+      rg.addColorStop(0, isDark ? "rgba(20, 184, 166, 0.09)" : "rgba(20, 184, 166, 0.08)");
+      rg.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, W, H);
       hits = [];
 
       const list: (Face3D & { d?: number })[] = [];
@@ -802,8 +853,8 @@ export default function ExamRoom3DViewer({
         ctx.fillStyle = selF && f2.top ? "#fbbf24" : f2.fill;
         ctx.fill();
         if (f2.layer >= 3) {
-          ctx.strokeStyle = pal.stroke;
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = selF && f2.top ? "#f59e0b" : pal.stroke;
+          ctx.lineWidth = selF && f2.top ? 2.2 : 1;
           ctx.stroke();
         }
         if (f2.top && f2.tag) hits.push({ p: pts, t: f2.tag, z: f2.d || 0 });
@@ -1151,6 +1202,21 @@ export default function ExamRoom3DViewer({
           <span className="sm-c">
             <DoorOpen className="i" />
             Room {room.room}
+            {roomConfig.mineCols.length > 0 && (
+              <span
+                style={{
+                  marginLeft: 4,
+                  padding: "2px 7px",
+                  borderRadius: 999,
+                  background: "rgba(20, 184, 166, 0.18)",
+                  color: isDark ? "#5eead4" : "#0f766e",
+                  fontSize: 10.5,
+                  fontWeight: 700,
+                }}
+              >
+                {roomConfig.mineCols.map((c) => `C${c}`).join(" · ")}
+              </span>
+            )}
           </span>
           <span className="sp" />
           {sub !== "plan" && (

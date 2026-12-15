@@ -4601,6 +4601,7 @@ footer {
 .sm-sub button[aria-pressed="true"] {
   background: var(--pri);
   color: var(--onpri);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
 }
 .sm-sub .i {
   width: 15px;
@@ -4610,10 +4611,11 @@ footer {
   position: relative;
   margin-top: 14px;
   border: 1px solid var(--bd);
-  border-radius: 24px;
+  border-radius: 22px;
   background: var(--sub);
   overflow: hidden;
   color: var(--fg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
 }
 .sm-vw.fs {
   position: fixed;
@@ -4636,10 +4638,11 @@ footer {
 }
 .sm-vt .sm-c {
   pointer-events: auto;
-  background: color-mix(in srgb, var(--card) 88%, transparent);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--bd);
+  background: color-mix(in srgb, var(--card) 84%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--fg) 10%, var(--bd));
   color: var(--fg);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
 .sm-vt .sp {
   flex: 1;
@@ -4648,17 +4651,20 @@ footer {
   pointer-events: auto;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--bd);
+  border: 1px solid color-mix(in srgb, var(--fg) 10%, var(--bd));
   border-radius: 12px;
-  background: color-mix(in srgb, var(--card) 88%, transparent);
-  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--card) 84%, transparent);
+  backdrop-filter: blur(12px);
   color: var(--fg);
   display: grid;
   place-items: center;
   cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  transition: transform 0.14s, background 0.14s;
 }
 .sm-vb:hover {
   background: var(--card);
+  transform: translateY(-1px);
 }
 .sm-vb .i {
   width: 17px;
