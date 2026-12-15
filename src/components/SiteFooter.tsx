@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useAnalytics } from "@/lib/analytics";
@@ -132,6 +132,13 @@ const FOOTER_GROUPS = [
 export function SiteFooter({ showVisitorStats = true }: { showVisitorStats?: boolean }) {
   const { totalViews, todayViews, onlineNow, loading } = useAnalytics();
   const { config } = useSiteConfig();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const showPlaceholder = !mounted || loading;
 
   return (
     <footer className="w-full flex flex-col items-center pt-6 pb-2">
@@ -140,15 +147,15 @@ export function SiteFooter({ showVisitorStats = true }: { showVisitorStats?: boo
         {showVisitorStats && (
           <div className="vs">
             <span>
-              <b>{loading ? "..." : format(totalViews)}</b>
+              <b>{showPlaceholder ? "..." : format(totalViews)}</b>
               Total visits
             </span>
             <span>
-              <b>{loading ? "..." : format(todayViews)}</b>
+              <b>{showPlaceholder ? "..." : format(todayViews)}</b>
               Today
             </span>
             <span>
-              <b>{loading ? "..." : format(onlineNow)}</b>
+              <b>{showPlaceholder ? "..." : format(onlineNow)}</b>
               Online now
             </span>
           </div>
