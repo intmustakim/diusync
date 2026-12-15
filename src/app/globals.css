@@ -4711,23 +4711,29 @@ footer {
   }
 }
 .sm-colbar-cell {
-  padding: 12px 14px;
-  border-top: 1px solid var(--bd);
-  background: var(--card);
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  z-index: 2;
   display: flex;
   justify-content: center;
+  pointer-events: none;
 }
 .sm-colbar {
+  pointer-events: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   width: 100%;
   max-width: 480px;
-  padding: 6px 8px;
+  padding: 7px 9px;
   border-radius: 14px;
-  background: var(--sub);
-  border: 1px solid var(--bd);
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--fg) 10%, var(--bd));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -4740,10 +4746,10 @@ footer {
   align-items: center;
   justify-content: center;
   min-width: 34px;
-  height: 30px;
+  height: 28px;
   padding: 0 10px;
   border-radius: 10px;
-  background: var(--card);
+  background: var(--sub);
   color: var(--mut);
   font: 800 12px Geist, system-ui, sans-serif;
   letter-spacing: 0.02em;
@@ -4755,7 +4761,9 @@ footer {
 }
 @media (max-width: 639px) {
   .sm-colbar-cell {
-    padding: 10px 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
   }
   .sm-colbar {
     gap: 5px;
@@ -4763,7 +4771,7 @@ footer {
   }
   .sm-colpill {
     min-width: 28px;
-    height: 27px;
+    height: 26px;
     padding: 0 6px;
     font-size: 11px;
   }
