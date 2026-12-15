@@ -467,11 +467,26 @@ export default function ExamRoom3DViewer({
       { layer: 2 }
     );
 
-    // Amber top architectural trim, corner pillars & subtle baseboards
+    // Amber top architectural trim, side wall beams, corner pillars & subtle baseboards
     addBox(0, RH - 0.06, -hd + 0.04, RW, 0.1, 0.08, "#f59e0b", { layer: 3, k: 1.1 });
+    addBox(-hw + 0.04, RH - 0.06, 0, 0.08, 0.1, RD, pal.boardFrame, { layer: 3, k: 0.95 });
+    addBox(hw - 0.04, RH - 0.06, 0, 0.08, 0.1, RD, pal.boardFrame, { layer: 3, k: 0.95 });
     addBox(-hw + 0.08, RH / 2, -hd + 0.08, 0.16, RH, 0.16, pal.boardFrame, { layer: 3, k: 0.95 });
     addBox(hw - 0.08, RH / 2, -hd + 0.08, 0.16, RH, 0.16, pal.boardFrame, { layer: 3, k: 0.95 });
     addBox(0, 0.06, -hd + 0.025, RW, 0.12, 0.05, pal.boardFrame, { layer: 3, k: 0.9 });
+
+    // Subtle front teaching zone mat under podium
+    addFace(
+      [
+        [2.75, 0.008, -hd + 0.25],
+        [2.75, 0.008, -hd + 1.85],
+        [4.55, 0.008, -hd + 1.85],
+        [4.55, 0.008, -hd + 0.25],
+      ],
+      [0, 1, 0],
+      "#14b8a6",
+      { layer: 1, alpha: isDark ? 0.16 : 0.12, k: 1.1 }
+    );
     addBox(-hw + 0.025, 0.06, 0, 0.05, 0.12, RD, pal.boardFrame, { layer: 3, k: 0.9 });
     addBox(hw - 0.025, 0.06, 0, 0.05, 0.12, RD, pal.boardFrame, { layer: 3, k: 0.9 });
 
@@ -995,6 +1010,34 @@ export default function ExamRoom3DViewer({
         ctx.textBaseline = "middle";
         ctx.fillText(String(a.n), p[0], p[1] + 0.5);
       });
+
+      // Floating 3D callout pill above selected desk
+      if (sel) {
+        const sx = X0 + (sel.c - 1) * SX;
+        const sz = Z0 + (sel.r - 1) * SZ;
+        const sp = proj([sx, 1.48, sz]);
+        if (sp) {
+          const tagText = `C${sel.c} · R${sel.r}`;
+          ctx.save();
+          ctx.font = "800 11.5px Geist, Arial, sans-serif";
+          const tw = ctx.measureText(tagText).width + 16;
+          const th = 24;
+          ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
+          ctx.shadowBlur = 8;
+          ctx.shadowOffsetY = 2;
+          ctx.fillStyle = "#f59e0b";
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(sp[0] - tw / 2, sp[1] - th / 2, tw, th, 999);
+          else ctx.rect(sp[0] - tw / 2, sp[1] - th / 2, tw, th);
+          ctx.fill();
+          ctx.shadowColor = "transparent";
+          ctx.fillStyle = "#1c1917";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(tagText, sp[0], sp[1] + 0.5);
+          ctx.restore();
+        }
+      }
     };
 
     const loop = () => {
