@@ -80,10 +80,14 @@ export async function GET(
       });
     }
 
-    // 5. Resolve upstream URL from clean ID or query param
+    // 5. Resolve upstream URL from ?file= param (stateless serverless-safe) or clean ID
     const fileParam = req.nextUrl.searchParams.get('file')?.trim();
-    const targetLookupId = fileParam || cleanId;
-    const upstreamUrl = await resolvePdfFile(targetLookupId);
+    let upstreamUrl: string | null = null;
+    if (fileParam && isAllowedProxyUrl(fileParam)) {
+      upstreamUrl = fileParam;
+    } else {
+      upstreamUrl = await resolvePdfFile(cleanId);
+    }
     if (!upstreamUrl) {
       return NextResponse.json(
         { error: `PDF file not found for ID: ${cleanId}` },

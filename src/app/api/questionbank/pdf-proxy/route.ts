@@ -39,7 +39,7 @@ export async function GET(req: NextRequest) {
     }
 
     return NextResponse.redirect(
-      new URL(`/api/questionbank/file/${fileId}.pdf`, req.url),
+      new URL(`/api/questionbank/file/${fileId}.pdf?file=${encodeURIComponent(fileUrl)}`, req.url),
       307
     );
   } catch (err: any) {
