@@ -42,6 +42,10 @@ export default function Home({
   initialDept?: string;
 }) {
   const { config, loading: configLoading } = useSiteConfig();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
   useTrackVisit();
   const { departments, loading: deptsLoading } = useDepartments();
   const [selected, setSelected] = useState<string | null>(initialDept || "");
@@ -151,11 +155,11 @@ export default function Home({
   const isCoreDataLoading = deptsLoading || configLoading;
   const isDataLoading = useMinLoadingTime(isCoreDataLoading, 500);
 
-  if (isDataLoading) {
+  if (!mounted || isDataLoading) {
     return (
       <div className="flex min-h-screen w-full max-w-full flex-col bg-[var(--bg)] text-[var(--fg)]">
         <main id="top">
-          <HomeSkeleton isExam={isEffectiveExam} isExamEnabled={isExamEnabled} />
+          <HomeSkeleton isExam={mounted && isEffectiveExam} isExamEnabled={mounted && isExamEnabled} />
         </main>
         <SiteFooter showVisitorStats={true} />
       </div>
