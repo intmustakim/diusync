@@ -462,10 +462,13 @@ export default function ExamRoom3DViewer({
       { layer: 2 }
     );
 
-    // Amber top stripe
+    // Amber top architectural trim + subtle baseboards
     addBox(0, RH - 0.06, -hd + 0.04, RW, 0.1, 0.08, "#f59e0b", { layer: 3, k: 1.1 });
+    addBox(0, 0.06, -hd + 0.025, RW, 0.12, 0.05, pal.boardFrame, { layer: 3, k: 0.9 });
+    addBox(-hw + 0.025, 0.06, 0, 0.05, 0.12, RD, pal.boardFrame, { layer: 3, k: 0.9 });
+    addBox(hw - 0.025, 0.06, 0, 0.05, 0.12, RD, pal.boardFrame, { layer: 3, k: 0.9 });
 
-    // Windows
+    // Windows with sills, mullions & subtle floor light
     [-2.6, 0.1, 2.8].forEach((z) => {
       addFace(
         [
@@ -487,11 +490,27 @@ export default function ExamRoom3DViewer({
         ],
         [1, 0, 0],
         pal.win,
-        { layer: 3, k: 1.15 }
+        { layer: 3, k: 1.18 }
+      );
+      // Window mullions & sill
+      addBox(-hw + 0.04, 2.0, z, 0.04, 1.2, 0.05, pal.boardFrame, { layer: 3 });
+      addBox(-hw + 0.04, 2.0, z, 0.04, 0.05, 1.6, pal.boardFrame, { layer: 3 });
+      addBox(-hw + 0.08, 1.34, z, 0.14, 0.06, 1.78, pal.boardFrame, { layer: 3, k: 1.05 });
+      // Subtle floor daylight reflection
+      addFace(
+        [
+          [-hw + 0.25, 0.008, z - 0.72],
+          [-hw + 0.25, 0.008, z + 0.72],
+          [-hw + 2.15, 0.008, z + 0.72],
+          [-hw + 2.15, 0.008, z - 0.72],
+        ],
+        [0, 1, 0],
+        pal.win,
+        { layer: 1, alpha: isDark ? 0.07 : 0.14, k: 1.2 }
       );
     });
 
-    // Door with frame
+    // Door with frame, vision glass & brass handle
     addFace(
       [
         [-hw + 0.02, 0, -hd + 0.54],
@@ -514,8 +533,21 @@ export default function ExamRoom3DViewer({
       pal.door,
       { layer: 3 }
     );
+    // Door vision window & handle
+    addFace(
+      [
+        [-hw + 0.04, 1.35, -hd + 1.02],
+        [-hw + 0.04, 1.98, -hd + 1.02],
+        [-hw + 0.04, 1.98, -hd + 1.38],
+        [-hw + 0.04, 1.35, -hd + 1.38],
+      ],
+      [1, 0, 0],
+      pal.win,
+      { layer: 3, k: 1.1 }
+    );
+    addBox(-hw + 0.06, 1.04, -hd + 1.62, 0.06, 0.05, 0.18, "#f59e0b", { layer: 4, k: 1.15 });
 
-    // Whiteboard Frame + Surface + Marker Tray
+    // Whiteboard Frame + Surface + Marker Tray + Markers & Eraser
     addBox(0, 1.77, -hd + 0.03, 5.4, 1.7, 0.04, pal.boardFrame, { layer: 3 });
     addFace(
       [
@@ -529,6 +561,22 @@ export default function ExamRoom3DViewer({
       { layer: 3, k: 1.1 }
     );
     addBox(0, 0.92, -hd + 0.1, 3.6, 0.06, 0.14, pal.boardFrame, { layer: 3 });
+    addBox(-0.8, 0.97, -hd + 0.12, 0.18, 0.035, 0.06, "#14b8a6", { layer: 4, k: 1.1 });
+    addBox(-0.55, 0.97, -hd + 0.12, 0.18, 0.035, 0.06, "#f59e0b", { layer: 4, k: 1.1 });
+    addBox(0.65, 0.98, -hd + 0.12, 0.24, 0.05, 0.09, "#334155", { layer: 4 });
+    // Wall clock next to whiteboard
+    addBox(3.45, 2.35, -hd + 0.04, 0.52, 0.52, 0.05, pal.boardFrame, { layer: 3 });
+    addFace(
+      [
+        [3.24, 2.14, -hd + 0.07],
+        [3.24, 2.56, -hd + 0.07],
+        [3.66, 2.56, -hd + 0.07],
+        [3.66, 2.14, -hd + 0.07],
+      ],
+      [0, 0, 1],
+      pal.board,
+      { layer: 3, k: 1.1 }
+    );
     board = [
       [-2.6, 2.55, -hd + 0.07],
       [2.6, 2.55, -hd + 0.07],
@@ -536,9 +584,10 @@ export default function ExamRoom3DViewer({
       [2.6, 1.0, -hd + 0.07],
     ];
 
-    // Teacher podium
+    // Teacher podium + exam booklet
     addBox(3.7, 0.6, -hd + 1.0, 0.9, 1.2, 0.7, pal.podium, { layer: 4 });
     addBox(3.7, 1.23, -hd + 1.0, 1.02, 0.07, 0.8, pal.door, { layer: 4 });
+    addBox(3.68, 1.28, -hd + 0.98, 0.44, 0.02, 0.32, pal.paper, { layer: 4 });
 
     // Desks & Chairs
     for (let r = 1; r <= EXAM_ROWS; r++) {
@@ -555,6 +604,19 @@ export default function ExamRoom3DViewer({
         const fp = me ? "#0f766e" : cx ? "#174b46" : pal.deskOtherFront;
         const ch = me ? "#f59e0b" : cx ? "#6b7b92" : pal.chairOther;
 
+        // Soft floor contact shadow
+        addFace(
+          [
+            [xx - 0.68, 0.006, zz - 0.44],
+            [xx - 0.68, 0.006, zz + 1.12],
+            [xx + 0.68, 0.006, zz + 1.12],
+            [xx + 0.68, 0.006, zz - 0.44],
+          ],
+          [0, 1, 0],
+          "#000000",
+          { layer: 1, alpha: isDark ? 0.24 : 0.1, k: 1 }
+        );
+
         addBox(xx, 0.74, zz, 1.25, 0.06, 0.8, dk, { layer: 5, seat: 1, tag, dim });
         addBox(xx, 0.38, zz - 0.34, 1.15, 0.72, 0.04, fp, { layer: 5, tag, dim });
         addBox(xx - 0.57, 0.37, zz + 0.05, 0.05, 0.72, 0.6, fp, { layer: 5, dim });
@@ -564,6 +626,7 @@ export default function ExamRoom3DViewer({
 
         if (me) {
           addBox(xx, 0.79, zz, 0.5, 0.012, 0.36, pal.paper, { layer: 5, tag });
+          addBox(xx + 0.16, 0.805, zz + 0.04, 0.03, 0.012, 0.2, "#14b8a6", { layer: 5, tag });
           assigned.push({ x: xx, z: zz, c: cc, r, n: assigned.length + 1 });
         }
       }
@@ -772,19 +835,27 @@ export default function ExamRoom3DViewer({
           const oy = cy - uy * 0.5 - vy * 0.5;
 
           ctx.transform(ux / 520, uy / 520, vx / 155, vy / 155, ox, oy);
-          ctx.fillStyle = "#0f172a";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.font = "800 32px Geist, Arial, sans-serif";
-          ctx.fillText(courseName, 260, 58, 440);
-          ctx.font = "600 19px Geist, Arial, sans-serif";
+          ctx.fillStyle = "#0f766e";
+          ctx.font = "800 13px Geist, Arial, sans-serif";
+          ctx.fillText(
+            `${courseCode ? `${courseCode} · ` : ""}EXAM HALL · ROOM ${room.room}`,
+            260,
+            28,
+            440
+          );
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "800 31px Geist, Arial, sans-serif";
+          ctx.fillText(courseName, 260, 66, 440);
+          ctx.font = "600 18px Geist, Arial, sans-serif";
           ctx.fillStyle = "#475569";
           ctx.fillText(
             `${sectionLabel}${teacherCode ? ` · ${teacherCode}` : ""}${
               timeStr ? ` · ${timeStr}` : ""
             }`,
             260,
-            102,
+            108,
             440
           );
           ctx.restore();
