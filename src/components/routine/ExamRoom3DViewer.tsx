@@ -68,10 +68,6 @@ export default function ExamRoom3DViewer({
   const [sub, setSub] = useState<SubMode>("3d");
   const [expanded, setExpanded] = useState(false);
   const [selectedCell, setSelectedCell] = useState<string | null>(null);
-  const [seatHint, setSeatHint] = useState<string>(
-    "Drag to rotate · Pinch or scroll to zoom · Tap any desk"
-  );
-  const [isHintSelected, setIsHintSelected] = useState(false);
   const [copiedToast, setCopiedToast] = useState(false);
 
   // Derive columns map and grid dimensions from real room data
@@ -113,8 +109,6 @@ export default function ExamRoom3DViewer({
   useEffect(() => {
     setSelectedCell(null);
     setSub("3d");
-    setIsHintSelected(false);
-    setSeatHint("Drag to rotate · Pinch or scroll to zoom · Tap any desk");
   }, [room.room]);
 
   const engineRef = useRef<{
@@ -854,17 +848,6 @@ export default function ExamRoom3DViewer({
         const r = cv.getBoundingClientRect();
         const h = hitTest(e.clientX - r.left, e.clientY - r.top);
         sel = h ? { c: h.t.c, r: h.t.r } : null;
-        if (sel) {
-          setIsHintSelected(true);
-          setSeatHint(cellInfoText(`${sel.c}-${sel.r}`));
-        } else {
-          setIsHintSelected(false);
-          setSeatHint(
-            sub === "pov"
-              ? "Drag to look around · Scroll to zoom · Tap any desk"
-              : "Drag to rotate · Pinch or scroll to zoom · Tap any desk"
-          );
-        }
         kick();
       }
       down = null;
@@ -896,12 +879,6 @@ export default function ExamRoom3DViewer({
     engineRef.current = {
       reset: () => {
         sel = null;
-        setIsHintSelected(false);
-        setSeatHint(
-          sub === "pov"
-            ? "Drag to look around · Scroll to zoom · Tap any desk"
-            : "Drag to rotate · Pinch or scroll to zoom · Tap any desk"
-        );
         to(defaults(sub), 600);
       },
       resize: () => setTimeout(resize, 30),
@@ -947,8 +924,6 @@ export default function ExamRoom3DViewer({
           onClick={() => {
             setSub("3d");
             setSelectedCell(null);
-            setIsHintSelected(false);
-            setSeatHint("Drag to rotate · Pinch or scroll to zoom · Tap any desk");
           }}
         >
           <Box className="i" />
@@ -960,8 +935,6 @@ export default function ExamRoom3DViewer({
           onClick={() => {
             setSub("mine");
             setSelectedCell(null);
-            setIsHintSelected(false);
-            setSeatHint("Drag to rotate · Pinch or scroll to zoom · Tap any desk");
           }}
         >
           <MapPin className="i" />
@@ -973,8 +946,6 @@ export default function ExamRoom3DViewer({
           onClick={() => {
             setSub("pov");
             setSelectedCell(null);
-            setIsHintSelected(false);
-            setSeatHint("Drag to look around · Scroll to zoom · Tap any desk");
           }}
         >
           <Eye className="i" />
@@ -1000,9 +971,6 @@ export default function ExamRoom3DViewer({
             <DoorOpen className="i" />
             Room {room.room}
           </span>
-          {roomConfig.mineCols.length > 0 && (
-            <span className="sm-c tl">Col {roomConfig.mineCols.join(", ")}</span>
-          )}
           <span className="sp" />
           {sub !== "plan" && (
             <button
@@ -1083,10 +1051,7 @@ export default function ExamRoom3DViewer({
             )}
           </div>
         ) : (
-          <>
-            <canvas ref={canvasRef} id="cv" role="img" aria-label="3D view of the exam room" />
-            <div className={`sm-vh ${isHintSelected ? "sel" : ""}`}>{seatHint}</div>
-          </>
+          <canvas ref={canvasRef} id="cv" role="img" aria-label="3D view of the exam room" />
         )}
       </div>
 
@@ -1106,7 +1071,6 @@ export default function ExamRoom3DViewer({
       <div className="sm-in">
         <div>
           <b>Your columns are highlighted in teal &amp; amber</b>
-          <small>Tap any desk or column in the room to inspect its seat details.</small>
         </div>
         <button type="button" className="sm-sh" onClick={handleShare}>
           {copiedToast ? <Check className="i" /> : <Share2 className="i" />}
