@@ -4808,6 +4808,10 @@ footer {
   color: var(--mut);
   font: 700 12px Geist, sans-serif;
   cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+}
+.sm-cl:hover {
+  transform: translateY(-1px);
 }
 .sm-cl.cx {
   border-color: color-mix(in srgb, #14b8a6 50%, var(--bd));
@@ -4819,6 +4823,7 @@ footer {
   background: color-mix(in srgb, #14b8a6 24%, var(--card));
   border: 1px solid color-mix(in srgb, #14b8a6 65%, var(--bd));
   color: #0f766e;
+  box-shadow: 0 2px 8px rgba(20, 184, 166, 0.16);
 }
 .dark .sm-cl.cx,
 :root[data-theme="dark"] .sm-cl.cx,
@@ -4867,7 +4872,7 @@ footer {
   gap: 14px;
   margin-top: 12px;
   padding: 16px;
-  border: 0;
+  border: 1px solid var(--bd);
   border-radius: 20px;
   background: var(--sub);
 }

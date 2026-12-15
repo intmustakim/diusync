@@ -161,14 +161,14 @@ export default function ExamRoom3DViewer({
 
     const pal = isDark
       ? {
-          bgTop: "#111827",
-          bgBot: "#080b12",
-          tileA: "#1b2333",
-          tileB: "#141b28",
-          wallBack: "#222b3c",
-          wallLeft: "#2a3447",
-          wallRight: "#1e2636",
-          wallFront: "#1b2331",
+          bgTop: "#131a28",
+          bgBot: "#070a11",
+          tileA: "#1c2536",
+          tileB: "#151c2b",
+          wallBack: "#232d40",
+          wallLeft: "#2c384e",
+          wallRight: "#1e2738",
+          wallFront: "#1a2230",
           win: "#9ec5f0",
           door: "#a8672f",
           doorFrame: "#6d421d",
@@ -184,20 +184,20 @@ export default function ExamRoom3DViewer({
           colOffFg: "#94a3b8",
         }
       : {
-          bgTop: "#eef3fa",
-          bgBot: "#dce6f4",
-          tileA: "#f1f5f9",
-          tileB: "#e2e8f0",
-          wallBack: "#f8fafc",
-          wallLeft: "#eef2f7",
-          wallRight: "#e2e8f0",
-          wallFront: "#dbe3ee",
-          win: "#bae6fd",
+          bgTop: "#f7f8fa",
+          bgBot: "#e9edf4",
+          tileA: "#f8fafc",
+          tileB: "#edf2f7",
+          wallBack: "#ffffff",
+          wallLeft: "#f1f5f9",
+          wallRight: "#e6ecf4",
+          wallFront: "#dde5ef",
+          win: "#7dd3fc",
           door: "#b47138",
           doorFrame: "#7c4b22",
           boardFrame: "#94a3b8",
           board: "#ffffff",
-          podium: "#7c512b",
+          podium: "#85552b",
           deskOther: "#cbd5e1",
           deskOtherFront: "#94a3b8",
           chairOther: "#94a3b8",
@@ -682,7 +682,18 @@ export default function ExamRoom3DViewer({
       [2.6, 1.0, -hd + 0.07],
     ];
 
-    // Teacher podium + exam booklet + laptop + teacher chair
+    // Teacher podium + floor shadow + exam booklet + laptop + teacher chair
+    addFace(
+      [
+        [3.15, 0.009, -hd + 0.56],
+        [3.15, 0.009, -hd + 1.44],
+        [4.25, 0.009, -hd + 1.44],
+        [4.25, 0.009, -hd + 0.56],
+      ],
+      [0, 1, 0],
+      "#000000",
+      { layer: 1, alpha: isDark ? 0.28 : 0.12, k: 1 }
+    );
     addBox(3.7, 0.6, -hd + 1.0, 0.9, 1.2, 0.7, pal.podium, { layer: 4 });
     addBox(3.7, 1.23, -hd + 1.0, 1.02, 0.07, 0.8, pal.door, { layer: 4 });
     addBox(3.7, 0.92, -hd + 1.36, 0.72, 0.05, 0.02, "#f59e0b", { layer: 4, k: 1.1 });
