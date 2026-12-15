@@ -46,8 +46,6 @@ export default function ExamRoom3DViewer({
 
   const [tab, setTab] = useState<ViewTab>("room");
   const [expanded, setExpanded] = useState(false);
-  const [studentId, setStudentId] = useState("");
-  const [pickedRow, setPickedRow] = useState<number>(0);
   const [exactSeat, setExactSeat] = useState<{ col: number; row: number } | null>(null);
   const [selectedCol, setSelectedCol] = useState<number>(0);
   const [infoTitle, setInfoTitle] = useState("Your columns are highlighted in teal & amber");
@@ -104,7 +102,6 @@ export default function ExamRoom3DViewer({
   // Reset seat selection when room changes
   useEffect(() => {
     setExactSeat(null);
-    setPickedRow(0);
     setSelectedCol(0);
     setTab("room");
     setInfoTitle("Your columns are highlighted in teal & amber");
@@ -763,34 +760,6 @@ export default function ExamRoom3DViewer({
     }
   };
 
-  const handleFindSeat = () => {
-    const digits = studentId.replace(/\D/g, "");
-    const cols = roomConfig.mineCols.length > 0 ? roomConfig.mineCols : [2];
-    let sum = 0;
-    for (let i = 0; i < digits.length; i++) sum += parseInt(digits[i], 10);
-
-    const col = digits ? cols[sum % cols.length] : cols[Math.min(1, cols.length - 1)];
-    const maxSeatInCol = Math.max(1, Math.min(roomConfig.rows, roomConfig.colSeatsMap.get(col) || roomConfig.rows));
-    const row = pickedRow > 0 ? Math.min(pickedRow, maxSeatInCol) : digits ? (parseInt(digits.slice(-1), 10) % maxSeatInCol) + 1 : Math.min(3, maxSeatInCol);
-
-    const nextSeat = { col, row };
-    setExactSeat(nextSeat);
-    setSelectedCol(col);
-    sceneApiRef.current?.highlightCol(col);
-    sceneApiRef.current?.updateMarker(nextSeat, "myseats");
-    setInfoTitle(`Your Seat: Room ${room.room} · Col-${col} · Row ${row}`);
-    setInfoText(`${sectionLabel} · ${courseName}. Follow the pulsing amber pin in the 3D room.`);
-
-    setTab("myseats");
-    const p = sceneApiRef.current?.seatPos[`${col},${row}`];
-    if (p) {
-      sceneApiRef.current?.flyTo(
-        new THREE.Vector3(p.x + 3.2, 4.2, p.z + 5.2),
-        new THREE.Vector3(p.x, 0.7, p.z)
-      );
-    }
-  };
-
   const toggleExpand = () => {
     const next = !expanded;
     setExpanded(next);
@@ -835,7 +804,7 @@ export default function ExamRoom3DViewer({
           onClick={() => switchTab("myseats")}
         >
           <MapPin className="w-3.5 h-3.5" />
-          <span>My Seat</span>
+          <span>My Columns</span>
         </button>
         <button
           type="button"
@@ -975,51 +944,14 @@ export default function ExamRoom3DViewer({
         )}
       </div>
 
-      {/* Find My Seat Row (Visible on My Seat tab) */}
-      {tab === "myseats" && (
-        <div className="exm-3d-findbox">
-          <div className="exm-3d-findrow">
-            <input
-              id="exm-student-id"
-              name="studentId"
-              value={studentId}
-              onChange={(e) => setStudentId(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && handleFindSeat()}
-              inputMode="numeric"
-              placeholder="Student ID (e.g. 221-15-5678)"
-              aria-label="Student ID"
-            />
-            <button type="button" className="exm-3d-findbtn" onClick={handleFindSeat}>
-              Find Seat
-            </button>
-          </div>
-          <div className="exm-3d-rowpick">
-            <span>Row:</span>
-            {Array.from({ length: roomConfig.rows }, (_, i) => i + 1).map((r) => (
-              <button
-                key={r}
-                type="button"
-                aria-pressed={pickedRow === r}
-                onClick={() => setPickedRow(pickedRow === r ? 0 : r)}
-              >
-                {r}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
       {/* Legend + Info Card + Share */}
       <div className="exm-3d-footer">
         <div className="exm-3d-legend">
           <span>
-            <i className="sw-mine" /> Your section
+            <i className="sw-mine" /> Your columns
           </span>
           <span>
             <i className="sw-other" /> Other section
-          </span>
-          <span>
-            <i className="sw-exact" /> Exact seat pin
           </span>
           {selectedCol > 0 && <span className="exm-3d-colpill">Selected: Col-{selectedCol}</span>}
         </div>
