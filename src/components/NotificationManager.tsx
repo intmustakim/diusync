@@ -52,6 +52,19 @@ export function NotificationManager() {
         return;
       }
 
+      // 0. Unregister any legacy firebase-messaging-sw.js stuck on root scope '/'
+      try {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        for (const reg of regs) {
+          const scriptUrl = reg.active?.scriptURL || reg.installing?.scriptURL || reg.waiting?.scriptURL || "";
+          if (reg.scope === `${window.location.origin}/` && scriptUrl.includes("firebase-messaging-sw.js")) {
+            await reg.unregister();
+          }
+        }
+      } catch {
+        // Ignore cleanup errors
+      }
+
       // 1. Register FCM service worker on its dedicated push scope so it never collides with PWA sw.js at '/'
       const registration = await navigator.serviceWorker.register("/firebase-messaging-sw.js", {
         scope: "/firebase-cloud-messaging-push-scope",
