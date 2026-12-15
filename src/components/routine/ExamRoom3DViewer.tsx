@@ -8,19 +8,20 @@ import {
   MapPin,
   Eye,
   Grid3X3,
+  Columns3,
   Maximize2,
   Minimize2,
-  Share2,
-  Check,
   DoorOpen,
   RotateCcw,
 } from "lucide-react";
 import type { ExamRoomDetail } from "./ExamRoomColumnsModal";
 
-type ViewTab = "room" | "myseats" | "pov" | "plan";
+export type RoomViewTab = "room" | "mycols" | "pov" | "plan" | "columns";
 
 interface ExamRoom3DViewerProps {
   room: ExamRoomDetail;
+  tab: RoomViewTab;
+  onTabChange: (tab: RoomViewTab) => void;
   courseName: string;
   courseCode?: string;
   sectionLabel: string;
@@ -34,6 +35,8 @@ const ROW_GAP = 1.34;
 
 export default function ExamRoom3DViewer({
   room,
+  tab,
+  onTabChange,
   courseName,
   courseCode,
   sectionLabel,
@@ -42,17 +45,13 @@ export default function ExamRoom3DViewer({
   timeStr,
 }: ExamRoom3DViewerProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
-  const labelRef = useRef<HTMLDivElement | null>(null);
 
-  const [tab, setTab] = useState<ViewTab>("room");
   const [expanded, setExpanded] = useState(false);
-  const [exactSeat, setExactSeat] = useState<{ col: number; row: number } | null>(null);
   const [selectedCol, setSelectedCol] = useState<number>(0);
-  const [infoTitle, setInfoTitle] = useState("Your columns are highlighted in teal & amber");
+  const [infoTitle, setInfoTitle] = useState("Your columns are highlighted in blue & gold");
   const [infoText, setInfoText] = useState(
-    "Tap any desk or column in the room to inspect its seat details."
+    "Tap any desk or column in the room to see its seat details and course info."
   );
-  const [copiedToast, setCopiedToast] = useState(false);
 
   // Derive room dimensions from real DIUSync room data
   const roomConfig = useMemo(() => {
@@ -80,35 +79,28 @@ export default function ExamRoom3DViewer({
     return count > 0 && row <= count;
   };
 
-  // Refs for mutable animation/camera state inside Three.js loop
   const stateRef = useRef({
-    tab: "room" as ViewTab,
-    exactSeat: null as { col: number; row: number } | null,
+    tab: "room" as RoomViewTab,
     touched: false,
   });
   stateRef.current.tab = tab;
-  stateRef.current.exactSeat = exactSeat;
 
   const sceneApiRef = useRef<{
     flyTo: (pos: THREE.Vector3, target: THREE.Vector3, dur?: number) => void;
     resize: () => void;
-    updateMarker: (seat: { col: number; row: number } | null, currentTab: ViewTab) => void;
     highlightCol: (col: number) => void;
     setAutoRotate: (on: boolean) => void;
     dims: { W: number; D: number; H: number };
     seatPos: Record<string, { x: number; z: number; mine: boolean }>;
   } | null>(null);
 
-  // Reset seat selection when room changes
   useEffect(() => {
-    setExactSeat(null);
     setSelectedCol(0);
-    setTab("room");
-    setInfoTitle("Your columns are highlighted in teal & amber");
-    setInfoText("Tap any desk or column in the room to inspect its seat details.");
+    setInfoTitle("Your columns are highlighted in blue & gold");
+    setInfoText("Tap any desk or column in the room to see its seat details and course info.");
   }, [room.room]);
 
-  // Build Three.js Scene
+  // Build Three.js Scene matching diusync-3d-exam-room.html
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
@@ -123,7 +115,7 @@ export default function ExamRoom3DViewer({
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
+    renderer.toneMappingExposure = 1.12;
     renderer.domElement.style.display = "block";
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
@@ -131,7 +123,7 @@ export default function ExamRoom3DViewer({
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 120);
-    camera.position.set(14, 13, 17);
+    camera.position.set(16, 15, 20);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -142,15 +134,10 @@ export default function ExamRoom3DViewer({
     controls.minPolarAngle = 0.12;
     controls.target.set(0, 0.4, 0.4);
     controls.autoRotate = !reduced;
-    controls.autoRotateSpeed = 0.6;
+    controls.autoRotateSpeed = 0.65;
 
-    const isDarkTheme =
-      typeof document !== "undefined" &&
-      (document.documentElement.classList.contains("dark") ||
-        document.documentElement.dataset.theme === "dark");
-
-    scene.add(new THREE.HemisphereLight(0xffffff, isDarkTheme ? 0x1e293b : 0x6b7280, isDarkTheme ? 0.85 : 0.95));
-    const sun = new THREE.DirectionalLight(0xfff5e6, isDarkTheme ? 1.85 : 2.0);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8fa5c4, 0.95));
+    const sun = new THREE.DirectionalLight(0xfff2dd, 2.1);
     sun.position.set(9, 14, 7);
     sun.castShadow = true;
     sun.shadow.mapSize.set(1024, 1024);
@@ -161,31 +148,32 @@ export default function ExamRoom3DViewer({
     sun.shadow.bias = -0.0004;
     scene.add(sun);
 
-    const fill = new THREE.DirectionalLight(0xd1fae5, 0.45);
+    const fill = new THREE.DirectionalLight(0xdbe8ff, 0.55);
     fill.position.set(-8, 7, -6);
     scene.add(fill);
 
     const mat = (c: number, r = 0.75) =>
       new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0.04 });
 
+    // Exact prototype material palette
     const M = {
-      floorEdge: mat(isDarkTheme ? 0x334155 : 0x94a3b8, 0.9),
-      wall: mat(isDarkTheme ? 0x1e293b : 0xe2e8f0, 0.95),
-      wallSide: mat(isDarkTheme ? 0x172033 : 0xd8e1ec, 0.95),
-      skirt: mat(0x0f172a, 0.8),
+      floorEdge: mat(0xb9c6da, 0.9),
+      wall: mat(0xe8edf5, 0.95),
+      wallSide: mat(0xdde5f0, 0.95),
+      skirt: mat(0x0d1b31, 0.8),
       door: mat(0x9a6432, 0.7),
       doorDark: mat(0x7c4f24, 0.7),
-      boardFrame: mat(0x64748b, 0.45),
+      boardFrame: mat(0x8b98ad, 0.45),
       podium: mat(0x5b4632, 0.65),
       podiumTop: mat(0x75593d, 0.6),
-      metal: mat(isDarkTheme ? 0x94a3b8 : 0x64748b, 0.4),
-      deskMine: mat(0x0d9488, 0.42), // DIUSync teal/emerald
-      deskOther: mat(isDarkTheme ? 0x334155 : 0xcbd5e1, 0.8),
-      chairMine: mat(0xf59e0b, 0.48), // DIUSync amber
-      chairOther: mat(isDarkTheme ? 0x475569 : 0x64748b, 0.65),
+      metal: mat(0x66748c, 0.4),
+      deskMine: mat(0x2b6ff2, 0.42),
+      deskOther: mat(0xd9cdb4, 0.8),
+      chairMine: mat(0xf0b43c, 0.5),
+      chairOther: mat(0x7d8aa0, 0.65),
       paper: mat(0xffffff, 0.9),
-      gold: mat(0xf59e0b, 0.35),
-      dark: mat(0x0f172a, 0.55),
+      gold: mat(0xf0b43c, 0.35),
+      navy: mat(0x0d1b31, 0.55),
     };
     M.metal.metalness = 0.55;
     M.boardFrame.metalness = 0.4;
@@ -237,9 +225,9 @@ export default function ExamRoom3DViewer({
 
     const floorTexture = () =>
       canvasTexture(512, 512, (g) => {
-        g.fillStyle = isDarkTheme ? "#0f172a" : "#eef2f6";
+        g.fillStyle = "#eef1f6";
         g.fillRect(0, 0, 512, 512);
-        g.strokeStyle = isDarkTheme ? "#1e293b" : "#cbd5e1";
+        g.strokeStyle = "#ccd6e4";
         g.lineWidth = 3;
         for (let i = 0; i <= 4; i++) {
           g.beginPath();
@@ -251,7 +239,7 @@ export default function ExamRoom3DViewer({
           g.lineTo(512, i * 128);
           g.stroke();
         }
-        g.fillStyle = isDarkTheme ? "rgba(16,185,129,0.06)" : "rgba(13,148,136,0.05)";
+        g.fillStyle = "rgba(43,111,242,0.045)";
         g.fillRect(0, 0, 128, 128);
         g.fillRect(256, 256, 128, 128);
         g.fillRect(128, 384, 128, 128);
@@ -261,22 +249,22 @@ export default function ExamRoom3DViewer({
       canvasTexture(1024, 384, (g, w) => {
         g.fillStyle = "#fdfefe";
         g.fillRect(0, 0, w, 384);
-        g.fillStyle = "#0f172a";
-        g.font = "800 42px system-ui, sans-serif";
+        g.fillStyle = "#0d1b31";
+        g.font = "800 44px system-ui, sans-serif";
         g.textAlign = "center";
         const title = courseName.length > 34 ? `${courseName.slice(0, 32)}…` : courseName;
         g.fillText(title || "Exam Seat Plan", w / 2, 86);
-        g.fillStyle = "#0d9488";
+        g.fillStyle = "#d99a1f";
         g.fillRect(w / 2 - 190, 112, 380, 7);
-        g.fillStyle = "#475569";
+        g.fillStyle = "#5b6b84";
         g.font = "700 32px system-ui, sans-serif";
         g.fillText(
           `${courseCode ? `${courseCode} · ` : ""}${sectionLabel}${teacherCode ? ` · ${teacherCode}` : ""}`,
           w / 2,
           182
         );
-        g.font = "600 26px system-ui, sans-serif";
-        g.fillStyle = "#64748b";
+        g.font = "600 28px system-ui, sans-serif";
+        g.fillStyle = "#8494ab";
         g.fillText(`Room ${room.room} · Please sit in your assigned column`, w / 2, 248);
         if (dateStr || timeStr) {
           g.fillText(`${dateStr || ""}${dateStr && timeStr ? " · " : ""}${timeStr || ""}`, w / 2, 302);
@@ -288,9 +276,9 @@ export default function ExamRoom3DViewer({
         g.clearRect(0, 0, w, h);
         g.beginPath();
         g.roundRect(6, 8, w - 12, h - 16, 52);
-        g.fillStyle = mine ? "#f59e0b" : "#475569";
+        g.fillStyle = mine ? "#f0b43c" : "#5b6b84";
         g.fill();
-        g.fillStyle = mine ? "#0f172a" : "#ffffff";
+        g.fillStyle = mine ? "#0d1b31" : "#ffffff";
         g.font = "900 52px system-ui, sans-serif";
         g.textAlign = "center";
         g.textBaseline = "middle";
@@ -310,7 +298,6 @@ export default function ExamRoom3DViewer({
       z: (row - (rows + 1) / 2) * ROW_GAP + 0.55,
     });
 
-    // Floor
     const ft = floorTexture();
     ft.wrapS = ft.wrapT = THREE.RepeatWrapping;
     ft.repeat.set(Math.round(W / 2.2), Math.round(D / 2.2));
@@ -326,7 +313,6 @@ export default function ExamRoom3DViewer({
     floor.receiveShadow = true;
     roomGroup.add(floor);
 
-    // Front & Left walls
     const front = addBox(new THREE.BoxGeometry(W, H, 0.18), M.wall, 0, H / 2, -D / 2 - 0.09, roomGroup, false);
     front.receiveShadow = true;
     const left = addBox(new THREE.BoxGeometry(0.18, H, D), M.wallSide, -W / 2 - 0.09, H / 2, 0, roomGroup, false);
@@ -335,8 +321,7 @@ export default function ExamRoom3DViewer({
     addBox(new THREE.BoxGeometry(0.05, 0.22, D), M.skirt, -W / 2 + 0.03, 0.11, 0, roomGroup, false);
     addBox(new THREE.BoxGeometry(W, 0.09, 0.03), M.gold, 0, H - 0.35, -D / 2 + 0.02, roomGroup, false);
 
-    // Whiteboard
-    const bw = Math.min(W * 0.54, 6.4);
+    const bw = Math.min(W * 0.52, 6.4);
     addBox(new THREE.BoxGeometry(bw + 0.16, 1.86, 0.07), M.boardFrame, 0.4, 1.95, -D / 2 + 0.05, roomGroup, false);
     const board = new THREE.Mesh(
       new THREE.PlaneGeometry(bw, 1.72),
@@ -346,8 +331,7 @@ export default function ExamRoom3DViewer({
     roomGroup.add(board);
     addBox(new THREE.BoxGeometry(bw * 0.7, 0.05, 0.12), M.boardFrame, 0.4, 0.98, -D / 2 + 0.12, roomGroup, false);
 
-    // Clock
-    const clock = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.06, 32), M.dark);
+    const clock = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.06, 32), M.navy);
     clock.rotation.x = Math.PI / 2;
     clock.position.set(-W / 2 + 1.1, 2.9, -D / 2 + 0.08);
     roomGroup.add(clock);
@@ -355,16 +339,14 @@ export default function ExamRoom3DViewer({
     face.position.set(-W / 2 + 1.1, 2.9, -D / 2 + 0.12);
     roomGroup.add(face);
 
-    // Door
     const doorZ = -D / 2 + 1.35;
     addBox(new THREE.BoxGeometry(0.08, 2.5, 1.14), M.doorDark, -W / 2 + 0.03, 1.25, doorZ, roomGroup, false);
     addBox(new THREE.BoxGeometry(0.06, 2.34, 0.98), M.door, -W / 2 + 0.07, 1.17, doorZ, roomGroup, false);
     addBox(new THREE.BoxGeometry(0.04, 0.72, 0.62), M.doorDark, -W / 2 + 0.11, 1.72, doorZ, roomGroup, false);
     const knob = new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 12), M.gold);
-    knob.position.set(-W / 2 + 0.16, 1.1, doorZ + 0.36);
+    knob.position.set(-W / 2+0.16, 1.1, doorZ + 0.36);
     roomGroup.add(knob);
 
-    // Windows
     for (let wi = 0; wi < 3; wi++) {
       const wz = -D / 2 + 3.4 + wi * ((D - 4.6) / 2);
       if (wz > D / 2 - 1) break;
@@ -384,7 +366,6 @@ export default function ExamRoom3DViewer({
       addBox(new THREE.BoxGeometry(0.04, 1.33, 0.06), M.boardFrame, -W / 2 + 0.03, 2.25, wz, roomGroup, false);
     }
 
-    // Teacher Podium
     const pod = new THREE.Group();
     pod.position.set(0.4, 0, -D / 2 + 1.55);
     roomGroup.add(pod);
@@ -394,7 +375,6 @@ export default function ExamRoom3DViewer({
     const ppaper = addBox(new THREE.BoxGeometry(0.5, 0.03, 0.36), M.paper, 0, 1.19, 0.02, pod, false);
     ppaper.rotation.x = -0.14;
 
-    // Columns, floor strips, labels & desks
     const seatMeshes: THREE.Object3D[] = [];
     const colStrips: Record<number, THREE.Mesh> = {};
     const seatPos: Record<string, { x: number; z: number; mine: boolean }> = {};
@@ -405,15 +385,15 @@ export default function ExamRoom3DViewer({
       const strip = new THREE.Mesh(
         new THREE.PlaneGeometry(1.18, rows * ROW_GAP + 0.7),
         new THREE.MeshBasicMaterial({
-          color: colMine ? 0x10b981 : 0x64748b,
+          color: colMine ? 0xf0b43c : 0x8fa2bd,
           transparent: true,
-          opacity: colMine ? 0.22 : 0.07,
+          opacity: colMine ? 0.2 : 0.07,
           depthWrite: false,
         })
       );
       strip.rotation.x = -Math.PI / 2;
       strip.position.set(cx, 0.012, 0.55);
-      strip.userData = { col, baseOpacity: colMine ? 0.22 : 0.07 };
+      strip.userData = { col, baseOpacity: colMine ? 0.2 : 0.07 };
       roomGroup.add(strip);
       colStrips[col] = strip;
 
@@ -467,7 +447,7 @@ export default function ExamRoom3DViewer({
       }
     }
 
-    // Row labels (R1..RN) on left aisle floor
+    // Row labels (R1..RN)
     for (let row = 1; row <= rows; row++) {
       const rz = seatXZ(1, row).z;
       const rlab = new THREE.Mesh(
@@ -483,39 +463,6 @@ export default function ExamRoom3DViewer({
       roomGroup.add(rlab);
     }
 
-    // Exact Seat Marker Pin
-    const marker = new THREE.Group();
-    const pin = new THREE.Group();
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 24, 18), M.gold);
-    head.position.y = 0.52;
-    head.castShadow = true;
-    pin.add(head);
-    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.44, 24), M.gold);
-    tip.rotation.x = Math.PI;
-    tip.position.y = 0.2;
-    tip.castShadow = true;
-    pin.add(tip);
-    const core = new THREE.Mesh(new THREE.SphereGeometry(0.095, 18, 14), M.dark);
-    core.position.y = 0.52;
-    pin.add(core);
-    marker.add(pin);
-    const markerRing = new THREE.Mesh(
-      new THREE.RingGeometry(0.42, 0.56, 40),
-      new THREE.MeshBasicMaterial({
-        color: 0xf59e0b,
-        transparent: true,
-        opacity: 0.85,
-        side: THREE.DoubleSide,
-        depthWrite: false,
-      })
-    );
-    markerRing.rotation.x = -Math.PI / 2;
-    markerRing.position.y = 0.03;
-    marker.add(markerRing);
-    marker.visible = false;
-    roomGroup.add(marker);
-
-    // Camera Tween
     let tween: {
       t0: number;
       dur: number;
@@ -525,7 +472,7 @@ export default function ExamRoom3DViewer({
       g1: THREE.Vector3;
     } | null = null;
 
-    const flyTo = (pos: THREE.Vector3, target: THREE.Vector3, dur = 900) => {
+    const flyTo = (pos: THREE.Vector3, target: THREE.Vector3, dur = 950) => {
       tween = {
         t0: performance.now(),
         dur: reduced ? 1 : dur,
@@ -547,33 +494,17 @@ export default function ExamRoom3DViewer({
       camera.updateProjectionMatrix();
     };
 
-    const updateMarker = (seat: { col: number; row: number } | null, currentTab: ViewTab) => {
-      const labelEl = labelRef.current;
-      if (!seat || !seatPos[`${seat.col},${seat.row}`]) {
-        marker.visible = false;
-        if (labelEl) labelEl.style.display = "none";
-        return;
-      }
-      const p = seatPos[`${seat.col},${seat.row}`];
-      marker.position.set(p.x, 1.15, p.z + 0.15);
-      marker.visible = currentTab !== "plan";
-      if (labelEl) {
-        labelEl.style.display = currentTab === "plan" ? "none" : "block";
-      }
-    };
-
     const highlightCol = (col: number) => {
       Object.keys(colStrips).forEach((k) => {
         const s = colStrips[Number(k)];
         (s.material as THREE.MeshBasicMaterial).opacity =
-          Number(k) === col ? 0.44 : (s.userData.baseOpacity as number);
+          Number(k) === col ? 0.42 : (s.userData.baseOpacity as number);
       });
     };
 
     sceneApiRef.current = {
       flyTo,
       resize,
-      updateMarker,
       highlightCol,
       setAutoRotate: (on: boolean) => {
         controls.autoRotate = !reduced && on;
@@ -582,7 +513,6 @@ export default function ExamRoom3DViewer({
       seatPos,
     };
 
-    // Raycaster for tapping seats/columns
     const ray = new THREE.Raycaster();
     let downAt: { x: number; y: number } | null = null;
     const onPointerDown = (e: PointerEvent) => {
@@ -612,22 +542,20 @@ export default function ExamRoom3DViewer({
         highlightCol(col);
         const seatCount = roomConfig.colSeatsMap.get(col) || 0;
         if (row > 0 && isMineSeat(col, row)) {
-          setInfoTitle(`Column ${col} · Row ${row} — Your Section`);
+          setInfoTitle(`Column ${col} · Row ${row} — your section`);
           setInfoText(
-            `${sectionLabel} · ${courseName} · Room ${room.room}. ${seatCount} ${
-              seatCount === 1 ? "seat" : "seats"
-            } assigned in Col-${col}.`
+            `${sectionLabel} · ${courseName} · Room ${room.room}. ${seatCount} seats in this column belong to your section.`
           );
         } else if (seatCount > 0) {
-          setInfoTitle(`Column ${col} · ${sectionLabel} (${seatCount} seats)`);
+          setInfoTitle(`Column ${col} · ${sectionLabel} · ${seatCount} seats`);
           setInfoText(
-            `${courseName} — your section's desks are highlighted in teal & amber (Rows 1–${seatCount}).`
+            `${courseName} — your section's column, marked with gold chairs and blue desks (Rows 1–${seatCount}).`
           );
         } else {
           setInfoTitle(`Column ${col} · Other Section`);
           setInfoText(
-            `This column belongs to another batch/course. Your columns: ${
-              mineCols.length > 0 ? mineCols.map((c) => `Col-${c}`).join(", ") : "See room list"
+            `This column belongs to another section. Your columns: ${
+              mineCols.length > 0 ? mineCols.map((c) => `Col-${c}`).join(", ") : "—"
             }.`
           );
         }
@@ -641,9 +569,8 @@ export default function ExamRoom3DViewer({
     window.addEventListener("resize", onWinResize);
     resize();
 
-    // Initial fly-in
     const portrait = stage.clientWidth < stage.clientHeight * 1.05;
-    const dist = portrait ? 1.32 : 1.08;
+    const dist = portrait ? 1.38 : 1.1;
     flyTo(
       new THREE.Vector3(W * 0.78 * dist, W * 0.72 * dist, D * 0.92 * dist),
       new THREE.Vector3(0, 0.3, 0.5),
@@ -651,7 +578,6 @@ export default function ExamRoom3DViewer({
     );
 
     let rafId = 0;
-    const projV = new THREE.Vector3();
     const animate = () => {
       rafId = requestAnimationFrame(animate);
       const now = performance.now();
@@ -662,29 +588,8 @@ export default function ExamRoom3DViewer({
         controls.target.lerpVectors(tween.g0, tween.g1, e);
         if (k >= 1) tween = null;
       }
-      if (marker.visible && !reduced) {
-        const t = now / 1000;
-        pin.position.y = Math.sin(t * 3.2) * 0.09;
-        const s = 1 + Math.sin(t * 3.2) * 0.16;
-        markerRing.scale.set(s, s, 1);
-        (markerRing.material as THREE.MeshBasicMaterial).opacity = 0.55 + Math.sin(t * 3.2) * 0.3;
-      }
       controls.update();
       renderer.render(scene, camera);
-
-      const labelEl = labelRef.current;
-      if (labelEl && stateRef.current.exactSeat && stateRef.current.tab !== "plan" && marker.visible) {
-        projV.copy(marker.position);
-        projV.y += 1.05;
-        projV.project(camera);
-        if (projV.z > 1) {
-          labelEl.style.display = "none";
-        } else {
-          labelEl.style.display = "block";
-          labelEl.style.left = `${(projV.x * 0.5 + 0.5) * stage.clientWidth}px`;
-          labelEl.style.top = `${(-projV.y * 0.5 + 0.5) * stage.clientHeight}px`;
-        }
-      }
     };
     animate();
 
@@ -702,18 +607,16 @@ export default function ExamRoom3DViewer({
   }, [roomConfig, room.room, courseName, courseCode, sectionLabel, teacherCode, dateStr, timeStr]);
 
   // Camera transitions on tab change
-  const switchTab = (next: ViewTab) => {
-    setTab(next);
+  useEffect(() => {
     const api = sceneApiRef.current;
     const stage = stageRef.current;
     if (!api || !stage) return;
 
-    api.updateMarker(exactSeat, next);
     setTimeout(() => api.resize(), 40);
 
-    if (next === "room") {
+    if (tab === "room") {
       const portrait = stage.clientWidth < stage.clientHeight * 1.05;
-      const dist = portrait ? 1.32 : 1.08;
+      const dist = portrait ? 1.38 : 1.1;
       api.flyTo(
         new THREE.Vector3(api.dims.W * 0.78 * dist, api.dims.W * 0.72 * dist, api.dims.D * 0.92 * dist),
         new THREE.Vector3(0, 0.3, 0.5)
@@ -725,25 +628,20 @@ export default function ExamRoom3DViewer({
           }
         }, 1000);
       }
-    } else if (next === "myseats") {
-      if (exactSeat && api.seatPos[`${exactSeat.col},${exactSeat.row}`]) {
-        const p = api.seatPos[`${exactSeat.col},${exactSeat.row}`];
-        api.flyTo(new THREE.Vector3(p.x + 3.4, 4.4, p.z + 5.6), new THREE.Vector3(p.x, 0.7, p.z));
-      } else {
-        const cols = roomConfig.mineCols.length > 0 ? roomConfig.mineCols : [2];
-        const midCol = cols[Math.floor(cols.length / 2)];
-        const midRow = Math.ceil(roomConfig.rows / 2);
-        const mp = api.seatPos[`${midCol},${midRow}`];
-        if (mp) {
-          api.flyTo(
-            new THREE.Vector3(mp.x + 4.4, 5.4, mp.z + 7.2),
-            new THREE.Vector3(mp.x - 0.5, 0.5, mp.z - 0.4)
-          );
-        }
-      }
-    } else if (next === "pov") {
+    } else if (tab === "mycols") {
       const cols = roomConfig.mineCols.length > 0 ? roomConfig.mineCols : [2];
-      const seat = exactSeat || {
+      const midCol = cols[Math.floor(cols.length / 2)];
+      const midRow = Math.ceil(roomConfig.rows / 2);
+      const mp = api.seatPos[`${midCol},${midRow}`];
+      if (mp) {
+        api.flyTo(
+          new THREE.Vector3(mp.x + 4.6, 5.6, mp.z + 7.4),
+          new THREE.Vector3(mp.x - 0.6, 0.5, mp.z - 0.4)
+        );
+      }
+    } else if (tab === "pov") {
+      const cols = roomConfig.mineCols.length > 0 ? roomConfig.mineCols : [2];
+      const seat = {
         col: cols[Math.min(1, cols.length - 1)],
         row: Math.min(3, roomConfig.rows),
       };
@@ -752,13 +650,13 @@ export default function ExamRoom3DViewer({
         api.flyTo(
           new THREE.Vector3(p.x, 1.32, p.z + 0.72),
           new THREE.Vector3(0.4, 1.75, -api.dims.D / 2),
-          1100
+          1150
         );
       }
     } else {
       api.setAutoRotate(false);
     }
-  };
+  }, [tab, roomConfig]);
 
   const toggleExpand = () => {
     const next = !expanded;
@@ -766,207 +664,193 @@ export default function ExamRoom3DViewer({
     setTimeout(() => sceneApiRef.current?.resize(), 60);
   };
 
-  const handleShare = async () => {
-    const seatLine = exactSeat
-      ? `My seat: Room ${room.room} · Column ${exactSeat.col} · Row ${exactSeat.row}`
-      : `My columns: ${roomConfig.mineCols.map((c) => `Col-${c}`).join(", ")} · Room ${room.room}`;
-    const text = `${courseCode ? `${courseCode} — ` : ""}${courseName}\n${
-      dateStr || ""
-    }${dateStr && timeStr ? " · " : ""}${timeStr || ""}\n${seatLine}\n— via DIUSync`;
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedToast(true);
-      setTimeout(() => setCopiedToast(false), 2400);
-    } catch {
-      // ignore
-    }
-  };
-
   return (
-    <div className="exm-3d-wrap">
-      {/* View Mode Switcher */}
-      <div className="exm-3d-tabs" role="tablist" aria-label="3D Room Views">
+    <div className="exm-p-stagecol">
+      <div className="exm-p-card exm-p-stagecard">
+        <div
+          ref={stageRef}
+          className={`exm-p-stage ${expanded ? "expanded" : ""} ${tab === "plan" ? "showplan" : ""}`}
+        >
+          <div className="exm-p-badges">
+            <span className="exm-p-badge">
+              <DoorOpen className="w-4 h-4" />
+              Room {room.room}
+            </span>
+            {roomConfig.mineCols.length > 0 && (
+              <span className="exm-p-badge gold">
+                Your Col {roomConfig.mineCols.join(", ")}
+              </span>
+            )}
+            <div className="exm-p-stage-actions">
+              {tab !== "plan" && (
+                <button
+                  type="button"
+                  className="exm-p-expandbtn"
+                  onClick={() => {
+                    onTabChange(tab);
+                    const api = sceneApiRef.current;
+                    const stage = stageRef.current;
+                    if (api && stage && tab === "room") {
+                      const portrait = stage.clientWidth < stage.clientHeight * 1.05;
+                      const dist = portrait ? 1.38 : 1.1;
+                      api.flyTo(
+                        new THREE.Vector3(
+                          api.dims.W * 0.78 * dist,
+                          api.dims.W * 0.72 * dist,
+                          api.dims.D * 0.92 * dist
+                        ),
+                        new THREE.Vector3(0, 0.3, 0.5)
+                      );
+                    }
+                  }}
+                  aria-label="Reset camera view"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                </button>
+              )}
+              <button
+                type="button"
+                className="exm-p-expandbtn"
+                onClick={toggleExpand}
+                aria-label={expanded ? "Exit fullscreen 3D view" : "Expand 3D view fullscreen"}
+              >
+                {expanded ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+              </button>
+            </div>
+          </div>
+
+          <div className="exm-p-hint">
+            {tab === "pov"
+              ? "Drag to look around · Pinch to zoom"
+              : tab === "mycols"
+              ? "Your section is blue & gold · Tap any seat"
+              : "Drag to rotate · Pinch or scroll to zoom · Tap a seat"}
+          </div>
+
+          {tab === "plan" && (
+            <div className="exm-p-topplan">
+              <div className="exm-p-boardbar">WHITEBOARD</div>
+              <div className="exm-p-planwrap">
+                <div className="exm-p-doorcol">
+                  <div className="exm-p-door">DOOR</div>
+                </div>
+                <div
+                  className="exm-p-plangrid"
+                  style={{ gridTemplateColumns: `repeat(${roomConfig.cols}, 1fr)` }}
+                >
+                  {Array.from({ length: roomConfig.rows }, (_, ri) => {
+                    const r = ri + 1;
+                    return Array.from({ length: roomConfig.cols }, (__, ci) => {
+                      const c = ci + 1;
+                      const mine = isMineSeat(c, r);
+                      const isSel = selectedCol === c && mine;
+                      return (
+                        <button
+                          type="button"
+                          key={`${c}-${r}`}
+                          className={`exm-p-planseat ${mine ? "mine" : ""} ${isSel ? "exact" : ""}`}
+                          title={`Column ${c} Row ${r}`}
+                          onClick={() => {
+                            setSelectedCol(c);
+                            sceneApiRef.current?.highlightCol(c);
+                            setInfoTitle(`Column ${c} · Row ${r}`);
+                            setInfoText(
+                              mine
+                                ? `${sectionLabel} · ${courseName} · Room ${room.room}`
+                                : `Column ${c} belongs to another section.`
+                            );
+                          }}
+                        >
+                          R{r}
+                        </button>
+                      );
+                    });
+                  })}
+                </div>
+              </div>
+              <div
+                className="exm-p-plancols"
+                style={{ gridTemplateColumns: `repeat(${roomConfig.cols}, 1fr)` }}
+              >
+                {Array.from({ length: roomConfig.cols }, (_, ci) => {
+                  const c = ci + 1;
+                  const isMineCol = roomConfig.mineCols.includes(c);
+                  return (
+                    <span key={c} className={isMineCol ? "mine" : ""}>
+                      C{c}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Tucked Info Card matching prototype */}
+        <div className="exm-p-infocard">
+          <div className="exm-p-infodot">
+            <MapPin className="w-5 h-5" />
+          </div>
+          <div>
+            <h3>{infoTitle}</h3>
+            <p>{infoText}</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Prototype Floating Navy & Gold Tabbar */}
+      <nav className="exm-p-tabbar" role="tablist" aria-label="Room views">
         <button
           type="button"
           role="tab"
           aria-selected={tab === "room"}
-          className={`exm-3d-tab ${tab === "room" ? "on" : ""}`}
-          onClick={() => switchTab("room")}
+          className="exm-p-tab"
+          onClick={() => onTabChange("room")}
         >
-          <Box className="w-3.5 h-3.5" />
+          <Box className="w-[18px] h-[18px]" />
           <span>3D Room</span>
         </button>
         <button
           type="button"
           role="tab"
-          aria-selected={tab === "myseats"}
-          className={`exm-3d-tab ${tab === "myseats" ? "on" : ""}`}
-          onClick={() => switchTab("myseats")}
+          aria-selected={tab === "mycols"}
+          className="exm-p-tab"
+          onClick={() => onTabChange("mycols")}
         >
-          <MapPin className="w-3.5 h-3.5" />
-          <span>My Columns</span>
+          <MapPin className="w-[18px] h-[18px]" />
+          <span>My Cols</span>
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={tab === "pov"}
-          className={`exm-3d-tab ${tab === "pov" ? "on" : ""}`}
-          onClick={() => switchTab("pov")}
+          className="exm-p-tab"
+          onClick={() => onTabChange("pov")}
         >
-          <Eye className="w-3.5 h-3.5" />
+          <Eye className="w-[18px] h-[18px]" />
           <span>Front POV</span>
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={tab === "plan"}
-          className={`exm-3d-tab ${tab === "plan" ? "on" : ""}`}
-          onClick={() => switchTab("plan")}
+          className="exm-p-tab"
+          onClick={() => onTabChange("plan")}
         >
-          <Grid3X3 className="w-3.5 h-3.5" />
+          <Grid3X3 className="w-[18px] h-[18px]" />
           <span>Top Plan</span>
         </button>
-      </div>
-
-      {/* Interactive 3D Stage */}
-      <div
-        ref={stageRef}
-        className={`exm-3d-stage ${expanded ? "expanded" : ""} ${tab === "plan" ? "showplan" : ""}`}
-      >
-        {/* Top Overlay Badges */}
-        <div className="exm-3d-badges">
-          <span className="exm-3d-badge">
-            <DoorOpen className="w-3.5 h-3.5" />
-            Room {room.room}
-          </span>
-          {roomConfig.mineCols.length > 0 && (
-            <span className="exm-3d-badge accent">
-              Col {roomConfig.mineCols.join(", ")}
-            </span>
-          )}
-          <div className="exm-3d-stage-actions">
-            {tab !== "plan" && (
-              <button
-                type="button"
-                className="exm-3d-expand"
-                onClick={() => switchTab(tab)}
-                aria-label="Reset camera view"
-                title="Reset camera view"
-              >
-                <RotateCcw className="w-4 h-4" />
-              </button>
-            )}
-            <button
-              type="button"
-              className="exm-3d-expand"
-              onClick={toggleExpand}
-              aria-label={expanded ? "Exit fullscreen 3D view" : "Expand 3D view"}
-              title={expanded ? "Exit fullscreen" : "Fullscreen 3D view"}
-            >
-              {expanded ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Floating Exact Seat Label */}
-        <div ref={labelRef} className="exm-3d-seatlabel">
-          {exactSeat ? (
-            <>
-              Your Seat · <b>Col {exactSeat.col} · Row {exactSeat.row}</b>
-            </>
-          ) : null}
-        </div>
-
-        <div className="exm-3d-hint">
-          {tab === "pov"
-            ? "Drag to look around · Pinch to zoom"
-            : "Drag to rotate · Pinch or scroll to zoom · Tap any desk"}
-        </div>
-
-        {/* 2D Top-Down Plan View */}
-        {tab === "plan" && (
-          <div className="exm-topplan">
-            <div className="exm-boardbar">WHITEBOARD</div>
-            <div className="exm-planwrap">
-              <div className="exm-doorcol">
-                <div className="exm-door">DOOR</div>
-              </div>
-              <div
-                className="exm-plangrid"
-                style={{ gridTemplateColumns: `repeat(${roomConfig.cols}, minmax(0, 1fr))` }}
-              >
-                {Array.from({ length: roomConfig.rows }, (_, ri) => {
-                  const r = ri + 1;
-                  return Array.from({ length: roomConfig.cols }, (__, ci) => {
-                    const c = ci + 1;
-                    const mine = isMineSeat(c, r);
-                    const exact = exactSeat?.col === c && exactSeat?.row === r;
-                    return (
-                      <button
-                        type="button"
-                        key={`${c}-${r}`}
-                        className={`exm-planseat ${mine ? "mine" : ""} ${exact ? "exact" : ""}`}
-                        title={`Col-${c} Row ${r}`}
-                        onClick={() => {
-                          setExactSeat({ col: c, row: r });
-                          setSelectedCol(c);
-                          sceneApiRef.current?.highlightCol(c);
-                          setInfoTitle(`Selected: Room ${room.room} · Col-${c} · Row ${r}`);
-                          setInfoText(
-                            mine
-                              ? `${sectionLabel} · ${courseName}. Assigned seat in your section.`
-                              : `Col-${c} Row ${r} belongs to another section.`
-                          );
-                        }}
-                      >
-                        R{r}
-                      </button>
-                    );
-                  });
-                })}
-              </div>
-            </div>
-            <div
-              className="exm-plancols"
-              style={{ gridTemplateColumns: `repeat(${roomConfig.cols}, minmax(0, 1fr))` }}
-            >
-              {Array.from({ length: roomConfig.cols }, (_, ci) => {
-                const c = ci + 1;
-                const isMineCol = roomConfig.mineCols.includes(c);
-                return (
-                  <span key={c} className={isMineCol ? "mine" : ""}>
-                    C{c}
-                  </span>
-                );
-              })}
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Legend + Info Card + Share */}
-      <div className="exm-3d-footer">
-        <div className="exm-3d-legend">
-          <span>
-            <i className="sw-mine" /> Your columns
-          </span>
-          <span>
-            <i className="sw-other" /> Other section
-          </span>
-          {selectedCol > 0 && <span className="exm-3d-colpill">Selected: Col-{selectedCol}</span>}
-        </div>
-
-        <div className="exm-3d-infocard">
-          <div className="min-w-0 flex-1">
-            <h4>{infoTitle}</h4>
-            <p>{infoText}</p>
-          </div>
-          <button type="button" className="exm-3d-sharebtn" onClick={handleShare}>
-            {copiedToast ? <Check className="w-3.5 h-3.5" /> : <Share2 className="w-3.5 h-3.5" />}
-            <span>{copiedToast ? "Copied" : "Share"}</span>
-          </button>
-        </div>
-      </div>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "columns"}
+          className="exm-p-tab"
+          onClick={() => onTabChange("columns")}
+        >
+          <Columns3 className="w-[18px] h-[18px]" />
+          <span>Columns</span>
+        </button>
+      </nav>
     </div>
   );
 }
