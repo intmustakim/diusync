@@ -12,6 +12,8 @@ import {
   Check,
   DoorOpen,
   RotateCcw,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 import type { ExamRoomDetail } from "./ExamRoomColumnsModal";
 
@@ -142,6 +144,8 @@ export default function ExamRoom3DViewer({
   const engineRef = useRef<{
     reset: () => void;
     resize: () => void;
+    zoomIn: () => void;
+    zoomOut: () => void;
   } | null>(null);
 
   // Polished HTML5 Canvas 3D Engine (theme-aware Light & Dark)
@@ -463,8 +467,10 @@ export default function ExamRoom3DViewer({
       { layer: 2 }
     );
 
-    // Amber top architectural trim + subtle baseboards
+    // Amber top architectural trim, corner pillars & subtle baseboards
     addBox(0, RH - 0.06, -hd + 0.04, RW, 0.1, 0.08, "#f59e0b", { layer: 3, k: 1.1 });
+    addBox(-hw + 0.08, RH / 2, -hd + 0.08, 0.16, RH, 0.16, pal.boardFrame, { layer: 3, k: 0.95 });
+    addBox(hw - 0.08, RH / 2, -hd + 0.08, 0.16, RH, 0.16, pal.boardFrame, { layer: 3, k: 0.95 });
     addBox(0, 0.06, -hd + 0.025, RW, 0.12, 0.05, pal.boardFrame, { layer: 3, k: 0.9 });
     addBox(-hw + 0.025, 0.06, 0, 0.05, 0.12, RD, pal.boardFrame, { layer: 3, k: 0.9 });
     addBox(hw - 0.025, 0.06, 0, 0.05, 0.12, RD, pal.boardFrame, { layer: 3, k: 0.9 });
@@ -1128,9 +1134,6 @@ export default function ExamRoom3DViewer({
       down = null;
       cv.style.cursor = hovered ? "pointer" : "grab";
     };
-    cv.ondblclick = () => {
-      to(defaults(sub), 450);
-    };
 
     cv.onpointerup = onPointerUp;
     cv.onpointercancel = (e) => {
@@ -1166,6 +1169,8 @@ export default function ExamRoom3DViewer({
         to(defaults(sub), 600);
       },
       resize: () => setTimeout(resize, 30),
+      zoomIn: () => zoom(1 / 1.18),
+      zoomOut: () => zoom(1.18),
     };
 
     return () => {
@@ -1176,6 +1181,7 @@ export default function ExamRoom3DViewer({
       cv.onpointermove = null;
       cv.onpointerup = null;
       cv.onpointercancel = null;
+      cv.ondblclick = null;
       engineRef.current = null;
     };
   }, [sub, isDark, roomConfig, courseName, sectionLabel, teacherCode, timeStr]);
@@ -1275,14 +1281,32 @@ export default function ExamRoom3DViewer({
           </span>
           <span className="sp" />
           {sub !== "plan" && (
-            <button
-              type="button"
-              className="sm-vb"
-              aria-label="Reset view"
-              onClick={() => engineRef.current?.reset()}
-            >
-              <RotateCcw className="i" />
-            </button>
+            <>
+              <button
+                type="button"
+                className="sm-vb"
+                aria-label="Zoom in"
+                onClick={() => engineRef.current?.zoomIn()}
+              >
+                <ZoomIn className="i" />
+              </button>
+              <button
+                type="button"
+                className="sm-vb"
+                aria-label="Zoom out"
+                onClick={() => engineRef.current?.zoomOut()}
+              >
+                <ZoomOut className="i" />
+              </button>
+              <button
+                type="button"
+                className="sm-vb"
+                aria-label="Reset view"
+                onClick={() => engineRef.current?.reset()}
+              >
+                <RotateCcw className="i" />
+              </button>
+            </>
           )}
           <button
             type="button"
