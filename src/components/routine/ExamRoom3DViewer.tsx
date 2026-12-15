@@ -1452,57 +1452,6 @@ export default function ExamRoom3DViewer({
 
   return (
     <div className="sm-3d-wrap">
-      {/* 4 Sub-mode Tabs */}
-      <div className="sm-sub" role="group" aria-label="3D mode">
-        <button
-          type="button"
-          aria-pressed={sub === "3d"}
-          onClick={() => {
-            setSub("3d");
-            setSelectedCell(null);
-            setInfoHeadline("Your columns are highlighted in teal & amber");
-          }}
-        >
-          <Box className="i" />
-          <span>3D room</span>
-        </button>
-        <button
-          type="button"
-          aria-pressed={sub === "mine"}
-          onClick={() => {
-            setSub("mine");
-            setSelectedCell(null);
-            setInfoHeadline("Your columns are highlighted in teal & amber");
-          }}
-        >
-          <MapPin className="i" />
-          <span>My columns</span>
-        </button>
-        <button
-          type="button"
-          aria-pressed={sub === "pov"}
-          onClick={() => {
-            setSub("pov");
-            setSelectedCell(null);
-            setInfoHeadline("Your columns are highlighted in teal & amber");
-          }}
-        >
-          <Eye className="i" />
-          <span>Front POV</span>
-        </button>
-        <button
-          type="button"
-          aria-pressed={sub === "plan"}
-          onClick={() => {
-            setSub("plan");
-            setSelectedCell(null);
-          }}
-        >
-          <Grid3X3 className="i" />
-          <span>Top plan</span>
-        </button>
-      </div>
-
       {/* 3D Canvas / Top Plan Viewport */}
       <div ref={viewWrapRef} className={`sm-vw ${expanded ? "fs" : ""}`}>
         <div className="sm-vt">
@@ -1570,7 +1519,7 @@ export default function ExamRoom3DViewer({
         </div>
 
         {sub === "plan" ? (
-          <div className="sm-pl" style={{ paddingTop: 64 }}>
+          <div className="sm-pl" style={{ paddingTop: 64, paddingBottom: 76 }}>
             <div className="sm-bd2">WHITEBOARD</div>
             <div className="sm-pr">
               <div className="sm-dr">DOOR</div>
@@ -1627,6 +1576,57 @@ export default function ExamRoom3DViewer({
         ) : (
           <canvas ref={canvasRef} id="cv" role="img" aria-label="3D view of the exam room" />
         )}
+
+        {/* 4 Sub-mode Tabs docked inside bottom of Room Viewport */}
+        <div className="sm-sub sm-sub-dock" role="group" aria-label="3D mode">
+          <button
+            type="button"
+            aria-pressed={sub === "3d"}
+            onClick={() => {
+              setSub("3d");
+              setSelectedCell(null);
+              setInfoHeadline("Your columns are highlighted in teal & amber");
+            }}
+          >
+            <Box className="i" />
+            <span>3D room</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={sub === "mine"}
+            onClick={() => {
+              setSub("mine");
+              setSelectedCell(null);
+              setInfoHeadline("Your columns are highlighted in teal & amber");
+            }}
+          >
+            <MapPin className="i" />
+            <span>My columns</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={sub === "pov"}
+            onClick={() => {
+              setSub("pov");
+              setSelectedCell(null);
+              setInfoHeadline("Your columns are highlighted in teal & amber");
+            }}
+          >
+            <Eye className="i" />
+            <span>Front POV</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={sub === "plan"}
+            onClick={() => {
+              setSub("plan");
+              setSelectedCell(null);
+            }}
+          >
+            <Grid3X3 className="i" />
+            <span>Top plan</span>
+          </button>
+        </div>
       </div>
 
       {/* Legend */}
