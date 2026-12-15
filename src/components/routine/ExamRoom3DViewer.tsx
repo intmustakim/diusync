@@ -255,6 +255,12 @@ export default function ExamRoom3DViewer({
     const faces: Face3D[] = [];
     const labels: { x: number; z: number; t: string; on: boolean }[] = [];
     const assigned: { x: number; z: number; c: number; r: number; n: number }[] = [];
+    const chairBacks: {
+      front: number[][];
+      back: number[][];
+      me: boolean;
+      dim: boolean;
+    }[] = [];
     let board: number[][] | null = null;
 
     const addFace = (
@@ -723,23 +729,46 @@ export default function ExamRoom3DViewer({
           { layer: 1, alpha: isDark ? 0.25 : 0.11, k: 1 }
         );
 
-        // 4 slim dark-steel chair legs + under-seat book rack
-        addBox(xx - 0.27, 0.22, zz + 0.06, 0.045, 0.44, 0.045, frameCol, { layer: 5, dim });
-        addBox(xx + 0.27, 0.22, zz + 0.06, 0.045, 0.44, 0.045, frameCol, { layer: 5, dim });
-        addBox(xx - 0.27, 0.22, zz + 0.54, 0.045, 0.44, 0.045, frameCol, { layer: 5, dim });
-        addBox(xx + 0.27, 0.22, zz + 0.54, 0.045, 0.44, 0.045, frameCol, { layer: 5, dim });
-        addBox(xx, 0.21, zz + 0.3, 0.52, 0.025, 0.44, rackCol, { layer: 5, dim });
+        // 4 slim dark-steel chair legs + side cross-bars + under-seat wire rack
+        addBox(xx - 0.27, 0.23, zz + 0.06, 0.045, 0.46, 0.045, frameCol, { layer: 5, dim });
+        addBox(xx + 0.27, 0.23, zz + 0.06, 0.045, 0.46, 0.045, frameCol, { layer: 5, dim });
+        addBox(xx - 0.27, 0.23, zz + 0.54, 0.045, 0.46, 0.045, frameCol, { layer: 5, dim });
+        addBox(xx + 0.27, 0.23, zz + 0.54, 0.045, 0.46, 0.045, frameCol, { layer: 5, dim });
+        // Side horizontal rails & front/back cross-bars (matches real DIU chair)
+        addBox(xx - 0.27, 0.16, zz + 0.3, 0.03, 0.03, 0.48, frameCol, { layer: 5, dim });
+        addBox(xx + 0.27, 0.16, zz + 0.3, 0.03, 0.03, 0.48, frameCol, { layer: 5, dim });
+        addBox(xx, 0.16, zz + 0.06, 0.54, 0.03, 0.03, frameCol, { layer: 5, dim });
+        addBox(xx, 0.16, zz + 0.54, 0.54, 0.03, 0.03, frameCol, { layer: 5, dim });
+        addBox(xx, 0.2, zz + 0.3, 0.52, 0.02, 0.44, rackCol, { layer: 5, dim });
 
         // DIU wooden seat pan
         addBox(xx, 0.46, zz + 0.3, 0.62, 0.055, 0.56, seatWood, { layer: 5, seat: 1, tag, dim });
 
-        // 2 slim metal backrest uprights + horizontal wooden backrest
-        addBox(xx - 0.24, 0.68, zz + 0.56, 0.04, 0.44, 0.04, frameCol, { layer: 5, dim });
-        addBox(xx + 0.24, 0.68, zz + 0.56, 0.04, 0.44, 0.04, frameCol, { layer: 5, dim });
-        addBox(xx, 0.86, zz + 0.57, 0.62, 0.25, 0.05, backWood, { layer: 5, dim, tag });
+        // 2 slim metal backrest uprights + taller DIU wooden backrest
+        addBox(xx - 0.28, 0.74, zz + 0.56, 0.04, 0.58, 0.04, frameCol, { layer: 5, dim });
+        addBox(xx + 0.28, 0.74, zz + 0.56, 0.04, 0.58, 0.04, frameCol, { layer: 5, dim });
+        addBox(xx, 0.87, zz + 0.57, 0.58, 0.34, 0.05, backWood, { layer: 5, dim, tag });
 
-        // Right-side metal arm support + dark tablet-arm writing pad
-        addBox(xx + 0.3, 0.6, zz + 0.1, 0.045, 0.26, 0.05, frameCol, { layer: 5, dim });
+        // Store front & back backrest quads for 3D "DIU" engraving
+        chairBacks.push({
+          front: [
+            [xx - 0.26, 1.02, zz + 0.542],
+            [xx + 0.26, 1.02, zz + 0.542],
+            [xx - 0.26, 0.72, zz + 0.542],
+            [xx + 0.26, 0.72, zz + 0.542],
+          ],
+          back: [
+            [xx + 0.26, 1.02, zz + 0.598],
+            [xx - 0.26, 1.02, zz + 0.598],
+            [xx + 0.26, 0.72, zz + 0.598],
+            [xx - 0.26, 0.72, zz + 0.598],
+          ],
+          me,
+          dim,
+        });
+
+        // Front-right metal support arm + dark tablet-arm writing pad
+        addBox(xx + 0.28, 0.6, zz + 0.07, 0.045, 0.28, 0.045, frameCol, { layer: 5, dim });
         addBox(xx + 0.14, 0.74, zz - 0.12, 0.54, 0.045, 0.68, padCol, {
           layer: 5,
           seat: 1,
@@ -1003,6 +1032,50 @@ export default function ExamRoom3DViewer({
           ctx.restore();
         }
       }
+
+      // Draw "DIU" engraving in 3D on both front & back of every chair backrest
+      const drawChairDIU = (quad: number[][], normal: number[], isMe: boolean, isDim: boolean) => {
+        const dist = Math.hypot(eye[0] - quad[0][0], eye[1] - quad[0][1], eye[2] - quad[0][2]) || 1;
+        if (F / dist < 24) return;
+        if (dot(vec(eye, quad[0]), normal) <= 0) return;
+        const a = proj(quad[0]);
+        const b = proj(quad[1]);
+        const c = proj(quad[2]);
+        const d = proj(quad[3]);
+        if (!a || !b || !c || !d) return;
+
+        ctx.save();
+        ctx.globalAlpha = sub === "mine" && isDim ? 0.28 : 0.82;
+        ctx.beginPath();
+        ctx.moveTo(a[0], a[1]);
+        ctx.lineTo(b[0], b[1]);
+        ctx.lineTo(d[0], d[1]);
+        ctx.lineTo(c[0], c[1]);
+        ctx.closePath();
+        ctx.clip();
+
+        const ux = (b[0] - a[0] + (d[0] - c[0])) / 2;
+        const uy = (b[1] - a[1] + (d[1] - c[1])) / 2;
+        const vx = (c[0] - a[0] + (d[0] - b[0])) / 2;
+        const vy = (c[1] - a[1] + (d[1] - b[1])) / 2;
+        const cx = (a[0] + b[0] + c[0] + d[0]) / 4;
+        const cy = (a[1] + b[1] + c[1] + d[1]) / 4;
+        const ox = cx - ux * 0.5 - vx * 0.5;
+        const oy = cy - uy * 0.5 - vy * 0.5;
+
+        ctx.transform(ux / 100, uy / 100, vx / 60, vy / 60, ox, oy);
+        ctx.fillStyle = isMe ? "#451a03" : isDark ? "#2a1608" : "#3f200b";
+        ctx.font = "900 32px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("DIU", 50, 31);
+        ctx.restore();
+      };
+
+      chairBacks.forEach((cb) => {
+        drawChairDIU(cb.front, [0, 0, -1], cb.me, cb.dim);
+        drawChairDIU(cb.back, [0, 0, 1], cb.me, cb.dim);
+      });
 
       labels.forEach((l) => {
         const p = proj([l.x, 0.02, l.z]);
