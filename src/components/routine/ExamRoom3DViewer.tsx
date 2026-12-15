@@ -209,6 +209,7 @@ export default function ExamRoom3DViewer({
     let H = 0;
     let dpr = 1;
     let sel: { c: number; r: number } | null = null;
+    let hovered: { c: number; r: number } | null = null;
     let anim: {
       t0: number;
       dur: number;
@@ -627,11 +628,13 @@ export default function ExamRoom3DViewer({
       [2.6, 1.0, -hd + 0.07],
     ];
 
-    // Teacher podium + exam booklet + teacher chair
+    // Teacher podium + exam booklet + laptop + teacher chair
     addBox(3.7, 0.6, -hd + 1.0, 0.9, 1.2, 0.7, pal.podium, { layer: 4 });
     addBox(3.7, 1.23, -hd + 1.0, 1.02, 0.07, 0.8, pal.door, { layer: 4 });
     addBox(3.7, 0.92, -hd + 1.36, 0.72, 0.05, 0.02, "#f59e0b", { layer: 4, k: 1.1 });
-    addBox(3.68, 1.28, -hd + 0.98, 0.44, 0.02, 0.32, pal.paper, { layer: 4 });
+    addBox(3.52, 1.28, -hd + 1.02, 0.34, 0.02, 0.26, pal.paper, { layer: 4 });
+    addBox(3.88, 1.28, -hd + 1.0, 0.32, 0.025, 0.24, "#334155", { layer: 4 });
+    addBox(3.88, 1.39, -hd + 0.89, 0.32, 0.22, 0.02, "#1e293b", { layer: 4 });
     addBox(3.7, 0.46, -hd + 0.48, 0.56, 0.07, 0.5, pal.chairOther, { layer: 4 });
     addBox(3.7, 0.78, -hd + 0.25, 0.56, 0.5, 0.06, pal.chairOther, { layer: 4 });
 
@@ -845,6 +848,7 @@ export default function ExamRoom3DViewer({
 
         const dm = sub === "mine" && f2.dim;
         const selF = sel && f2.tag && f2.tag.c === sel.c && f2.tag.r === sel.r;
+        const hovF = hovered && f2.tag && f2.tag.c === hovered.c && f2.tag.r === hovered.r;
         ctx.globalAlpha = f2.alpha * (dm ? 0.3 : 1);
         ctx.beginPath();
         ctx.moveTo(pts[0][0], pts[0][1]);
@@ -852,9 +856,16 @@ export default function ExamRoom3DViewer({
         ctx.closePath();
         ctx.fillStyle = selF && f2.top ? "#fbbf24" : f2.fill;
         ctx.fill();
+        if (hovF && f2.top && !selF) {
+          ctx.save();
+          ctx.globalAlpha = 0.18;
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
+          ctx.restore();
+        }
         if (f2.layer >= 3) {
-          ctx.strokeStyle = selF && f2.top ? "#f59e0b" : pal.stroke;
-          ctx.lineWidth = selF && f2.top ? 2.2 : 1;
+          ctx.strokeStyle = selF && f2.top ? "#f59e0b" : hovF && f2.top ? "#14b8a6" : pal.stroke;
+          ctx.lineWidth = selF && f2.top ? 2.4 : hovF && f2.top ? 1.8 : 1;
           ctx.stroke();
         }
         if (f2.top && f2.tag) hits.push({ p: pts, t: f2.tag, z: f2.d || 0 });
@@ -896,6 +907,8 @@ export default function ExamRoom3DViewer({
             28,
             440
           );
+          ctx.fillStyle = "rgba(20, 184, 166, 0.35)";
+          ctx.fillRect(150, 40, 220, 2);
           ctx.fillStyle = "#0f172a";
           ctx.font = "800 31px Geist, Arial, sans-serif";
           ctx.fillText(courseName, 260, 66, 440);
@@ -936,16 +949,36 @@ export default function ExamRoom3DViewer({
         ctx.restore();
       });
 
+      // Subtle Row labels along the left aisle
+      for (let rr = 1; rr <= EXAM_ROWS; rr++) {
+        const rp = proj([X0 - 1.15, 0.02, Z0 + (rr - 1) * SZ]);
+        if (!rp) continue;
+        const rs = Math.max(0.55, Math.min(1.1, F / (rp[2] * 42)));
+        ctx.save();
+        ctx.translate(rp[0], rp[1]);
+        ctx.fillStyle = isDark ? "rgba(148, 163, 184, 0.55)" : "rgba(51, 65, 85, 0.65)";
+        ctx.font = `700 ${11 * rs}px Geist, Arial, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`R${rr}`, 0, 0);
+        ctx.restore();
+      }
+
       assigned.forEach((a) => {
         const distToSeat = Math.hypot(eye[0] - a.x, eye[1], eye[2] - a.z) || 1;
         if (sub === "3d" && F / distToSeat < 30) return;
         const p = proj([a.x, 1.1, a.z]);
         if (!p) return;
         const r = Math.max(7, Math.min(15, (F / p[2]) * 0.22));
+        ctx.save();
+        ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 2;
         ctx.fillStyle = isDark ? "#0b0f17" : "#ffffff";
         ctx.beginPath();
-        ctx.arc(p[0], p[1], r + 2, 0, 6.3);
+        ctx.arc(p[0], p[1], r + 2.2, 0, 6.3);
         ctx.fill();
+        ctx.restore();
         ctx.fillStyle = "#14b8a6";
         ctx.beginPath();
         ctx.arc(p[0], p[1], r, 0, 6.3);
@@ -1027,6 +1060,7 @@ export default function ExamRoom3DViewer({
       cv.setPointerCapture(e.pointerId);
       pts[e.pointerId] = [e.clientX, e.clientY];
       down = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 };
+      cv.style.cursor = "grabbing";
       anim = null;
       const keys = Object.keys(pts);
       if (keys.length === 2) {
@@ -1037,7 +1071,20 @@ export default function ExamRoom3DViewer({
     };
 
     cv.onpointermove = (e) => {
-      if (!pts[e.pointerId]) return;
+      if (!pts[e.pointerId]) {
+        if (e.pointerType === "mouse") {
+          const r = cv.getBoundingClientRect();
+          const h = hitTest(e.clientX - r.left, e.clientY - r.top);
+          const nextHov = h ? { c: h.t.c, r: h.t.r } : null;
+          const changed =
+            (nextHov?.c ?? null) !== (hovered?.c ?? null) ||
+            (nextHov?.r ?? null) !== (hovered?.r ?? null);
+          hovered = nextHov;
+          cv.style.cursor = hovered ? "pointer" : "grab";
+          if (changed) kick();
+        }
+        return;
+      }
       const px = pts[e.pointerId];
       const dx = e.clientX - px[0];
       const dy = e.clientY - px[1];
@@ -1079,12 +1126,20 @@ export default function ExamRoom3DViewer({
         kick();
       }
       down = null;
+      cv.style.cursor = hovered ? "pointer" : "grab";
+    };
+    cv.ondblclick = () => {
+      to(defaults(sub), 450);
     };
 
     cv.onpointerup = onPointerUp;
     cv.onpointercancel = (e) => {
       delete pts[e.pointerId];
       down = null;
+      cv.style.cursor = hovered ? "pointer" : "grab";
+    };
+    cv.ondblclick = () => {
+      to(defaults(sub), 450);
     };
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
