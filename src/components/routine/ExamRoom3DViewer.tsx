@@ -1414,7 +1414,10 @@ export default function ExamRoom3DViewer({
         setInfoHeadline("Your columns are highlighted in teal & amber");
         to(defaults(sub), 600);
       },
-      resize: () => setTimeout(resize, 30),
+      resize: () => {
+        requestAnimationFrame(resize);
+        setTimeout(resize, 60);
+      },
       zoomIn: () => zoom(1 / 1.18),
       zoomOut: () => zoom(1.18),
     };
