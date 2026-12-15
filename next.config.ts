@@ -89,6 +89,13 @@ const nextConfig: NextConfig = {
     ],
   },
   serverExternalPackages: ['@napi-rs/canvas', 'sharp', 'pdfjs-dist', 'firebase-admin'],
+  outputFileTracingExcludes: {
+    '*': [
+      './public/figures/**',
+      './parser_engine/**',
+      './diusync_api/**',
+    ],
+  },
   experimental: {
     proxyClientMaxBodySize: '100mb',
     serverActions: {
