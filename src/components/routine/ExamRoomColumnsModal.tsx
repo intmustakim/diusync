@@ -133,7 +133,7 @@ export function ExamRoomColumnsModal({
 }) {
   const [mounted, setMounted] = useState(false);
   const [selectedRoomIdx, setSelectedRoomIdx] = useState<number | null>(null);
-  const [roomViewMode, setRoomViewMode] = useState<"columns" | "3d">("columns");
+  const [roomViewMode, setRoomViewMode] = useState<"both" | "columns" | "3d">("both");
 
   useEffect(() => {
     setMounted(true);
@@ -142,7 +142,7 @@ export function ExamRoomColumnsModal({
   // Always start on Step 1 (Room List) whenever opening a different exam card
   useEffect(() => {
     setSelectedRoomIdx(null);
-    setRoomViewMode("columns");
+    setRoomViewMode("both");
   }, [item]);
 
   useEffect(() => {
@@ -365,6 +365,15 @@ export function ExamRoomColumnsModal({
                   <button
                     type="button"
                     role="tab"
+                    aria-selected={roomViewMode === "both"}
+                    className={roomViewMode === "both" ? "on" : ""}
+                    onClick={() => setRoomViewMode("both")}
+                  >
+                    <span>Both</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
                     aria-selected={roomViewMode === "columns"}
                     className={roomViewMode === "columns" ? "on" : ""}
                     onClick={() => setRoomViewMode("columns")}
@@ -402,7 +411,10 @@ export function ExamRoomColumnsModal({
                 )}
               </div>
 
-              {roomViewMode === "3d" ? (
+              {(roomViewMode === "both" || roomViewMode === "columns") &&
+                renderColumnGrid(activeRoom)}
+
+              {(roomViewMode === "both" || roomViewMode === "3d") && (
                 <ExamRoom3DViewer
                   room={activeRoom}
                   courseName={item.courseName || item.courseCode || "Exam Seat Plan"}
@@ -412,8 +424,6 @@ export function ExamRoomColumnsModal({
                   dateStr={dateStr ? `${item.day ? `${item.day}, ` : ""}${dateStr}` : undefined}
                   timeStr={timeStr || undefined}
                 />
-              ) : (
-                renderColumnGrid(activeRoom)
               )}
             </>
           ) : (
@@ -456,7 +466,7 @@ export function ExamRoomColumnsModal({
                         {r.seats ? <span className="exm-item-seats">{r.seats} seats</span> : null}
                         <span className="exm-item-go">
                           <Columns3 className="w-3.5 h-3.5" />
-                          <span>View columns</span>
+                          <span>Columns &amp; 3D</span>
                           <ChevronRight className="w-4 h-4" />
                         </span>
                       </div>
