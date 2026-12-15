@@ -12,8 +12,6 @@ import {
   Check,
   DoorOpen,
   RotateCcw,
-  ZoomIn,
-  ZoomOut,
 } from "lucide-react";
 import type { ExamRoomDetail } from "./ExamRoomColumnsModal";
 
@@ -144,8 +142,6 @@ export default function ExamRoom3DViewer({
   const engineRef = useRef<{
     reset: () => void;
     resize: () => void;
-    zoomIn: () => void;
-    zoomOut: () => void;
   } | null>(null);
 
   // Polished HTML5 Canvas 3D Engine (theme-aware Light & Dark)
@@ -528,7 +524,42 @@ export default function ExamRoom3DViewer({
     addBox(-hw + 0.025, 0.06, 0, 0.05, 0.12, RD, pal.boardFrame, { layer: 3, k: 0.9 });
     addBox(hw - 0.025, 0.06, 0, 0.05, 0.12, RD, pal.boardFrame, { layer: 3, k: 0.9 });
 
-    // Windows with sills, mullions & subtle floor light
+    // Subtle wall-to-floor ambient occlusion shadow along back, left, right walls
+    addFace(
+      [
+        [-hw, 0.005, -hd],
+        [-hw, 0.005, -hd + 0.45],
+        [hw, 0.005, -hd + 0.45],
+        [hw, 0.005, -hd],
+      ],
+      [0, 1, 0],
+      "#000000",
+      { layer: 1, alpha: isDark ? 0.24 : 0.09, k: 1 }
+    );
+    addFace(
+      [
+        [-hw, 0.005, -hd],
+        [-hw, 0.005, hd],
+        [-hw + 0.4, 0.005, hd],
+        [-hw + 0.4, 0.005, -hd],
+      ],
+      [0, 1, 0],
+      "#000000",
+      { layer: 1, alpha: isDark ? 0.2 : 0.07, k: 1 }
+    );
+    addFace(
+      [
+        [hw - 0.4, 0.005, -hd],
+        [hw - 0.4, 0.005, hd],
+        [hw, 0.005, hd],
+        [hw, 0.005, -hd],
+      ],
+      [0, 1, 0],
+      "#000000",
+      { layer: 1, alpha: isDark ? 0.2 : 0.07, k: 1 }
+    );
+
+    // Windows with sills, mullions, DIU curtain drapes & subtle floor light
     [-2.6, 0.1, 2.8].forEach((z) => {
       addFace(
         [
@@ -552,10 +583,16 @@ export default function ExamRoom3DViewer({
         pal.win,
         { layer: 3, k: 1.18 }
       );
-      // Window mullions & sill
+      // Window mullions, sill & sleek side curtain drapes
       addBox(-hw + 0.04, 2.0, z, 0.04, 1.2, 0.05, pal.boardFrame, { layer: 3 });
       addBox(-hw + 0.04, 2.0, z, 0.04, 0.05, 1.6, pal.boardFrame, { layer: 3 });
       addBox(-hw + 0.08, 1.34, z, 0.14, 0.06, 1.78, pal.boardFrame, { layer: 3, k: 1.05 });
+      addBox(-hw + 0.05, 2.0, z - 0.78, 0.05, 1.36, 0.16, isDark ? "#0f766e" : "#1e293b", {
+        layer: 3,
+      });
+      addBox(-hw + 0.05, 2.0, z + 0.78, 0.05, 1.36, 0.16, isDark ? "#0f766e" : "#1e293b", {
+        layer: 3,
+      });
       // Subtle floor daylight reflection
       addFace(
         [
@@ -1416,8 +1453,6 @@ export default function ExamRoom3DViewer({
         requestAnimationFrame(resize);
         setTimeout(resize, 60);
       },
-      zoomIn: () => zoom(1 / 1.18),
-      zoomOut: () => zoom(1.18),
     };
 
     return () => {
@@ -1479,32 +1514,14 @@ export default function ExamRoom3DViewer({
           </span>
           <span className="sp" />
           {sub !== "plan" && (
-            <>
-              <button
-                type="button"
-                className="sm-vb"
-                aria-label="Zoom in"
-                onClick={() => engineRef.current?.zoomIn()}
-              >
-                <ZoomIn className="i" />
-              </button>
-              <button
-                type="button"
-                className="sm-vb"
-                aria-label="Zoom out"
-                onClick={() => engineRef.current?.zoomOut()}
-              >
-                <ZoomOut className="i" />
-              </button>
-              <button
-                type="button"
-                className="sm-vb"
-                aria-label="Reset view"
-                onClick={() => engineRef.current?.reset()}
-              >
-                <RotateCcw className="i" />
-              </button>
-            </>
+            <button
+              type="button"
+              className="sm-vb"
+              aria-label="Reset view"
+              onClick={() => engineRef.current?.reset()}
+            >
+              <RotateCcw className="i" />
+            </button>
           )}
           <button
             type="button"
