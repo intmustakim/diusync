@@ -1807,39 +1807,44 @@ footer {
 
 /* Interactive Exam Seat Plan Triggers + Two-Step Modal */
 .exm-grid-rm-btn {
-  margin-top: 7px;
+  margin-top: 8px;
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 9px;
-  border-radius: 9px;
-  border: 1px solid var(--bd);
-  background: var(--card);
-  color: var(--fg);
-  font-size: 12px;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--pri);
+  background: var(--pri);
+  color: var(--onpri);
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: border-color 0.14s, background 0.14s, transform 0.12s;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  transition: opacity 0.14s, border-color 0.14s, background 0.14s, transform 0.12s;
   text-align: left;
 }
 .exm-grid-rm-btn:hover {
-  border-color: #0d9488;
-  background: color-mix(in srgb, #0d9488 10%, var(--card));
+  opacity: 0.92;
+  transform: translateY(-1px);
 }
 .exm-grid-rm-btn.is-pending {
   border-style: dashed;
+  border-color: var(--bd);
+  background: var(--card);
+  color: var(--fg);
+  box-shadow: none;
 }
 .exm-grid-col-tag {
   margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 1px 6px;
+  padding: 2px 8px;
   border-radius: 999px;
-  background: color-mix(in srgb, #0d9488 14%, transparent);
-  color: #0f766e;
-  font-size: 10px;
+  background: rgba(45, 212, 191, 0.18);
+  color: #5eead4;
+  font-size: 11px;
   font-weight: 700;
   flex: none;
 }
@@ -1847,59 +1852,73 @@ footer {
   margin-left: auto;
   display: inline-flex;
   align-items: center;
-  padding: 1px 7px;
+  padding: 2px 8px;
   border-radius: 999px;
   background: var(--sub);
   border: 1px solid var(--bd);
   color: var(--mut);
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
   flex: none;
 }
 .dark .exm-grid-col-tag,
 :root[data-theme="dark"] .exm-grid-col-tag {
-  color: #2dd4bf;
+  background: rgba(13, 148, 136, 0.14);
+  color: #0f766e;
 }
 
 .exam-rm-btn {
   cursor: pointer;
-  color: var(--fg);
+  color: var(--onpri) !important;
   max-width: 100%;
-  padding: 5px 11px !important;
-  border-radius: 10px !important;
-  background: var(--fld) !important;
+  padding: 9px 15px !important;
+  border-radius: 12px !important;
+  border-color: var(--pri) !important;
+  background: var(--pri) !important;
+  font-size: 13.5px !important;
   font-weight: 700 !important;
-  transition: border-color 0.14s, background 0.14s;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  transition: opacity 0.14s, border-color 0.14s, background 0.14s, transform 0.12s;
 }
 @media (max-width: 899px) {
   .rm2.exam-rm-btn {
     width: 100%;
     justify-self: stretch;
-    padding: 10px 14px !important;
-    border-radius: 12px !important;
-    margin-top: 4px;
+    padding: 12px 16px !important;
+    border-radius: 13px !important;
+    margin-top: 6px;
+    font-size: 14px !important;
   }
   .rm2.exam-rm-btn .exm-rm-pill,
   .rm2.exam-rm-btn .exm-rm-soon-pill {
     margin-left: auto;
   }
 }
+.exam-rm-btn svg {
+  color: currentColor !important;
+}
 .exam-rm-btn:hover {
-  border-color: #0d9488;
-  background: color-mix(in srgb, #0d9488 10%, var(--sub));
+  opacity: 0.92;
+  transform: translateY(-1px);
+  border-color: var(--pri) !important;
+  background: var(--pri) !important;
 }
 .exam-rm-btn.is-pending {
-  border-style: dashed;
+  border-style: dashed !important;
+  border-color: var(--bd) !important;
+  background: var(--fld) !important;
+  color: var(--fg) !important;
+  box-shadow: none;
 }
 .exm-rm-pill {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 2px 7px;
+  padding: 3px 9px;
   border-radius: 999px;
-  background: color-mix(in srgb, #0d9488 15%, transparent);
-  color: #0f766e;
-  font-size: 11px;
+  background: rgba(45, 212, 191, 0.18);
+  color: #5eead4;
+  font-size: 11.5px;
   font-weight: 700;
   flex: none;
 }
@@ -1922,7 +1941,8 @@ footer {
 }
 .dark .exm-rm-pill,
 :root[data-theme="dark"] .exm-rm-pill {
-  color: #2dd4bf;
+  background: rgba(13, 148, 136, 0.14);
+  color: #0f766e;
 }
 
 /* Modal Backdrop & Shell */

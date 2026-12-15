@@ -10,7 +10,7 @@ const withPWA = require("@ducanh2912/next-pwa").default({
   cacheOnFrontEndNav: true,
   aggressiveFrontEndNavCaching: true,
   cacheStartUrl: true,
-  reloadOnOnline: true,
+  reloadOnOnline: false,
   fallbacks: {
     document: "/~offline",
   },

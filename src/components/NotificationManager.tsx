@@ -52,11 +52,10 @@ export function NotificationManager() {
         return;
       }
 
-      // 1. Explicitly register service worker at root scope '/'
+      // 1. Register FCM service worker on its dedicated push scope so it never collides with PWA sw.js at '/'
       const registration = await navigator.serviceWorker.register("/firebase-messaging-sw.js", {
-        scope: "/",
+        scope: "/firebase-cloud-messaging-push-scope",
       });
-      await navigator.serviceWorker.ready;
 
       // 2. Request FCM Token with active service worker registration
       const token = await getToken(messaging, {

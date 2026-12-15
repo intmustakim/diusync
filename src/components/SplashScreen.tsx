@@ -170,14 +170,12 @@ export function SplashScreen({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  if (!mounted) return null;
-
   const themeAttr =
     resolvedTheme === "dark" ? "dark" : resolvedTheme === "light" ? "light" : undefined;
 
   return (
     <>
-      {showSplash && (
+      {mounted && showSplash && (
         <div
           id="ld"
           role="status"

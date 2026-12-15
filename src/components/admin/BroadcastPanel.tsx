@@ -70,8 +70,9 @@ export function BroadcastPanel() {
       const { getFirebaseApp } = await import("@/lib/firebase");
       const { getMessaging, getToken } = await import("firebase/messaging");
 
-      const reg = await navigator.serviceWorker.register("/firebase-messaging-sw.js", { scope: "/" });
-      await navigator.serviceWorker.ready;
+      const reg = await navigator.serviceWorker.register("/firebase-messaging-sw.js", {
+        scope: "/firebase-cloud-messaging-push-scope",
+      });
 
       const vapidKey = process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY;
       if (!vapidKey) {
