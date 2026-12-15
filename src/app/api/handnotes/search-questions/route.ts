@@ -29,24 +29,21 @@ export async function GET(req: NextRequest) {
     const dept = (searchParams.get("dept") || searchParams.get("department") || "").trim().toUpperCase();
 
     if (!rawQ || rawQ.length < 2) {
-      const homeData = await fetchQuestionBankHome();
-      const combined = [
-        ...(homeData.newestQuestions || []),
-        ...(homeData.popularQuestions || []),
-      ];
+      const home = await fetchQuestionBankHome();
+      const rawList = [...(home.newestQuestions || []), ...(home.popularQuestions || [])];
       const seen = new Set<number>();
       const questions: HandNoteQuestionItem[] = [];
-      for (const q of combined) {
+      for (const q of rawList) {
         if (!q?.id || seen.has(q.id)) continue;
         seen.add(q.id);
         const qDept = (q.department?.shortName || "DIU").toUpperCase();
         if (dept && dept !== "ALL" && qDept !== dept) continue;
-        const cTitle = q.course?.name || "Question Paper";
+        const cTitle = q.course?.name || "DIU Question Paper";
         questions.push({
           id: q.id,
           kind: "question",
           title: cTitle,
-          courseCode: q.department?.shortName || "DIU",
+          courseCode: cTitle.length <= 10 ? cTitle.toUpperCase() : "QUESTION",
           courseTitle: cTitle,
           department: q.department?.shortName || "DIU",
           semester: q.semester?.name || "Exam",
@@ -59,7 +56,7 @@ export async function GET(req: NextRequest) {
         });
       }
       questions.sort(compareQuestionsByRecency);
-      return NextResponse.json({ success: true, questions: questions.slice(0, 24) });
+      return NextResponse.json({ success: true, questions });
     }
 
     const normCode = normalizeCourseCode(rawQ);

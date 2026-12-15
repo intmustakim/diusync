@@ -86,7 +86,8 @@ export default function HandNotesPage() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isUploadOpen, setIsUploadOpen] = useState(false);
 
-  // Hidden Question Bank Search Integration
+  // Question Bank Integration (always visible + live search)
+  const [initialQuestions, setInitialQuestions] = useState<HandNoteQuestionItem[]>([]);
   const [searchedQuestions, setSearchedQuestions] = useState<HandNoteQuestionItem[]>([]);
   const [isSearchingQuestions, setIsSearchingQuestions] = useState(false);
   const [resourceFilter, setResourceFilter] = useState<"all" | "notes" | "questions">("all");
@@ -164,9 +165,38 @@ export default function HandNotesPage() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Open Question Bank Integration: load recent/popular questions on mount & search on query
+  // Fetch initial Question Bank papers so questions are always visible on /handnotes
+  useEffect(() => {
+    try {
+      const cached = localStorage.getItem("diusync_handnotes_questions_v1");
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed)) setInitialQuestions(parsed);
+      }
+    } catch {}
+
+    fetch("/api/handnotes/search-questions")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.success && Array.isArray(data.questions)) {
+          setInitialQuestions(data.questions);
+          try {
+            localStorage.setItem("diusync_handnotes_questions_v1", JSON.stringify(data.questions));
+          } catch {}
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  // Live Question Bank Search when query >= 2 chars
   useEffect(() => {
     const q = search.trim();
+    if (q.length < 2) {
+      setSearchedQuestions([]);
+      setIsSearchingQuestions(false);
+      return;
+    }
+
     const controller = new AbortController();
     setIsSearchingQuestions(true);
 
@@ -188,7 +218,7 @@ export default function HandNotesPage() {
       } finally {
         setIsSearchingQuestions(false);
       }
-    }, q ? 300 : 0);
+    }, 300);
 
     return () => {
       clearTimeout(timer);
@@ -326,19 +356,26 @@ export default function HandNotesPage() {
     | { kind: "question"; data: HandNoteQuestionItem };
 
   const isSearchActive = search.trim().length >= 2;
-  const hasQuestions = searchedQuestions.length > 0;
+  const activeQuestions = isSearchActive ? searchedQuestions : initialQuestions;
+  const filteredQuestions = useMemo(
+    () =>
+      activeQuestions
+        .filter(
+          (q) =>
+            selectedDept === "ALL" ||
+            q.department.toLowerCase() === selectedDept.toLowerCase()
+        )
+        .slice()
+        .sort(compareQuestionsByRecency),
+    [activeQuestions, selectedDept]
+  );
 
   const displayItems = useMemo<DisplayItem[]>(() => {
     const noteItems: DisplayItem[] = filteredNotes.map((n) => ({ kind: "note", data: n }));
-    const questionItems: DisplayItem[] = searchedQuestions
-      .filter(
-        (q) =>
-          selectedDept === "ALL" ||
-          q.department.toLowerCase() === selectedDept.toLowerCase()
-      )
-      .slice()
-      .sort(compareQuestionsByRecency)
-      .map((q) => ({ kind: "question", data: q }));
+    const questionItems: DisplayItem[] = filteredQuestions.map((q) => ({
+      kind: "question",
+      data: q,
+    }));
 
     let combined: DisplayItem[] = [];
     if (resourceFilter === "notes") {
@@ -365,7 +402,7 @@ export default function HandNotesPage() {
     }
 
     return combined;
-  }, [filteredNotes, searchedQuestions, resourceFilter, sortOrder, selectedDept]);
+  }, [filteredNotes, searchedQuestions, isSearchActive, resourceFilter, sortOrder, selectedDept]);
 
   return (
     <div className="w-full flex-1">
@@ -483,37 +520,35 @@ export default function HandNotesPage() {
             )}
           </h2>
 
-          {/* Type Filter Pills (always visible when questions or search active) */}
-          {(isSearchActive || hasQuestions) && (
-            <div className="nt-res-pills" role="group" aria-label="Filter resource type">
-              <button
-                type="button"
-                className="nt-res-pill"
-                aria-pressed={resourceFilter === "all"}
-                onClick={() => setResourceFilter("all")}
-              >
-                All ({filteredNotes.length + searchedQuestions.length})
-              </button>
-              <button
-                type="button"
-                className="nt-res-pill"
-                aria-pressed={resourceFilter === "notes"}
-                onClick={() => setResourceFilter("notes")}
-              >
-                <span className="pill-char n">N</span>
-                Notes ({filteredNotes.length})
-              </button>
-              <button
-                type="button"
-                className="nt-res-pill"
-                aria-pressed={resourceFilter === "questions"}
-                onClick={() => setResourceFilter("questions")}
-              >
-                <span className="pill-char q">Q</span>
-                Questions ({searchedQuestions.length})
-              </button>
-            </div>
-          )}
+          {/* Type Filter Pills (always visible) */}
+          <div className="nt-res-pills" role="group" aria-label="Filter resource type">
+            <button
+              type="button"
+              className="nt-res-pill"
+              aria-pressed={resourceFilter === "all"}
+              onClick={() => setResourceFilter("all")}
+            >
+              All ({filteredNotes.length + filteredQuestions.length})
+            </button>
+            <button
+              type="button"
+              className="nt-res-pill"
+              aria-pressed={resourceFilter === "notes"}
+              onClick={() => setResourceFilter("notes")}
+            >
+              <span className="pill-char n">N</span>
+              Notes ({filteredNotes.length})
+            </button>
+            <button
+              type="button"
+              className="nt-res-pill"
+              aria-pressed={resourceFilter === "questions"}
+              onClick={() => setResourceFilter("questions")}
+            >
+              <span className="pill-char q">Q</span>
+              Questions ({filteredQuestions.length})
+            </button>
+          </div>
 
           <div className="nt-sel">
             <select
