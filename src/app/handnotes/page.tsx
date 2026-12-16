@@ -167,26 +167,35 @@ export default function HandNotesPage() {
 
   // Fetch initial Question Bank papers so questions are always visible on /handnotes
   useEffect(() => {
-    try {
-      const cached = localStorage.getItem("diusync_handnotes_questions_v1");
-      if (cached) {
-        const parsed = JSON.parse(cached);
-        if (Array.isArray(parsed)) setInitialQuestions(parsed);
-      }
-    } catch {}
+    if (selectedDept === "ALL") {
+      try {
+        const cached = localStorage.getItem("diusync_handnotes_questions_v1");
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed)) setInitialQuestions(parsed);
+        }
+      } catch {}
+    }
 
-    fetch("/api/handnotes/search-questions")
+    const controller = new AbortController();
+    const deptQuery =
+      selectedDept !== "ALL" ? `?dept=${encodeURIComponent(selectedDept)}` : "";
+    fetch(`/api/handnotes/search-questions${deptQuery}`, { signal: controller.signal })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data?.success && Array.isArray(data.questions)) {
           setInitialQuestions(data.questions);
-          try {
-            localStorage.setItem("diusync_handnotes_questions_v1", JSON.stringify(data.questions));
-          } catch {}
+          if (selectedDept === "ALL") {
+            try {
+              localStorage.setItem("diusync_handnotes_questions_v1", JSON.stringify(data.questions));
+            } catch {}
+          }
         }
       })
       .catch(() => {});
-  }, []);
+
+    return () => controller.abort();
+  }, [selectedDept]);
 
   // Live Question Bank Search when query >= 2 chars
   useEffect(() => {

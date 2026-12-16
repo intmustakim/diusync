@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { fetchCourseSearchIndex, fetchCourseQuestions, fetchQuestionBankHome, compareQuestionsByRecency, Course, QuestionSummary } from "@/lib/questionbank";
+import { fetchBbaQuestions, toBbaHandNoteItem } from "@/lib/bba-questions";
 import { normalizeCourseCode, resolveCourseTitle } from "@/lib/course-catalog";
 import courseCatalog from "@/lib/course-catalog.json";
 
@@ -29,31 +30,46 @@ export async function GET(req: NextRequest) {
     const dept = (searchParams.get("dept") || searchParams.get("department") || "").trim().toUpperCase();
 
     if (!rawQ || rawQ.length < 2) {
-      const home = await fetchQuestionBankHome();
+      const [home, bbaAll] = await Promise.all([
+        fetchQuestionBankHome(),
+        !dept || dept === "ALL" || dept === "BBA" ? fetchBbaQuestions() : Promise.resolve([]),
+      ]);
       const rawList = [...(home.newestQuestions || []), ...(home.popularQuestions || [])];
       const seen = new Set<number>();
       const questions: HandNoteQuestionItem[] = [];
-      for (const q of rawList) {
-        if (!q?.id || seen.has(q.id)) continue;
-        seen.add(q.id);
-        const qDept = (q.department?.shortName || "DIU").toUpperCase();
-        if (dept && dept !== "ALL" && qDept !== dept) continue;
-        const cTitle = q.course?.name || "DIU Question Paper";
-        questions.push({
-          id: q.id,
-          kind: "question",
-          title: cTitle,
-          courseCode: cTitle.length <= 10 ? cTitle.toUpperCase() : "QUESTION",
-          courseTitle: cTitle,
-          department: q.department?.shortName || "DIU",
-          semester: q.semester?.name || "Exam",
-          examType: q.examType?.name || "Midterm / Final",
-          views: q.viewCount || 0,
-          fileType: "pdf",
-          createdAt: Date.now() - (q.id % 1000) * 86400000,
-          url: `/questionbank/${q.id}`,
-          submissionCount: q.submissionCounts?.published || 1,
-        });
+      if (dept !== "BBA") {
+        for (const q of rawList) {
+          if (!q?.id || seen.has(q.id)) continue;
+          seen.add(q.id);
+          const qDept = (q.department?.shortName || "DIU").toUpperCase();
+          if (dept && dept !== "ALL" && qDept !== dept) continue;
+          const cTitle = q.course?.name || "DIU Question Paper";
+          questions.push({
+            id: q.id,
+            kind: "question",
+            title: cTitle,
+            courseCode: cTitle.length <= 10 ? cTitle.toUpperCase() : "QUESTION",
+            courseTitle: cTitle,
+            department: q.department?.shortName || "DIU",
+            semester: q.semester?.name || "Exam",
+            examType: q.examType?.name || "Midterm / Final",
+            views: q.viewCount || 0,
+            fileType: "pdf",
+            createdAt: Date.now() - (q.id % 1000) * 86400000,
+            url: `/questionbank/${q.id}`,
+            submissionCount: q.submissionCounts?.published || 1,
+          });
+        }
+      }
+      if (bbaAll.length > 0) {
+        const bbaItems = bbaAll.map(toBbaHandNoteItem).sort(compareQuestionsByRecency);
+        const limit = dept === "BBA" ? 150 : 25;
+        for (const item of bbaItems.slice(0, limit)) {
+          if (!seen.has(item.id)) {
+            seen.add(item.id);
+            questions.push(item);
+          }
+        }
       }
       questions.sort(compareQuestionsByRecency);
       return NextResponse.json({ success: true, questions });
@@ -171,6 +187,20 @@ export async function GET(req: NextRequest) {
           url: `/questionbank/${q.id}`,
           submissionCount: q.submissionCounts?.published || 1,
         });
+      }
+    }
+
+    // Also include matching BBA questions when dept is ALL or BBA
+    if (!dept || dept === "ALL" || dept === "BBA") {
+      const bbaAll = await fetchBbaQuestions();
+      for (const bq of bbaAll) {
+        if (seenIds.has(bq.numericId)) continue;
+        const hay = `${bq.courseCode} ${bq.courseTitle} ${bq.title} ${bq.semester} ${bq.examType}`.toLowerCase();
+        const hayClean = hay.replace(/[\s\-_.]+/g, "");
+        if (hay.includes(qLower) || hayClean.includes(qClean)) {
+          seenIds.add(bq.numericId);
+          questions.push(toBbaHandNoteItem(bq));
+        }
       }
     }
 

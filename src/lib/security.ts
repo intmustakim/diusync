@@ -12,6 +12,8 @@ const ALLOWED_PROXY_DOMAINS = [
   "daffodilvarsity.edu.bd",
   "notice.daffodilvarsity.edu.bd",
   "diu.edu.bd",
+  "pub-a390704ccc314f3eb82b5d00f14d9685.r2.dev",
+  "bba-archive.com",
 ];
 
 /**

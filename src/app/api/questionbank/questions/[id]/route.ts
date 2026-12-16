@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { fetchQuestionDetail, fetchCourseQuestions, compareQuestionsByRecency } from '@/lib/questionbank';
+import { getBbaQuestionDetail, isBbaNumericId } from '@/lib/bba-questions';
 import { sanitizeId } from '@/lib/security';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 
@@ -24,6 +25,14 @@ export async function GET(
     const cleanId = sanitizeId(id);
     if (!cleanId) {
       return NextResponse.json({ error: 'Valid Question ID is required' }, { status: 400 });
+    }
+
+    if (isBbaNumericId(cleanId)) {
+      const bbaResult = await getBbaQuestionDetail(Number(cleanId));
+      if (!bbaResult) {
+        return NextResponse.json({ error: 'Question not found' }, { status: 404 });
+      }
+      return NextResponse.json(bbaResult);
     }
 
     const question = await fetchQuestionDetail(cleanId);
