@@ -7,7 +7,7 @@ import { useAttendance } from "@/hooks/use-attendance";
 import { useDepartments, useLiveVersionId, useClasses, useCourseMappings } from "@/lib/db";
 import { findDepartment } from "@/lib/departments";
 import { useBbaClassRoutine } from "@/hooks/use-bba-routine";
-import { isDiuhubDeptId, useDiuhubRoutine } from "@/hooks/use-diuhub-routine";
+import { isLiveDeptId, useDeptRoutine } from "@/hooks/use-dept-routine";
 import { ChevronLeft, Check, X, BarChart2, Award, Clock, GraduationCap, CalendarDays, RefreshCw } from "lucide-react";
 import { useTrackVisit } from "@/lib/analytics";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
@@ -38,11 +38,11 @@ export default function AttendanceTrackerPage() {
 
   const deptId = savedRoutine?.department || "swe";
   const isBba = deptId.toLowerCase() === "bba";
-  const isDiuhub = isDiuhubDeptId(deptId);
+  const isLiveDept = isLiveDeptId(deptId);
   const department = findDepartment(departments, deptId);
-  const { versionId } = useLiveVersionId(isBba || isDiuhub ? "" : department.id);
+  const { versionId } = useLiveVersionId(isBba || isLiveDept ? "" : department.id);
   const { classes: fbRegularClasses, loading: fbClassesLoading } = useClasses(
-    isBba || isDiuhub ? null : versionId,
+    isBba || isLiveDept ? null : versionId,
     savedRoutine?.batch || "",
     savedRoutine?.section || ""
   );
@@ -51,21 +51,21 @@ export default function AttendanceTrackerPage() {
     savedRoutine?.section || "",
     { enabled: isBba }
   );
-  const { classes: diuhubRegularClasses, loading: diuhubClassesLoading } = useDiuhubRoutine(
+  const { classes: liveRegularClasses, loading: liveClassesLoading } = useDeptRoutine(
     deptId,
     savedRoutine?.batch || "",
     savedRoutine?.section || "",
-    { enabled: isDiuhub }
+    { enabled: isLiveDept }
   );
   const regularClasses = isBba
     ? bbaRegularClasses
-    : isDiuhub
-      ? diuhubRegularClasses
+    : isLiveDept
+      ? liveRegularClasses
       : fbRegularClasses;
   const classesLoading = isBba
     ? bbaClassesLoading
-    : isDiuhub
-      ? diuhubClassesLoading
+    : isLiveDept
+      ? liveClassesLoading
       : fbClassesLoading;
 
   const { mappings, loading: mappingsLoading } = useCourseMappings(deptId);

@@ -18,7 +18,7 @@ import { findDepartment, formatDeptName } from "@/lib/departments";
 import { collectTeachers } from "@/lib/teachers";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 import { useBbaClassDirectory } from "@/hooks/use-bba-routine";
-import { isDiuhubDeptId, useDiuhubDirectory } from "@/hooks/use-diuhub-routine";
+import { isLiveDeptId, useDeptRoutineDirectory } from "@/hooks/use-dept-routine";
 import { PageLoader } from "@/components/PageLoader";
 
 function parseSearch(v: string) {
@@ -52,28 +52,28 @@ export default function Batches() {
   const [selected, setSelected] = useState<string | null>(null);
   const department = findDepartment(departments, selected);
   const isBba = department.id.toLowerCase() === "bba";
-  const isDiuhub = isDiuhubDeptId(department.id);
+  const isLiveDept = isLiveDeptId(department.id);
   const { versionId, loading: fbVersionLoading } = useLiveVersionId(
-    isBba || isDiuhub ? "" : department.id
+    isBba || isLiveDept ? "" : department.id
   );
   const { directory: fbDirectory, loading: fbDirLoading } = useDirectory(
-    isBba || isDiuhub ? null : versionId
+    isBba || isLiveDept ? null : versionId
   );
-  const { classes: fbClasses } = useAllClasses(isBba || isDiuhub ? null : versionId);
+  const { classes: fbClasses } = useAllClasses(isBba || isLiveDept ? null : versionId);
   const {
     directory: bbaDirectory,
     classes: bbaClasses,
     loading: bbaLoading,
   } = useBbaClassDirectory({ enabled: isBba });
   const {
-    directory: diuhubDirectory,
-    loading: diuhubLoading,
-  } = useDiuhubDirectory(department.id, { enabled: isDiuhub });
+    directory: liveDirectory,
+    loading: liveLoading,
+  } = useDeptRoutineDirectory(department.id, { enabled: isLiveDept });
 
-  const versionLoading = isBba ? bbaLoading : isDiuhub ? diuhubLoading : fbVersionLoading;
-  const loading = isBba ? bbaLoading : isDiuhub ? diuhubLoading : fbDirLoading;
-  const directory = isBba ? bbaDirectory : isDiuhub ? diuhubDirectory : fbDirectory;
-  const classes = isBba ? bbaClasses : isDiuhub ? [] : fbClasses;
+  const versionLoading = isBba ? bbaLoading : isLiveDept ? liveLoading : fbVersionLoading;
+  const loading = isBba ? bbaLoading : isLiveDept ? liveLoading : fbDirLoading;
+  const directory = isBba ? bbaDirectory : isLiveDept ? liveDirectory : fbDirectory;
+  const classes = isBba ? bbaClasses : isLiveDept ? [] : fbClasses;
   const teachers = useMemo(() => collectTeachers(classes), [classes]);
 
   const [sectionQuery, setSectionQuery] = useState("");

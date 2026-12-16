@@ -4,10 +4,10 @@ import { useState, useMemo, useEffect } from "react";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { useBbaClassDirectory, useBbaClassRoutine } from "@/hooks/use-bba-routine";
 import {
-  isDiuhubDeptId,
-  useDiuhubDirectory,
-  useDiuhubRoutine,
-} from "@/hooks/use-diuhub-routine";
+  isLiveDeptId,
+  useDeptRoutineDirectory,
+  useDeptRoutine,
+} from "@/hooks/use-dept-routine";
 import {
   useDepartments,
   useLiveVersionId,
@@ -146,20 +146,20 @@ export default function CustomRoutineBuilder() {
 
   const department = findDepartment(departments, deptId);
   const isBba = (department?.id || "").toLowerCase() === "bba";
-  const isDiuhub = isDiuhubDeptId(department?.id);
-  const { versionId } = useLiveVersionId(isBba || isDiuhub ? "" : department?.id || "swe");
+  const isLiveDept = isLiveDeptId(department?.id);
+  const { versionId } = useLiveVersionId(isBba || isLiveDept ? "" : department?.id || "swe");
   const { directory: fbDirectory, loading: fbDirLoading } = useDirectory(
-    isBba || isDiuhub ? null : versionId
+    isBba || isLiveDept ? null : versionId
   );
   const { directory: bbaDirectory, loading: bbaDirLoading } = useBbaClassDirectory({
     enabled: isBba,
   });
-  const { directory: diuhubDirectory, loading: diuhubDirLoading } = useDiuhubDirectory(
+  const { directory: liveDirectory, loading: liveDirLoading } = useDeptRoutineDirectory(
     department?.id || "",
-    { enabled: isDiuhub }
+    { enabled: isLiveDept }
   );
-  const directory = isBba ? bbaDirectory : isDiuhub ? diuhubDirectory : fbDirectory;
-  const dirLoading = isBba ? bbaDirLoading : isDiuhub ? diuhubDirLoading : fbDirLoading;
+  const directory = isBba ? bbaDirectory : isLiveDept ? liveDirectory : fbDirectory;
+  const dirLoading = isBba ? bbaDirLoading : isLiveDept ? liveDirLoading : fbDirLoading;
   const { mappings } = useCourseMappings(department?.id || "swe");
 
   // Available batches and sections
@@ -192,7 +192,7 @@ export default function CustomRoutineBuilder() {
 
   // Load classes for selected batch/section
   const { classes: fbAvailableClasses, loading: fbClassesLoading } = useClasses(
-    isBba || isDiuhub ? null : versionId,
+    isBba || isLiveDept ? null : versionId,
     batch,
     section
   );
@@ -201,21 +201,21 @@ export default function CustomRoutineBuilder() {
     section,
     { enabled: isBba }
   );
-  const { classes: diuhubAvailableClasses, loading: diuhubClassesLoading } = useDiuhubRoutine(
+  const { classes: liveAvailableClasses, loading: liveClassesLoading } = useDeptRoutine(
     department?.id || "",
     batch,
     section,
-    { enabled: isDiuhub }
+    { enabled: isLiveDept }
   );
   const availableClasses = isBba
     ? bbaAvailableClasses
-    : isDiuhub
-      ? diuhubAvailableClasses
+    : isLiveDept
+      ? liveAvailableClasses
       : fbAvailableClasses;
   const classesLoading = isBba
     ? bbaClassesLoading
-    : isDiuhub
-      ? diuhubClassesLoading
+    : isLiveDept
+      ? liveClassesLoading
       : fbClassesLoading;
 
   // Mapped and filtered classes

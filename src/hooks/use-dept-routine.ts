@@ -1,28 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { ClassEntry } from "@/lib/types";
+import type { ClassEntry, Teacher } from "@/lib/types";
 
-export function isDiuhubDeptId(deptId: string | undefined | null): boolean {
+export function isLiveDeptId(deptId: string | undefined | null): boolean {
   const id = (deptId || "").trim().toLowerCase();
   return id === "nfe" || id === "cis";
 }
 
-interface DiuhubDirectoryState {
+interface DeptDirectoryState {
   directory: Record<string, string[]>;
   version: string | null;
   totalEntries: number;
 }
 
-const dirCache = new Map<string, DiuhubDirectoryState>();
-const dirPromises = new Map<string, Promise<DiuhubDirectoryState>>();
+interface DeptRoutineState {
+  classes: ClassEntry[];
+  availableSections: string[];
+  faculty: Teacher[];
+  version: string | null;
+}
 
-const secCache = new Map<
-  string,
-  { classes: ClassEntry[]; availableSections: string[]; version: string | null }
->();
+const dirCache = new Map<string, DeptDirectoryState>();
+const dirPromises = new Map<string, Promise<DeptDirectoryState>>();
+const secCache = new Map<string, DeptRoutineState>();
 
-async function fetchDiuhubDir(dept: string): Promise<DiuhubDirectoryState> {
+async function fetchDeptDirectory(dept: string): Promise<DeptDirectoryState> {
   const key = dept.toLowerCase();
   const cached = dirCache.get(key);
   if (cached) return cached;
@@ -30,10 +33,10 @@ async function fetchDiuhubDir(dept: string): Promise<DiuhubDirectoryState> {
   const existing = dirPromises.get(key);
   if (existing) return existing;
 
-  const p = fetch(`/api/diuhub/routine?dept=${encodeURIComponent(key)}`)
+  const p = fetch(`/api/dept-routine?dept=${encodeURIComponent(key)}`)
     .then((r) => (r.ok ? r.json() : null))
-    .then((json): DiuhubDirectoryState => {
-      const state: DiuhubDirectoryState = {
+    .then((json): DeptDirectoryState => {
+      const state: DeptDirectoryState = {
         directory: json?.directory || {},
         version: json?.version ? String(json.version) : null,
         totalEntries: Number(json?.totalEntries || 0),
@@ -43,7 +46,7 @@ async function fetchDiuhubDir(dept: string): Promise<DiuhubDirectoryState> {
       }
       return state;
     })
-    .catch((): DiuhubDirectoryState => ({ directory: {}, version: null, totalEntries: 0 }))
+    .catch((): DeptDirectoryState => ({ directory: {}, version: null, totalEntries: 0 }))
     .finally(() => {
       dirPromises.delete(key);
     });
@@ -52,15 +55,15 @@ async function fetchDiuhubDir(dept: string): Promise<DiuhubDirectoryState> {
   return p;
 }
 
-export function useDiuhubDirectory(
+export function useDeptRoutineDirectory(
   deptId: string,
   options: { enabled?: boolean } = {}
 ) {
   const { enabled = true } = options;
   const key = (deptId || "").trim().toLowerCase();
-  const shouldFetch = enabled && isDiuhubDeptId(key);
+  const shouldFetch = enabled && isLiveDeptId(key);
 
-  const [state, setState] = useState<DiuhubDirectoryState>(() =>
+  const [state, setState] = useState<DeptDirectoryState>(() =>
     shouldFetch && dirCache.get(key)
       ? dirCache.get(key)!
       : { directory: {}, version: null, totalEntries: 0 }
@@ -82,7 +85,7 @@ export function useDiuhubDirectory(
     }
     let active = true;
     setLoading(true);
-    fetchDiuhubDir(key).then((res) => {
+    fetchDeptDirectory(key).then((res) => {
       if (!active) return;
       setState(res);
       setLoading(false);
@@ -100,7 +103,7 @@ export function useDiuhubDirectory(
   };
 }
 
-export function useDiuhubRoutine(
+export function useDeptRoutine(
   deptId: string,
   batch: string,
   sectionKey: string,
@@ -110,18 +113,14 @@ export function useDiuhubRoutine(
   const key = (deptId || "").trim().toLowerCase();
   const normBatch = (batch || "").trim();
   const normSec = (sectionKey || "").trim().toUpperCase();
-  const shouldFetch = enabled && isDiuhubDeptId(key) && Boolean(normBatch);
+  const shouldFetch = enabled && isLiveDeptId(key) && Boolean(normBatch);
 
   const cacheKey = `${key}:${normBatch}:${normSec}`;
 
-  const [data, setData] = useState<{
-    classes: ClassEntry[];
-    availableSections: string[];
-    version: string | null;
-  }>(() =>
+  const [data, setData] = useState<DeptRoutineState>(() =>
     shouldFetch && secCache.get(cacheKey)
       ? secCache.get(cacheKey)!
-      : { classes: [], availableSections: [], version: null }
+      : { classes: [], availableSections: [], faculty: [], version: null }
   );
   const [loading, setLoading] = useState<boolean>(() =>
     shouldFetch ? !secCache.get(cacheKey) : false
@@ -145,15 +144,16 @@ export function useDiuhubRoutine(
       batch: normBatch,
       ...(normSec ? { section: normSec } : {}),
     });
-    fetch(`/api/diuhub/routine?${params.toString()}`)
+    fetch(`/api/dept-routine?${params.toString()}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (!active) return;
-        const next = {
+        const next: DeptRoutineState = {
           classes: Array.isArray(json?.classes) ? json.classes : [],
           availableSections: Array.isArray(json?.availableSections)
             ? json.availableSections
             : [],
+          faculty: Array.isArray(json?.faculty) ? json.faculty : [],
           version: json?.version ? String(json.version) : null,
         };
         if (json?.success && normSec) {
@@ -174,6 +174,7 @@ export function useDiuhubRoutine(
   return {
     classes: shouldFetch ? data.classes : [],
     availableSections: shouldFetch ? data.availableSections : [],
+    faculty: shouldFetch ? data.faculty : [],
     version: shouldFetch ? data.version : null,
     loading,
   };

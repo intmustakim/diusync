@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import type { ClassEntry } from "@/lib/types";
+import type { ClassEntry, Teacher } from "@/lib/types";
 
-const DIUHUB_HOME_URL = "https://routine.diuhub.bd/";
-const DIUHUB_ROUTINE_URL = "https://routine.diuhub.bd/routine";
-const DEFAULT_ACTION_ID = "700a100e2f04f8265c17986658ec47e25bf3149474";
+const UPSTREAM_BASE_URL = "https://routine.diuhub.bd/";
+const UPSTREAM_ACTION_URL = "https://routine.diuhub.bd/routine";
+const UPSTREAM_ACTION_ID = "700a100e2f04f8265c17986658ec47e25bf3149474";
 
 const WEEKDAYS = [
   "Sunday",
@@ -30,11 +30,32 @@ let cachedMetaByCode: Record<string, DeptMeta> | null = null;
 let metaCacheTime = 0;
 const META_TTL_MS = 15 * 60 * 1000;
 
-const sectionEntriesCache = new Map<
-  string,
-  { classes: ClassEntry[]; timestamp: number }
->();
+interface CachedSectionPayload {
+  classes: ClassEntry[];
+  faculty: Teacher[];
+  timestamp: number;
+}
+
+const sectionEntriesCache = new Map<string, CachedSectionPayload>();
 const SECTION_TTL_MS = 5 * 60 * 1000;
+
+function baseSectionName(secName: string): string {
+  const upper = secName.trim().toUpperCase();
+  // Collapse lab sub-sections such as A1, A2, B1, B2, 65_A1 into their parent section (A, B, 65_A)
+  return upper.replace(/^([A-Z0-9_-]*[A-Z])\d+$/, "$1");
+}
+
+function initialsFromName(name: string): string {
+  const cleaned = name.replace(/\([^)]*\)/g, " ").trim();
+  const words = cleaned.split(/\s+/).filter(Boolean);
+  if (words.length === 0) return "";
+  return words
+    .filter((w) => !/^(mr|mrs|ms|md|dr|prof|professor|engr)\.?$/i.test(w))
+    .map((w) => w[0] ?? "")
+    .join("")
+    .toUpperCase()
+    .slice(0, 4);
+}
 
 function extractJsonArrayAfter(text: string, marker: string): any[] {
   const idx = text.indexOf(marker);
@@ -75,7 +96,6 @@ function extractJsonArrayAfter(text: string, marker: string): any[] {
 }
 
 function unescapeRscPayload(html: string): string {
-  // Next.js flight chunks inside <script>self.__next_f.push([1,"..."])</script>
   const parts: string[] = [];
   const re = /self\.__next_f\.push\(\[1,"([\s\S]*?)"\]\)/g;
   let m: RegExpExecArray | null;
@@ -89,12 +109,12 @@ function unescapeRscPayload(html: string): string {
   return parts.join("\n");
 }
 
-async function getDiuhubDepartmentsMeta(): Promise<Record<string, DeptMeta>> {
+async function getDepartmentsMeta(): Promise<Record<string, DeptMeta>> {
   if (cachedMetaByCode && Date.now() - metaCacheTime < META_TTL_MS) {
     return cachedMetaByCode;
   }
 
-  const res = await fetch(DIUHUB_HOME_URL, {
+  const res = await fetch(UPSTREAM_BASE_URL, {
     headers: {
       "User-Agent": "DIUSync/1.0 (+https://www.diusync.com)",
       Accept: "text/html",
@@ -148,11 +168,20 @@ async function getDiuhubDepartmentsMeta(): Promise<Record<string, DeptMeta>> {
     if (!meta || !s?.id || !s?.name || !s?.batchId) continue;
     const bName = batchNameById[s.batchId];
     if (!bName) continue;
-    const sName = String(s.name).trim().toUpperCase();
-    if (!meta.directory[bName].includes(sName)) {
-      meta.directory[bName].push(sName);
+    const rawName = String(s.name).trim().toUpperCase();
+    const baseName = baseSectionName(rawName);
+
+    if (!meta.directory[bName].includes(baseName)) {
+      meta.directory[bName].push(baseName);
     }
-    meta.sectionIdByBatchAndName[bName][sName] = String(s.id);
+
+    // Prefer exact parent section ID (e.g. "A") over lab sub-section IDs ("A1", "A2")
+    if (
+      rawName === baseName ||
+      !meta.sectionIdByBatchAndName[bName][baseName]
+    ) {
+      meta.sectionIdByBatchAndName[bName][baseName] = String(s.id);
+    }
   }
 
   for (const meta of Object.values(byCode)) {
@@ -183,7 +212,8 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const deptParam = (searchParams.get("dept") || "").trim().toLowerCase();
     const batchParam = (searchParams.get("batch") || "").trim();
-    const sectionParam = (searchParams.get("section") || "").trim().toUpperCase();
+    const rawSectionParam = (searchParams.get("section") || "").trim().toUpperCase();
+    const sectionParam = rawSectionParam ? baseSectionName(rawSectionParam) : "";
 
     if (!deptParam) {
       return NextResponse.json(
@@ -192,11 +222,11 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    const metaMap = await getDiuhubDepartmentsMeta();
+    const metaMap = await getDepartmentsMeta();
     const meta = metaMap[deptParam];
     if (!meta) {
       return NextResponse.json(
-        { success: false, error: `Department '${deptParam}' not found on DIUHub` },
+        { success: false, error: "Department routine not found" },
         { status: 404 }
       );
     }
@@ -224,6 +254,7 @@ export async function GET(req: NextRequest) {
         version: meta.routineVersion,
         availableSections,
         classes: [],
+        faculty: [],
       });
     }
 
@@ -236,16 +267,17 @@ export async function GET(req: NextRequest) {
         version: meta.routineVersion,
         availableSections,
         classes: cachedSec.classes,
+        faculty: cachedSec.faculty,
       });
     }
 
-    const actionRes = await fetch(DIUHUB_ROUTINE_URL, {
+    const actionRes = await fetch(UPSTREAM_ACTION_URL, {
       method: "POST",
       headers: {
         "User-Agent": "DIUSync/1.0 (+https://www.diusync.com)",
         Accept: "text/x-component",
         "Content-Type": "text/plain;charset=UTF-8",
-        "Next-Action": DEFAULT_ACTION_ID,
+        "Next-Action": UPSTREAM_ACTION_ID,
         Origin: "https://routine.diuhub.bd",
         Referer: "https://routine.diuhub.bd/routine",
       },
@@ -255,7 +287,7 @@ export async function GET(req: NextRequest) {
 
     if (!actionRes.ok) {
       return NextResponse.json(
-        { success: false, error: `DIUHub returned ${actionRes.status}` },
+        { success: false, error: "Routine service temporarily unavailable" },
         { status: 502 }
       );
     }
@@ -263,41 +295,97 @@ export async function GET(req: NextRequest) {
     const rscText = await actionRes.text();
     const rawEntries = extractJsonArrayAfter(rscText, '"allEntries":[');
 
-    const classes: (ClassEntry & { batch: string; section: string })[] = rawEntries.map(
-      (e: any, idx: number) => {
-        const day =
-          typeof e?.weekday === "number" && WEEKDAYS[e.weekday]
-            ? WEEKDAYS[e.weekday]
-            : "Sunday";
-        const teacherInitials = e?.teacher?.initials
-          ? String(e.teacher.initials).trim()
-          : null;
-        const teacherName = e?.teacher?.name ? String(e.teacher.name).trim() : null;
-        const roomName = e?.room?.name ? String(e.room.name).trim() : null;
+    const seenEntryIds = new Set<string>();
+    const facultyByKey = new Map<string, Teacher>();
+    const classes: (ClassEntry & { batch: string; section: string })[] = [];
 
-        return {
-          id: `diuhub_${meta.code}_${e?.id || idx}_${batchParam}_${sectionParam}`,
-          day,
-          startTime: minsToHHMM(e?.startTime),
-          endTime: minsToHHMM(e?.endTime),
-          courseCode: e?.course?.code ? String(e.course.code).trim() : null,
-          courseName: e?.course?.title ? String(e.course.title).trim() : null,
-          teacher: teacherName,
-          teacherInitials,
-          facultyCode: teacherInitials,
-          room: roomName,
-          rawRoom: roomName,
-          batch: batchParam,
-          section: sectionParam,
-          raw: {
-            ...e,
-            department: meta.code.toUpperCase(),
-          },
-        };
+    rawEntries.forEach((e: any, idx: number) => {
+      const entryId = String(e?.id || `${idx}_${e?.weekday}_${e?.startTime}`);
+      if (seenEntryIds.has(entryId)) return;
+      seenEntryIds.add(entryId);
+
+      const day =
+        typeof e?.weekday === "number" && WEEKDAYS[e.weekday]
+          ? WEEKDAYS[e.weekday]
+          : "Sunday";
+
+      const courseCode = e?.course?.code ? String(e.course.code).trim() : null;
+      const courseName = e?.course?.title ? String(e.course.title).trim() : null;
+
+      const teacherName = e?.teacher?.name ? String(e.teacher.name).trim() : null;
+      const rawInitials = e?.teacher?.initials
+        ? String(e.teacher.initials).trim().toUpperCase()
+        : "";
+      const teacherInitials =
+        rawInitials || (teacherName ? initialsFromName(teacherName) : "") || null;
+
+      const roomName = e?.room?.name ? String(e.room.name).trim() : null;
+
+      // Determine whether this entry belongs to a lab sub-section (e.g. A1, A2)
+      const entrySecNames: string[] = [];
+      if (Array.isArray(e?.sections)) {
+        for (const s of e.sections) {
+          if (s?.name) entrySecNames.push(String(s.name).trim().toUpperCase());
+        }
       }
-    );
+      if (e?.section?.name) {
+        entrySecNames.push(String(e.section.name).trim().toUpperCase());
+      }
+      const matchedSub = entrySecNames.find(
+        (sn) => sn !== sectionParam && baseSectionName(sn) === sectionParam
+      );
+      const labSection = matchedSub || null;
 
-    sectionEntriesCache.set(cacheKey, { classes, timestamp: Date.now() });
+      if (teacherName && teacherInitials) {
+        const facKey = `${meta.code}:${teacherInitials}`;
+        if (!facultyByKey.has(facKey)) {
+          facultyByKey.set(facKey, {
+            id: `fac_${meta.code}_${teacherInitials.toLowerCase()}`,
+            name: teacherName,
+            initial: teacherInitials,
+            email: e?.teacher?.email ? String(e.teacher.email).trim() : undefined,
+            number: e?.teacher?.phone ? String(e.teacher.phone).trim() : undefined,
+            designation: e?.teacher?.designation
+              ? String(e.teacher.designation).trim()
+              : undefined,
+            department: meta.code.toUpperCase(),
+            active: true,
+            imageUrl: e?.teacher?.avatar ? String(e.teacher.avatar).trim() : undefined,
+          });
+        }
+      }
+
+      classes.push({
+        id: `rt_${meta.code}_${batchParam}_${sectionParam}_${idx}`,
+        day,
+        startTime: minsToHHMM(e?.startTime),
+        endTime: minsToHHMM(e?.endTime),
+        courseCode,
+        courseName,
+        teacher: teacherName,
+        teacherInitials,
+        facultyCode: teacherInitials,
+        room: roomName,
+        rawRoom: roomName,
+        batch: batchParam,
+        section: sectionParam,
+        labSection,
+        department: meta.code.toUpperCase(),
+        isCounseling: false,
+        raw: {
+          class: roomName || "",
+          course: courseCode || "",
+          teacher: teacherInitials || teacherName || "",
+        },
+      });
+    });
+
+    const faculty = Array.from(facultyByKey.values());
+    sectionEntriesCache.set(cacheKey, {
+      classes,
+      faculty,
+      timestamp: Date.now(),
+    });
 
     return NextResponse.json({
       success: true,
@@ -305,10 +393,11 @@ export async function GET(req: NextRequest) {
       version: meta.routineVersion,
       availableSections,
       classes,
+      faculty,
     });
-  } catch (err: any) {
+  } catch {
     return NextResponse.json(
-      { success: false, error: err?.message || "Failed to fetch DIUHub routine" },
+      { success: false, error: "Failed to load routine data" },
       { status: 500 }
     );
   }

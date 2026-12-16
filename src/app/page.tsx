@@ -32,7 +32,7 @@ import { usePreferences } from "@/lib/preferences";
 import type { RoutineVersionMeta } from "@/lib/types";
 import { useSweExamDirectory } from "@/hooks/use-swe-exam";
 import { useBbaClassDirectory, useBbaExamDirectory } from "@/hooks/use-bba-routine";
-import { useDiuhubDirectory, isDiuhubDeptId } from "@/hooks/use-diuhub-routine";
+import { useDeptRoutineDirectory, isLiveDeptId } from "@/hooks/use-dept-routine";
 import { HomeSkeleton } from "@/components/home/HomeSkeleton";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 
@@ -112,9 +112,9 @@ export default function Home({
 
   // 1. Class Routine Data
   const isBbaDept = department.id.toLowerCase() === "bba";
-  const isDiuhubDept = isDiuhubDeptId(department.id);
+  const isLiveDept = isLiveDeptId(department.id);
   const { versionId: classVersionId } = useActiveVersionId(
-    isBbaDept || isDiuhubDept ? "" : department.id
+    isBbaDept || isLiveDept ? "" : department.id
   );
   const { directory: firebaseClassDirectory } = useDirectory(classVersionId);
   const { classes: firebaseClassClasses } = useAllClasses(classVersionId);
@@ -122,8 +122,8 @@ export default function Home({
     directory: bbaClassDir,
     classes: bbaClassList,
   } = useBbaClassDirectory();
-  const { directory: nfeClassDir } = useDiuhubDirectory("nfe");
-  const { directory: cisClassDir } = useDiuhubDirectory("cis", {
+  const { directory: nfeClassDir } = useDeptRoutineDirectory("nfe");
+  const { directory: cisClassDir } = useDeptRoutineDirectory("cis", {
     enabled: department.id.toLowerCase() === "cis",
   });
   const classDirectory = isBbaDept
@@ -133,7 +133,7 @@ export default function Home({
     : department.id.toLowerCase() === "cis"
     ? cisClassDir
     : firebaseClassDirectory;
-  const classClasses = isBbaDept ? bbaClassList : isDiuhubDept ? [] : firebaseClassClasses;
+  const classClasses = isBbaDept ? bbaClassList : isLiveDept ? [] : firebaseClassClasses;
   const classTeachers = useMemo(() => collectTeachers(classClasses), [classClasses]);
   const classBatches = Object.keys(classDirectory);
 
