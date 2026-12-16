@@ -130,7 +130,7 @@ export async function processAndWatermarkNotePdf(
           size: wmSize,
           font: helveticaBold,
           color: rgb(0.145, 0.388, 0.922),
-          opacity: 0.08,
+          opacity: 0.14,
           rotate: degrees(-25),
         });
       }
@@ -151,7 +151,7 @@ export async function getCachedOrProcessNotePdf(
   fetchRawBytes: () => Promise<Buffer>,
   meta: { title?: string; courseCode?: string } = {}
 ): Promise<Buffer> {
-  const cacheKey = `note_v4_${noteId}`;
+  const cacheKey = `note_v5_${noteId}`;
 
   const cachedMem = noteBufferCache.get(cacheKey);
   if (cachedMem && Date.now() - cachedMem.timestamp < NOTE_CACHE_TTL) {
@@ -159,7 +159,7 @@ export async function getCachedOrProcessNotePdf(
   }
 
   const cacheDir = path.join(os.tmpdir(), 'diusync_notes_pdf');
-  const cacheFilePath = path.join(cacheDir, `${noteId}_v4.pdf`);
+  const cacheFilePath = path.join(cacheDir, `${noteId}_v5.pdf`);
 
   try {
     if (fs.existsSync(cacheFilePath)) {

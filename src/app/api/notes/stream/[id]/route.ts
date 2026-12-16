@@ -59,14 +59,14 @@ export async function GET(
     }
 
     // Check ETag caching
-    const etag = `W/"${note.id}-v4-${note.fileSize || 0}"`;
+    const etag = `W/"${note.id}-v5-${note.fileSize || 0}"`;
     const ifNoneMatch = req.headers.get('if-none-match');
     if (ifNoneMatch && ifNoneMatch === etag && !isDownloadRequest) {
       return new Response(null, {
         status: 304,
         headers: {
           'ETag': etag,
-          'Cache-Control': 'private, max-age=86400, stale-while-revalidate=604800',
+          'Cache-Control': 'private, no-cache, must-revalidate',
         },
       });
     }
@@ -106,7 +106,7 @@ export async function GET(
       headers.set('Accept-Ranges', 'bytes');
       headers.set('Content-Length', String(processedBuffer.length));
       headers.set('ETag', etag);
-      headers.set('Cache-Control', 'private, max-age=86400, stale-while-revalidate=604800');
+      headers.set('Cache-Control', 'private, no-cache, must-revalidate');
 
       return new Response(new Uint8Array(processedBuffer), {
         status: 200,
@@ -135,7 +135,7 @@ export async function GET(
     headers.set('Content-Security-Policy', "frame-ancestors 'self'");
     headers.set('Accept-Ranges', 'bytes');
     headers.set('ETag', etag);
-    headers.set('Cache-Control', 'private, max-age=86400, stale-while-revalidate=604800');
+    headers.set('Cache-Control', 'private, no-cache, must-revalidate');
 
     if (driveStreamData.contentRange) {
       headers.set('Content-Range', driveStreamData.contentRange);
