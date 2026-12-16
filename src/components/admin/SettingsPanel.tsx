@@ -59,6 +59,33 @@ export function SettingsPanel({ email, uid }: { email: string; uid: string }) {
     message?: string;
   }>({ tested: false });
 
+  // Handnotes Upload Rate Limit Toggle (default: false / off)
+  const [uploadLimitEnabled, setUploadLimitEnabled] = useState(false);
+  const [uploadLimitSaving, setUploadLimitSaving] = useState(false);
+
+  useEffect(() => {
+    setUploadLimitEnabled(Boolean(config?.notesUploadRateLimitEnabled));
+  }, [config?.notesUploadRateLimitEnabled]);
+
+  const toggleUploadRateLimit = async () => {
+    const nextVal = !uploadLimitEnabled;
+    setUploadLimitEnabled(nextVal);
+    setUploadLimitSaving(true);
+    try {
+      await dbWrite.setSiteConfig({ notesUploadRateLimitEnabled: nextVal });
+      toast.success(
+        nextVal
+          ? "Handnotes upload rate limit enabled (5/hr IP, 3/hr email)"
+          : "Handnotes upload rate limit turned OFF (unlimited uploads)"
+      );
+    } catch {
+      setUploadLimitEnabled(!nextVal);
+      toast.error("Failed to update upload limit setting.");
+    } finally {
+      setUploadLimitSaving(false);
+    }
+  };
+
   useEffect(() => {
     if (config?.imgbbApiKey) {
       setImgbbKey(config.imgbbApiKey);
@@ -509,6 +536,53 @@ export function SettingsPanel({ email, uid }: { email: string; uid: string }) {
               If ImgBB encounters network issues or reaches daily limits, DIU Sync automatically falls back to secure Firebase storage (<code className="text-[10px]">/api/community-image</code>) seamlessly without breaking user experience.
             </p>
           </div>
+        </div>
+      </div>
+
+      {/* Handnotes Upload Rate Limit Control */}
+      <div className="diu-card p-6 mt-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5">
+            <div className="h-9 w-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+              <ShieldCheck className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="text-base font-bold text-[var(--fg)] tracking-tight flex items-center gap-2">
+                Handnotes Upload Rate Limit
+                <span
+                  className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
+                    uploadLimitEnabled
+                      ? "bg-amber-500/15 text-amber-400 border-amber-500/30"
+                      : "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+                  }`}
+                >
+                  {uploadLimitEnabled ? "Limited" : "Unlimited"}
+                </span>
+              </h2>
+              <p className="text-xs text-[var(--mut)] mt-0.5">
+                Controls hourly upload limits on <code className="text-[10px]">/handnotes</code> (5 uploads/hr per IP &amp; 3 uploads/hr per student email). Turn OFF for bulk uploads.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={uploadLimitEnabled}
+            disabled={uploadLimitSaving}
+            onClick={toggleUploadRateLimit}
+            className={`diu-bt sm flex items-center gap-2 ${
+              uploadLimitEnabled ? "" : "primary"
+            }`}
+          >
+            {uploadLimitSaving ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : uploadLimitEnabled ? (
+              "Rate Limit: ON (Click to Turn OFF)"
+            ) : (
+              "Rate Limit: OFF (Unlimited)"
+            )}
+          </button>
         </div>
       </div>
 

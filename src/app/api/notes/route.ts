@@ -53,20 +53,43 @@ export async function GET(req: NextRequest) {
   }
 }
 
+const RTDB_BASE = (
+  process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL ||
+  'https://diusyncs-default-rtdb.firebaseio.com'
+).replace(/\/+$/, '');
+
+async function isNotesUploadRateLimitEnabled(): Promise<boolean> {
+  try {
+    const res = await fetch(`${RTDB_BASE}/siteConfig/notesUploadRateLimitEnabled.json`, {
+      cache: 'no-store',
+    });
+    if (res.ok) {
+      const val = await res.json();
+      return val === true;
+    }
+  } catch {
+    // Default to OFF if config fetch fails
+  }
+  return false;
+}
+
 export async function POST(req: NextRequest) {
   try {
     const clientIp = getClientIp(req);
+    const rateLimitEnabled = await isNotesUploadRateLimitEnabled();
 
-    // 1. IP Rate Limiting: Max 5 uploads per hour per IP
-    const rateCheck = checkRateLimit(`note_upload_ip_${clientIp}`, {
-      limit: 5,
-      windowMs: 60 * 60 * 1000,
-    });
-    if (!rateCheck.allowed) {
-      return NextResponse.json(
-        { error: 'Upload limit reached from this network. Please wait an hour before uploading again.' },
-        { status: 429 }
-      );
+    // 1. IP Rate Limiting (only when enabled in Admin Settings)
+    if (rateLimitEnabled) {
+      const rateCheck = checkRateLimit(`note_upload_ip_${clientIp}`, {
+        limit: 5,
+        windowMs: 60 * 60 * 1000,
+      });
+      if (!rateCheck.allowed) {
+        return NextResponse.json(
+          { error: 'Upload limit reached from this network. Please wait an hour before uploading again.' },
+          { status: 429 }
+        );
+      }
     }
 
     let formData: FormData;
@@ -109,16 +132,18 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 4. Rate Limiting per Student Email: Max 3 uploads per hour
-    const emailRateCheck = checkRateLimit(`note_upload_email_${uploaderEmail}`, {
-      limit: 3,
-      windowMs: 60 * 60 * 1000,
-    });
-    if (!emailRateCheck.allowed) {
-      return NextResponse.json(
-        { error: 'You have reached the maximum limit of 3 uploads per hour for your student account.' },
-        { status: 429 }
-      );
+    // 4. Rate Limiting per Student Email (only when enabled in Admin Settings)
+    if (rateLimitEnabled) {
+      const emailRateCheck = checkRateLimit(`note_upload_email_${uploaderEmail}`, {
+        limit: 3,
+        windowMs: 60 * 60 * 1000,
+      });
+      if (!emailRateCheck.allowed) {
+        return NextResponse.json(
+          { error: 'You have reached the maximum limit of 3 uploads per hour for your student account.' },
+          { status: 429 }
+        );
+      }
     }
 
     const file = formData.get('file') as File | null;

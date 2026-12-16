@@ -420,6 +420,7 @@ export interface MaintenanceConfig {
 }
 
 export interface SiteConfig {
+  notesUploadRateLimitEnabled?: boolean;
   branding: {
     siteName: string;
     university: string;
