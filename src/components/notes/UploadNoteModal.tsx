@@ -19,7 +19,6 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { SafeHandNote } from "@/lib/notes";
-import { uploadNoteAction } from "@/app/actions/notes";
 
 interface UploadNoteModalProps {
   isOpen: boolean;
@@ -265,33 +264,19 @@ export function UploadNoteModal({
       formData.append("uploadToken", uploadToken);
       formData.append("_hp_trap", honeypot);
 
-      // Attempt 1: Next.js Server Action
       setUploadStatus("Uploading file to Google Drive cloud...");
-      const actionResult = await uploadNoteAction(formData);
-
-      if (actionResult.success && actionResult.note) {
+      const res = await fetch("/api/notes", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success && data.note) {
         toast.success("Hand note verified & uploaded to Google Drive successfully!");
-        onSuccess(actionResult.note);
+        onSuccess(data.note);
         onClose();
         return;
-      }
-
-      // If Server Action returned an error, check if fallback to route handler is needed
-      if (actionResult.error) {
-        setUploadStatus("Finalizing upload via secure proxy...");
-        const res = await fetch("/api/notes", {
-          method: "POST",
-          body: formData,
-        });
-        const data = await res.json();
-        if (res.ok && data.success && data.note) {
-          toast.success("Hand note verified & uploaded to Google Drive successfully!");
-          onSuccess(data.note);
-          onClose();
-          return;
-        } else {
-          toast.error(data.error || actionResult.error || "Failed to upload file.");
-        }
+      } else {
+        toast.error(data.error || `Failed to upload file (${res.status}).`);
       }
     } catch (err: any) {
       console.error("Upload error:", err);
