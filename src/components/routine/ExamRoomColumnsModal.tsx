@@ -45,6 +45,19 @@ export function normalizeRoomLabel(raw: string): string {
   return /^room\b/i.test(clean) ? clean : `Room ${clean}`;
 }
 
+function buildDefaultExamColumns(totalSeats?: number): ExamColumnInfo[] {
+  const defaultCols = [2, 4, 6];
+  if (!totalSeats || totalSeats <= 0) {
+    return defaultCols.map((col) => ({ col, seats: 6 }));
+  }
+  const base = Math.floor(totalSeats / defaultCols.length);
+  const rem = totalSeats % defaultCols.length;
+  return defaultCols.map((col, idx) => ({
+    col,
+    seats: base + (idx < rem ? 1 : 0),
+  }));
+}
+
 export function extractExamRoomDetails(item: ClassEntry): ExamRoomDetail[] {
   const rawAny = (item as any)?.raw;
   if (rawAny?.seatPlanLive === false) {
@@ -52,6 +65,7 @@ export function extractExamRoomDetails(item: ClassEntry): ExamRoomDetail[] {
   }
 
   const structuredRooms = Array.isArray(rawAny?.rooms) ? rawAny.rooms : null;
+  const isSweStructured = rawAny?.seatPlanLive !== undefined && structuredRooms !== null;
 
   if (structuredRooms && structuredRooms.length > 0) {
     return structuredRooms.map((r: any) => {
@@ -70,10 +84,17 @@ export function extractExamRoomDetails(item: ClassEntry): ExamRoomDetail[] {
           ? r.seats
           : cols.reduce((acc, c) => acc + c.seats, 0) || undefined;
 
+      const finalCols =
+        cols.length > 0
+          ? cols
+          : isSweStructured
+          ? []
+          : buildDefaultExamColumns(computedSeats);
+
       return {
-        room: String(r?.room || "TBA").trim(),
+        room: String(r?.room || "TBA").replace(/\s*\(\d+(?:\s*seats?)?\)\s*$/i, "").trim(),
         seats: computedSeats,
-        columns: cols,
+        columns: finalCols,
       };
     });
   }
@@ -88,17 +109,20 @@ export function extractExamRoomDetails(item: ClassEntry): ExamRoomDetail[] {
     .map((part) => part.trim())
     .filter(Boolean)
     .map((part) => {
-      const seatMatch = part.match(/^(.*?)\s*\((\d+)\s*seats?\)\s*$/i);
+      const seatMatch = part.match(/^(.*?)\s*\((\d+)(?:\s*seats?)?\)\s*$/i);
       if (seatMatch) {
+        const cleanRoom = seatMatch[1].replace(/^room\s+/i, "").trim() || seatMatch[1].trim();
+        const seats = Number(seatMatch[2]);
         return {
-          room: seatMatch[1].replace(/^room\s+/i, "").trim() || seatMatch[1].trim(),
-          seats: Number(seatMatch[2]),
-          columns: [],
+          room: cleanRoom,
+          seats,
+          columns: buildDefaultExamColumns(seats),
         };
       }
+      const cleanRoom = part.replace(/^room\s+/i, "").trim() || part;
       return {
-        room: part.replace(/^room\s+/i, "").trim() || part,
-        columns: [],
+        room: cleanRoom,
+        columns: buildDefaultExamColumns(),
       };
     });
 }
@@ -414,7 +438,11 @@ export function ExamRoomColumnsModal({
                   const colCount = r.columns.length;
                   const activeColSet = new Set(r.columns.filter((c) => c.seats > 0).map((c) => c.col));
                   const maxC = r.columns.length > 0 ? Math.max(6, ...r.columns.map((c) => c.col)) : 6;
-                  const prefix = r.room.replace(/^room\s+/i, "").split("-")[0] || r.room;
+                  const cleanRoomCode = r.room
+                    .replace(/^room\s+/i, "")
+                    .replace(/\s*\(.*?\)\s*/g, "")
+                    .trim();
+                  const prefix = cleanRoomCode.split("-")[0] || cleanRoomCode;
 
                   return (
                     <div key={`${r.room}-${idx}`} className="sm-r">

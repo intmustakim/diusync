@@ -4283,10 +4283,17 @@ footer {
   display: grid;
   place-items: center;
   flex: none;
+  overflow: hidden;
+  padding: 0 4px;
+  text-align: center;
 }
 .sm-ri b {
-  font: 800 20px "Bricolage Grotesque", Geist, sans-serif;
+  font: 800 18px/1.05 "Bricolage Grotesque", Geist, sans-serif;
   letter-spacing: -0.04em;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .sm-rt > div > b {
   display: block;
