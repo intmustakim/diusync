@@ -4,6 +4,11 @@ import { useState, useMemo, useEffect } from "react";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { useBbaClassDirectory, useBbaClassRoutine } from "@/hooks/use-bba-routine";
 import {
+  isDiuhubDeptId,
+  useDiuhubDirectory,
+  useDiuhubRoutine,
+} from "@/hooks/use-diuhub-routine";
+import {
   useDepartments,
   useLiveVersionId,
   useDirectory,
@@ -141,13 +146,20 @@ export default function CustomRoutineBuilder() {
 
   const department = findDepartment(departments, deptId);
   const isBba = (department?.id || "").toLowerCase() === "bba";
-  const { versionId } = useLiveVersionId(isBba ? "" : department?.id || "swe");
-  const { directory: fbDirectory, loading: fbDirLoading } = useDirectory(isBba ? null : versionId);
+  const isDiuhub = isDiuhubDeptId(department?.id);
+  const { versionId } = useLiveVersionId(isBba || isDiuhub ? "" : department?.id || "swe");
+  const { directory: fbDirectory, loading: fbDirLoading } = useDirectory(
+    isBba || isDiuhub ? null : versionId
+  );
   const { directory: bbaDirectory, loading: bbaDirLoading } = useBbaClassDirectory({
     enabled: isBba,
   });
-  const directory = isBba ? bbaDirectory : fbDirectory;
-  const dirLoading = isBba ? bbaDirLoading : fbDirLoading;
+  const { directory: diuhubDirectory, loading: diuhubDirLoading } = useDiuhubDirectory(
+    department?.id || "",
+    { enabled: isDiuhub }
+  );
+  const directory = isBba ? bbaDirectory : isDiuhub ? diuhubDirectory : fbDirectory;
+  const dirLoading = isBba ? bbaDirLoading : isDiuhub ? diuhubDirLoading : fbDirLoading;
   const { mappings } = useCourseMappings(department?.id || "swe");
 
   // Available batches and sections
@@ -180,7 +192,7 @@ export default function CustomRoutineBuilder() {
 
   // Load classes for selected batch/section
   const { classes: fbAvailableClasses, loading: fbClassesLoading } = useClasses(
-    isBba ? null : versionId,
+    isBba || isDiuhub ? null : versionId,
     batch,
     section
   );
@@ -189,8 +201,22 @@ export default function CustomRoutineBuilder() {
     section,
     { enabled: isBba }
   );
-  const availableClasses = isBba ? bbaAvailableClasses : fbAvailableClasses;
-  const classesLoading = isBba ? bbaClassesLoading : fbClassesLoading;
+  const { classes: diuhubAvailableClasses, loading: diuhubClassesLoading } = useDiuhubRoutine(
+    department?.id || "",
+    batch,
+    section,
+    { enabled: isDiuhub }
+  );
+  const availableClasses = isBba
+    ? bbaAvailableClasses
+    : isDiuhub
+      ? diuhubAvailableClasses
+      : fbAvailableClasses;
+  const classesLoading = isBba
+    ? bbaClassesLoading
+    : isDiuhub
+      ? diuhubClassesLoading
+      : fbClassesLoading;
 
   // Mapped and filtered classes
   const filteredAvailableClasses = useMemo(() => {

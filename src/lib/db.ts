@@ -464,6 +464,7 @@ const KNOWN_DEPARTMENTS: Record<string, string> = {
   pharmacy: "Pharmacy",
   jmc: "Journalism and Mass Communication",
   nfe: "Nutrition and Food Engineering",
+  cis: "Computing and Information System",
   architecture: "Architecture",
 };
 
@@ -506,6 +507,22 @@ export function useDepartments(): { departments: Department[]; loading: boolean 
         name: "Business Administration",
         shortName: "BBA",
         order: 6,
+      });
+    }
+    if (!list.some((d) => d.id.toLowerCase() === "nfe")) {
+      list.push({
+        id: "nfe",
+        name: "Nutrition and Food Engineering",
+        shortName: "NFE",
+        order: 7,
+      });
+    }
+    if (!list.some((d) => d.id.toLowerCase() === "cis")) {
+      list.push({
+        id: "cis",
+        name: "Computing and Information System",
+        shortName: "CIS",
+        order: 8,
       });
     }
     return list.sort((a, b) => {

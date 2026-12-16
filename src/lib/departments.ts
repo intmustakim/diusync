@@ -13,6 +13,8 @@ export const DEFAULT_DEPARTMENTS: Department[] = [
   { id: "f-b", name: "Food & Beverage", shortName: "F&B", order: 4 },
   { id: "thm", name: "Tourism and Hospitality Management", shortName: "THM", order: 5 },
   { id: "bba", name: "Business Administration", shortName: "BBA", order: 6 },
+  { id: "nfe", name: "Nutrition and Food Engineering", shortName: "NFE", order: 7 },
+  { id: "cis", name: "Computing and Information System", shortName: "CIS", order: 8 },
 ];
 
 export const DEFAULT_DEPARTMENT: Department = DEFAULT_DEPARTMENTS[0];

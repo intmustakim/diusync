@@ -28,6 +28,7 @@ import { usePersonalization } from "@/hooks/use-personalization";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 import { useSweExamRoutine } from "@/hooks/use-swe-exam";
 import { useBbaClassRoutine, useBbaExamRoutine } from "@/hooks/use-bba-routine";
+import { useDiuhubRoutine, isDiuhubDeptId } from "@/hooks/use-diuhub-routine";
 
 export function RoutinePageContent({
   params,
@@ -101,6 +102,7 @@ export function RoutinePageContent({
   const isBba = department.id.toLowerCase() === "bba";
   const isBbaClass = isBba && !isExplicitExam;
   const isBbaExam = isBba && isExplicitExam;
+  const isDiuhubClass = isDiuhubDeptId(department.id) && !isExplicitExam;
 
   const { savedRoutine, saveRoutine, isLoaded } = usePersonalization();
 
@@ -132,6 +134,13 @@ export function RoutinePageContent({
     examMeta: bbaExamMeta,
   } = useBbaExamRoutine(batch, sectionKey, { enabled: isBbaExam });
 
+  const {
+    classes: diuhubClasses,
+    availableSections: diuhubSections,
+    version: diuhubVersion,
+    loading: diuhubLoading,
+  } = useDiuhubRoutine(department.id, batch, sectionKey, { enabled: isDiuhubClass });
+
   const versionId = isExplicitExam ? activeExamId : liveVersionId;
   const routineKind: "class" | "exam" = isExplicitExam ? "exam" : "class";
   const examLabel = isSweExam
@@ -158,21 +167,29 @@ export function RoutinePageContent({
     ? bbaExamLoading
     : isBbaClass
     ? bbaClassLoading
+    : isDiuhubClass
+    ? diuhubLoading
     : isExplicitExam
     ? examLoading
     : liveLoading;
 
-  const { directory } = useDirectory(isBba ? null : versionId);
+  const { directory } = useDirectory(isBba || isDiuhubClass ? null : versionId);
   const { data: meta } = useDbValue<RoutineVersionMeta>(
-    !isBba && versionId ? `routines/versions/${versionId}/metadata` : null
+    !isBba && !isDiuhubClass && versionId ? `routines/versions/${versionId}/metadata` : null
   );
-  const { classes, loading } = useClasses(isBba ? null : versionId, batch, sectionKey);
+  const { classes, loading } = useClasses(
+    isBba || isDiuhubClass ? null : versionId,
+    batch,
+    sectionKey
+  );
   const effectiveClasses = isSweExam
     ? sweClasses
     : isBbaExam
     ? bbaExamClasses
     : isBbaClass
     ? bbaClassClasses
+    : isDiuhubClass
+    ? diuhubClasses
     : classes;
   const effectiveLoading = isSweExam
     ? sweLoading
@@ -180,6 +197,8 @@ export function RoutinePageContent({
     ? bbaExamLoading
     : isBbaClass
     ? bbaClassLoading
+    : isDiuhubClass
+    ? diuhubLoading
     : loading;
 
   const { mappings } = useCourseMappings(department.id);
@@ -196,6 +215,8 @@ export function RoutinePageContent({
     ? bbaExamSections
     : isBbaClass
     ? bbaClassSections
+    : isDiuhubClass
+    ? diuhubSections
     : directory[batch] ?? [];
   const sectionMissing =
     !isSweExam &&
@@ -210,11 +231,17 @@ export function RoutinePageContent({
     ? bbaExamMeta.semester
     : isBbaClass
     ? bbaClassSemester
+    : isDiuhubClass
+    ? diuhubVersion
+      ? `v${diuhubVersion}`
+      : ""
     : meta?.semester ?? "";
   const lastUpdated = isSweExam
     ? "Live DIU Exam Portal"
     : isBba
     ? "Live BBA Archive API"
+    : isDiuhubClass
+    ? "Live DIUHub Routine"
     : meta?.uploadedAt
     ? new Date(meta.uploadedAt).toLocaleDateString()
     : "—";

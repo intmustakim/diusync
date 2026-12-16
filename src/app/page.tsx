@@ -32,6 +32,7 @@ import { usePreferences } from "@/lib/preferences";
 import type { RoutineVersionMeta } from "@/lib/types";
 import { useSweExamDirectory } from "@/hooks/use-swe-exam";
 import { useBbaClassDirectory, useBbaExamDirectory } from "@/hooks/use-bba-routine";
+import { useDiuhubDirectory, isDiuhubDeptId } from "@/hooks/use-diuhub-routine";
 import { HomeSkeleton } from "@/components/home/HomeSkeleton";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 
@@ -111,15 +112,28 @@ export default function Home({
 
   // 1. Class Routine Data
   const isBbaDept = department.id.toLowerCase() === "bba";
-  const { versionId: classVersionId } = useActiveVersionId(department.id);
+  const isDiuhubDept = isDiuhubDeptId(department.id);
+  const { versionId: classVersionId } = useActiveVersionId(
+    isBbaDept || isDiuhubDept ? "" : department.id
+  );
   const { directory: firebaseClassDirectory } = useDirectory(classVersionId);
   const { classes: firebaseClassClasses } = useAllClasses(classVersionId);
   const {
     directory: bbaClassDir,
     classes: bbaClassList,
   } = useBbaClassDirectory();
-  const classDirectory = isBbaDept ? bbaClassDir : firebaseClassDirectory;
-  const classClasses = isBbaDept ? bbaClassList : firebaseClassClasses;
+  const { directory: nfeClassDir } = useDiuhubDirectory("nfe");
+  const { directory: cisClassDir } = useDiuhubDirectory("cis", {
+    enabled: department.id.toLowerCase() === "cis",
+  });
+  const classDirectory = isBbaDept
+    ? bbaClassDir
+    : department.id.toLowerCase() === "nfe"
+    ? nfeClassDir
+    : department.id.toLowerCase() === "cis"
+    ? cisClassDir
+    : firebaseClassDirectory;
+  const classClasses = isBbaDept ? bbaClassList : isDiuhubDept ? [] : firebaseClassClasses;
   const classTeachers = useMemo(() => collectTeachers(classClasses), [classClasses]);
   const classBatches = Object.keys(classDirectory);
 
@@ -172,8 +186,13 @@ export default function Home({
     () => Object.values(bbaClassDir).reduce((sum, secs) => sum + secs.length, 0),
     [bbaClassDir]
   );
-  const displayTotalBatches = (totalBatches || 50) + bbaBatchesCount;
-  const displayTotalSections = (totalSections || 355) + bbaSectionsCount;
+  const nfeBatchesCount = Object.keys(nfeClassDir).length;
+  const nfeSectionsCount = useMemo(
+    () => Object.values(nfeClassDir).reduce((sum, secs) => sum + secs.length, 0),
+    [nfeClassDir]
+  );
+  const displayTotalBatches = (totalBatches || 50) + bbaBatchesCount + nfeBatchesCount;
+  const displayTotalSections = (totalSections || 355) + bbaSectionsCount + nfeSectionsCount;
 
   const isEffectiveExam = isExamEnabled && activeTab === "exam";
   const batchCount = (isEffectiveExam ? examBatches : classBatches).length || 11;

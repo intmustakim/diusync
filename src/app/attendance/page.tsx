@@ -7,6 +7,7 @@ import { useAttendance } from "@/hooks/use-attendance";
 import { useDepartments, useLiveVersionId, useClasses, useCourseMappings } from "@/lib/db";
 import { findDepartment } from "@/lib/departments";
 import { useBbaClassRoutine } from "@/hooks/use-bba-routine";
+import { isDiuhubDeptId, useDiuhubRoutine } from "@/hooks/use-diuhub-routine";
 import { ChevronLeft, Check, X, BarChart2, Award, Clock, GraduationCap, CalendarDays, RefreshCw } from "lucide-react";
 import { useTrackVisit } from "@/lib/analytics";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
@@ -37,10 +38,11 @@ export default function AttendanceTrackerPage() {
 
   const deptId = savedRoutine?.department || "swe";
   const isBba = deptId.toLowerCase() === "bba";
+  const isDiuhub = isDiuhubDeptId(deptId);
   const department = findDepartment(departments, deptId);
-  const { versionId } = useLiveVersionId(isBba ? "" : department.id);
+  const { versionId } = useLiveVersionId(isBba || isDiuhub ? "" : department.id);
   const { classes: fbRegularClasses, loading: fbClassesLoading } = useClasses(
-    isBba ? null : versionId,
+    isBba || isDiuhub ? null : versionId,
     savedRoutine?.batch || "",
     savedRoutine?.section || ""
   );
@@ -49,8 +51,22 @@ export default function AttendanceTrackerPage() {
     savedRoutine?.section || "",
     { enabled: isBba }
   );
-  const regularClasses = isBba ? bbaRegularClasses : fbRegularClasses;
-  const classesLoading = isBba ? bbaClassesLoading : fbClassesLoading;
+  const { classes: diuhubRegularClasses, loading: diuhubClassesLoading } = useDiuhubRoutine(
+    deptId,
+    savedRoutine?.batch || "",
+    savedRoutine?.section || "",
+    { enabled: isDiuhub }
+  );
+  const regularClasses = isBba
+    ? bbaRegularClasses
+    : isDiuhub
+      ? diuhubRegularClasses
+      : fbRegularClasses;
+  const classesLoading = isBba
+    ? bbaClassesLoading
+    : isDiuhub
+      ? diuhubClassesLoading
+      : fbClassesLoading;
 
   const { mappings, loading: mappingsLoading } = useCourseMappings(deptId);
 
