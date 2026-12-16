@@ -59,7 +59,7 @@ export async function GET(
     }
 
     // Check ETag caching
-    const etag = `W/"${note.id}-${note.fileSize || 0}"`;
+    const etag = `W/"${note.id}-v2-${note.fileSize || 0}"`;
     const ifNoneMatch = req.headers.get('if-none-match');
     if (ifNoneMatch && ifNoneMatch === etag && !isDownloadRequest) {
       return new Response(null, {
