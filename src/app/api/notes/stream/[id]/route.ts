@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getRawNoteById, verifyViewToken, incrementDownloads } from '@/lib/notes';
-import { getCachedOrProcessNotePdf } from '@/lib/note-pdf';
 import { getDriveFileStream, prewarmDriveFile } from '@/lib/drive';
 import { Readable } from 'stream';
 
@@ -59,7 +58,7 @@ export async function GET(
     }
 
     // Check ETag caching
-    const etag = `W/"${note.id}-v2-${note.fileSize || 0}"`;
+    const etag = `W/"${note.id}-v3-${note.fileSize || 0}"`;
     const ifNoneMatch = req.headers.get('if-none-match');
     if (ifNoneMatch && ifNoneMatch === etag && !isDownloadRequest) {
       return new Response(null, {
@@ -71,50 +70,10 @@ export async function GET(
       });
     }
 
-    const isRawRequested = req.nextUrl.searchParams.get('raw') === '1';
-    const isPdf = note.fileType === 'pdf' || (note.mimeType && note.mimeType.includes('pdf')) || (note.fileName && note.fileName.toLowerCase().endsWith('.pdf'));
-
     const safeName = encodeURIComponent(note.fileName || 'note.pdf');
     const dispositionType = (isDownloadRequest && note.allowDownload) ? 'attachment' : 'inline';
 
-    // 3. High-Fidelity Background Whitening & Watermarking for Study Notes
-    if (isPdf && !isRawRequested) {
-      const fetchRawBuffer = async (): Promise<Buffer> => {
-        const driveData = await getDriveFileStream(note.driveFileId);
-        const chunks: Buffer[] = [];
-        for await (const chunk of driveData.stream) {
-          chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
-        }
-        return Buffer.concat(chunks);
-      };
-
-      const processedBuffer = await getCachedOrProcessNotePdf(id, fetchRawBuffer, {
-        title: note.title,
-        courseCode: note.courseCode,
-      });
-
-      if (isDownloadRequest && note.allowDownload) {
-        incrementDownloads(id).catch(console.error);
-      }
-
-      const headers = new Headers();
-      headers.set('Content-Type', 'application/pdf');
-      headers.set('Content-Disposition', `${dispositionType}; filename="${safeName}"; filename*=UTF-8''${safeName}`);
-      headers.set('X-Content-Type-Options', 'nosniff');
-      headers.set('X-Frame-Options', 'SAMEORIGIN');
-      headers.set('Content-Security-Policy', "frame-ancestors 'self'");
-      headers.set('Accept-Ranges', 'bytes');
-      headers.set('Content-Length', String(processedBuffer.length));
-      headers.set('ETag', etag);
-      headers.set('Cache-Control', 'private, max-age=86400, stale-while-revalidate=604800');
-
-      return new Response(new Uint8Array(processedBuffer), {
-        status: 200,
-        headers,
-      });
-    }
-
-    // 4. Fallback: Progressive Stream from Google Drive (e.g. for docx or raw stream)
+    // Stream original file directly from Google Drive without any rasterization/alteration
     const rangeHeader = req.headers.get('range');
     const driveStreamData = await getDriveFileStream(note.driveFileId, rangeHeader);
 
