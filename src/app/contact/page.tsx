@@ -227,9 +227,12 @@ export default function ContactPage() {
 
       if (selectedFile) {
         const uploadRes = await uploadImageSafe(selectedFile);
-        if (uploadRes.success && uploadRes.url) {
-          uploadedImageUrl = uploadRes.url;
+        if (!uploadRes.success || !uploadRes.url) {
+          toast.error(uploadRes.error || "Could not upload screenshot. Please try again.");
+          setSubmitting(false);
+          return;
         }
+        uploadedImageUrl = uploadRes.url;
       }
 
       await dbWrite.saveContactMessage({
