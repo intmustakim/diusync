@@ -5,7 +5,7 @@ import type { ClassEntry, Teacher } from "@/lib/types";
 
 export function isLiveDeptId(deptId: string | undefined | null): boolean {
   const id = (deptId || "").trim().toLowerCase();
-  return id === "nfe" || id === "cis";
+  return id === "nfe" || id === "cis" || id === "eng" || id === "english";
 }
 
 interface DeptDirectoryState {

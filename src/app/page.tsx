@@ -123,14 +123,18 @@ export default function Home({
     classes: bbaClassList,
   } = useBbaClassDirectory();
   const { directory: nfeClassDir } = useDeptRoutineDirectory("nfe");
+  const { directory: engClassDir } = useDeptRoutineDirectory("eng");
   const { directory: cisClassDir } = useDeptRoutineDirectory("cis", {
     enabled: department.id.toLowerCase() === "cis",
   });
+  const deptLower = department.id.toLowerCase();
   const classDirectory = isBbaDept
     ? bbaClassDir
-    : department.id.toLowerCase() === "nfe"
+    : deptLower === "nfe"
     ? nfeClassDir
-    : department.id.toLowerCase() === "cis"
+    : deptLower === "eng" || deptLower === "english"
+    ? engClassDir
+    : deptLower === "cis"
     ? cisClassDir
     : firebaseClassDirectory;
   const classClasses = isBbaDept ? bbaClassList : isLiveDept ? [] : firebaseClassClasses;
@@ -191,8 +195,15 @@ export default function Home({
     () => Object.values(nfeClassDir).reduce((sum, secs) => sum + secs.length, 0),
     [nfeClassDir]
   );
-  const displayTotalBatches = (totalBatches || 50) + bbaBatchesCount + nfeBatchesCount;
-  const displayTotalSections = (totalSections || 355) + bbaSectionsCount + nfeSectionsCount;
+  const engBatchesCount = Object.keys(engClassDir).length;
+  const engSectionsCount = useMemo(
+    () => Object.values(engClassDir).reduce((sum, secs) => sum + secs.length, 0),
+    [engClassDir]
+  );
+  const displayTotalBatches =
+    (totalBatches || 50) + bbaBatchesCount + nfeBatchesCount + engBatchesCount;
+  const displayTotalSections =
+    (totalSections || 355) + bbaSectionsCount + nfeSectionsCount + engSectionsCount;
 
   const isEffectiveExam = isExamEnabled && activeTab === "exam";
   const batchCount = (isEffectiveExam ? examBatches : classBatches).length || 11;

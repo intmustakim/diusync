@@ -458,6 +458,7 @@ const KNOWN_DEPARTMENTS: Record<string, string> = {
   thm: "Tourism and Hospitality Management",
   "f-b": "Food & Beverage",
   fnb: "Food & Beverage",
+  eng: "English",
   english: "English",
   law: "Law",
   bba: "Business Administration",
@@ -523,6 +524,14 @@ export function useDepartments(): { departments: Department[]; loading: boolean 
         name: "Computing and Information System",
         shortName: "CIS",
         order: 8,
+      });
+    }
+    if (!list.some((d) => d.id.toLowerCase() === "eng" || d.id.toLowerCase() === "english")) {
+      list.push({
+        id: "eng",
+        name: "English",
+        shortName: "ENG",
+        order: 9,
       });
     }
     return list.sort((a, b) => {

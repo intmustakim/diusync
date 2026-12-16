@@ -210,7 +210,8 @@ function minsToHHMM(mins: unknown): string | null {
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
-    const deptParam = (searchParams.get("dept") || "").trim().toLowerCase();
+    const rawDeptParam = (searchParams.get("dept") || "").trim().toLowerCase();
+    const deptParam = rawDeptParam === "english" ? "eng" : rawDeptParam;
     const batchParam = (searchParams.get("batch") || "").trim();
     const rawSectionParam = (searchParams.get("section") || "").trim().toUpperCase();
     const sectionParam = rawSectionParam ? baseSectionName(rawSectionParam) : "";
