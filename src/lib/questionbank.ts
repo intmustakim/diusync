@@ -125,15 +125,23 @@ const RTDB_FILES_BASE = (
   'https://diusyncs-default-rtdb.firebaseio.com'
 ).replace(/\/+$/, '');
 
+const g = globalThis as unknown as {
+  __diusyncFileRegistry?: Record<string, string>;
+  __diusyncBundleRegistry?: Record<string, string[]>;
+};
+const bundleRegistry: Record<string, string[]> =
+  g.__diusyncBundleRegistry || (g.__diusyncBundleRegistry = {});
+
 export function registerCleanPdfFile(fileUrl: string, dept = 'diu'): string {
   if (!fileUrl) return '';
   const code = getCleanPdfCode(fileUrl);
-  if (fileRegistry[code] !== fileUrl) {
+  if (g.__diusyncFileRegistry?.[code] !== fileUrl || fileRegistry[code] !== fileUrl) {
     fileRegistry[code] = fileUrl;
+    if (!g.__diusyncFileRegistry) g.__diusyncFileRegistry = fileRegistry;
+    g.__diusyncFileRegistry[code] = fileUrl;
     try {
       fs.writeFileSync(REGISTRY_FILE, JSON.stringify(fileRegistry, null, 2));
     } catch (_e) {}
-    // Persist mapping to RTDB in background so serverless cold starts can resolve it statelessly
     fetch(`${RTDB_FILES_BASE}/questionbank_files/${code}.json`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
@@ -143,18 +151,58 @@ export function registerCleanPdfFile(fileUrl: string, dept = 'diu'): string {
   return code;
 }
 
-export async function resolveCleanPdfFile(codeWithOptionalPdf: string): Promise<string | null> {
+export function registerCleanPdfBundle(bundleKey: string, urls: string[], dept = 'bba'): string {
+  const validUrls = urls.filter((u) => typeof u === 'string' && u.startsWith('https://'));
+  if (validUrls.length === 0) return '';
+  if (validUrls.length === 1) return registerCleanPdfFile(validUrls[0], dept);
+
+  const code = getCleanPdfCode(`bundle:${bundleKey}:${validUrls[0]}`);
+  if (!bundleRegistry[code]) {
+    bundleRegistry[code] = validUrls;
+    try {
+      const existing = fs.existsSync(REGISTRY_FILE)
+        ? JSON.parse(fs.readFileSync(REGISTRY_FILE, 'utf8'))
+        : fileRegistry;
+      existing[`bundle_${code}`] = validUrls;
+      fs.writeFileSync(REGISTRY_FILE, JSON.stringify(existing, null, 2));
+    } catch (_e) {}
+    fetch(`${RTDB_FILES_BASE}/questionbank_files/${code}.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ urls: validUrls, dept: dept.toLowerCase(), updatedAt: Date.now() }),
+    }).catch(() => {});
+  }
+  return code;
+}
+
+export async function resolveCleanPdfEntry(
+  codeWithOptionalPdf: string,
+  deptHint?: string
+): Promise<{ url?: string; urls?: string[] } | null> {
   const cleanCode = codeWithOptionalPdf.replace(/\.pdf$/i, '').trim().toLowerCase();
   if (!cleanCode) return null;
 
+  if (bundleRegistry[cleanCode]?.length) {
+    return { urls: bundleRegistry[cleanCode] };
+  }
+  if (g.__diusyncFileRegistry?.[cleanCode]) {
+    return { url: g.__diusyncFileRegistry[cleanCode] };
+  }
   if (fileRegistry[cleanCode]) {
-    return fileRegistry[cleanCode];
+    return { url: fileRegistry[cleanCode] };
   }
 
   try {
     if (fs.existsSync(REGISTRY_FILE)) {
-      fileRegistry = JSON.parse(fs.readFileSync(REGISTRY_FILE, 'utf8'));
-      if (fileRegistry[cleanCode]) return fileRegistry[cleanCode];
+      const disk = JSON.parse(fs.readFileSync(REGISTRY_FILE, 'utf8'));
+      if (Array.isArray(disk[`bundle_${cleanCode}`]) && disk[`bundle_${cleanCode}`].length > 0) {
+        bundleRegistry[cleanCode] = disk[`bundle_${cleanCode}`];
+        return { urls: bundleRegistry[cleanCode] };
+      }
+      if (typeof disk[cleanCode] === 'string') {
+        fileRegistry[cleanCode] = disk[cleanCode];
+        return { url: disk[cleanCode] };
+      }
     }
   } catch (_e) {}
 
@@ -164,14 +212,46 @@ export async function resolveCleanPdfFile(codeWithOptionalPdf: string): Promise<
     });
     if (rtdbRes.ok) {
       const record = await rtdbRes.json();
+      if (Array.isArray(record?.urls) && record.urls.length > 0) {
+        bundleRegistry[cleanCode] = record.urls;
+        return { urls: record.urls };
+      }
       if (record?.url && typeof record.url === 'string') {
         fileRegistry[cleanCode] = record.url;
-        return record.url;
+        return { url: record.url };
       }
     }
   } catch (_e) {}
 
-  return resolvePdfFile(cleanCode);
+  // Deterministic cold-start fallback for BBA questions (no DB required)
+  if (!deptHint || deptHint.toLowerCase() === 'bba') {
+    try {
+      const { fetchBbaQuestions } = await import('@/lib/bba-questions');
+      const bbaAll = await fetchBbaQuestions();
+      for (const bq of bbaAll) {
+        if (bq.fileUrls.length > 1) {
+          const bCode = getCleanPdfCode(`bundle:${bq.uuid}:${bq.fileUrls[0]}`);
+          if (bCode === cleanCode) {
+            bundleRegistry[cleanCode] = bq.fileUrls;
+            return { urls: bq.fileUrls };
+          }
+        }
+        const fCode = getCleanPdfCode(bq.fileUrl);
+        if (fCode === cleanCode) {
+          fileRegistry[cleanCode] = bq.fileUrl;
+          return { url: bq.fileUrl };
+        }
+      }
+    } catch (_e) {}
+  }
+
+  const fallback = await resolvePdfFile(cleanCode);
+  return fallback ? { url: fallback } : null;
+}
+
+export async function resolveCleanPdfFile(codeWithOptionalPdf: string): Promise<string | null> {
+  const entry = await resolveCleanPdfEntry(codeWithOptionalPdf);
+  return entry?.url || entry?.urls?.[0] || null;
 }
 
 export function registerPdfFile(fileUrl: string): string {
@@ -686,6 +766,144 @@ export async function processAndWatermarkPdf(rawBytes: Uint8Array | Buffer): Pro
   } catch (_e) {
     return rawBytes;
   }
+}
+
+export async function processImagesToWatermarkedPdf(imageBuffers: Buffer[]): Promise<Uint8Array> {
+  const [sharpModule, { createRequire }] = await Promise.all([
+    import('sharp'),
+    import('module'),
+  ]);
+  const sharp = sharpModule.default || sharpModule;
+
+  let createCanvas: (w: number, h: number) => any;
+  let loadImage: (src: Buffer) => Promise<any>;
+  let GlobalFonts: any = null;
+  try {
+    const canvasMod = await import('@napi-rs/canvas');
+    createCanvas = canvasMod.createCanvas || (canvasMod as any).default?.createCanvas;
+    loadImage = canvasMod.loadImage || (canvasMod as any).default?.loadImage;
+    GlobalFonts = canvasMod.GlobalFonts || (canvasMod as any).default?.GlobalFonts;
+  } catch (_impErr) {
+    const req = createRequire(process.cwd() + '/package.json');
+    const canvasReq = req('@napi-rs/canvas');
+    createCanvas = canvasReq.createCanvas;
+    loadImage = canvasReq.loadImage;
+    GlobalFonts = canvasReq.GlobalFonts;
+  }
+
+  let sansFamily = 'sans-serif';
+  let sansBoldFamily = 'sans-serif';
+  try {
+    if (GlobalFonts?.registerFromPath) {
+      const regPath = path.join(process.cwd(), 'public', 'fonts', 'diusync-sans.ttf');
+      const boldPath = path.join(process.cwd(), 'public', 'fonts', 'diusync-sans-bold.ttf');
+      if (fs.existsSync(regPath)) {
+        GlobalFonts.registerFromPath(regPath, 'DIUSans');
+        sansFamily = 'DIUSans, sans-serif';
+      }
+      if (fs.existsSync(boldPath)) {
+        GlobalFonts.registerFromPath(boldPath, 'DIUSansBold');
+        sansBoldFamily = 'DIUSansBold, DIUSans, sans-serif';
+      }
+    }
+  } catch (_fontErr) {}
+
+  const newDoc = await PDFDocument.create();
+
+  for (const imgBuf of imageBuffers) {
+    const pngBuf = await sharp(imgBuf)
+      .rotate()
+      .resize({ width: 1400, withoutEnlargement: true })
+      .png()
+      .toBuffer();
+
+    const img = await loadImage(pngBuf);
+    const imgWidth = img.width;
+    const imgHeight = img.height;
+    const ptWidth = 595.28;
+    const scale = imgWidth / ptWidth;
+    const ptHeight = imgHeight / scale;
+
+    const canvas = createCanvas(imgWidth, imgHeight);
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, imgWidth, imgHeight);
+    ctx.drawImage(img, 0, 0, imgWidth, imgHeight);
+
+    // Top DIUSync Header Bar
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, imgWidth, Math.round(26 * scale));
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, Math.round(26 * scale));
+    ctx.lineTo(imgWidth, Math.round(26 * scale));
+    ctx.stroke();
+
+    ctx.fillStyle = '#2563eb';
+    ctx.beginPath();
+    ctx.roundRect(Math.round(14 * scale), Math.round(7 * scale), Math.round(46 * scale), Math.round(13 * scale), Math.round(3 * scale));
+    ctx.fill();
+
+    ctx.font = `bold ${Math.round(7.5 * scale)}px ${sansBoldFamily}`;
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('DIUSYNC', Math.round(37 * scale), Math.round(13.5 * scale));
+
+    ctx.font = `bold ${Math.round(7.5 * scale)}px ${sansBoldFamily}`;
+    ctx.fillStyle = '#334155';
+    ctx.textAlign = 'left';
+    ctx.fillText('Official Question Bank Archive', Math.round(66 * scale), Math.round(13.5 * scale));
+
+    ctx.font = `${Math.round(7 * scale)}px ${sansFamily}`;
+    ctx.fillStyle = '#94a3b8';
+    ctx.textAlign = 'right';
+    ctx.fillText('Daffodil International University · Verified Paper', imgWidth - Math.round(14 * scale), Math.round(13.5 * scale));
+
+    // Bottom trace bar
+    ctx.font = `${Math.round(6 * scale)}px ${sansFamily}`;
+    ctx.fillStyle = '#64748b';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('diusync.com  ·  Verified Academic Repository', Math.round(14 * scale), imgHeight - Math.round(7 * scale));
+
+    ctx.font = `${Math.round(6 * scale)}px ${sansFamily}`;
+    ctx.fillStyle = '#94a3b8';
+    ctx.textAlign = 'right';
+    ctx.fillText('Certified Clean Archival Copy  ·  Protected', imgWidth - Math.round(14 * scale), imgHeight - Math.round(7 * scale));
+
+    // Diagonal uncopyable watermark
+    ctx.save();
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.font = `bold ${Math.round(21 * scale)}px ${sansBoldFamily}`;
+    ctx.fillStyle = 'rgba(30, 58, 138, 0.08)';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const yRatio of [0.28, 0.52, 0.76]) {
+      ctx.save();
+      ctx.translate(imgWidth * 0.5, imgHeight * yRatio);
+      ctx.rotate((-25 * Math.PI) / 180);
+      ctx.fillText('DIUSYNC.COM  ·  OFFICIAL ARCHIVE', 0, 0);
+      ctx.restore();
+    }
+    ctx.restore();
+
+    const jpgBuf = await sharp(canvas.toBuffer('image/png'))
+      .jpeg({ quality: 92, chromaSubsampling: '4:4:4' })
+      .toBuffer();
+
+    const embeddedImg = await newDoc.embedJpg(jpgBuf);
+    const newPage = newDoc.addPage([ptWidth, ptHeight]);
+    newPage.drawImage(embeddedImg, {
+      x: 0,
+      y: 0,
+      width: ptWidth,
+      height: ptHeight,
+    });
+  }
+
+  return await newDoc.save();
 }
 
 // -------------------------------------------------------------

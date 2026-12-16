@@ -1,5 +1,5 @@
 import type { QuestionDetail, QuestionSummary } from "@/lib/questionbank";
-import { registerCleanPdfFile } from "@/lib/questionbank";
+import { registerCleanPdfBundle, registerCleanPdfFile } from "@/lib/questionbank";
 import { compareQuestionsByRecency } from "@/lib/questionbank-sorting";
 import type { HandNoteQuestionItem } from "@/app/api/handnotes/search-questions/route";
 
@@ -109,8 +109,18 @@ export async function fetchBbaQuestions(): Promise<BbaQuestionRecord[]> {
         }
         seenIds.add(numericId);
 
-        const courseTitle = (q.courseTitle || q.title || "BBA Course").trim();
-        const courseCode = (q.courseCode || "").trim().toUpperCase() || "BBA";
+        const rawCourseTitle = (q.courseTitle || "").trim();
+        const isMissingTitle = !rawCourseTitle || ["-", "n/a", "null", "none"].includes(rawCourseTitle.toLowerCase());
+        const courseTitle = isMissingTitle
+          ? (q.title || "BBA Question Paper").trim()
+          : rawCourseTitle;
+        const rawCode = (q.courseCode || "").trim().toUpperCase();
+        const courseCode =
+          !rawCode || rawCode === "-"
+            ? "BBA"
+            : /^\d{1,3}$/.test(rawCode) && q.batch
+            ? q.batch.toUpperCase()
+            : rawCode;
         const semester = (q.semester || "Exam").trim();
         const examType = (q.examType || "Midterm / Final").trim();
         const title = (q.title || `${courseCode} – ${courseTitle}`).trim();
@@ -185,20 +195,26 @@ export async function getBbaQuestionDetail(numericId: number): Promise<{
   if (!target) return null;
 
   const summary = toBbaSummary(target);
-  const submissions = target.fileUrls.map((url, idx) => ({
-    id: target.numericId * 10 + idx,
-    status: "published",
-    fileSize: 0,
-    createdAt: new Date(target.uploadedAt).toISOString(),
-    batch: target.batch || null,
-    uploader: {
-      id: "bba-archive",
-      name: target.uploadedBy || "BBA Archive",
+  const cleanCode =
+    target.fileUrls.length > 1
+      ? registerCleanPdfBundle(target.uuid, target.fileUrls, "bba")
+      : registerCleanPdfFile(target.fileUrl, "bba");
+  const submissions = [
+    {
+      id: target.numericId * 10,
+      status: "published",
+      fileSize: 0,
+      createdAt: new Date(target.uploadedAt).toISOString(),
+      batch: target.batch || null,
+      uploader: {
+        id: "bba-archive",
+        name: target.uploadedBy || "BBA Archive",
+      },
+      fileUrl: target.fileUrl,
+      cleanFileUrl: `/questionbank/file/bba/${cleanCode}.pdf`,
+      copyCode: target.uuid.slice(0, 6),
     },
-    fileUrl: url,
-    cleanFileUrl: `/questionbank/file/bba/${registerCleanPdfFile(url, "bba")}.pdf`,
-    copyCode: `${target.uuid.slice(0, 6)}${idx > 0 ? `-${idx + 1}` : ""}`,
-  }));
+  ];
 
   const relatedExams = all
     .filter(
