@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import {
   MessageSquare,
@@ -13,22 +13,34 @@ import {
   Bug,
   Users,
   ChevronDown,
-  Upload,
-  ImageIcon,
+  CloudUpload,
   X,
-  AlertTriangle,
-  CheckCircle2,
   ArrowRight,
   ExternalLink,
-  Crop as CropIcon,
 } from "lucide-react";
-import { ImageCropperModal } from "@/components/ui/ImageCropperModal";
 import { toast } from "sonner";
 import { useTrackVisit } from "@/lib/analytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { dbWrite, useSiteConfig } from "@/lib/db";
 import { uploadImageSafe } from "@/lib/image-upload";
 import "./contact.css";
+
+const CATEGORIES: [string, string][] = [
+  ["General inquiry", "e.g. Question about the website"],
+  ["Routine correction", "e.g. Conflict in Section 60_A Friday class"],
+  ["Bug report", "e.g. Routine page not loading on mobile"],
+  ["Feature suggestion", "e.g. Add a dark mode for exam routine"],
+  ["Sponsorship / promotion", "e.g. Banner package for our club"],
+  ["CR or faculty verification", "e.g. Verify my CR access for 48_K"],
+  ["Other", "e.g. Something else"],
+];
+
+function formatFileSize(bytes: number): string {
+  if (bytes >= 1048576) {
+    return `${(bytes / 1048576).toFixed(1)} MB`;
+  }
+  return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
 
 export default function ContactPage() {
   useTrackVisit();
@@ -38,31 +50,38 @@ export default function ContactPage() {
     name: "",
     email: "",
     phone: "",
-    category: "General inquiry",
+    category: CATEGORIES[0][0],
     subject: "",
     message: "",
   });
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [filePreview, setFilePreview] = useState<string | null>(null);
-  const [cropperOpen, setCropperOpen] = useState(false);
+  const [dragActive, setDragActive] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const [errors, setErrors] = useState<{
-    name?: boolean;
-    email?: boolean;
-    message?: boolean;
-    file?: boolean;
+    name?: string;
+    email?: string;
+    phone?: string;
+    message?: string;
+    file?: string;
   }>({});
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const sendSectionRef = useRef<HTMLDivElement>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
+  const phoneInputRef = useRef<HTMLInputElement>(null);
+  const messageInputRef = useRef<HTMLTextAreaElement>(null);
 
   const contactData = config.contact || {};
   const recipientEmail = contactData.receiveEmail || contactData.email || "contact@diusync.com";
+
   const rawWhatsapp = contactData.whatsapp?.trim();
-  let whatsappUrl = `mailto:${recipientEmail}`;
+  let whatsappUrl = "https://wa.me/diusync";
   if (rawWhatsapp) {
     const cleaned = rawWhatsapp.replace(/^h+ttp/i, "http").trim();
     if (cleaned.startsWith("http://") || cleaned.startsWith("https://")) {
@@ -73,7 +92,6 @@ export default function ContactPage() {
       whatsappUrl = `https://wa.me/${cleaned.replace(/[^0-9]/g, "")}`;
     }
   }
-  const whatsappDisplay = whatsappUrl;
 
   const rawTelegram = contactData.telegram?.trim();
   let telegramUrl = "https://t.me/diusync_gc";
@@ -87,18 +105,20 @@ export default function ContactPage() {
       telegramUrl = `https://t.me/${cleaned.replace(/^@/, "")}`;
     }
   }
-  const telegramDisplay = telegramUrl;
 
   const facebookUrl = contactData.facebook?.trim() || "https://facebook.com/diusync";
+
+  const subjectPlaceholder =
+    CATEGORIES.find(([cat]) => cat === form.category)?.[1] || CATEGORIES[0][1];
 
   const handleCopyEmail = () => {
     try {
       navigator.clipboard.writeText(recipientEmail);
       setCopiedEmail(true);
-      toast.success("Support email copied to clipboard!");
-      setTimeout(() => setCopiedEmail(false), 2000);
+      toast.success("Email copied");
+      setTimeout(() => setCopiedEmail(false), 1600);
     } catch {
-      toast.error("Could not copy email");
+      toast.error("Could not copy");
     }
   };
 
@@ -107,50 +127,96 @@ export default function ContactPage() {
       if (filePreview) URL.revokeObjectURL(filePreview);
       setSelectedFile(null);
       setFilePreview(null);
-      setErrors((prev) => ({ ...prev, file: false }));
+      setErrors((prev) => ({ ...prev, file: undefined }));
       return;
     }
 
-    const isValidType = /^image\/(png|jpe?g|webp)$/i.test(file.type);
-    const isValidSize = file.size <= 12 * 1024 * 1024;
+    const isValidType = ["image/png", "image/jpeg", "image/webp"].includes(file.type);
+    const isValidSize = file.size <= 10 * 1024 * 1024;
 
-    if (!isValidType || !isValidSize) {
+    if (!isValidType) {
       setSelectedFile(null);
       setFilePreview(null);
-      setErrors((prev) => ({ ...prev, file: true }));
-      toast.error("Please upload a PNG, JPG, or WebP image under 12MB.");
+      setErrors((prev) => ({ ...prev, file: "Use a PNG, JPG, or WebP image." }));
       return;
     }
 
-    setErrors((prev) => ({ ...prev, file: false }));
+    if (!isValidSize) {
+      setSelectedFile(null);
+      setFilePreview(null);
+      setErrors((prev) => ({ ...prev, file: "The image must be under 10MB." }));
+      return;
+    }
+
+    if (filePreview) URL.revokeObjectURL(filePreview);
+    setErrors((prev) => ({ ...prev, file: undefined }));
     setSelectedFile(file);
     setFilePreview(URL.createObjectURL(file));
   };
 
-  const handleCropComplete = (croppedFile: File, previewUrl: string) => {
-    if (filePreview) URL.revokeObjectURL(filePreview);
-    setSelectedFile(croppedFile);
-    setFilePreview(previewUrl);
-    toast.success("Attachment cropped in 1:1 ratio!");
-  };
+  // Support Ctrl+V screenshot paste
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type.indexOf("image/") === 0) {
+          const pasted = items[i].getAsFile();
+          if (pasted && !selectedFile) {
+            handleFileChange(pasted);
+            toast.success("Screenshot pasted");
+          }
+          break;
+        }
+      }
+    };
+    document.addEventListener("paste", onPaste);
+    return () => document.removeEventListener("paste", onPaste);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedFile, filePreview]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const nameValid = Boolean(form.name.trim());
-    const messageValid = Boolean(form.message.trim());
-    const emailValid =
-      !form.email.trim() ||
-      /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.trim());
+    const n = form.name.trim();
+    const em = form.email.trim();
+    const ph = form.phone.trim();
+    const m = form.message.trim();
+    const digits = ph.replace(/\D/g, "");
 
-    if (!nameValid || !messageValid || !emailValid) {
-      setErrors({
-        name: !nameValid,
-        message: !messageValid,
-        email: !emailValid,
-        file: errors.file,
-      });
-      toast.error("Please fix the highlighted fields in the form.");
+    const nextErrors: {
+      name?: string;
+      email?: string;
+      phone?: string;
+      message?: string;
+      file?: string;
+    } = { file: errors.file };
+
+    if (n.length < 2) nextErrors.name = "Please enter your name.";
+    if (em && !(em.indexOf("@") > 0 && em.split("@")[1]?.includes("."))) {
+      nextErrors.email = "Enter a valid email address.";
+    }
+    if (ph && (digits.length < 10 || digits.length > 14)) {
+      nextErrors.phone = "Enter a valid phone number.";
+    }
+    if (m.length < 10) nextErrors.message = "Please write at least 10 characters.";
+
+    setErrors(nextErrors);
+
+    if (nextErrors.name) {
+      nameInputRef.current?.focus();
+      return;
+    }
+    if (nextErrors.email) {
+      emailInputRef.current?.focus();
+      return;
+    }
+    if (nextErrors.phone) {
+      phoneInputRef.current?.focus();
+      return;
+    }
+    if (nextErrors.message) {
+      messageInputRef.current?.focus();
       return;
     }
 
@@ -167,12 +233,12 @@ export default function ContactPage() {
       }
 
       await dbWrite.saveContactMessage({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
+        name: n,
+        email: em,
+        phone: ph,
         category: form.category,
-        subject: form.subject.trim() || "General inquiry",
-        message: form.message.trim(),
+        subject: form.subject.trim() || form.category,
+        message: m,
         imageUrl: uploadedImageUrl,
       });
 
@@ -181,447 +247,448 @@ export default function ContactPage() {
         name: "",
         email: "",
         phone: "",
-        category: "General inquiry",
+        category: CATEGORIES[0][0],
         subject: "",
         message: "",
       });
-      setSelectedFile(null);
+      handleFileChange(null);
       setErrors({});
       if (fileInputRef.current) fileInputRef.current.value = "";
-      toast.success("Message sent. We’ll get back to you soon!");
-      setTimeout(() => setSubmitted(false), 5000);
+      if (sendSectionRef.current) {
+        window.scrollTo({
+          top: sendSectionRef.current.offsetTop - 90,
+          behavior: "smooth",
+        });
+      }
     } catch {
-      toast.error("Could not send message. Please check your connection.");
+      toast.error("Could not send. Please try again or use WhatsApp.");
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-[var(--bg)] text-[var(--fg)]">
-      <main id="top" className="flex-1 w-full contact-page">
+    <div className="contact-page flex min-h-screen flex-col bg-[var(--bg)] text-[var(--fg)]">
+      <main id="top" className="flex-1">
         <div className="w">
-          {/* ============================================================== */}
-          {/* HERO SECTION                                                   */}
-          {/* ============================================================== */}
-          <div className="ph">
-            <span className="ey">
-              <MessageSquare className="i" strokeWidth={1.7} />
+          <div className="ct-h">
+            <span className="ct-ey">
+              <MessageSquare className="i" />
               We’re here to help
             </span>
             <h1>
-              <span>Get in touch with</span>
-              <span>Team DIUSync.</span>
+              Get in touch with <mark>Team DIUSync.</mark>
             </h1>
           </div>
 
-          {/* ============================================================== */}
-          {/* MAIN 2-COLUMN CONTACT LAYOUT                                   */}
-          {/* ============================================================== */}
-          <div className="ct">
-            {/* ASIDE: DIRECT CHANNELS */}
-            <aside className="sd">
-              <span className="ey">Direct channels</span>
+          <div className="ct-lay">
+            {/* Left Column: Direct Channels */}
+            <div className="ct-l">
+              <small className="k">Direct channels</small>
               <h2>Connect with us</h2>
               <p>Reach out directly across any of our official channels or social platforms.</p>
-              
-              <div className="stk">
+
+              <div className="ct-ls">
                 {/* WhatsApp */}
-                <div className="cc2">
-                  <span className="ic">
-                    <MessageSquare className="i" strokeWidth={1.7} />
+                <div className="ct-c">
+                  <span className="ct-ic">
+                    <MessageSquare className="i" />
                   </span>
-                  <div>
-                    <h3>WhatsApp<span className="tg">Fast response</span></h3>
+                  <div className="ct-b">
+                    <div className="ct-t">
+                      <b>WhatsApp</b>
+                      <span className="ct-bg">Fast response</span>
+                    </div>
                     <p>Chat directly with our maintainers</p>
-                    <div className="lk">
-                      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                        {whatsappDisplay}
+                    <div className="ct-v">
+                      <a className="l" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                        {whatsappUrl.replace(/^https?:\/\//, "")}
                       </a>
-                      <ExternalLink className="i" strokeWidth={1.7} />
+                      <a
+                        className="ct-ib"
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Open WhatsApp"
+                      >
+                        <ExternalLink className="i" />
+                      </a>
                     </div>
                   </div>
                 </div>
 
                 {/* Telegram */}
-                <div className="cc2">
-                  <span className="ic">
-                    <Send className="i" strokeWidth={1.7} />
+                <div className="ct-c">
+                  <span className="ct-ic">
+                    <Send className="i" />
                   </span>
-                  <div>
-                    <h3>Telegram</h3>
+                  <div className="ct-b">
+                    <div className="ct-t">
+                      <b>Telegram</b>
+                    </div>
                     <p>Direct messaging and updates channel</p>
-                    <div className="lk">
-                      <a href={telegramUrl} target="_blank" rel="noopener noreferrer">
-                        {telegramDisplay}
+                    <div className="ct-v">
+                      <a className="l" href={telegramUrl} target="_blank" rel="noopener noreferrer">
+                        {telegramUrl.replace(/^https?:\/\//, "")}
                       </a>
-                      <ExternalLink className="i" strokeWidth={1.7} />
+                      <a
+                        className="ct-ib"
+                        href={telegramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Open Telegram"
+                      >
+                        <ExternalLink className="i" />
+                      </a>
                     </div>
                   </div>
                 </div>
 
-                {/* Email Address */}
-                <div className="cc2">
-                  <span className="ic">
-                    <Mail className="i" strokeWidth={1.7} />
+                {/* Email */}
+                <div className="ct-c">
+                  <span className="ct-ic">
+                    <Mail className="i" />
                   </span>
-                  <div>
-                    <h3>Email address</h3>
+                  <div className="ct-b">
+                    <div className="ct-t">
+                      <b>Email address</b>
+                    </div>
                     <p>Inquiries, sponsorships &amp; academic suggestions</p>
-                    <div className="lk">
-                      <a href={`mailto:${recipientEmail}`}>{recipientEmail}</a>
+                    <div className="ct-v">
+                      <a className="l" href={`mailto:${recipientEmail}`}>
+                        {recipientEmail}
+                      </a>
                       <button
                         type="button"
+                        className={`ct-ib${copiedEmail ? " ok" : ""}`}
                         onClick={handleCopyEmail}
                         aria-label="Copy email"
                       >
-                        {copiedEmail ? (
-                          <Check className="i text-emerald-500" strokeWidth={1.7} />
-                        ) : (
-                          <Copy className="i" strokeWidth={1.7} />
-                        )}
+                        {copiedEmail ? <Check className="i" /> : <Copy className="i" />}
                       </button>
                     </div>
                   </div>
                 </div>
 
-                {/* Campus Location */}
-                <div className="cc2">
-                  <span className="ic">
-                    <Building2 className="i" strokeWidth={1.7} />
+                {/* Campus location */}
+                <div className="ct-c">
+                  <span className="ct-ic">
+                    <Building2 className="i" />
                   </span>
-                  <div>
-                    <h3>Campus location</h3>
+                  <div className="ct-b">
+                    <div className="ct-t">
+                      <b>Campus location</b>
+                    </div>
                     <p>Daffodil International University</p>
                   </div>
                 </div>
 
-                {/* Social Communities */}
-                <div className="so">
-                  <h3>
-                    <Share2 className="i" strokeWidth={1.7} />
-                    Social communities
-                  </h3>
-                  <div>
-                    <a className="sc" href={facebookUrl} target="_blank" rel="noopener noreferrer">
+                {/* Social communities */}
+                <div className="ct-c" style={{ display: "block" }}>
+                  <div className="ct-t" style={{ gap: "12px" }}>
+                    <span style={{ color: "var(--mut)", display: "grid" }}>
+                      <Share2 className="i" />
+                    </span>
+                    <b style={{ fontSize: "16px" }}>Social communities</b>
+                  </div>
+                  <div className="ct-so">
+                    <a href={facebookUrl} target="_blank" rel="noopener noreferrer">
                       Facebook
-                      <ExternalLink className="i" strokeWidth={1.7} />
+                      <ExternalLink className="i" />
                     </a>
-                    <a className="sc" href={telegramUrl} target="_blank" rel="noopener noreferrer">
+                    <a href={telegramUrl} target="_blank" rel="noopener noreferrer">
                       Telegram
-                      <ExternalLink className="i" strokeWidth={1.7} />
+                      <ExternalLink className="i" />
                     </a>
                   </div>
                 </div>
 
-                {/* Report a Problem / Bug */}
-                <div className="nl">
-                  <div className="h">
-                    <span className="ic">
-                      <Bug className="i" strokeWidth={1.7} />
-                    </span>
-                    <h3>Report a problem / bug</h3>
+                {/* Report a problem / bug */}
+                <div className="ct-c">
+                  <span className="ct-ic">
+                    <Bug className="i" />
+                  </span>
+                  <div className="ct-b">
+                    <div className="ct-t">
+                      <b>Report a problem / bug</b>
+                    </div>
+                    <p>
+                      Found a glitch, routine conflict, or layout issue? Select the affected page
+                      and attach a screenshot.
+                    </p>
+                    <Link className="ct-lk" href="/bug">
+                      Open bug reporter
+                      <ArrowRight className="i" />
+                    </Link>
                   </div>
-                  <p>Found a glitch, routine conflict, or layout issue? Select the affected page and attach a screenshot.</p>
-                  <Link className="act" href="/bug">
-                    Open bug reporter
-                    <ArrowRight className="i" strokeWidth={1.7} />
-                  </Link>
                 </div>
 
-                {/* Meet the Contributors */}
-                <div className="nl">
-                  <div className="h">
-                    <span className="ic">
-                      <Users className="i" strokeWidth={1.7} />
-                    </span>
-                    <h3>Meet the contributors</h3>
+                {/* Meet the contributors */}
+                <div className="ct-c">
+                  <span className="ct-ic">
+                    <Users className="i" />
+                  </span>
+                  <div className="ct-b">
+                    <div className="ct-t">
+                      <b>Meet the contributors</b>
+                    </div>
+                    <p>
+                      DIUSync is created and maintained with dedication by students across
+                      departments. Meet the people behind the platform.
+                    </p>
+                    <Link className="ct-lk" href="/contributors">
+                      Meet the team
+                      <ArrowRight className="i" />
+                    </Link>
                   </div>
-                  <p>DIUSync is created and maintained with dedication by community developers and campus leaders.</p>
-                  <Link className="act" href="/contributors">
-                    View contributors directory
-                    <ArrowRight className="i" strokeWidth={1.7} />
-                  </Link>
                 </div>
               </div>
-            </aside>
+            </div>
 
-            {/* FORM WRAPPER */}
-            <div className="fmw">
-              <form className="fm" onSubmit={handleSubmit} noValidate>
-                <div className="hd3">
-                  <h2>Send a message</h2>
-                  <span className="live">
-                    <i />
-                    Live admin sync
-                  </span>
-                </div>
-                <p className="sub2">Fill out the form below. You can also upload a screenshot of your routine or issue.</p>
-                
-                <div className="fg2 two">
-                  {/* Name */}
-                  <label className={`fd ${errors.name ? "bad" : ""}`}>
-                    <span>
-                      Your full name <em>*</em>
-                    </span>
-                    <div className="fl">
-                      <input
-                        placeholder="e.g. John Doe"
-                        autoComplete="name"
-                        value={form.name}
-                        onChange={(e) => {
-                          setForm({ ...form, name: e.target.value });
-                          if (errors.name) setErrors((prev) => ({ ...prev, name: false }));
-                        }}
-                      />
-                    </div>
-                    {errors.name && (
-                      <div className="er">
-                        <AlertTriangle className="i" strokeWidth={1.7} />
-                        Please enter your name.
+            {/* Right Column: Contact Form */}
+            <div className="ct-f" id="send" ref={sendSectionRef}>
+              {!submitted ? (
+                <div>
+                  <div className="ct-fh">
+                    <h2>Send a message</h2>
+                    <span className="ct-lv">Live admin sync</span>
+                  </div>
+                  <p className="ct-fd">
+                    Fill out the form below. You can also upload a screenshot of your routine or
+                    issue.
+                  </p>
+
+                  <form onSubmit={handleSubmit} noValidate>
+                    <div className="ct-g">
+                      <div className="ct-q">
+                        <label htmlFor="cfn">
+                          Your full name <b>*</b>
+                        </label>
+                        <input
+                          ref={nameInputRef}
+                          className="ct-in"
+                          id="cfn"
+                          placeholder="e.g. John Doe"
+                          autoComplete="name"
+                          value={form.name}
+                          aria-invalid={Boolean(errors.name)}
+                          onChange={(e) => {
+                            setForm({ ...form, name: e.target.value });
+                            if (errors.name) setErrors({ ...errors, name: undefined });
+                          }}
+                        />
+                        {errors.name && <p className="ct-er">{errors.name}</p>}
                       </div>
-                    )}
-                  </label>
 
-                  {/* Email */}
-                  <label className={`fd ${errors.email ? "bad" : ""}`}>
-                    <span>
-                      Email address <em>(optional)</em>
-                    </span>
-                    <div className="fl">
-                      <input
-                        type="email"
-                        placeholder="student@diu.edu.bd"
-                        autoComplete="email"
-                        value={form.email}
-                        onChange={(e) => {
-                          setForm({ ...form, email: e.target.value });
-                          if (errors.email) setErrors((prev) => ({ ...prev, email: false }));
-                        }}
-                      />
-                    </div>
-                    {errors.email && (
-                      <div className="er">
-                        <AlertTriangle className="i" strokeWidth={1.7} />
-                        Enter a valid email address.
+                      <div className="ct-q">
+                        <label htmlFor="cfe">
+                          Email address <span>(optional)</span>
+                        </label>
+                        <input
+                          ref={emailInputRef}
+                          className="ct-in"
+                          id="cfe"
+                          type="email"
+                          placeholder="student@diu.edu.bd"
+                          autoComplete="email"
+                          value={form.email}
+                          aria-invalid={Boolean(errors.email)}
+                          onChange={(e) => {
+                            setForm({ ...form, email: e.target.value });
+                            if (errors.email) setErrors({ ...errors, email: undefined });
+                          }}
+                        />
+                        {errors.email && <p className="ct-er">{errors.email}</p>}
                       </div>
-                    )}
-                  </label>
-
-                  {/* Phone */}
-                  <label className="fd">
-                    <span>
-                      Phone / WhatsApp <em>(optional)</em>
-                    </span>
-                    <div className="fl">
-                      <input
-                        type="tel"
-                        placeholder="+880 1XXXXXXXXX"
-                        autoComplete="tel"
-                        value={form.phone}
-                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      />
                     </div>
-                  </label>
 
-                  {/* Inquiry Category */}
-                  <label className="fd">
-                    <span>Inquiry category</span>
-                    <div className="sl">
-                      <div className="fl">
-                        <select
-                          value={form.category}
-                          onChange={(e) => setForm({ ...form, category: e.target.value })}
-                        >
-                          <option value="General inquiry">General inquiry</option>
-                          <option value="Routine correction">Routine correction</option>
-                          <option value="Bug report">Bug report</option>
-                          <option value="Feature request">Feature request</option>
-                          <option value="Sponsorship & promotion">Sponsorship &amp; promotion</option>
-                          <option value="Other">Other</option>
-                        </select>
+                    <div className="ct-g">
+                      <div className="ct-q">
+                        <label htmlFor="cfp">
+                          Phone / WhatsApp <span>(optional)</span>
+                        </label>
+                        <input
+                          ref={phoneInputRef}
+                          className="ct-in"
+                          id="cfp"
+                          type="tel"
+                          placeholder="+880 1XXXXXXXXX"
+                          autoComplete="tel"
+                          value={form.phone}
+                          aria-invalid={Boolean(errors.phone)}
+                          onChange={(e) => {
+                            setForm({ ...form, phone: e.target.value });
+                            if (errors.phone) setErrors({ ...errors, phone: undefined });
+                          }}
+                        />
+                        {errors.phone && <p className="ct-er">{errors.phone}</p>}
                       </div>
-                      <ChevronDown className="i" strokeWidth={1.7} />
-                    </div>
-                  </label>
 
-                  {/* Subject */}
-                  <label className="fd full">
-                    <span>Subject</span>
-                    <div className="fl">
+                      <div className="ct-q">
+                        <label htmlFor="cfc">Inquiry category</label>
+                        <div className="ct-sw">
+                          <select
+                            className="ct-sl"
+                            id="cfc"
+                            value={form.category}
+                            onChange={(e) => setForm({ ...form, category: e.target.value })}
+                          >
+                            {CATEGORIES.map(([cat]) => (
+                              <option key={cat} value={cat}>
+                                {cat}
+                              </option>
+                            ))}
+                          </select>
+                          <ChevronDown />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="ct-q">
+                      <label htmlFor="cfs">Subject</label>
                       <input
-                        placeholder="e.g. Conflict in Section 60_A Friday Class"
+                        className="ct-in"
+                        id="cfs"
+                        autoComplete="off"
+                        placeholder={subjectPlaceholder}
                         value={form.subject}
                         onChange={(e) => setForm({ ...form, subject: e.target.value })}
                       />
                     </div>
-                  </label>
 
-                  {/* Message */}
-                  <label className={`fd full ${errors.message ? "bad" : ""}`}>
-                    <span>
-                      Your message <em>*</em>
-                    </span>
-                    <div className="fl ta">
+                    <div className="ct-q">
+                      <label htmlFor="cfm">
+                        Your message <b>*</b>
+                      </label>
                       <textarea
+                        ref={messageInputRef}
+                        className="ct-ta"
+                        id="cfm"
+                        maxLength={2000}
                         placeholder="Describe your inquiry, issue details, or thoughts…"
                         value={form.message}
+                        aria-invalid={Boolean(errors.message)}
                         onChange={(e) => {
                           setForm({ ...form, message: e.target.value });
-                          if (errors.message) setErrors((prev) => ({ ...prev, message: false }));
+                          if (errors.message) setErrors({ ...errors, message: undefined });
                         }}
                       />
-                    </div>
-                    {errors.message && (
-                      <div className="er">
-                        <AlertTriangle className="i" strokeWidth={1.7} />
-                        Please write a message.
-                      </div>
-                    )}
-                  </label>
-
-                  {/* File Upload */}
-                  <div className={`fd full ${errors.file ? "bad" : ""}`}>
-                    <span>
-                      Attach screenshot or image <em>(optional)</em>
-                    </span>
-                    <input
-                      type="file"
-                      ref={fileInputRef}
-                      accept="image/png,image/jpeg,image/webp"
-                      hidden
-                      onChange={(e) => handleFileChange(e.target.files?.[0] || null)}
-                    />
-
-                    {!selectedFile ? (
-                      <div
-                        className="dz"
-                        tabIndex={0}
-                        role="button"
-                        aria-label="Attach a screenshot"
-                        onClick={() => fileInputRef.current?.click()}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            fileInputRef.current?.click();
-                          }
-                        }}
-                        onDragOver={(e) => {
-                          e.preventDefault();
-                          e.currentTarget.classList.add("dr");
-                        }}
-                        onDragLeave={(e) => {
-                          e.preventDefault();
-                          e.currentTarget.classList.remove("dr");
-                        }}
-                        onDrop={(e) => {
-                          e.preventDefault();
-                          e.currentTarget.classList.remove("dr");
-                          const dropped = e.dataTransfer.files?.[0];
-                          if (dropped) handleFileChange(dropped);
-                        }}
-                      >
-                        <span className="ic">
-                          <Upload className="i" strokeWidth={1.7} />
-                        </span>
-                        <b>Click or drag to attach a screenshot</b>
-                        <small>PNG, JPG, or WebP up to 10MB</small>
-                      </div>
-                    ) : (
-                      <div className="fc on" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                        {filePreview && (
-                          <div
-                            style={{
-                              width: "38px",
-                              height: "38px",
-                              borderRadius: "8px",
-                              overflow: "hidden",
-                              border: "1px solid var(--bd)",
-                              flexShrink: 0,
-                            }}
-                          >
-                            <img
-                              src={filePreview}
-                              alt="Attachment Preview"
-                              style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                            />
-                          </div>
-                        )}
-                        <div style={{ flex: 1, minWidth: 0 }}>
-                          <span style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                            {selectedFile.name}
+                      <div className="ct-cn">
+                        {errors.message ? (
+                          <span className="ct-er" style={{ marginTop: 0 }}>
+                            {errors.message}
                           </span>
-                          <small>{(selectedFile.size / (1024 * 1024)).toFixed(2)} MB</small>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setCropperOpen(true)}
-                          aria-label="Crop in 1:1 ratio"
-                          title="Crop in 1:1 ratio"
-                          style={{
-                            padding: "6px 10px",
-                            borderRadius: "8px",
-                            border: "1px solid var(--bd)",
-                            background: "var(--card-sub)",
-                            color: "var(--fg)",
-                            fontSize: "12px",
-                            fontWeight: 600,
-                            display: "inline-flex",
-                            alignItems: "center",
-                            gap: "4px",
-                            cursor: "pointer",
+                        ) : (
+                          <span />
+                        )}
+                        <span style={{ marginLeft: "auto" }}>{form.message.length} / 2000</span>
+                      </div>
+                    </div>
+
+                    <div className="ct-q">
+                      <label>
+                        Attach screenshot or image <span>(optional)</span>
+                      </label>
+
+                      {!selectedFile ? (
+                        <div
+                          className={`ct-dz${dragActive ? " on" : ""}`}
+                          tabIndex={0}
+                          role="button"
+                          onClick={() => fileInputRef.current?.click()}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              fileInputRef.current?.click();
+                            }
+                          }}
+                          onDragEnter={(e) => {
+                            e.preventDefault();
+                            setDragActive(true);
+                          }}
+                          onDragOver={(e) => {
+                            e.preventDefault();
+                            setDragActive(true);
+                          }}
+                          onDragLeave={(e) => {
+                            e.preventDefault();
+                            setDragActive(false);
+                          }}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            setDragActive(false);
+                            handleFileChange(e.dataTransfer.files?.[0] || null);
                           }}
                         >
-                          <CropIcon style={{ width: "14px", height: "14px", color: "var(--ok)" }} />
-                          Crop 1:1
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleFileChange(null)}
-                          aria-label="Remove file"
-                        >
-                          <X className="i" strokeWidth={1.7} />
-                        </button>
-                      </div>
-                    )}
+                          <span className="ic">
+                            <CloudUpload className="i" />
+                          </span>
+                          <b>Click or drag to attach a screenshot</b>
+                          <small>PNG, JPG, or WebP up to 10MB</small>
+                        </div>
+                      ) : (
+                        <div className="ct-fl">
+                          {filePreview && <img src={filePreview} alt="" />}
+                          <div>
+                            <b>{selectedFile.name}</b>
+                            <small>{formatFileSize(selectedFile.size)}</small>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => handleFileChange(null)}
+                            aria-label="Remove attachment"
+                          >
+                            <X className="i" />
+                          </button>
+                        </div>
+                      )}
 
-                    {errors.file && (
-                      <div className="er">
-                        <AlertTriangle className="i" strokeWidth={1.7} />
-                        Use a PNG, JPG or WebP file under 10MB.
-                      </div>
-                    )}
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp"
+                        hidden
+                        onChange={(e) => {
+                          handleFileChange(e.target.files?.[0] || null);
+                          e.target.value = "";
+                        }}
+                      />
+                      {errors.file && <p className="ct-er">{errors.file}</p>}
+                    </div>
+
+                    <button className="ct-sd" type="submit" disabled={submitting}>
+                      <Send className="i" />
+                      {submitting ? "Sending…" : "Send message"}
+                    </button>
+                  </form>
+                </div>
+              ) : (
+                <div className="ct-dn">
+                  <div className="ck">
+                    <Check className="i" />
                   </div>
-                </div>
-
-                {/* Submit Row */}
-                <div className="sb">
-                  <button className="btn p" type="submit" disabled={submitting}>
-                    <Send className="i" strokeWidth={1.7} />
-                    {submitting ? "Sending..." : "Send message"}
+                  <h2>Message sent</h2>
+                  <p>
+                    Thanks for reaching out. The team has your message and will get back to you
+                    soon.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setTimeout(() => nameInputRef.current?.focus(), 50);
+                    }}
+                  >
+                    Send another message
                   </button>
-                  <span className={`ok ${submitted ? "on" : ""}`} role="status">
-                    <CheckCircle2 className="i" strokeWidth={1.7} />
-                    Message sent. We’ll get back to you soon.
-                  </span>
                 </div>
-              </form>
+              )}
             </div>
           </div>
         </div>
       </main>
 
-      <SiteFooter showVisitorStats={true} />
-
-      {/* 1:1 Image Cropper Modal */}
-      <ImageCropperModal
-        isOpen={cropperOpen}
-        onClose={() => setCropperOpen(false)}
-        imageFile={selectedFile}
-        onCropComplete={handleCropComplete}
-        circularMaskDefault={false}
-        title="Crop Attachment (1:1 Ratio)"
-      />
+      <SiteFooter showVisitorStats={false} />
     </div>
   );
 }
