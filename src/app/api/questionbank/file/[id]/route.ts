@@ -64,7 +64,7 @@ export async function GET(
     }
 
     // 4. Check in-memory processed cache (allow ?fresh=1 to force re-processing)
-    const cacheKey = `${cleanId}_v17_studio_vector_wm`;
+    const cacheKey = `${cleanId}_v18_studio_pixel_wm`;
     if (req.nextUrl.searchParams.get('fresh') === '1') {
       pdfBufferCache.delete(cacheKey);
     }
