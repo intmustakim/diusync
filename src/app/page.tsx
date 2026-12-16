@@ -117,7 +117,7 @@ export default function Home({
   const {
     directory: bbaClassDir,
     classes: bbaClassList,
-  } = useBbaClassDirectory({ enabled: isBbaDept });
+  } = useBbaClassDirectory();
   const classDirectory = isBbaDept ? bbaClassDir : firebaseClassDirectory;
   const classClasses = isBbaDept ? bbaClassList : firebaseClassClasses;
   const classTeachers = useMemo(() => collectTeachers(classClasses), [classClasses]);
@@ -166,6 +166,14 @@ export default function Home({
   const { totalBatches, totalSections } = useGlobalStats();
   const { savedRoutine, savedTeacher } = usePersonalization();
   const { minimalMode } = usePreferences();
+
+  const bbaBatchesCount = Object.keys(bbaClassDir).length;
+  const bbaSectionsCount = useMemo(
+    () => Object.values(bbaClassDir).reduce((sum, secs) => sum + secs.length, 0),
+    [bbaClassDir]
+  );
+  const displayTotalBatches = (totalBatches || 50) + bbaBatchesCount;
+  const displayTotalSections = (totalSections || 355) + bbaSectionsCount;
 
   const isEffectiveExam = isExamEnabled && activeTab === "exam";
   const batchCount = (isEffectiveExam ? examBatches : classBatches).length || 11;
@@ -278,11 +286,11 @@ export default function Home({
                   <span>Departments</span>
                 </div>
                 <div>
-                  <StatCount value={totalBatches || 50} />
+                  <StatCount value={displayTotalBatches} />
                   <span>Batches</span>
                 </div>
                 <div>
-                  <StatCount value={totalSections || 396} />
+                  <StatCount value={displayTotalSections} />
                   <span>Sections</span>
                 </div>
               </div>

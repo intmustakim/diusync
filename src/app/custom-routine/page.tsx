@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import { usePersonalization } from "@/hooks/use-personalization";
+import { useBbaClassDirectory, useBbaClassRoutine } from "@/hooks/use-bba-routine";
 import {
   useDepartments,
   useLiveVersionId,
@@ -139,8 +140,14 @@ export default function CustomRoutineBuilder() {
   }, [isLoaded, savedCustomClasses]);
 
   const department = findDepartment(departments, deptId);
-  const { versionId } = useLiveVersionId(department?.id || "swe");
-  const { directory, loading: dirLoading } = useDirectory(versionId);
+  const isBba = (department?.id || "").toLowerCase() === "bba";
+  const { versionId } = useLiveVersionId(isBba ? "" : department?.id || "swe");
+  const { directory: fbDirectory, loading: fbDirLoading } = useDirectory(isBba ? null : versionId);
+  const { directory: bbaDirectory, loading: bbaDirLoading } = useBbaClassDirectory({
+    enabled: isBba,
+  });
+  const directory = isBba ? bbaDirectory : fbDirectory;
+  const dirLoading = isBba ? bbaDirLoading : fbDirLoading;
   const { mappings } = useCourseMappings(department?.id || "swe");
 
   // Available batches and sections
@@ -172,11 +179,18 @@ export default function CustomRoutineBuilder() {
   }, [sections, section]);
 
   // Load classes for selected batch/section
-  const { classes: availableClasses, loading: classesLoading } = useClasses(
-    versionId,
+  const { classes: fbAvailableClasses, loading: fbClassesLoading } = useClasses(
+    isBba ? null : versionId,
     batch,
     section
   );
+  const { classes: bbaAvailableClasses, loading: bbaClassesLoading } = useBbaClassRoutine(
+    batch,
+    section,
+    { enabled: isBba }
+  );
+  const availableClasses = isBba ? bbaAvailableClasses : fbAvailableClasses;
+  const classesLoading = isBba ? bbaClassesLoading : fbClassesLoading;
 
   // Mapped and filtered classes
   const filteredAvailableClasses = useMemo(() => {

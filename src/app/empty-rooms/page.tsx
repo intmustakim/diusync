@@ -15,6 +15,7 @@ import { formatDeptName } from "@/lib/departments";
 import { timeToMinutes, todayName, normalizeDay } from "@/lib/normalize";
 import { PageLoader } from "@/components/PageLoader";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
+import { useBbaClassDirectory } from "@/hooks/use-bba-routine";
 
 const DAYS = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 const AB = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
@@ -119,7 +120,15 @@ function EmptyRoomsContent() {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   const { versionIds, loading: versionLoading } = useGlobalLiveVersionIds();
-  const { classes, loading: classesLoading } = useAllGlobalClasses(versionIds);
+  const { classes: fbClasses, loading: classesLoading } = useAllGlobalClasses(versionIds);
+  const { classes: bbaClasses } = useBbaClassDirectory();
+  const classes = useMemo(() => {
+    if (!bbaClasses.length) return fbClasses;
+    return [
+      ...fbClasses,
+      ...bbaClasses.map((c) => ({ ...c, department: "BBA" })),
+    ];
+  }, [fbClasses, bbaClasses]);
   const { departments } = useDepartments();
 
   // Sync with searchParams

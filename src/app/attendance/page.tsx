@@ -6,6 +6,7 @@ import { usePersonalization } from "@/hooks/use-personalization";
 import { useAttendance } from "@/hooks/use-attendance";
 import { useDepartments, useLiveVersionId, useClasses, useCourseMappings } from "@/lib/db";
 import { findDepartment } from "@/lib/departments";
+import { useBbaClassRoutine } from "@/hooks/use-bba-routine";
 import { ChevronLeft, Check, X, BarChart2, Award, Clock, GraduationCap, CalendarDays, RefreshCw } from "lucide-react";
 import { useTrackVisit } from "@/lib/analytics";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
@@ -35,13 +36,21 @@ export default function AttendanceTrackerPage() {
   }, []);
 
   const deptId = savedRoutine?.department || "swe";
+  const isBba = deptId.toLowerCase() === "bba";
   const department = findDepartment(departments, deptId);
-  const { versionId } = useLiveVersionId(department.id);
-  const { classes: regularClasses, loading: classesLoading } = useClasses(
-    versionId, 
-    savedRoutine?.batch || "", 
+  const { versionId } = useLiveVersionId(isBba ? "" : department.id);
+  const { classes: fbRegularClasses, loading: fbClassesLoading } = useClasses(
+    isBba ? null : versionId,
+    savedRoutine?.batch || "",
     savedRoutine?.section || ""
   );
+  const { classes: bbaRegularClasses, loading: bbaClassesLoading } = useBbaClassRoutine(
+    savedRoutine?.batch || "",
+    savedRoutine?.section || "",
+    { enabled: isBba }
+  );
+  const regularClasses = isBba ? bbaRegularClasses : fbRegularClasses;
+  const classesLoading = isBba ? bbaClassesLoading : fbClassesLoading;
 
   const { mappings, loading: mappingsLoading } = useCourseMappings(deptId);
 

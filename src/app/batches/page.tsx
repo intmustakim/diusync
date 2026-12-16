@@ -17,6 +17,7 @@ import {
 import { findDepartment, formatDeptName } from "@/lib/departments";
 import { collectTeachers } from "@/lib/teachers";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
+import { useBbaClassDirectory } from "@/hooks/use-bba-routine";
 import { PageLoader } from "@/components/PageLoader";
 
 function parseSearch(v: string) {
@@ -49,9 +50,20 @@ export default function Batches() {
   const { departments } = useDepartments();
   const [selected, setSelected] = useState<string | null>(null);
   const department = findDepartment(departments, selected);
-  const { versionId, loading: versionLoading } = useLiveVersionId(department.id);
-  const { directory, loading } = useDirectory(versionId);
-  const { classes } = useAllClasses(versionId);
+  const isBba = department.id.toLowerCase() === "bba";
+  const { versionId, loading: fbVersionLoading } = useLiveVersionId(isBba ? "" : department.id);
+  const { directory: fbDirectory, loading: fbDirLoading } = useDirectory(isBba ? null : versionId);
+  const { classes: fbClasses } = useAllClasses(isBba ? null : versionId);
+  const {
+    directory: bbaDirectory,
+    classes: bbaClasses,
+    loading: bbaLoading,
+  } = useBbaClassDirectory({ enabled: isBba });
+
+  const versionLoading = isBba ? bbaLoading : fbVersionLoading;
+  const loading = isBba ? bbaLoading : fbDirLoading;
+  const directory = isBba ? bbaDirectory : fbDirectory;
+  const classes = isBba ? bbaClasses : fbClasses;
   const teachers = useMemo(() => collectTeachers(classes), [classes]);
 
   const [sectionQuery, setSectionQuery] = useState("");
