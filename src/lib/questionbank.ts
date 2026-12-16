@@ -408,7 +408,7 @@ export async function processAndWatermarkPdf(rawBytes: Uint8Array | Buffer): Pro
       // Put processed image back into canvas
       ctx.putImageData(imgData, 0, 0);
 
-      // 1. DIUSync Studio Top Header Bar (permanently baked into raster image)
+      // 1. DIUSync Studio Top Header Bar background (vector text drawn below via pdf-lib for cross-platform parity)
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, imgWidth, Math.round(26 * scale));
       ctx.strokeStyle = '#e2e8f0';
@@ -424,58 +424,6 @@ export async function processAndWatermarkPdf(rawBytes: Uint8Array | Buffer): Pro
       ctx.roundRect(Math.round(14 * scale), Math.round(7 * scale), Math.round(46 * scale), Math.round(13 * scale), Math.round(3 * scale));
       ctx.fill();
 
-      ctx.font = `bold ${Math.round(7.5 * scale)}px sans-serif`;
-      ctx.fillStyle = '#ffffff';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('DIUSYNC', Math.round(37 * scale), Math.round(13.5 * scale));
-
-      ctx.font = `bold ${Math.round(7.5 * scale)}px sans-serif`;
-      ctx.fillStyle = '#334155';
-      ctx.textAlign = 'left';
-      ctx.fillText('Official Question Bank Archive', Math.round(66 * scale), Math.round(13.5 * scale));
-
-      // Right header title
-      ctx.font = `${Math.round(7 * scale)}px sans-serif`;
-      ctx.fillStyle = '#94a3b8';
-      ctx.textAlign = 'right';
-      ctx.fillText('Daffodil International University · Verified Paper', imgWidth - Math.round(14 * scale), Math.round(13.5 * scale));
-
-      // 2. DIUSync Bottom Trace Bar (permanently baked into raster image)
-      ctx.font = `${Math.round(6 * scale)}px sans-serif`;
-      ctx.fillStyle = '#64748b';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'bottom';
-      ctx.fillText('diusync.com  ·  Verified Academic Repository', Math.round(14 * scale), imgHeight - Math.round(7 * scale));
-
-      ctx.font = `${Math.round(6 * scale)}px sans-serif`;
-      ctx.fillStyle = '#94a3b8';
-      ctx.textAlign = 'right';
-      ctx.fillText('Certified Clean Archival Copy  ·  Protected', imgWidth - Math.round(14 * scale), imgHeight - Math.round(7 * scale));
-
-      // 3. Triple Diagonal Permanent Anti-Theft Watermark (multiply blended with paper, behind text)
-      ctx.save();
-      ctx.globalCompositeOperation = 'multiply';
-      ctx.font = `bold ${Math.round(21 * scale)}px sans-serif`;
-      ctx.fillStyle = 'rgba(30, 58, 138, 0.068)'; // Executive subtle royal navy tint
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      const wmPositions = [
-        { x: imgWidth * 0.5, y: imgHeight * 0.28 },
-        { x: imgWidth * 0.5, y: imgHeight * 0.52 },
-        { x: imgWidth * 0.5, y: imgHeight * 0.76 },
-      ];
-
-      for (const pos of wmPositions) {
-        ctx.save();
-        ctx.translate(pos.x, pos.y);
-        ctx.rotate(-25 * Math.PI / 180);
-        ctx.fillText('DIUSYNC.COM  ·  OFFICIAL ARCHIVE', 0, 0);
-        ctx.restore();
-      }
-      ctx.restore();
-
       const jpgBuf = await sharp(canvas.toBuffer('image/png'))
         .jpeg({ quality: 96, chromaSubsampling: '4:4:4' })
         .toBuffer();
@@ -488,6 +436,66 @@ export async function processAndWatermarkPdf(rawBytes: Uint8Array | Buffer): Pro
         width: ptWidth,
         height: ptHeight,
       });
+
+      // Draw crisp vector header, footer & diagonal watermarks using pdf-lib StandardFonts
+      // (works identically on Windows localhost and Linux serverless without system fonts)
+      const diusyncW = helveticaBold.widthOfTextAtSize('DIUSYNC', 7.5);
+      newPage.drawText('DIUSYNC', {
+        x: 37 - diusyncW / 2,
+        y: ptHeight - 16,
+        size: 7.5,
+        font: helveticaBold,
+        color: rgb(1, 1, 1),
+      });
+      newPage.drawText('Official Question Bank Archive', {
+        x: 66,
+        y: ptHeight - 16,
+        size: 7.5,
+        font: helveticaBold,
+        color: rgb(0.2, 0.255, 0.333),
+      });
+      const rightLabel = 'Daffodil International University · Verified Paper';
+      const rightW = helvetica.widthOfTextAtSize(rightLabel, 7);
+      newPage.drawText(rightLabel, {
+        x: Math.max(200, ptWidth - 14 - rightW),
+        y: ptHeight - 16,
+        size: 7,
+        font: helvetica,
+        color: rgb(0.58, 0.639, 0.722),
+      });
+
+      newPage.drawText('diusync.com  ·  Verified Academic Repository', {
+        x: 14,
+        y: 7,
+        size: 6,
+        font: helvetica,
+        color: rgb(0.392, 0.455, 0.545),
+      });
+      const botRight = 'Certified Clean Archival Copy  ·  Protected';
+      const botRightW = helvetica.widthOfTextAtSize(botRight, 6);
+      newPage.drawText(botRight, {
+        x: Math.max(200, ptWidth - 14 - botRightW),
+        y: 7,
+        size: 6,
+        font: helvetica,
+        color: rgb(0.58, 0.639, 0.722),
+      });
+
+      const wmText = 'DIUSYNC.COM  ·  OFFICIAL ARCHIVE';
+      const wmSize = 21;
+      const wmW = helveticaBold.widthOfTextAtSize(wmText, wmSize);
+      const rad = (-25 * Math.PI) / 180;
+      for (const yRatio of [0.24, 0.48, 0.72]) {
+        newPage.drawText(wmText, {
+          x: ptWidth * 0.5 - (wmW * 0.5) * Math.cos(rad),
+          y: ptHeight * yRatio - (wmW * 0.5) * Math.sin(rad),
+          size: wmSize,
+          font: helveticaBold,
+          color: rgb(0.118, 0.227, 0.541),
+          opacity: 0.09,
+          rotate: degrees(-25),
+        });
+      }
     }
 
     if (newDoc.getPageCount() > 0) {
