@@ -199,14 +199,14 @@ export function UploadNoteModal({
         setVerifiedEmail(data.verifiedEmail || email);
         setUploadToken(data.uploadToken);
 
-        // Save session authorization for 25 minutes
+        // Save persistent session authorization (1 year) so user doesn't have to verify repeatedly
         try {
           localStorage.setItem(
             "diusync_verified_student",
             JSON.stringify({
               email: data.verifiedEmail || email,
               token: data.uploadToken,
-              exp: Date.now() + 25 * 60 * 1000,
+              exp: Date.now() + 365 * 24 * 60 * 60 * 1000,
             })
           );
         } catch {
@@ -276,6 +276,13 @@ export function UploadNoteModal({
         onClose();
         return;
       } else {
+        if (res.status === 403) {
+          try {
+            localStorage.removeItem("diusync_verified_student");
+          } catch {}
+          setIsVerified(false);
+          setUploadToken("");
+        }
         toast.error(data.error || `Failed to upload file (${res.status}).`);
       }
     } catch (err: any) {

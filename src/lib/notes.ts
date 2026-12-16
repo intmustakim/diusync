@@ -71,7 +71,7 @@ export function isDiuEmail(email: string): boolean {
  */
 export function signUploadToken(email: string): string {
   const cleanEmail = email.trim().toLowerCase();
-  const expiresAt = Date.now() + 30 * 60 * 1000; // 30 minutes
+  const expiresAt = Date.now() + 365 * 24 * 60 * 60 * 1000; // 1 year (persistent verified session)
   const payload = `${cleanEmail}:${expiresAt}`;
   const signature = crypto
     .createHmac('sha256', SECRET_SALT)
