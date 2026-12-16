@@ -31,6 +31,7 @@ import { usePersonalization } from "@/hooks/use-personalization";
 import { usePreferences } from "@/lib/preferences";
 import type { RoutineVersionMeta } from "@/lib/types";
 import { useSweExamDirectory } from "@/hooks/use-swe-exam";
+import { useBbaClassDirectory, useBbaExamDirectory } from "@/hooks/use-bba-routine";
 import { HomeSkeleton } from "@/components/home/HomeSkeleton";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 
@@ -109,9 +110,16 @@ export default function Home({
   };
 
   // 1. Class Routine Data
+  const isBbaDept = department.id.toLowerCase() === "bba";
   const { versionId: classVersionId } = useActiveVersionId(department.id);
-  const { directory: classDirectory } = useDirectory(classVersionId);
-  const { classes: classClasses } = useAllClasses(classVersionId);
+  const { directory: firebaseClassDirectory } = useDirectory(classVersionId);
+  const { classes: firebaseClassClasses } = useAllClasses(classVersionId);
+  const {
+    directory: bbaClassDir,
+    classes: bbaClassList,
+  } = useBbaClassDirectory({ enabled: isBbaDept });
+  const classDirectory = isBbaDept ? bbaClassDir : firebaseClassDirectory;
+  const classClasses = isBbaDept ? bbaClassList : firebaseClassClasses;
   const classTeachers = useMemo(() => collectTeachers(classClasses), [classClasses]);
   const classBatches = Object.keys(classDirectory);
 
@@ -119,9 +127,16 @@ export default function Home({
   const { versionId: examVersionId } = useActiveExamVersionId(department.id);
   const { directory: examDirectory } = useDirectory(isExamEnabled ? examVersionId : null);
   const { directory: sweExamDir, examTerm: sweExamTerm } = useSweExamDirectory({ enabled: isExamEnabled });
+  const { directory: bbaExamDir, examTerm: bbaExamTerm } = useBbaExamDirectory({
+    enabled: isExamEnabled && isBbaDept,
+  });
   const isSweDept = department.id.toLowerCase() === "swe";
   const effectiveExamDirectory =
-    isExamEnabled && isSweDept ? sweExamDir : examDirectory;
+    isExamEnabled && isSweDept
+      ? sweExamDir
+      : isExamEnabled && isBbaDept
+      ? bbaExamDir
+      : examDirectory;
   const { data: examMeta } = useDbValue<RoutineVersionMeta>(
     isExamEnabled && examVersionId ? `routines/versions/${examVersionId}/metadata` : null
   );
@@ -131,6 +146,10 @@ export default function Home({
       : sweExamTerm === "final"
       ? "Final exam"
       : "Exam"
+    : isBbaDept
+    ? bbaExamTerm === "mid"
+      ? "Mid exam"
+      : "Final exam"
     : examMeta?.examTerm === "final"
     ? "Final exam"
     : "Mid exam";

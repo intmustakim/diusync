@@ -500,6 +500,14 @@ export function useDepartments(): { departments: Department[]; loading: boolean 
       };
     });
     if (list.length === 0) return DEFAULT_DEPARTMENTS;
+    if (!list.some((d) => d.id.toLowerCase() === "bba")) {
+      list.push({
+        id: "bba",
+        name: "Business Administration",
+        shortName: "BBA",
+        order: 6,
+      });
+    }
     return list.sort((a, b) => {
       if (a.id.toLowerCase() === "swe" && b.id.toLowerCase() !== "swe") return -1;
       if (b.id.toLowerCase() === "swe" && a.id.toLowerCase() !== "swe") return 1;

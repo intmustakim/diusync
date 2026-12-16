@@ -27,6 +27,7 @@ import type { RoutineVersionMeta } from "@/lib/types";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 import { useSweExamRoutine } from "@/hooks/use-swe-exam";
+import { useBbaClassRoutine, useBbaExamRoutine } from "@/hooks/use-bba-routine";
 
 export function RoutinePageContent({
   params,
@@ -97,6 +98,9 @@ export function RoutinePageContent({
 
   const isSwe = department.id.toLowerCase() === "swe";
   const isSweExam = isSwe && isExplicitExam;
+  const isBba = department.id.toLowerCase() === "bba";
+  const isBbaClass = isBba && !isExplicitExam;
+  const isBbaExam = isBba && isExplicitExam;
 
   const { savedRoutine, saveRoutine, isLoaded } = usePersonalization();
 
@@ -114,10 +118,28 @@ export function RoutinePageContent({
     enabled: isSweExam,
   });
 
+  const {
+    classes: bbaClassClasses,
+    availableSections: bbaClassSections,
+    semester: bbaClassSemester,
+    loading: bbaClassLoading,
+  } = useBbaClassRoutine(batch, sectionKey, { enabled: isBbaClass });
+
+  const {
+    classes: bbaExamClasses,
+    availableSections: bbaExamSections,
+    loading: bbaExamLoading,
+    examMeta: bbaExamMeta,
+  } = useBbaExamRoutine(batch, sectionKey, { enabled: isBbaExam });
+
   const versionId = isExplicitExam ? activeExamId : liveVersionId;
   const routineKind: "class" | "exam" = isExplicitExam ? "exam" : "class";
   const examLabel = isSweExam
     ? sweExamMeta.examTerm === "final"
+      ? "Final exam"
+      : "Mid exam"
+    : isBbaExam
+    ? bbaExamMeta.examTerm === "final"
       ? "Final exam"
       : "Mid exam"
     : isExplicitExam && activeExamId
@@ -125,20 +147,40 @@ export function RoutinePageContent({
       ? "Final exam"
       : "Mid exam"
     : null;
-  const examEndsAt = isSweExam
+  const examEndsAt = isSweExam || isBbaExam
     ? null
     : isExplicitExam && activeExamId
     ? activeExamMeta?.examEndsAt ?? null
     : null;
-  const versionLoading = isSweExam ? sweLoading : isExplicitExam ? examLoading : liveLoading;
+  const versionLoading = isSweExam
+    ? sweLoading
+    : isBbaExam
+    ? bbaExamLoading
+    : isBbaClass
+    ? bbaClassLoading
+    : isExplicitExam
+    ? examLoading
+    : liveLoading;
 
-  const { directory } = useDirectory(versionId);
+  const { directory } = useDirectory(isBba ? null : versionId);
   const { data: meta } = useDbValue<RoutineVersionMeta>(
-    versionId ? `routines/versions/${versionId}/metadata` : null
+    !isBba && versionId ? `routines/versions/${versionId}/metadata` : null
   );
-  const { classes, loading } = useClasses(versionId, batch, sectionKey);
-  const effectiveClasses = isSweExam ? sweClasses : classes;
-  const effectiveLoading = isSweExam ? sweLoading : loading;
+  const { classes, loading } = useClasses(isBba ? null : versionId, batch, sectionKey);
+  const effectiveClasses = isSweExam
+    ? sweClasses
+    : isBbaExam
+    ? bbaExamClasses
+    : isBbaClass
+    ? bbaClassClasses
+    : classes;
+  const effectiveLoading = isSweExam
+    ? sweLoading
+    : isBbaExam
+    ? bbaExamLoading
+    : isBbaClass
+    ? bbaClassLoading
+    : loading;
 
   const { mappings } = useCourseMappings(department.id);
 
@@ -148,17 +190,31 @@ export function RoutinePageContent({
     courseName: mappings[c.courseCode || ""] || c.courseName || undefined,
   }));
 
-  const availableSections = isSweExam ? sweAvailableSections : directory[batch] ?? [];
+  const availableSections = isSweExam
+    ? sweAvailableSections
+    : isBbaExam
+    ? bbaExamSections
+    : isBbaClass
+    ? bbaClassSections
+    : directory[batch] ?? [];
   const sectionMissing =
     !isSweExam &&
-    !loading &&
+    !effectiveLoading &&
     !versionLoading &&
     availableSections.length > 0 &&
     effectiveClasses.length === 0;
 
-  const semester = isSweExam ? sweExamMeta.semester : meta?.semester ?? "";
+  const semester = isSweExam
+    ? sweExamMeta.semester
+    : isBbaExam
+    ? bbaExamMeta.semester
+    : isBbaClass
+    ? bbaClassSemester
+    : meta?.semester ?? "";
   const lastUpdated = isSweExam
     ? "Live DIU Exam Portal"
+    : isBba
+    ? "Live BBA Archive API"
     : meta?.uploadedAt
     ? new Date(meta.uploadedAt).toLocaleDateString()
     : "—";
