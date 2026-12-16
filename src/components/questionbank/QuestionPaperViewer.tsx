@@ -22,7 +22,6 @@ import { DigitalExamPaper } from "@/components/questionbank/DigitalExamPaper";
 import { downloadDigitalExamPdf } from "@/lib/download-exam-pdf";
 import { AudioRevisionPlayer } from "@/components/audio/AudioRevisionPlayer";
 import { generateQuestionBankAudioRevision } from "@/lib/audio-revision";
-import { MobilePdfCanvasViewer } from "@/components/questionbank/MobilePdfCanvasViewer";
 import "@/app/questionbank/qbank.css";
 
 interface QuestionPaperViewerProps {
@@ -212,6 +211,9 @@ export function QuestionPaperViewer({
   }, [activeSubmission]);
 
   const pdfFileUrl = useMemo(() => {
+    if (activeSubmission?.cleanFileUrl) {
+      return activeSubmission.cleanFileUrl;
+    }
     if (activeSubmission?.fileUrl) {
       return `/api/questionbank/pdf-proxy?url=${encodeURIComponent(activeSubmission.fileUrl)}`;
     }
@@ -222,7 +224,7 @@ export function QuestionPaperViewer({
       return `/api/questionbank/file/${question.id}.pdf`;
     }
     return "";
-  }, [activeSubmission?.fileUrl, activeSubmission?.fileId, question?.id]);
+  }, [activeSubmission?.cleanFileUrl, activeSubmission?.fileUrl, activeSubmission?.fileId, question?.id]);
 
   // Fullscreen toggle
   const toggleFullscreen = () => {
@@ -582,9 +584,9 @@ export function QuestionPaperViewer({
                   <div id="pdfv" className="qb-pdf">
                     <div className="qb-pp" id="pp">
                       {pdfFileUrl ? (
-                        <MobilePdfCanvasViewer
-                          url={pdfFileUrl}
-                          title={question.course?.name || "Question paper"}
+                        <iframe
+                          src={`${pdfFileUrl}#toolbar=0&navpanes=0`}
+                          title="Question paper PDF"
                         />
                       ) : (
                         <div className="p-8 text-center text-muted-foreground">

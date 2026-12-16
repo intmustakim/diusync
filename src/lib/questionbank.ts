@@ -54,6 +54,7 @@ export interface Submission {
   };
   fileUrl: string;
   fileId?: string; // Clean 12-char ID, e.g. "082c4edd94d2"
+  cleanFileUrl?: string; // Clean URL: /questionbank/file/{dept}/{10char}.pdf
   copyCode?: string; // Clean 6-char code, e.g. "082c4e"
   text?: string;
 }
@@ -111,6 +112,67 @@ function initRegistry() {
   }
 }
 initRegistry();
+
+export function getCleanPdfCode(fileUrl: string): string {
+  if (!fileUrl) return '';
+  const hashHex = crypto.createHash('sha256').update(fileUrl).digest('hex').slice(0, 14);
+  const base36 = BigInt('0x' + hashHex).toString(36).padStart(10, '0');
+  return base36.slice(0, 10).toLowerCase();
+}
+
+const RTDB_FILES_BASE = (
+  process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL ||
+  'https://diusyncs-default-rtdb.firebaseio.com'
+).replace(/\/+$/, '');
+
+export function registerCleanPdfFile(fileUrl: string, dept = 'diu'): string {
+  if (!fileUrl) return '';
+  const code = getCleanPdfCode(fileUrl);
+  if (fileRegistry[code] !== fileUrl) {
+    fileRegistry[code] = fileUrl;
+    try {
+      fs.writeFileSync(REGISTRY_FILE, JSON.stringify(fileRegistry, null, 2));
+    } catch (_e) {}
+    // Persist mapping to RTDB in background so serverless cold starts can resolve it statelessly
+    fetch(`${RTDB_FILES_BASE}/questionbank_files/${code}.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: fileUrl, dept: dept.toLowerCase(), updatedAt: Date.now() }),
+    }).catch(() => {});
+  }
+  return code;
+}
+
+export async function resolveCleanPdfFile(codeWithOptionalPdf: string): Promise<string | null> {
+  const cleanCode = codeWithOptionalPdf.replace(/\.pdf$/i, '').trim().toLowerCase();
+  if (!cleanCode) return null;
+
+  if (fileRegistry[cleanCode]) {
+    return fileRegistry[cleanCode];
+  }
+
+  try {
+    if (fs.existsSync(REGISTRY_FILE)) {
+      fileRegistry = JSON.parse(fs.readFileSync(REGISTRY_FILE, 'utf8'));
+      if (fileRegistry[cleanCode]) return fileRegistry[cleanCode];
+    }
+  } catch (_e) {}
+
+  try {
+    const rtdbRes = await fetch(`${RTDB_FILES_BASE}/questionbank_files/${cleanCode}.json`, {
+      cache: 'no-store',
+    });
+    if (rtdbRes.ok) {
+      const record = await rtdbRes.json();
+      if (record?.url && typeof record.url === 'string') {
+        fileRegistry[cleanCode] = record.url;
+        return record.url;
+      }
+    }
+  } catch (_e) {}
+
+  return resolvePdfFile(cleanCode);
+}
 
 export function registerPdfFile(fileUrl: string): string {
   if (!fileUrl) return '';
@@ -888,9 +950,18 @@ export async function fetchQuestionDetail(id: number | string): Promise<Question
       const data: QuestionDetail = await res.json();
       // Register all submission files with clean 12-character IDs
       if (Array.isArray(data.submissions)) {
+        const deptSlug =
+          (data.department?.shortName || 'diu')
+            .trim()
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '') || 'diu';
         data.submissions.forEach((sub, idx) => {
           if (sub.fileUrl) {
             sub.fileId = registerPdfFile(sub.fileUrl);
+            const cleanCode = registerCleanPdfFile(sub.fileUrl, deptSlug);
+            if (cleanCode) {
+              sub.cleanFileUrl = `/questionbank/file/${deptSlug}/${cleanCode}.pdf`;
+            }
           }
           if (sub.fileId && sub.fileId.length >= 6) {
             sub.copyCode = sub.fileId.slice(0, 6).toLowerCase();

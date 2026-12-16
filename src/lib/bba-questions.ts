@@ -1,4 +1,5 @@
 import type { QuestionDetail, QuestionSummary } from "@/lib/questionbank";
+import { registerCleanPdfFile } from "@/lib/questionbank";
 import { compareQuestionsByRecency } from "@/lib/questionbank-sorting";
 import type { HandNoteQuestionItem } from "@/app/api/handnotes/search-questions/route";
 
@@ -195,6 +196,7 @@ export async function getBbaQuestionDetail(numericId: number): Promise<{
       name: target.uploadedBy || "BBA Archive",
     },
     fileUrl: url,
+    cleanFileUrl: `/questionbank/file/bba/${registerCleanPdfFile(url, "bba")}.pdf`,
     copyCode: `${target.uuid.slice(0, 6)}${idx > 0 ? `-${idx + 1}` : ""}`,
   }));
 
