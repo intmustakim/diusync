@@ -900,6 +900,36 @@ html.light .qb-wrap,
 .qb-ac .qb-btn {
   height: 44px;
 }
+.qb-btn.au {
+  background: #6366f1;
+  color: #fff;
+  border-color: #6366f1;
+}
+.qb-btn.au:hover {
+  background: #5457e6;
+  border-color: #5457e6;
+}
+.qb-btn.au .mn {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: #fff;
+  color: #4f46e5;
+  font: 800 11px Geist, sans-serif;
+  margin-left: 2px;
+}
+.qb-cl .sa,
+.qb-ol .sa {
+  list-style: none;
+  padding: 8px 0 0;
+}
+.qb-cl .sa .qb-btn,
+.qb-ol .sa .qb-btn {
+  width: 100%;
+  justify-content: center;
+}
 
 /* Paper Viewer Layout */
 .qb-lay {
@@ -1433,7 +1463,7 @@ html.light .qb-wrap,
     gap: 8px;
     width: 100%;
   }
-  .qb-ac .audio-revision-btn {
+  .qb-ac .qb-btn.au {
     grid-column: 1 / -1;
     height: 44px;
     justify-content: center;

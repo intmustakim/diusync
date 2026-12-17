@@ -91,6 +91,8 @@ export function QuestionPaperViewer({
   const [searchQuery, setSearchQuery] = useState("");
   const [isAudioRevisionOpen, setIsAudioRevisionOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [showAllCopies, setShowAllCopies] = useState(false);
+  const [showAllOther, setShowAllOther] = useState(false);
 
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -316,14 +318,14 @@ export function QuestionPaperViewer({
             </button>
           ) : (
             <Link
-              href="/handnotes"
+              href="/questionbank"
               className="bk"
-              aria-label="Back to hand notes"
+              aria-label="Back to question bank"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
           )}
-          <Link href="/handnotes">Hand notes</Link>
+          <Link href="/questionbank">Question bank</Link>
           <i>/</i>
           <span className="dp2">{question.department?.shortName || "DIU"}</span>
           <i>/</i>
@@ -355,19 +357,15 @@ export function QuestionPaperViewer({
             {/* 5-Min Commute Audio Revision Button */}
             <button
               type="button"
-              className="qb-btn audio-revision-btn"
+              className="qb-btn au"
+              id="au"
+              aria-haspopup="dialog"
               onClick={() => setIsAudioRevisionOpen(true)}
               title="Listen to 5-minute Commute Audio Revision"
-              style={{
-                background: "linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(168, 85, 247, 0.12))",
-                borderColor: "rgba(99, 102, 241, 0.35)",
-              }}
             >
-              <Headphones className="w-4 h-4 text-indigo-500 animate-pulse" />
-              <span className="font-semibold text-indigo-600 dark:text-indigo-400">Audio Revision</span>
-              <span className="text-[10px] bg-indigo-500 text-white font-bold px-1.5 py-0.5 rounded-full ml-0.5">
-                5 min
-              </span>
+              <Headphones className="w-4 h-4" />
+              <span>Audio revision</span>
+              <span className="mn">5 min</span>
             </button>
 
             <button
@@ -465,6 +463,7 @@ export function QuestionPaperViewer({
                     ? `Batch ${activeSubmission.batch}`
                     : `Copy ${activeIndex + 1}`}
                 </span>
+                <span>Shared by DIU Sync</span>
               </div>
 
               {/* In-question Search Input */}
@@ -673,7 +672,7 @@ export function QuestionPaperViewer({
               <p>Different student copies and question snapshots</p>
 
               <ul className="qb-cl" id="cl">
-                {submissions.map((sub, idx) => {
+                {(showAllCopies ? submissions : submissions.slice(0, 4)).map((sub, idx) => {
                   const isSelected = activeSubmission?.id === sub.id;
                   const title = sub.batch
                     ? `Batch ${sub.batch}`
@@ -714,6 +713,17 @@ export function QuestionPaperViewer({
                     </li>
                   );
                 })}
+                {submissions.length > 4 && (
+                  <li className="sa">
+                    <button
+                      type="button"
+                      className="qb-btn"
+                      onClick={() => setShowAllCopies((v) => !v)}
+                    >
+                      {showAllCopies ? "Show fewer" : `Show all ${submissions.length} copies`}
+                    </button>
+                  </li>
+                )}
               </ul>
             </section>
 
@@ -755,7 +765,7 @@ export function QuestionPaperViewer({
                 <p>Previous terms and question papers</p>
 
                 <ul className="qb-ol" id="ol">
-                  {relatedExams.map((exam) => {
+                  {(showAllOther ? relatedExams : relatedExams.slice(0, 6)).map((exam) => {
                     const letter = exam.examType?.name?.charAt(0) || "M";
                     const count = exam.submissionCounts?.published || 1;
 
@@ -776,6 +786,17 @@ export function QuestionPaperViewer({
                       </li>
                     );
                   })}
+                  {relatedExams.length > 6 && (
+                    <li className="sa">
+                      <button
+                        type="button"
+                        className="qb-btn"
+                        onClick={() => setShowAllOther((v) => !v)}
+                      >
+                        {showAllOther ? "Show fewer" : `Show all ${relatedExams.length} exams`}
+                      </button>
+                    </li>
+                  )}
                 </ul>
               </section>
             )}
