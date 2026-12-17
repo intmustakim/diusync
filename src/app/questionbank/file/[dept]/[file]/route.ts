@@ -50,6 +50,8 @@ export async function GET(
       "Content-Disposition": `inline; filename="${cleanCode}.pdf"`,
       "Cache-Control": "public, max-age=900, stale-while-revalidate=3600",
       "Access-Control-Allow-Origin": "*",
+      "X-Robots-Tag": "index, follow",
+      Link: `<https://www.diusync.com/questionbank/file/${encodeURIComponent(dept)}/${encodeURIComponent(file)}>; rel="canonical"`,
       ...SECURITY_HEADERS,
     };
 

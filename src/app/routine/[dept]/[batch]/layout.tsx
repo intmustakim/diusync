@@ -10,7 +10,7 @@ export async function generateMetadata({
   const upperDept = (dept || "").toUpperCase();
   const title = `${upperDept} Batch ${batch} Class Routine | DIUSync`;
   const description = `View class routines, schedules, and section timetables for ${upperDept} Batch ${batch} at Daffodil International University.`;
-  const canonicalUrl = `https://diusync.com/routine/${dept}/${batch}/all`;
+  const canonicalUrl = `https://www.diusync.com/routine/${dept}/${batch}/all`;
   const ogImageUrl = buildDynamicOgUrl({
     page: "routine-batch",
     title: `${upperDept} Batch ${batch} Class`,

@@ -9,11 +9,22 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: 'Googlebot-Image',
-        allow: ['/', '/opengraph-image', '/logo.png', '/figures/'],
+        allow: ['/', '/api/og', '/opengraph-image', '/logo.png', '/figures/'],
       },
       {
         userAgent: 'Googlebot',
         allow: '/',
+        disallow: [
+          '/api/notes/verify-otp',
+          '/api/notes/send-otp',
+          '/*?q=*',
+          '/*?p=*',
+          '/faculty/dashboard',
+          '/admin',
+          '/main',
+          '/control-room',
+          '/~offline',
+        ],
       },
       {
         userAgent: '*',
@@ -23,6 +34,7 @@ export default function robots(): MetadataRoute.Robots {
           '/my-routine',
           '/exams/',
           '/faculty',
+          '/teacher/',
           '/handnotes/',
           '/questionbank/',
           '/transport',
@@ -32,10 +44,21 @@ export default function robots(): MetadataRoute.Robots {
           '/attendance',
           '/blood-donors',
           '/batches',
+          '/about',
+          '/contact',
+          '/privacy',
+          '/terms',
         ],
         disallow: [
           '/api/notes/verify-otp',
           '/api/notes/send-otp',
+          '/*?q=*',
+          '/*?p=*',
+          '/faculty/dashboard',
+          '/admin',
+          '/main',
+          '/control-room',
+          '/~offline',
         ],
       },
       {
@@ -53,7 +76,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/'],
       },
     ],
-    sitemap: 'https://diusync.com/sitemap.xml',
-    host: 'https://diusync.com',
+    sitemap: 'https://www.diusync.com/sitemap.xml',
+    host: 'https://www.diusync.com',
   };
 }

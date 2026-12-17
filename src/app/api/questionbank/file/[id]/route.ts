@@ -44,6 +44,7 @@ export async function GET(
       'Pragma': 'no-cache',
       'Expires': '0',
       'Access-Control-Allow-Origin': '*',
+      'X-Robots-Tag': 'index, follow',
       ...SECURITY_HEADERS,
     };
 

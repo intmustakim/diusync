@@ -17,7 +17,7 @@ export async function generateMetadata({
     ? `${actualInitials} (${deptParam}) Teacher Routine & Schedule | DIUSync`
     : `${actualInitials} Teacher Routine & Schedule | DIUSync`;
   const description = `View the live class routine, counseling hours, and weekly schedule for faculty ${actualInitials} ${deptParam ? `in ${deptParam}` : ""} at Daffodil International University.`;
-  const canonicalUrl = `https://diusync.com/teacher/${slug.join("/")}`;
+  const canonicalUrl = `https://www.diusync.com/teacher/${slug.join("/")}`;
   const ogImageUrl = buildDynamicOgUrl({
     page: "teacher-routine",
     title: deptParam ? `${actualInitials} (${deptParam}) Routine` : `${actualInitials} Teacher Routine`,
@@ -66,10 +66,49 @@ export async function generateMetadata({
   };
 }
 
-export default function TeacherLayout({
+export default async function TeacherLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ slug: string[] }>;
 }) {
-  return <>{children}</>;
+  const { slug } = await params;
+  const parts = slug || [];
+  const dept = parts.length > 1 ? parts[0].toUpperCase() : "DIU";
+  const initial = (parts[parts.length - 1] || "Faculty").toUpperCase();
+  const pageUrl = `https://www.diusync.com/teacher/${parts.join("/")}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        name: `${initial} (${dept})`,
+        jobTitle: "Faculty Member",
+        worksFor: {
+          "@type": "EducationalOrganization",
+          name: "Daffodil International University",
+        },
+        url: pageUrl,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.diusync.com" },
+          { "@type": "ListItem", position: 2, name: "Faculty", item: "https://www.diusync.com/faculty" },
+          { "@type": "ListItem", position: 3, name: `${initial} (${dept})`, item: pageUrl },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

@@ -23,7 +23,7 @@ export async function generateMetadata({
 
   const title = `${note.title} (${note.courseCode}) | DIU Hand Notes`;
   const description = `Read and study ${note.title} for ${note.courseCode} (${note.department}) shared by ${note.uploaderName} at Daffodil International University. Includes clean PDF preview, watermarked study view, and 5-minute commute audio revision on DIUSync.`;
-  const canonicalUrl = `https://diusync.com/handnotes/note/${note.id}`;
+  const canonicalUrl = `https://www.diusync.com/handnotes/note/${note.id}`;
   const ogImageUrl = buildDynamicOgUrl({
     page: "handnote-detail",
     title: note.title,
@@ -128,12 +128,49 @@ export default async function HandNoteViewerPage({
     console.error("Error fetching sample questions for note:", err);
   }
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LearningResource",
+        name: safeNote.title,
+        description: `${safeNote.title} (${safeNote.courseCode}) hand note for ${safeNote.department} at Daffodil International University.`,
+        educationalLevel: "University",
+        learningResourceType: "Hand Notes",
+        url: `https://www.diusync.com/handnotes/note/${safeNote.id}`,
+        author: {
+          "@type": "Person",
+          name: safeNote.uploaderName || "DIU Student",
+        },
+        provider: {
+          "@type": "Organization",
+          name: "DIU Sync",
+          url: "https://www.diusync.com",
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.diusync.com" },
+          { "@type": "ListItem", position: 2, name: "Hand Notes", item: "https://www.diusync.com/handnotes" },
+          { "@type": "ListItem", position: 3, name: safeNote.title, item: `https://www.diusync.com/handnotes/note/${safeNote.id}` },
+        ],
+      },
+    ],
+  };
+
   return (
-    <HandNoteViewerClient
-      note={safeNote}
-      noteId={rawNote.id}
-      relatedNotes={relatedNotes}
-      sampleQuestions={sampleQuestions}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <HandNoteViewerClient
+        note={safeNote}
+        noteId={rawNote.id}
+        relatedNotes={relatedNotes}
+        sampleQuestions={sampleQuestions}
+      />
+    </>
   );
 }

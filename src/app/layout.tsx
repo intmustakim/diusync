@@ -92,30 +92,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://diusync.com",
+    url: "https://www.diusync.com",
     title: "DIUSync | Daffodil International University Routine & Academic Hub",
     description: "Access live DIU class routines, question bank past papers, bus transport schedules, empty rooms, hand notes, faculty profiles, and CGPA calculator for Daffodil International University.",
     siteName: "DIU Sync",
     images: [
       {
-        url: "https://diusync.com/opengraph-image",
+        url: "https://www.diusync.com/opengraph-image",
         width: 1200,
         height: 630,
         alt: "DIU Sync - All DIU academic services in one Sync",
       },
-      {
-        url: "https://diusync.com/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: "DIU Sync - All DIU academic services in one Sync",
-      }
-    ]
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "DIUSync | Daffodil International University Routine & Academic Hub",
     description: "Access live DIU class routines, question bank past papers, bus transport schedules, empty rooms, hand notes, and CGPA calculator.",
-    images: ["https://diusync.com/opengraph-image"],
+    images: ["https://www.diusync.com/opengraph-image"],
   },
   manifest: "/manifest.json",
   appleWebApp: {
@@ -123,9 +117,9 @@ export const metadata: Metadata = {
     statusBarStyle: "default",
     title: "DIUSync",
   },
-  verification: {
-    google: "YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_CODE",
-  },
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } }
+    : {}),
 };
 import { Bricolage_Grotesque, Geist } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -193,8 +187,8 @@ export default function RootLayout({
               "@graph": [
                 {
                   "@type": "WebSite",
-                  "@id": "https://diusync.com/#website",
-                  "url": "https://diusync.com",
+                  "@id": "https://www.diusync.com/#website",
+                  "url": "https://www.diusync.com",
                   "name": "DIUSync",
                   "alternateName": [
                     "DIU Sync",
@@ -206,7 +200,7 @@ export default function RootLayout({
                     "@type": "SearchAction",
                     "target": {
                       "@type": "EntryPoint",
-                      "urlTemplate": "https://diusync.com/questionbank?q={search_term_string}"
+                      "urlTemplate": "https://www.diusync.com/handnotes?q={search_term_string}"
                     },
                     "query-input": "required name=search_term_string"
                   }
@@ -217,7 +211,7 @@ export default function RootLayout({
                   "name": "Daffodil International University",
                   "alternateName": "DIU",
                   "url": "https://daffodilvarsity.edu.bd",
-                  "logo": "https://diusync.com/logo.png"
+                  "logo": "https://www.diusync.com/logo.png"
                 }
               ]
             })
@@ -251,26 +245,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "WebSite",
-              "name": "DIU Sync",
-              "url": "https://diusync.com/",
-              "potentialAction": {
-                "@type": "SearchAction",
-                "target": "https://diusync.com/batches",
-                "query-input": "required name=search_term_string"
-              }
-            }),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
               "@type": "Organization",
               "name": "DIU Sync",
-              "url": "https://diusync.com/",
-              "logo": "https://diusync.com/logo.png",
+              "url": "https://www.diusync.com/",
+              "logo": "https://www.diusync.com/logo.png",
               "sameAs": []
             }),
           }}

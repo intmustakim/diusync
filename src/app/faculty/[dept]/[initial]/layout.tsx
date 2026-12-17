@@ -6,33 +6,33 @@ export async function generateMetadata({
 }: {
   params: Promise<{ dept: string; initial: string }>;
 }): Promise<Metadata> {
-  const unwrappedParams = await params;
-  const dept = (unwrappedParams.dept || "").toUpperCase();
-  const initialParam = unwrappedParams.initial || "";
-  const initial = initialParam.includes("-") ? initialParam.split("-").pop()! : initialParam;
+  const { dept, initial } = await params;
+  const upperDept = (dept || "DIU").toUpperCase();
+  const cleanInitial = (
+    initial.includes("-") ? initial.split("-").pop()! : initial
+  ).toUpperCase();
 
-  const title = `${initial} (${dept}) Faculty Profile & Schedule | DIUSync`;
-  const description = `View faculty profile, counselling hours, contact details, and class routine for ${initial} in ${dept} department at Daffodil International University.`;
-  const canonicalUrl = `https://diusync.com/faculty/${unwrappedParams.dept}/${unwrappedParams.initial}`;
+  const title = `${cleanInitial} (${upperDept}) Faculty Profile & Routine | DIUSync`;
+  const description = `View faculty profile, designation, contact email, counseling hours, and weekly class schedule for ${cleanInitial} in ${upperDept} at Daffodil International University (DIU).`;
+  const canonicalUrl = `https://www.diusync.com/faculty/${encodeURIComponent(dept.toLowerCase())}/${encodeURIComponent(initial.toLowerCase())}`;
   const ogImageUrl = buildDynamicOgUrl({
     page: "faculty-profile",
-    title: `${initial} (${dept}) Faculty Profile`,
-    highlight: initial,
+    title: `${cleanInitial} (${upperDept})`,
+    highlight: "Faculty Profile.",
     description,
-    badge: `${dept} FACULTY`,
-    path: `/faculty/${unwrappedParams.dept}/${unwrappedParams.initial}`,
+    badge: `${upperDept} FACULTY`,
+    path: `/faculty/${dept}/${initial}`,
   });
 
   return {
     title,
     description,
     keywords: [
-      `${initial} DIU`,
-      `${dept} ${initial} DIU`,
-      `DIU faculty ${initial}`,
-      `${initial} counselling hours`,
-      `${initial} routine`,
-      "DIU Faculty Profile",
+      `${cleanInitial} DIU`,
+      `${cleanInitial} ${upperDept} DIU`,
+      `DIU faculty ${cleanInitial}`,
+      `${cleanInitial} class routine`,
+      "DIU Faculty Directory",
       "Daffodil International University Faculty",
     ],
     alternates: {
@@ -43,15 +43,15 @@ export async function generateMetadata({
       description,
       url: canonicalUrl,
       siteName: "DIU Sync",
+      type: "profile",
       images: [
         {
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: `${initial} (${dept}) Faculty Profile`,
+          alt: `${cleanInitial} (${upperDept}) Faculty Profile - DIUSync`,
         },
       ],
-      type: "profile",
     },
     twitter: {
       card: "summary_large_image",
@@ -62,10 +62,50 @@ export async function generateMetadata({
   };
 }
 
-export default function FacultyProfileLayout({
+export default async function FacultyProfileLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ dept: string; initial: string }>;
 }) {
-  return <>{children}</>;
+  const { dept, initial } = await params;
+  const upperDept = (dept || "DIU").toUpperCase();
+  const cleanInitial = (
+    initial.includes("-") ? initial.split("-").pop()! : initial
+  ).toUpperCase();
+  const pageUrl = `https://www.diusync.com/faculty/${encodeURIComponent(dept.toLowerCase())}/${encodeURIComponent(initial.toLowerCase())}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        name: `${cleanInitial} (${upperDept})`,
+        jobTitle: "Faculty Member",
+        worksFor: {
+          "@type": "EducationalOrganization",
+          name: "Daffodil International University",
+        },
+        url: pageUrl,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.diusync.com" },
+          { "@type": "ListItem", position: 2, name: "Faculty Directory", item: "https://www.diusync.com/faculty" },
+          { "@type": "ListItem", position: 3, name: `${cleanInitial} (${upperDept})`, item: pageUrl },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

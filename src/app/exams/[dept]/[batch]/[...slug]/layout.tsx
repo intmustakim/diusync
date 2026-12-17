@@ -20,7 +20,7 @@ export async function generateMetadata({
 
   const title = `${dept} Batch ${batch} (${section}) Exam Routine | DIUSync`;
   const description = `View official midterm and final examination schedule, course exam dates, and room seat plans for ${dept} Batch ${batch} ${section} at Daffodil International University.`;
-  const canonicalUrl = `https://diusync.com/exams/${unwrappedParams.dept}/${unwrappedParams.batch}/${(unwrappedParams.slug || []).join("/")}`;
+  const canonicalUrl = `https://www.diusync.com/exams/${unwrappedParams.dept}/${unwrappedParams.batch}/${(unwrappedParams.slug || []).join("/")}`;
   const ogImageUrl = buildDynamicOgUrl({
     page: "exams-batch",
     title: `${dept} ${batch} (${section}) Exam`,

@@ -45,12 +45,12 @@ export async function generateMetadata({
         'DIU Question Bank',
       ],
       alternates: {
-        canonical: `https://diusync.com/questionbank/${id}`,
+        canonical: `https://www.diusync.com/questionbank/${id}`,
       },
       openGraph: {
         title,
         description,
-        url: `https://diusync.com/questionbank/${id}`,
+        url: `https://www.diusync.com/questionbank/${id}`,
         siteName: 'DIU Sync',
         images: [
           {

@@ -20,7 +20,7 @@ export async function generateMetadata({
 
   const title = `${dept} Batch ${batch} Section ${section} Routine | DIUSync`;
   const description = `View the live class routine, lecture timings, laboratory sessions, and room schedules for ${dept} Batch ${batch} Section ${section} at Daffodil International University.`;
-  const canonicalUrl = `https://diusync.com/routine/${unwrappedParams.dept}/${unwrappedParams.batch}/${(unwrappedParams.slug || []).join("/")}`;
+  const canonicalUrl = `https://www.diusync.com/routine/${unwrappedParams.dept}/${unwrappedParams.batch}/${(unwrappedParams.slug || []).join("/")}`;
   const ogImageUrl = buildDynamicOgUrl({
     page: "routine-batch",
     title: `${dept} ${batch} Section ${section}`,
@@ -69,10 +69,45 @@ export async function generateMetadata({
   };
 }
 
-export default function RoutineSlugLayout({
+export default async function RoutineSlugLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ dept: string; batch: string; slug: string[] }>;
 }) {
-  return <>{children}</>;
+  const { dept, batch, slug } = await params;
+  const upperDept = (dept || "").toUpperCase();
+  const section = (slug || []).join("-").toUpperCase() || "ALL";
+  const pageUrl = `https://www.diusync.com/routine/${dept}/${batch}/${(slug || []).join("/")}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        name: `${upperDept} Batch ${batch} Section ${section} Class Routine`,
+        description: `Live DIU class routine, room numbers, and teacher schedules for ${upperDept} Batch ${batch} Section ${section}.`,
+        url: pageUrl,
+        isPartOf: { "@id": "https://www.diusync.com/#website" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.diusync.com" },
+          { "@type": "ListItem", position: 2, name: `${upperDept} Routine`, item: `https://www.diusync.com/routine/${dept}` },
+          { "@type": "ListItem", position: 3, name: `Batch ${batch} (${section})`, item: pageUrl },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      {children}
+    </>
+  );
 }
