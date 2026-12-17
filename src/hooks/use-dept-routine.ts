@@ -3,9 +3,20 @@
 import { useEffect, useState } from "react";
 import type { ClassEntry, Teacher } from "@/lib/types";
 
+const LIVE_DEPT_IDS = new Set([
+  "nfe",
+  "cis",
+  "eng",
+  "english",
+  "ags",
+  "bph",
+  "mct",
+  "jmc",
+]);
+
 export function isLiveDeptId(deptId: string | undefined | null): boolean {
   const id = (deptId || "").trim().toLowerCase();
-  return id === "nfe" || id === "cis" || id === "eng" || id === "english";
+  return LIVE_DEPT_IDS.has(id);
 }
 
 interface DeptDirectoryState {

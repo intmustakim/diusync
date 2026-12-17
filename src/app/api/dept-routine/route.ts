@@ -211,7 +211,12 @@ export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const rawDeptParam = (searchParams.get("dept") || "").trim().toLowerCase();
-    const deptParam = rawDeptParam === "english" ? "eng" : rawDeptParam;
+    const deptParam =
+      rawDeptParam === "english"
+        ? "eng"
+        : rawDeptParam === "journalism"
+        ? "jmc"
+        : rawDeptParam;
     const batchParam = (searchParams.get("batch") || "").trim();
     const rawSectionParam = (searchParams.get("section") || "").trim().toUpperCase();
     const sectionParam = rawSectionParam ? baseSectionName(rawSectionParam) : "";

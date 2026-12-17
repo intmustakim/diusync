@@ -16,6 +16,10 @@ export const DEFAULT_DEPARTMENTS: Department[] = [
   { id: "nfe", name: "Nutrition and Food Engineering", shortName: "NFE", order: 7 },
   { id: "cis", name: "Computing and Information System", shortName: "CIS", order: 8 },
   { id: "eng", name: "English", shortName: "ENG", order: 9 },
+  { id: "ags", name: "Agricultural Science", shortName: "AGS", order: 10 },
+  { id: "bph", name: "Public Health", shortName: "BPH", order: 11 },
+  { id: "mct", name: "Multimedia & Creative Technology", shortName: "MCT", order: 12 },
+  { id: "jmc", name: "Journalism, Media and Communication", shortName: "JMC", order: 13 },
 ];
 
 export const DEFAULT_DEPARTMENT: Department = DEFAULT_DEPARTMENTS[0];

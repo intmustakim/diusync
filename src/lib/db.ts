@@ -463,9 +463,12 @@ const KNOWN_DEPARTMENTS: Record<string, string> = {
   law: "Law",
   bba: "Business Administration",
   pharmacy: "Pharmacy",
-  jmc: "Journalism and Mass Communication",
+  jmc: "Journalism, Media and Communication",
   nfe: "Nutrition and Food Engineering",
   cis: "Computing and Information System",
+  ags: "Agricultural Science",
+  bph: "Public Health",
+  mct: "Multimedia & Creative Technology",
   architecture: "Architecture",
 };
 
@@ -532,6 +535,38 @@ export function useDepartments(): { departments: Department[]; loading: boolean 
         name: "English",
         shortName: "ENG",
         order: 9,
+      });
+    }
+    if (!list.some((d) => d.id.toLowerCase() === "ags")) {
+      list.push({
+        id: "ags",
+        name: "Agricultural Science",
+        shortName: "AGS",
+        order: 10,
+      });
+    }
+    if (!list.some((d) => d.id.toLowerCase() === "bph")) {
+      list.push({
+        id: "bph",
+        name: "Public Health",
+        shortName: "BPH",
+        order: 11,
+      });
+    }
+    if (!list.some((d) => d.id.toLowerCase() === "mct")) {
+      list.push({
+        id: "mct",
+        name: "Multimedia & Creative Technology",
+        shortName: "MCT",
+        order: 12,
+      });
+    }
+    if (!list.some((d) => d.id.toLowerCase() === "jmc")) {
+      list.push({
+        id: "jmc",
+        name: "Journalism, Media and Communication",
+        shortName: "JMC",
+        order: 13,
       });
     }
     return list.sort((a, b) => {
