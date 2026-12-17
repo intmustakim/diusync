@@ -14,14 +14,11 @@ import {
   Search,
   Maximize2,
   Minimize2,
-  Headphones,
 } from "lucide-react";
 import { QuestionDetail, QuestionSummary, Submission } from "@/lib/questionbank";
 import { SiteFooter } from "@/components/SiteFooter";
 import { DigitalExamPaper } from "@/components/questionbank/DigitalExamPaper";
 import { downloadDigitalExamPdf } from "@/lib/download-exam-pdf";
-import { AudioRevisionPlayer } from "@/components/audio/AudioRevisionPlayer";
-import { generateQuestionBankAudioRevision } from "@/lib/audio-revision";
 import "@/app/questionbank/qbank.css";
 
 interface QuestionPaperViewerProps {
@@ -89,7 +86,6 @@ export function QuestionPaperViewer({
   const [isPdfDarkMode, setIsPdfDarkMode] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [isAudioRevisionOpen, setIsAudioRevisionOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [showAllCopies, setShowAllCopies] = useState(false);
   const [showAllOther, setShowAllOther] = useState(false);
@@ -287,19 +283,6 @@ export function QuestionPaperViewer({
     );
   }, [parsedQuestions, searchQuery]);
 
-  const audioRevisionPayload = useMemo(() => {
-    return generateQuestionBankAudioRevision({
-      id: question.id,
-      courseName: question.course?.name,
-      courseCode: question.department?.name || "DIU",
-      examType: question.examType?.name,
-      semester: question.semester?.name,
-      department: question.department?.name,
-      rawText: activeSubmission?.text,
-      questions: parsedQuestions,
-    });
-  }, [question, activeSubmission, parsedQuestions]);
-
   return (
     <div className="qb-wrap">
       <main className="qb-w" id="top">
@@ -354,20 +337,6 @@ export function QuestionPaperViewer({
 
           {/* Top Actions */}
           <div className="qb-ac">
-            {/* 5-Min Commute Audio Revision Button */}
-            <button
-              type="button"
-              className="qb-btn au"
-              id="au"
-              aria-haspopup="dialog"
-              onClick={() => setIsAudioRevisionOpen(true)}
-              title="Listen to 5-minute Commute Audio Revision"
-            >
-              <Headphones className="w-4 h-4" />
-              <span>Audio revision</span>
-              <span className="mn">5 min</span>
-            </button>
-
             <button
               type="button"
               className="qb-btn"
@@ -812,13 +781,6 @@ export function QuestionPaperViewer({
       >
         {toastMessage}
       </div>
-
-      {/* Commute Audio Revision Player Modal / Dock */}
-      <AudioRevisionPlayer
-        payload={audioRevisionPayload}
-        isOpen={isAudioRevisionOpen}
-        onClose={() => setIsAudioRevisionOpen(false)}
-      />
 
       {/* DIU Sync Footer */}
       <SiteFooter showVisitorStats={true} />
