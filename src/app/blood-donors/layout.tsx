@@ -10,16 +10,16 @@ export const metadata: Metadata = {
     'DIU Blood Bank', 'DIU Student Blood Donors', 'DIU Ashulia Blood Donors', 'DIU Blood Search'
   ],
   alternates: {
-    canonical: 'https://diusync.com/blood-donors',
+    canonical: 'https://www.diusync.com/blood-donors',
   },
   openGraph: {
     title: 'Blood Donors Directory – DIU Sync',
     description: 'Find student blood donors on campus or register yourself to help save lives.',
-    url: 'https://diusync.com/blood-donors',
+    url: 'https://www.diusync.com/blood-donors',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/blood-donors/opengraph-image',
+        url: 'https://www.diusync.com/blood-donors/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Blood Donors Directory',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Blood Donors Directory – DIU Sync',
     description: 'Find student blood donors on campus or register yourself to help save lives.',
-    images: ['https://diusync.com/blood-donors/opengraph-image'],
+    images: ['https://www.diusync.com/blood-donors/opengraph-image'],
   }
 };
 

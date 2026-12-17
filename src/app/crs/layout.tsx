@@ -12,17 +12,17 @@ export const metadata: Metadata = {
     "DIU CR Portal",
   ],
   alternates: {
-    canonical: "https://diusync.com/crs",
+    canonical: "https://www.diusync.com/crs",
   },
   openGraph: {
     title: "Get CR Access & Verification | DIU Sync",
     description:
       "Unlock section management, exam deadlines, and announcement tools for officially elected DIU Class Representatives.",
-    url: "https://diusync.com/crs",
+    url: "https://www.diusync.com/crs",
     siteName: "DIU Sync",
     images: [
       {
-        url: "https://diusync.com/crs/opengraph-image",
+        url: "https://www.diusync.com/crs/opengraph-image",
         width: 1200,
         height: 630,
         alt: "Get CR Access & Verification | DIU Sync",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title: "Get CR Access & Verification | DIU Sync",
     description:
       "Unlock section management, exam deadlines, and announcement tools for DIU Class Representatives.",
-    images: ["https://diusync.com/crs/opengraph-image"],
+    images: ["https://www.diusync.com/crs/opengraph-image"],
   },
 };
 

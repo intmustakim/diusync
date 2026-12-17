@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: 'Privacy Policy | DIU Sync',
   description: 'Read the privacy policy of DIU Sync.',
   alternates: {
-    canonical: 'https://diusync.com/privacy',
+    canonical: 'https://www.diusync.com/privacy',
   },
   robots: {
     index: false,

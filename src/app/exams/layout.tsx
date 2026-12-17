@@ -10,16 +10,16 @@ export const metadata: Metadata = {
     'DIU Examination Schedule', 'DIU Exam Time Table', 'Daffodil International University Exam Routine'
   ],
   alternates: {
-    canonical: 'https://diusync.com/exams',
+    canonical: 'https://www.diusync.com/exams',
   },
   openGraph: {
     title: 'DIU Exam Routine | Midterm & Final Examination Schedule | DIU Sync',
     description: 'Check official midterm and final exam schedules, shift times, and room allocations for DIU students.',
-    url: 'https://diusync.com/exams',
+    url: 'https://www.diusync.com/exams',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/exams/opengraph-image',
+        url: 'https://www.diusync.com/exams/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Exam Routine - DIUSync',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'DIU Exam Routine | Midterm & Final Examination Schedule | DIU Sync',
     description: 'Check official midterm and final exam routines across all DIU departments.',
-    images: ['https://diusync.com/exams/opengraph-image'],
+    images: ['https://www.diusync.com/exams/opengraph-image'],
   },
 };
 
@@ -51,7 +51,7 @@ export default function ExamsLayout({
             "@type": "WebPage",
             "name": "DIU Exam Routine & Schedule",
             "description": "Midterm and Final examination routines for Daffodil International University students.",
-            "url": "https://diusync.com/exams",
+            "url": "https://www.diusync.com/exams",
             "publisher": {
               "@type": "EducationalOrganization",
               "name": "Daffodil International University",

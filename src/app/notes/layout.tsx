@@ -8,16 +8,16 @@ export const metadata: Metadata = {
     'DIU Notes App', 'Daffodil University Notes', 'DIU Study Organizer'
   ],
   alternates: {
-    canonical: 'https://diusync.com/notes',
+    canonical: 'https://www.diusync.com/notes',
   },
   openGraph: {
     title: 'Student Notes & Study Pad | DIU Sync',
     description: 'Organize course notes, lecture summaries, and study points at Daffodil International University.',
-    url: 'https://diusync.com/notes',
+    url: 'https://www.diusync.com/notes',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/notes/opengraph-image',
+        url: 'https://www.diusync.com/notes/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'Student Notes & Study Pad - DIU Sync',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Student Notes & Study Pad | DIU Sync',
     description: 'Organize course notes and study points on DIU Sync.',
-    images: ['https://diusync.com/notes/opengraph-image'],
+    images: ['https://www.diusync.com/notes/opengraph-image'],
   }
 };
 

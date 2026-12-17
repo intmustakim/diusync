@@ -9,16 +9,16 @@ export const metadata: Metadata = {
     'Daffodil University Batch Schedule', 'DIU Routine Search', 'DIU Semester Routine'
   ],
   alternates: {
-    canonical: 'https://diusync.com/batches',
+    canonical: 'https://www.diusync.com/batches',
   },
   openGraph: {
     title: 'Batch List & Department Routines | DIU Sync',
     description: 'Browse class routines by batch and section for all departments at Daffodil International University.',
-    url: 'https://diusync.com/batches',
+    url: 'https://www.diusync.com/batches',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/batches/opengraph-image',
+        url: 'https://www.diusync.com/batches/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Batch List & Department Routines',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Batch List & Department Routines | DIU Sync',
     description: 'Browse class routines by batch and section for all departments at DIU.',
-    images: ['https://diusync.com/batches/opengraph-image'],
+    images: ['https://www.diusync.com/batches/opengraph-image'],
   }
 };
 

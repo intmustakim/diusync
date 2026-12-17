@@ -58,7 +58,7 @@ export async function generateMetadata({
       openGraph: {
         title,
         description,
-        url: `https://diusync.com/contributor/form/${slug}`,
+        url: `https://www.diusync.com/contributor/form/${slug}`,
         siteName: "DIU Sync",
         images: [
           {

@@ -8,16 +8,16 @@ export const metadata: Metadata = {
     'DIU Semester Courses', 'Daffodil University Registered Courses'
   ],
   alternates: {
-    canonical: 'https://diusync.com/registered-courses',
+    canonical: 'https://www.diusync.com/registered-courses',
   },
   openGraph: {
     title: 'Registered Courses & Routine | DIU Sync',
     description: 'View schedules and room numbers for your registered courses at DIU.',
-    url: 'https://diusync.com/registered-courses',
+    url: 'https://www.diusync.com/registered-courses',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/registered-courses/opengraph-image',
+        url: 'https://www.diusync.com/registered-courses/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'Registered Courses & Routine - DIU Sync',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Registered Courses & Routine | DIU Sync',
     description: 'View schedules and room numbers for your registered courses at DIU.',
-    images: ['https://diusync.com/registered-courses/opengraph-image'],
+    images: ['https://www.diusync.com/registered-courses/opengraph-image'],
   }
 };
 

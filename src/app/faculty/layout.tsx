@@ -9,16 +9,16 @@ export const metadata: Metadata = {
     'DIU CSE Faculty', 'DIU SWE Faculty', 'DIU Faculty Profile'
   ],
   alternates: {
-    canonical: 'https://diusync.com/faculty',
+    canonical: 'https://www.diusync.com/faculty',
   },
   openGraph: {
     title: 'Faculty Directory & Teacher Routines | DIU Sync',
     description: 'Find faculty profiles, counseling hours, and class routines at Daffodil International University.',
-    url: 'https://diusync.com/faculty',
+    url: 'https://www.diusync.com/faculty',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/faculty/opengraph-image',
+        url: 'https://www.diusync.com/faculty/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Faculty Directory & Teacher Routines',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Faculty Directory & Teacher Routines | DIU Sync',
     description: 'Search faculty profiles, counseling hours, and routines at DIU.',
-    images: ['https://diusync.com/faculty/opengraph-image'],
+    images: ['https://www.diusync.com/faculty/opengraph-image'],
   }
 };
 

@@ -359,7 +359,7 @@ export default function DmcaPolicyPage() {
                               </li>
                               <li>
                                 <span>
-                                  <b>Specific location URL:</b> The exact web link on DIUSync where the alleged material is hosted (e.g., <code>https://diusync.com/questionbank/...</code>).
+                                  <b>Specific location URL:</b> The exact web link on DIUSync where the alleged material is hosted (e.g., <code>https://www.diusync.com/questionbank/...</code>).
                                 </span>
                               </li>
                               <li>

@@ -9,16 +9,16 @@ export const metadata: Metadata = {
     'DIU Bunk Calculator', 'DIU Attendance Percentage'
   ],
   alternates: {
-    canonical: 'https://diusync.com/attendance',
+    canonical: 'https://www.diusync.com/attendance',
   },
   openGraph: {
     title: 'Attendance Tracker & Calculator | DIU Sync',
     description: 'Track your attendance percentage and maintain exam eligibility at Daffodil International University.',
-    url: 'https://diusync.com/attendance',
+    url: 'https://www.diusync.com/attendance',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/attendance/opengraph-image',
+        url: 'https://www.diusync.com/attendance/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Attendance Tracker & Eligibility Calculator',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Attendance Tracker & Calculator | DIU Sync',
     description: 'Track your attendance and stay eligible for DIU exams.',
-    images: ['https://diusync.com/attendance/opengraph-image'],
+    images: ['https://www.diusync.com/attendance/opengraph-image'],
   }
 };
 

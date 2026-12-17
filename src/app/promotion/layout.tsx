@@ -12,16 +12,16 @@ export const metadata: Metadata = {
     'DIUSync Promotion', 'Daffodil University Marketing', 'DIU Student Community Ads', 'DIU Sponsor'
   ],
   alternates: {
-    canonical: 'https://diusync.com/promotion',
+    canonical: 'https://www.diusync.com/promotion',
   },
   openGraph: {
     title: 'Promote on DIU Sync',
     description: 'High-impact banner campaigns and campus brand partnerships designed to connect you directly with students and faculty.',
-    url: 'https://diusync.com/promotion',
+    url: 'https://www.diusync.com/promotion',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/promotion/opengraph-image',
+        url: 'https://www.diusync.com/promotion/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'Promote on DIU Sync',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Promote on DIU Sync',
     description: 'High-impact banner campaigns and campus brand partnerships designed to connect you directly with students and faculty.',
-    images: ['https://diusync.com/promotion/opengraph-image'],
+    images: ['https://www.diusync.com/promotion/opengraph-image'],
   }
 };
 

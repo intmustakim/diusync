@@ -9,16 +9,16 @@ export const metadata: Metadata = {
     'DIU Student Contributors', 'DIU Student Projects', 'DIU Software Engineering Contributors'
   ],
   alternates: {
-    canonical: 'https://diusync.com/contributor',
+    canonical: 'https://www.diusync.com/contributor',
   },
   openGraph: {
     title: 'Contributors & Hall of Fame | DIU Sync',
     description: 'Meet the passionate developers, contributors, and student ambassadors behind DIU Sync who empower students across Daffodil International University.',
-    url: 'https://diusync.com/contributor',
+    url: 'https://www.diusync.com/contributor',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/contributor/opengraph-image',
+        url: 'https://www.diusync.com/contributor/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Sync Contributors & Hall of Fame',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Contributors & Hall of Fame | DIU Sync',
     description: 'Meet the developers and student ambassadors behind DIU Sync.',
-    images: ['https://diusync.com/contributor/opengraph-image'],
+    images: ['https://www.diusync.com/contributor/opengraph-image'],
   }
 };
 

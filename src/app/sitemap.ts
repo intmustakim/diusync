@@ -4,7 +4,9 @@ import { getNotesFromDb } from "@/lib/notes";
 import { fetchAllQuestionBankQuestions } from "@/lib/questionbank";
 import { fetchBbaQuestions } from "@/lib/bba-questions";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
+
+const RTDB_BASE = "https://diusyncs-default-rtdb.firebaseio.com";
 
 async function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
   try {
@@ -12,6 +14,16 @@ async function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Pro
       promise,
       new Promise<T>((resolve) => setTimeout(() => resolve(fallback), ms)),
     ]);
+  } catch {
+    return fallback;
+  }
+}
+
+async function fetchJson<T>(url: string, fallback: T): Promise<T> {
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) return fallback;
+    return (await res.json()) as T;
   } catch {
     return fallback;
   }
@@ -68,7 +80,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/security", priority: 0.5, changeFrequency: "monthly" },
   ];
 
-  // Include every department's routine hub
   for (const dept of DEFAULT_DEPARTMENTS) {
     staticRoutes.push({
       path: `/routine/${dept.id.toLowerCase()}`,
@@ -84,52 +95,106 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: item.priority,
   }));
 
-  // Fetch dynamic handnotes, question bank papers, and BBA papers in parallel (bounded by timeout)
-  const [notes, standardQuestions, bbaQuestions] = await Promise.all([
-    withTimeout(getNotesFromDb(), 6000, []),
-    withTimeout(fetchAllQuestionBankQuestions(), 8000, []),
-    withTimeout(fetchBbaQuestions(), 6000, []),
-  ]);
+  const [notes, standardQuestions, bbaQuestions, teachersData, activeVersions] =
+    await Promise.all([
+      withTimeout(getNotesFromDb(), 6000, []),
+      withTimeout(fetchAllQuestionBankQuestions(), 8000, []),
+      withTimeout(fetchBbaQuestions(), 6000, []),
+      withTimeout(
+        fetchJson<Record<string, any> | null>(`${RTDB_BASE}/teachers.json`, null),
+        5000,
+        null
+      ),
+      withTimeout(
+        fetchJson<Record<string, string> | null>(`${RTDB_BASE}/routines/active.json`, null),
+        5000,
+        null
+      ),
+    ]);
 
   const seenPaths = new Set(entries.map((e) => e.url));
+  const addUrl = (
+    url: string,
+    priority: number,
+    changeFrequency: "daily" | "weekly" | "monthly" = "weekly",
+    lastModified: Date = currentDate
+  ) => {
+    if (seenPaths.has(url)) return;
+    seenPaths.add(url);
+    entries.push({ url, lastModified, changeFrequency, priority });
+  };
 
+  // 1. All Hand Notes
   for (const note of notes) {
     if (!note?.id || note.status === "rejected") continue;
-    const url = `${baseUrl}/handnotes/note/${encodeURIComponent(note.id)}`;
-    if (seenPaths.has(url)) continue;
-    seenPaths.add(url);
-    entries.push({
-      url,
-      lastModified: note.createdAt ? new Date(note.createdAt) : currentDate,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    });
+    addUrl(
+      `${baseUrl}/handnotes/note/${encodeURIComponent(note.id)}`,
+      0.85,
+      "weekly",
+      note.createdAt ? new Date(note.createdAt) : currentDate
+    );
   }
 
+  // 2. All Question Bank Papers
   for (const q of standardQuestions) {
     if (!q?.id) continue;
-    const url = `${baseUrl}/questionbank/${q.id}`;
-    if (seenPaths.has(url)) continue;
-    seenPaths.add(url);
-    entries.push({
-      url,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    });
+    addUrl(`${baseUrl}/questionbank/${q.id}`, 0.85, "weekly");
   }
 
+  // 3. All BBA Question Papers
   for (const bq of bbaQuestions) {
     if (!bq?.numericId) continue;
-    const url = `${baseUrl}/questionbank/${bq.numericId}`;
-    if (seenPaths.has(url)) continue;
-    seenPaths.add(url);
-    entries.push({
-      url,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    });
+    addUrl(`${baseUrl}/questionbank/${bq.numericId}`, 0.85, "weekly");
+  }
+
+  // 4. All Faculty Profiles & Teacher Routine Pages
+  if (teachersData && typeof teachersData === "object") {
+    for (const t of Object.values(teachersData)) {
+      const initial = String(t?.initial || "").trim().toLowerCase();
+      const dept = String(t?.department || "swe").trim().toLowerCase();
+      if (!initial || !/^[a-z0-9-]+$/i.test(initial)) continue;
+      addUrl(
+        `${baseUrl}/faculty/${encodeURIComponent(dept)}/${encodeURIComponent(initial)}`,
+        0.75,
+        "weekly"
+      );
+      addUrl(
+        `${baseUrl}/teacher/${encodeURIComponent(dept)}/${encodeURIComponent(initial)}`,
+        0.75,
+        "weekly"
+      );
+    }
+  }
+
+  // 5. Active Department Batch & Section Routine Pages
+  if (activeVersions && typeof activeVersions === "object") {
+    const dirEntries = await Promise.all(
+      Object.entries(activeVersions).map(async ([deptId, versionId]) => {
+        if (!versionId) return null;
+        const dir = await withTimeout(
+          fetchJson<Record<string, string[]> | null>(
+            `${RTDB_BASE}/routines/versions/${encodeURIComponent(versionId)}/directory.json`,
+            null
+          ),
+          4000,
+          null
+        );
+        return { deptId: deptId.toLowerCase(), dir };
+      })
+    );
+    for (const item of dirEntries) {
+      if (!item?.dir) continue;
+      for (const [batch, sections] of Object.entries(item.dir)) {
+        if (!Array.isArray(sections)) continue;
+        for (const sec of sections) {
+          addUrl(
+            `${baseUrl}/routine/${encodeURIComponent(item.deptId)}/${encodeURIComponent(batch)}/${encodeURIComponent(sec.toLowerCase())}`,
+            0.8,
+            "daily"
+          );
+        }
+      }
+    }
   }
 
   return entries;

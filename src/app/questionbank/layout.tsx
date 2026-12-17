@@ -11,16 +11,16 @@ export const metadata: Metadata = {
     'DIU question paper PDF', 'DIU course exam questions', 'Daffodil International University Question Bank'
   ],
   alternates: {
-    canonical: 'https://diusync.com/questionbank',
+    canonical: 'https://www.diusync.com/questionbank',
   },
   openGraph: {
     title: 'DIU Question Bank | Past Exam Papers & Finals | DIU Sync',
     description: 'Explore 2,700+ past quiz, midterm, and final question papers across 14 DIU departments. Fast, searchable, and free PDF downloads.',
-    url: 'https://diusync.com/questionbank',
+    url: 'https://www.diusync.com/questionbank',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/questionbank/opengraph-image',
+        url: 'https://www.diusync.com/questionbank/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Question Bank - DIUSync',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'DIU Question Bank | Past Exam Papers & Finals | DIU Sync',
     description: 'Search and download 2,700+ past question papers for Daffodil International University.',
-    images: ['https://diusync.com/questionbank/opengraph-image'],
+    images: ['https://www.diusync.com/questionbank/opengraph-image'],
   },
 };
 
@@ -52,11 +52,11 @@ export default function QuestionBankLayout({
             '@type': 'CollectionPage',
             name: 'DIU Question Bank',
             description: 'Archive of past quiz, midterm, and final examination question papers for Daffodil International University.',
-            url: 'https://diusync.com/questionbank',
+            url: 'https://www.diusync.com/questionbank',
             provider: {
               '@type': 'Organization',
               name: 'DIU Sync',
-              url: 'https://diusync.com',
+              url: 'https://www.diusync.com',
             },
           }),
         }}

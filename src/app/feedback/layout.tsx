@@ -8,16 +8,16 @@ export const metadata: Metadata = {
     'DIU Sync Suggestions', 'DIU Student Support', 'Daffodil University Feedback'
   ],
   alternates: {
-    canonical: 'https://diusync.com/feedback',
+    canonical: 'https://www.diusync.com/feedback',
   },
   openGraph: {
     title: 'Support & Feedback | DIU Sync',
     description: 'Share your feedback, report issues, and request features for DIU Sync.',
-    url: 'https://diusync.com/feedback',
+    url: 'https://www.diusync.com/feedback',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/feedback/opengraph-image',
+        url: 'https://www.diusync.com/feedback/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'Support & Student Feedback - DIU Sync',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Support & Feedback | DIU Sync',
     description: 'Share your feedback, report issues, and request features for DIU Sync.',
-    images: ['https://diusync.com/feedback/opengraph-image'],
+    images: ['https://www.diusync.com/feedback/opengraph-image'],
   },
 };
 

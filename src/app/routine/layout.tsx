@@ -9,16 +9,16 @@ export const metadata: Metadata = {
     'Daffodil University Class Routine', 'DIU Routine Online', 'DIU Section Routine'
   ],
   alternates: {
-    canonical: 'https://diusync.com/routine',
+    canonical: 'https://www.diusync.com/routine',
   },
   openGraph: {
     title: 'DIU Class Routine & Schedule | DIU Sync',
     description: 'Search and view class routines and section schedules across all DIU departments.',
-    url: 'https://diusync.com/routine',
+    url: 'https://www.diusync.com/routine',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/routine/opengraph-image',
+        url: 'https://www.diusync.com/routine/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Class Routine - DIUSync',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'DIU Class Routine & Schedule | DIU Sync',
     description: 'Search and view class routines and section schedules across all DIU departments.',
-    images: ['https://diusync.com/routine/opengraph-image'],
+    images: ['https://www.diusync.com/routine/opengraph-image'],
   },
 };
 

@@ -9,16 +9,16 @@ export const metadata: Metadata = {
     'DIU Room Finder', 'DIU Classrooms Today', 'DIU Room Routine'
   ],
   alternates: {
-    canonical: 'https://diusync.com/empty-rooms',
+    canonical: 'https://www.diusync.com/empty-rooms',
   },
   openGraph: {
     title: 'Empty Rooms & Room Schedule Finder | DIU Sync',
     description: 'Find currently empty classrooms and check daily room occupancy schedules across Daffodil International University campuses.',
-    url: 'https://diusync.com/empty-rooms',
+    url: 'https://www.diusync.com/empty-rooms',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/empty-rooms/opengraph-image',
+        url: 'https://www.diusync.com/empty-rooms/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Empty Rooms & Classroom Finder',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Empty Rooms & Room Schedule Finder | DIU Sync',
     description: 'Find vacant classrooms and check full daily schedules for any DIU room.',
-    images: ['https://diusync.com/empty-rooms/opengraph-image'],
+    images: ['https://www.diusync.com/empty-rooms/opengraph-image'],
   }
 };
 

@@ -7,16 +7,16 @@ export const metadata: Metadata = {
     'DIUSync Privacy', 'DIU Sync Privacy Policy', 'DIU Student Data Security', 'Daffodil University Portal Privacy'
   ],
   alternates: {
-    canonical: 'https://diusync.com/privacy',
+    canonical: 'https://www.diusync.com/privacy',
   },
   openGraph: {
     title: 'Privacy Policy | DIU Sync',
     description: 'Learn how DIU Sync protects student privacy, routine preferences, and data security for Daffodil International University.',
-    url: 'https://diusync.com/privacy',
+    url: 'https://www.diusync.com/privacy',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/privacy/opengraph-image',
+        url: 'https://www.diusync.com/privacy/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Sync Privacy Policy',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Privacy Policy | DIU Sync',
     description: 'Learn how DIU Sync protects student privacy and data security.',
-    images: ['https://diusync.com/privacy/opengraph-image'],
+    images: ['https://www.diusync.com/privacy/opengraph-image'],
   }
 };
 

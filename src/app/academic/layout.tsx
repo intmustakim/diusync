@@ -8,16 +8,16 @@ export const metadata: Metadata = {
     'DIU Final Exam Schedule', 'DIU Notice Board', 'Daffodil University Notices', 'DIU Academic Calendar'
   ],
   alternates: {
-    canonical: 'https://diusync.com/academic',
+    canonical: 'https://www.diusync.com/academic',
   },
   openGraph: {
     title: 'Academic Portal & Notices | DIU Sync',
     description: 'Access the latest DIU academic notices, exams, and announcements.',
-    url: 'https://diusync.com/academic',
+    url: 'https://www.diusync.com/academic',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/academic/opengraph-image',
+        url: 'https://www.diusync.com/academic/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Sync Academic Hub & Notices',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Academic Portal & Notices | DIU Sync',
     description: 'Check official DIU notices, exams, and academic announcements.',
-    images: ['https://diusync.com/academic/opengraph-image'],
+    images: ['https://www.diusync.com/academic/opengraph-image'],
   }
 };
 

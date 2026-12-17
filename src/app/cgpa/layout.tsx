@@ -9,16 +9,16 @@ export const metadata: Metadata = {
     'DIU GPA Calculator', 'DIU Semester GPA', 'DIU Grade Scale'
   ],
   alternates: {
-    canonical: 'https://diusync.com/cgpa',
+    canonical: 'https://www.diusync.com/cgpa',
   },
   openGraph: {
     title: 'CGPA & SGPA Calculator | DIU Sync',
     description: 'Calculate your SGPA and Cumulative CGPA according to the official DIU grading scale.',
-    url: 'https://diusync.com/cgpa',
+    url: 'https://www.diusync.com/cgpa',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/cgpa/opengraph-image',
+        url: 'https://www.diusync.com/cgpa/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU CGPA & SGPA Calculator',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'CGPA & SGPA Calculator | DIU Sync',
     description: 'Calculate your SGPA and CGPA according to the official DIU grading policy.',
-    images: ['https://diusync.com/cgpa/opengraph-image'],
+    images: ['https://www.diusync.com/cgpa/opengraph-image'],
   }
 };
 

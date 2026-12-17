@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: 'Contributors | DIU Sync',
   description: 'Meet the contributors and developers of DIU Sync.',
   alternates: {
-    canonical: 'https://diusync.com/contributor',
+    canonical: 'https://www.diusync.com/contributor',
   },
   robots: {
     index: false,

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://diusync.com"),
+  metadataBase: new URL("https://www.diusync.com"),
   title: {
     default: "DIU Cover Page Studio - Assignment & Lab Report Generator | DIU Sync",
     template: "%s | DIU Sync",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     "DIU Rubric Marking Table",
     "DIU Assignment PDF Merger",
   ],
-  authors: [{ name: "Mustakim Nur Salin", url: "https://diusync.com" }],
+  authors: [{ name: "Mustakim Nur Salin", url: "https://www.diusync.com" }],
   creator: "DIU Sync",
   publisher: "DIU Sync",
   formatDetection: {
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     description:
       "Create standard, ready-to-print DIU assignment & lab report cover pages with real faculty & course data, 1-click PDF download, Word (DOCX) export, and PDF merger.",
     type: "website",
-    url: "https://diusync.com/coverpage",
+    url: "https://www.diusync.com/coverpage",
     siteName: "DIU Sync",
     locale: "en_US",
     images: [
@@ -81,9 +81,9 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "WebApplication",
-      "@id": "https://diusync.com/coverpage/#webapp",
+      "@id": "https://www.diusync.com/coverpage/#webapp",
       name: "DIU Cover Page Studio",
-      url: "https://diusync.com/coverpage",
+      url: "https://www.diusync.com/coverpage",
       applicationCategory: "EducationalApplication",
       operatingSystem: "All",
       browserRequirements: "Requires JavaScript. Requires HTML5.",
@@ -97,25 +97,25 @@ const jsonLd = {
       creator: {
         "@type": "Organization",
         name: "DIU Sync",
-        url: "https://diusync.com",
-        logo: "https://diusync.com/icon.png",
+        url: "https://www.diusync.com",
+        logo: "https://www.diusync.com/icon.png",
       },
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://diusync.com/coverpage/#breadcrumb",
+      "@id": "https://www.diusync.com/coverpage/#breadcrumb",
       itemListElement: [
         {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://diusync.com",
+          item: "https://www.diusync.com",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Cover Page Studio",
-          item: "https://diusync.com/coverpage",
+          item: "https://www.diusync.com/coverpage",
         },
       ],
     },

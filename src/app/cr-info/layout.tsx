@@ -8,16 +8,16 @@ export const metadata: Metadata = {
     'Daffodil University CR', 'DIU Batch CR', 'DIU Section CR Contact'
   ],
   alternates: {
-    canonical: 'https://diusync.com/cr-info',
+    canonical: 'https://www.diusync.com/cr-info',
   },
   openGraph: {
     title: 'CR Directory & Contacts | DIU Sync',
     description: 'Find contact details for Class Representatives (CRs) across DIU departments and batches.',
-    url: 'https://diusync.com/cr-info',
+    url: 'https://www.diusync.com/cr-info',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/cr-info/opengraph-image',
+        url: 'https://www.diusync.com/cr-info/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Class Representative Directory',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'CR Directory & Contacts | DIU Sync',
     description: 'Find contact details for DIU Class Representatives.',
-    images: ['https://diusync.com/cr-info/opengraph-image'],
+    images: ['https://www.diusync.com/cr-info/opengraph-image'],
   }
 };
 

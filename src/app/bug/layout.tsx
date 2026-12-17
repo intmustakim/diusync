@@ -9,16 +9,16 @@ export const metadata: Metadata = {
     'DIU Student Bug Tracker', 'DIU Issue Reporter'
   ],
   alternates: {
-    canonical: 'https://diusync.com/bug',
+    canonical: 'https://www.diusync.com/bug',
   },
   openGraph: {
     title: 'Report a Bug & Issue Tracker | DIU Sync',
     description: 'Report an issue or routine bug to help improve DIU Sync for all Daffodil International University students.',
-    url: 'https://diusync.com/bug',
+    url: 'https://www.diusync.com/bug',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/bug/opengraph-image',
+        url: 'https://www.diusync.com/bug/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Sync Bug Reporter & Issue Tracker',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Report a Bug & Issue Tracker | DIU Sync',
     description: 'Report an issue or routine bug on DIU Sync.',
-    images: ['https://diusync.com/bug/opengraph-image'],
+    images: ['https://www.diusync.com/bug/opengraph-image'],
   }
 };
 

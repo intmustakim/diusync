@@ -7,16 +7,16 @@ export const metadata: Metadata = {
     "DIUSync Terms", "DIU Sync Terms of Service", "DIUSync Usage Policy", "Daffodil University Portal Terms"
   ],
   alternates: {
-    canonical: "https://diusync.com/terms",
+    canonical: "https://www.diusync.com/terms",
   },
   openGraph: {
     title: "Terms of Service | DIU Sync",
     description: "Please read these Terms carefully before using DIUSync, the student-led academic routine and scheduling utility.",
-    url: "https://diusync.com/terms",
+    url: "https://www.diusync.com/terms",
     siteName: "DIU Sync",
     images: [
       {
-        url: "https://diusync.com/terms/opengraph-image",
+        url: "https://www.diusync.com/terms/opengraph-image",
         width: 1200,
         height: 630,
         alt: "DIU Sync Terms of Service",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Terms of Service | DIU Sync",
     description: "Read the Terms of Service for DIUSync.",
-    images: ["https://diusync.com/terms/opengraph-image"],
+    images: ["https://www.diusync.com/terms/opengraph-image"],
   },
 };
 

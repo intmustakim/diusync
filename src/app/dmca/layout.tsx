@@ -7,16 +7,16 @@ export const metadata: Metadata = {
     "DIUSync DMCA", "DIU Sync Copyright", "DIUSync Copyright Policy", "DIU Content Removal"
   ],
   alternates: {
-    canonical: "https://diusync.com/dmca",
+    canonical: "https://www.diusync.com/dmca",
   },
   openGraph: {
     title: "DMCA & Copyright Policy | DIU Sync",
     description: "Read the DMCA & Copyright Policy for DIUSync. Submit copyright notices and takedown requests directly.",
-    url: "https://diusync.com/dmca",
+    url: "https://www.diusync.com/dmca",
     siteName: "DIU Sync",
     images: [
       {
-        url: "https://diusync.com/dmca/opengraph-image",
+        url: "https://www.diusync.com/dmca/opengraph-image",
         width: 1200,
         height: 630,
         alt: "DIU Sync DMCA & Copyright Policy",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "DMCA & Copyright Policy | DIU Sync",
     description: "Read the DMCA & Copyright Policy for DIUSync.",
-    images: ["https://diusync.com/dmca/opengraph-image"],
+    images: ["https://www.diusync.com/dmca/opengraph-image"],
   },
 };
 

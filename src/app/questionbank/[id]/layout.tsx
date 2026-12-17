@@ -77,10 +77,62 @@ export async function generateMetadata({
   }
 }
 
-export default function QuestionDetailLayout({
+export default async function QuestionDetailLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ id: string }>;
 }) {
-  return <>{children}</>;
+  const { id } = await params;
+  let jsonLd: Record<string, any> | null = null;
+  try {
+    const question = await fetchQuestionDetail(id);
+    if (question) {
+      const courseTitle = question.course?.name || 'Course Exam';
+      const examType = question.examType?.name || 'Question Paper';
+      const semester = question.semester?.name || 'DIU';
+      const department = question.department?.name || 'Daffodil International University';
+      const pageUrl = `https://www.diusync.com/questionbank/${id}`;
+
+      jsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'LearningResource',
+            name: `${courseTitle} - ${examType} (${semester})`,
+            description: `${courseTitle} ${examType} past exam question paper for ${semester} under ${department} at Daffodil International University.`,
+            educationalLevel: 'University',
+            learningResourceType: 'Exam Question Paper',
+            url: pageUrl,
+            provider: {
+              '@type': 'Organization',
+              name: 'DIU Sync',
+              url: 'https://www.diusync.com',
+            },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.diusync.com' },
+              { '@type': 'ListItem', position: 2, name: 'Question Bank', item: 'https://www.diusync.com/handnotes' },
+              { '@type': 'ListItem', position: 3, name: `${courseTitle} (${examType})`, item: pageUrl },
+            ],
+          },
+        ],
+      };
+    }
+  } catch {}
+
+  return (
+    <>
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
+      {children}
+    </>
+  );
 }

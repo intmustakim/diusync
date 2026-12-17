@@ -8,16 +8,16 @@ export const metadata: Metadata = {
     'DIUSync Features', 'Daffodil University Student Portal Tools'
   ],
   alternates: {
-    canonical: 'https://diusync.com/menu',
+    canonical: 'https://www.diusync.com/menu',
   },
   openGraph: {
     title: 'All Tools & Navigation Menu | DIU Sync',
     description: 'Explore all DIU Sync tools: Routine, Empty Rooms, CGPA Calculator, Bus Schedule, and more.',
-    url: 'https://diusync.com/menu',
+    url: 'https://www.diusync.com/menu',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/menu/opengraph-image',
+        url: 'https://www.diusync.com/menu/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'All Tools & Navigation Menu - DIU Sync',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'All Tools & Navigation Menu | DIU Sync',
     description: 'Explore all tools and campus features on DIU Sync.',
-    images: ['https://diusync.com/menu/opengraph-image'],
+    images: ['https://www.diusync.com/menu/opengraph-image'],
   }
 };
 

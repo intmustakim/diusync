@@ -242,10 +242,10 @@ export default function Home({
             "@context": "https://schema.org",
             "@type": "WebSite",
             name: config?.branding?.siteName || "DIU Sync",
-            url: "https://diusync.com",
+            url: "https://www.diusync.com",
             potentialAction: {
               "@type": "SearchAction",
-              target: "https://diusync.com/batches?q={search_term_string}",
+              target: "https://www.diusync.com/batches?q={search_term_string}",
               "query-input": "required name=search_term_string",
             },
           }),
@@ -258,8 +258,8 @@ export default function Home({
             "@context": "https://schema.org",
             "@type": "Organization",
             name: config?.branding?.siteName || "DIU Sync",
-            url: "https://diusync.com",
-            logo: "https://diusync.com/icon-512x512.png",
+            url: "https://www.diusync.com",
+            logo: "https://www.diusync.com/icon-512x512.png",
             sameAs: ["https://www.facebook.com/diusync"],
           }),
         }}

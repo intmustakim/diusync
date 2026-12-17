@@ -8,16 +8,16 @@ export const metadata: Metadata = {
     'DIU Student Portal Platform', 'DIU Developer Community'
   ],
   alternates: {
-    canonical: 'https://diusync.com/about',
+    canonical: 'https://www.diusync.com/about',
   },
   openGraph: {
     title: 'About DIU Sync | The Smart Academic Platform',
     description: 'Learn about DIU Sync, built for Daffodil International University students.',
-    url: 'https://diusync.com/about',
+    url: 'https://www.diusync.com/about',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/about/opengraph-image',
+        url: 'https://www.diusync.com/about/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'About DIU Sync - Smart Academic Platform',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'About DIU Sync | The Smart Academic Platform',
     description: 'Learn about DIU Sync, the smart academic platform for Daffodil students.',
-    images: ['https://diusync.com/about/opengraph-image'],
+    images: ['https://www.diusync.com/about/opengraph-image'],
   }
 };
 

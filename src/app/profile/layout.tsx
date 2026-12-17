@@ -8,16 +8,16 @@ export const metadata: Metadata = {
     'DIUSync Profile', 'Daffodil University Student Preferences'
   ],
   alternates: {
-    canonical: 'https://diusync.com/profile',
+    canonical: 'https://www.diusync.com/profile',
   },
   openGraph: {
     title: 'Student Profile & Preferences | DIU Sync',
     description: 'Manage your routine preferences and student settings on DIU Sync.',
-    url: 'https://diusync.com/profile',
+    url: 'https://www.diusync.com/profile',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/profile/opengraph-image',
+        url: 'https://www.diusync.com/profile/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'Student Profile & Preferences - DIU Sync',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Student Profile & Preferences | DIU Sync',
     description: 'Manage your routine preferences on DIU Sync.',
-    images: ['https://diusync.com/profile/opengraph-image'],
+    images: ['https://www.diusync.com/profile/opengraph-image'],
   }
 };
 

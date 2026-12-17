@@ -8,16 +8,16 @@ export const metadata: Metadata = {
     'DIU Routine Manager Login', 'DIU Faculty Portal'
   ],
   alternates: {
-    canonical: 'https://diusync.com/faculty/login',
+    canonical: 'https://www.diusync.com/faculty/login',
   },
   openGraph: {
     title: 'Faculty Portal Login | DIU Sync',
     description: 'Secure login portal for DIU faculty members.',
-    url: 'https://diusync.com/faculty/login',
+    url: 'https://www.diusync.com/faculty/login',
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/faculty/login/opengraph-image',
+        url: 'https://www.diusync.com/faculty/login/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Faculty Portal Login',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Faculty Portal Login | DIU Sync',
     description: 'Secure login portal for DIU faculty members.',
-    images: ['https://diusync.com/faculty/login/opengraph-image'],
+    images: ['https://www.diusync.com/faculty/login/opengraph-image'],
   }
 };
 
