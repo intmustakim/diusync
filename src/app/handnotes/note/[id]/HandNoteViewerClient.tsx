@@ -91,7 +91,8 @@ export default function HandNoteViewerClient({
   const [copied, setCopied] = useState(false);
   const [isPdfLoading, setIsPdfLoading] = useState(true);
   const [selectedQuestionId, setSelectedQuestionId] = useState<number | null>(null);
-  const [sampleFilter, setSampleFilter] = useState<"all" | "mid" | "fin">("all");
+  const [sampleFilter, setSampleFilter] = useState<"all" | "quiz" | "mid" | "fin">("all");
+  const [sqPulse, setSqPulse] = useState(false);
   const [isAudioOpen, setIsAudioOpen] = useState(false);
 
   const viewerRef = useRef<HTMLElement>(null);
@@ -254,18 +255,20 @@ export default function HandNoteViewerClient({
                 <button
                   type="button"
                   className="btn s"
-                  id="nv-sq-btn"
+                  id="nv-sq"
                   title="View sample exam questions for this course"
                   onClick={() => {
-                    const el = document.getElementById("sample-questions-section");
+                    const el = document.getElementById("nv-sqc");
                     if (el) {
-                      el.scrollIntoView({ behavior: "smooth" });
+                      el.scrollIntoView({ behavior: "smooth", block: "center" });
+                      setSqPulse(false);
+                      requestAnimationFrame(() => setSqPulse(true));
                     } else if (sampleQuestions.questions[0]) {
                       setSelectedQuestionId(sampleQuestions.questions[0].id);
                     }
                   }}
                 >
-                  <Sparkles className="i text-amber-500" />
+                  <Sparkles className="i" />
                   <span>Sample questions ({sampleQuestions.questions.length})</span>
                 </button>
               )}
@@ -273,20 +276,15 @@ export default function HandNoteViewerClient({
               {/* 3-Min Commute Audio Revision Button */}
               <button
                 type="button"
-                className="btn s"
-                id="nv-audio-btn"
+                className="btn au"
+                id="au"
+                aria-haspopup="dialog"
                 title="Listen to 3-minute Commute Audio Revision"
                 onClick={() => setIsAudioOpen(true)}
-                style={{
-                  background: "linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(168, 85, 247, 0.12))",
-                  borderColor: "rgba(99, 102, 241, 0.35)",
-                }}
               >
-                <Headphones className="i text-indigo-500 animate-pulse" />
-                <span className="font-semibold text-indigo-600 dark:text-indigo-400">Audio Revision</span>
-                <span className="text-[10px] bg-indigo-500 text-white font-bold px-1.5 py-0.5 rounded-full ml-1">
-                  3 min
-                </span>
+                <Headphones className="i" />
+                <span>Audio revision</span>
+                <span className="mn" id="aum">3 min</span>
               </button>
 
               <button
@@ -644,89 +642,123 @@ export default function HandNoteViewerClient({
               {/* Card 2: Sample Questions (Smart Suggestion from Question Bank) */}
               {sampleQuestions?.questions && sampleQuestions.questions.length > 0 && (() => {
                 const allQuestions = sampleQuestions.questions;
+                const quizQuestions = allQuestions.filter((q) => q.examType.name.toLowerCase().includes("quiz"));
                 const midQuestions = allQuestions.filter((q) => q.examType.name.toLowerCase().includes("mid"));
                 const finQuestions = allQuestions.filter((q) => q.examType.name.toLowerCase().includes("fin"));
-                const filtered = sampleFilter === "mid" 
-                  ? midQuestions 
-                  : sampleFilter === "fin" 
-                  ? finQuestions 
-                  : allQuestions;
+                const filtered =
+                  sampleFilter === "quiz"
+                    ? quizQuestions
+                    : sampleFilter === "mid"
+                    ? midQuestions
+                    : sampleFilter === "fin"
+                    ? finQuestions
+                    : allQuestions;
 
                 return (
-                  <section className="nv-c nv-sq-card" id="sample-questions-section">
-                    <div className="nv-sq-hd">
-                      <div className="nv-sq-title-group">
-                        <div className="nv-sq-title">
-                          <Sparkles className="w-4 h-4 text-amber-500" />
-                          <span>Sample Questions</span>
-                        </div>
-                        <span className="nv-sq-sub">
+                  <section
+                    className={`nv-c${sqPulse ? " sq-pulse" : ""}`}
+                    id="nv-sqc"
+                    onAnimationEnd={() => setSqPulse(false)}
+                  >
+                    <div className="sq-h">
+                      <div>
+                        <h2>
+                          <Sparkles className="i" />
+                          Sample questions
+                        </h2>
+                        <p id="sq-c">
                           {sampleQuestions.matchedCourse?.name || note.courseCode}
-                        </span>
+                        </p>
                       </div>
-                      <span className="nv-sq-count-badge">
-                        {allQuestions.length} Papers
+                      <span className="sq-n" id="sq-n">
+                        {allQuestions.length} {allQuestions.length === 1 ? "paper" : "papers"}
                       </span>
                     </div>
 
-                    {/* Filter tabs if both mid and final exist */}
-                    {midQuestions.length > 0 && finQuestions.length > 0 && (
-                      <div className="nv-sq-tabs">
+                    <div className="sq-t" id="sq-t" role="group" aria-label="Filter papers">
+                      <button
+                        type="button"
+                        aria-pressed={sampleFilter === "all"}
+                        onClick={() => setSampleFilter("all")}
+                      >
+                        All ({allQuestions.length})
+                      </button>
+                      {quizQuestions.length > 0 && (
                         <button
                           type="button"
-                          className={`nv-sq-tab-btn ${sampleFilter === "all" ? "active" : ""}`}
-                          onClick={() => setSampleFilter("all")}
+                          aria-pressed={sampleFilter === "quiz"}
+                          onClick={() => setSampleFilter("quiz")}
                         >
-                          All ({allQuestions.length})
+                          Quiz ({quizQuestions.length})
                         </button>
+                      )}
+                      {midQuestions.length > 0 && (
                         <button
                           type="button"
-                          className={`nv-sq-tab-btn ${sampleFilter === "mid" ? "active" : ""}`}
+                          aria-pressed={sampleFilter === "mid"}
                           onClick={() => setSampleFilter("mid")}
                         >
                           Midterm ({midQuestions.length})
                         </button>
+                      )}
+                      {finQuestions.length > 0 && (
                         <button
                           type="button"
-                          className={`nv-sq-tab-btn ${sampleFilter === "fin" ? "active" : ""}`}
+                          aria-pressed={sampleFilter === "fin"}
                           onClick={() => setSampleFilter("fin")}
                         >
                           Final ({finQuestions.length})
                         </button>
-                      </div>
-                    )}
+                      )}
+                    </div>
 
-                    <ul className="nv-sq-list">
-                      {filtered.map((q) => {
-                        const examName = q.examType.name;
-                        const isMid = examName.toLowerCase().includes("mid");
-                        const isFin = examName.toLowerCase().includes("fin");
-                        const badgeCls = isMid ? "mid" : isFin ? "fin" : "quiz";
-                        const shortExam = isMid ? "Midterm" : isFin ? "Final" : examName;
+                    <ul className="sq-l" id="sq-l">
+                      {filtered.length > 0 ? (
+                        filtered.map((q) => {
+                          const examName = q.examType.name;
+                          const isQuiz = examName.toLowerCase().includes("quiz");
+                          const isMid = examName.toLowerCase().includes("mid");
+                          const isFin = examName.toLowerCase().includes("fin");
+                          const shortExam = isQuiz ? "Quiz" : isMid ? "Midterm" : isFin ? "Final" : examName;
+                          const badgeColors = isQuiz
+                            ? { k: "#f59e0b", ink: "#1a1204" }
+                            : isMid
+                            ? { k: "#8b5cf6", ink: "#fff" }
+                            : isFin
+                            ? { k: "#3b82f6", ink: "#fff" }
+                            : { k: "#64748b", ink: "#fff" };
 
-                        return (
-                          <li key={q.id}>
-                            <button
-                              type="button"
-                              className="nv-sq-item"
-                              onClick={() => setSelectedQuestionId(q.id)}
-                            >
-                              <div className="nv-sq-item-left">
-                                <span className={`nv-exam-pill ${badgeCls}`}>
+                          return (
+                            <li key={q.id}>
+                              <button
+                                type="button"
+                                onClick={() => setSelectedQuestionId(q.id)}
+                              >
+                                <span
+                                  className="sq-b"
+                                  style={
+                                    {
+                                      "--k": badgeColors.k,
+                                      "--ink": badgeColors.ink,
+                                    } as React.CSSProperties
+                                  }
+                                >
                                   {shortExam}
                                 </span>
-                                <span className="nv-sq-semester">{q.semester.name}</span>
-                              </div>
-                              <div className="nv-sq-item-right">
-                                <span className="nv-sq-views">
-                                  {q.viewCount ? `${q.viewCount.toLocaleString()} views` : `${q.submissionCounts.published || 1} copy`}
-                                </span>
-                                <ChevronRight className="nv-sq-arrow w-3.5 h-3.5" />
-                              </div>
-                            </button>
-                          </li>
-                        );
-                      })}
+                                <b>{q.semester.name}</b>
+                                <small>
+                                  {q.viewCount
+                                    ? `${q.viewCount.toLocaleString()} views`
+                                    : `${q.submissionCounts.published || 1} copy`}
+                                </small>
+                                <ChevronRight className="i" />
+                              </button>
+                            </li>
+                          );
+                        })
+                      ) : (
+                        <li className="sq-em">No papers in this group.</li>
+                      )}
                     </ul>
                   </section>
                 );
