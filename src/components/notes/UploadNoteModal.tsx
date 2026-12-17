@@ -31,10 +31,17 @@ const DEPARTMENTS = [
   "SWE",
   "CSE",
   "EEE",
-  "CIS",
-  "Pharmacy",
   "BBA",
-  "English",
+  "NFE",
+  "ENG",
+  "AGS",
+  "BPH",
+  "MCT",
+  "JMC",
+  "CIS",
+  "THM",
+  "Pharmacy",
+  "Law",
   "Civil",
   "Textile",
   "Architecture",
@@ -297,9 +304,13 @@ export function UploadNoteModal({
   const fileExt = file?.name.split(".").pop()?.toUpperCase() || "PDF";
   const fileSizeMb = file ? (file.size / (1024 * 1024)).toFixed(2) : "0";
 
+  const fieldCls =
+    "w-full h-[46px] px-3.5 text-[14px] rounded-[12px] border border-[var(--fbd)] bg-[var(--fld)] text-[var(--fg)] placeholder:text-[var(--mut)] focus:outline-none focus:border-[var(--fg)] focus:ring-2 focus:ring-[var(--fg)]/10 transition-all";
+  const labelCls = "text-[12.5px] font-semibold text-[var(--fg)] block mb-1.5";
+
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 backdrop-blur-md p-4 overflow-y-auto">
-      <div className="relative w-full max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 shadow-2xl animate-in fade-in zoom-in-95 my-6 text-[var(--fg)]">
+      <div className="relative w-full max-w-[540px] rounded-[22px] border border-[var(--bd)] bg-[var(--card)] p-5 sm:p-6 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.45)] animate-in fade-in zoom-in-95 my-6 text-[var(--fg)]">
         {/* Anti-bot Honeypot Input (hidden from humans) */}
         <input
           type="text"
@@ -320,14 +331,19 @@ export function UploadNoteModal({
         />
 
         {/* Header */}
-        <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border)]">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-primary/10 text-primary border border-primary/20">
+        <div className="flex items-center justify-between pb-4 border-b border-[var(--bd)]">
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-[12px] bg-[var(--sub)] border border-[var(--bd)] flex items-center justify-center text-[var(--fg)] shrink-0">
               <UploadCloud className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-[var(--fg)]">Share Hand Note</h3>
-              <p className="text-xs text-[var(--muted)]">
+              <h3
+                className="text-[19px] font-extrabold tracking-[-0.03em] text-[var(--fg)] leading-tight"
+                style={{ fontFamily: '"Bricolage Grotesque", Geist, sans-serif' }}
+              >
+                Share Hand Note
+              </h3>
+              <p className="text-[13px] text-[var(--mut)] mt-0.5">
                 Secure student upload with DIU institutional verification
               </p>
             </div>
@@ -336,36 +352,37 @@ export function UploadNoteModal({
             type="button"
             onClick={onClose}
             disabled={isUploading}
-            className="p-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--sub)] text-[var(--muted)] hover:text-[var(--fg)] transition-colors disabled:opacity-50"
+            aria-label="Close modal"
+            className="w-9 h-9 rounded-[10px] border border-[var(--bd)] bg-[var(--card)] hover:border-[var(--mut)] text-[var(--mut)] hover:text-[var(--fg)] flex items-center justify-center transition-colors disabled:opacity-50 cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* 1. DIU Student Email Verification Card */}
-        <div className="mt-4 p-3.5 rounded-xl border border-[var(--border)] bg-[var(--sub)]/35 space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs font-bold text-[var(--fg)]">
-              <ShieldCheck className="w-4 h-4 text-emerald-500" />
+        <div className="mt-4 p-4 rounded-[16px] border border-[var(--bd)] bg-[var(--sub)] space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-[13px] font-bold text-[var(--fg)]">
+              <ShieldCheck className="w-4 h-4 text-[#1f9d55]" />
               <span>DIU Student Verification</span>
             </div>
             {isVerified ? (
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/25 text-[11px] font-bold">
-                <CheckCircle2 className="w-3 h-3" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1f9d55]/15 text-[#1f9d55] border border-[#1f9d55]/30 text-[11.5px] font-bold">
+                <CheckCircle2 className="w-3.5 h-3.5" />
                 Verified Student
               </span>
             ) : (
-              <span className="text-[11px] text-amber-500 font-semibold flex items-center gap-1">
-                <AlertCircle className="w-3 h-3" />
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/12 text-amber-500 border border-amber-500/25 text-[11.5px] font-semibold">
+                <AlertCircle className="w-3.5 h-3.5" />
                 Required to upload
               </span>
             )}
           </div>
 
           {isVerified ? (
-            <div className="flex items-center justify-between text-xs bg-[var(--card)] p-2.5 rounded-lg border border-emerald-500/30">
-              <div className="flex items-center gap-2 text-[var(--fg)] truncate">
-                <Mail className="w-4 h-4 text-emerald-500 shrink-0" />
+            <div className="flex items-center justify-between text-[13px] bg-[var(--card)] px-3.5 h-[44px] rounded-[12px] border border-[#1f9d55]/35">
+              <div className="flex items-center gap-2.5 text-[var(--fg)] truncate">
+                <Mail className="w-4 h-4 text-[#1f9d55] shrink-0" />
                 <span className="font-semibold truncate">{verifiedEmail}</span>
               </div>
               <button
@@ -377,7 +394,7 @@ export function UploadNoteModal({
                   setOtpCode("");
                   localStorage.removeItem("diusync_verified_student");
                 }}
-                className="text-[11px] text-[var(--muted)] hover:text-destructive underline shrink-0 ml-2"
+                className="text-[12px] font-semibold text-[var(--mut)] hover:text-rose-500 underline underline-offset-2 shrink-0 ml-3 cursor-pointer"
               >
                 Change
               </button>
@@ -385,25 +402,25 @@ export function UploadNoteModal({
           ) : (
             <div className="space-y-2.5">
               <div className="flex gap-2">
-                <div className="relative flex-1">
-                  <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)]" />
+                <div className="relative flex-1 flex items-center h-[46px] px-3.5 rounded-[12px] border border-[var(--fbd)] bg-[var(--card)] focus-within:border-[var(--fg)] focus-within:ring-2 focus-within:ring-[var(--fg)]/10 transition-all">
+                  <Mail className="w-4 h-4 text-[var(--mut)] shrink-0 mr-2.5" />
                   <input
                     type="email"
                     value={studentEmail}
                     onChange={(e) => setStudentEmail(e.target.value)}
                     placeholder="student_id@diu.edu.bd"
                     disabled={isSendingOtp || isVerifyingOtp}
-                    className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-colors"
+                    className="w-full bg-transparent text-[14px] text-[var(--fg)] placeholder:text-[var(--mut)] focus:outline-none"
                   />
                 </div>
                 <button
                   type="button"
                   onClick={handleSendOtp}
                   disabled={isSendingOtp || !studentEmail.trim() || countdown > 0}
-                  className="px-3 py-2 text-xs font-bold rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-all disabled:opacity-50 shrink-0 flex items-center gap-1.5"
+                  className="h-[46px] px-4 text-[13.5px] font-semibold rounded-[12px] bg-[var(--pri)] text-[var(--onpri)] hover:opacity-90 transition-all disabled:opacity-45 shrink-0 flex items-center gap-1.5 cursor-pointer"
                 >
                   {isSendingOtp ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    <Loader2 className="w-4 h-4 animate-spin" />
                   ) : countdown > 0 ? (
                     `${countdown}s`
                   ) : (
@@ -417,8 +434,8 @@ export function UploadNoteModal({
 
               {otpSent && (
                 <div className="flex gap-2 items-center animate-in fade-in slide-in-from-top-1">
-                  <div className="relative flex-1">
-                    <KeyRound className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)]" />
+                  <div className="relative flex-1 flex items-center h-[46px] px-3.5 rounded-[12px] border border-[var(--fbd)] bg-[var(--card)] focus-within:border-[var(--fg)] focus-within:ring-2 focus-within:ring-[var(--fg)]/10 transition-all">
+                    <KeyRound className="w-4 h-4 text-[var(--mut)] shrink-0 mr-2.5" />
                     <input
                       type="text"
                       maxLength={6}
@@ -426,20 +443,20 @@ export function UploadNoteModal({
                       onChange={(e) => setOtpCode(e.target.value.toUpperCase())}
                       placeholder="6-character code"
                       disabled={isVerifyingOtp}
-                      className="w-full pl-9 pr-3 py-2 text-xs font-mono font-bold tracking-widest uppercase rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-colors"
+                      className="w-full bg-transparent text-[14px] font-mono font-bold tracking-widest uppercase text-[var(--fg)] placeholder:text-[var(--mut)] focus:outline-none"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={handleVerifyOtp}
                     disabled={isVerifyingOtp || otpCode.trim().length !== 6}
-                    className="px-4 py-2 text-xs font-bold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition-all disabled:opacity-50 shrink-0 flex items-center gap-1.5"
+                    className="h-[46px] px-5 text-[13.5px] font-semibold rounded-[12px] bg-[#1f9d55] text-white hover:opacity-90 transition-all disabled:opacity-45 shrink-0 flex items-center gap-1.5 cursor-pointer"
                   >
                     {isVerifyingOtp ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (
                       <>
-                        <ShieldCheck className="w-3.5 h-3.5" />
+                        <ShieldCheck className="w-4 h-4" />
                         Verify
                       </>
                     )}
@@ -450,16 +467,16 @@ export function UploadNoteModal({
           )}
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-3 mt-3">
+        <form onSubmit={handleSubmit} className="space-y-3.5 mt-4">
           {/* File Dropzone */}
           <div
             onDragOver={(e) => e.preventDefault()}
             onDrop={handleDrop}
             onClick={() => !file && fileInputRef.current?.click()}
-            className={`rounded-xl border transition-all ${
+            className={`rounded-[16px] border transition-all ${
               file
-                ? "border-primary/40 bg-primary/5 p-3"
-                : "border-dashed border-[var(--border)] hover:border-primary/50 hover:bg-[var(--sub)]/40 p-4 text-center cursor-pointer"
+                ? "border-[var(--fg)] bg-[var(--sub)] p-3.5"
+                : "border-[1.5px] border-dashed border-[var(--fbd)] bg-[var(--fld)] hover:border-[var(--fg)] p-5 text-center cursor-pointer"
             }`}
           >
             <input
@@ -473,18 +490,18 @@ export function UploadNoteModal({
             {file ? (
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-primary shrink-0 shadow-sm">
+                  <div className="w-10 h-10 rounded-[10px] bg-[var(--card)] border border-[var(--bd)] flex items-center justify-center text-[var(--fg)] shrink-0">
                     <FileText className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs sm:text-sm font-bold text-[var(--fg)] truncate">
+                    <p className="text-[13.5px] font-bold text-[var(--fg)] truncate">
                       {file.name}
                     </p>
-                    <div className="flex items-center gap-2 text-[11px] text-[var(--muted)] mt-0.5">
-                      <span className="font-semibold text-primary">{fileSizeMb} MB</span>
-                      <span>•</span>
+                    <div className="flex items-center gap-2 text-[12px] text-[var(--mut)] mt-0.5">
+                      <span className="font-semibold text-[var(--fg)]">{fileSizeMb} MB</span>
+                      <span>·</span>
                       <span
-                        className={`px-1.5 py-0.2 rounded font-bold uppercase text-[10px] ${
+                        className={`px-1.5 py-0.5 rounded-[6px] font-bold uppercase text-[10.5px] ${
                           fileExt === "PDF"
                             ? "bg-rose-500/15 text-rose-500 border border-rose-500/30"
                             : "bg-blue-500/15 text-blue-500 border border-blue-500/30"
@@ -502,19 +519,21 @@ export function UploadNoteModal({
                     setFile(null);
                   }}
                   disabled={isUploading}
-                  className="p-1.5 rounded-lg border border-transparent hover:border-destructive/30 hover:bg-destructive/10 text-[var(--muted)] hover:text-destructive transition-colors shrink-0"
+                  className="w-9 h-9 rounded-[10px] border border-[var(--bd)] bg-[var(--card)] hover:border-rose-500/40 hover:text-rose-500 text-[var(--mut)] flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                   title="Remove file"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>
             ) : (
-              <div className="space-y-1">
-                <UploadCloud className="h-7 w-7 text-[var(--muted)]/70 mx-auto" />
-                <p className="text-xs font-bold text-[var(--fg)]">
+              <div className="space-y-1.5">
+                <div className="w-10 h-10 rounded-[12px] bg-[var(--card)] border border-[var(--bd)] flex items-center justify-center mx-auto text-[var(--mut)]">
+                  <UploadCloud className="h-5 w-5" />
+                </div>
+                <p className="text-[13.5px] font-bold text-[var(--fg)]">
                   Click to select file or drag & drop here
                 </p>
-                <p className="text-[11px] text-[var(--muted)]">
+                <p className="text-[12px] text-[var(--mut)]">
                   Authentic PDF (.pdf) or Word document (.docx, .doc) up to 25 MB
                 </p>
               </div>
@@ -523,8 +542,8 @@ export function UploadNoteModal({
 
           {/* Title */}
           <div>
-            <label className="text-xs font-semibold text-[var(--fg)] block mb-1">
-              Note Title <span className="text-destructive">*</span>
+            <label className={labelCls}>
+              Note Title <span className="text-rose-500">*</span>
             </label>
             <input
               type="text"
@@ -532,20 +551,20 @@ export function UploadNoteModal({
               placeholder="e.g. Mathematics I Assignment Chapter 1-3"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-colors"
+              className={fieldCls}
             />
           </div>
 
           {/* Department & Course Code */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold text-[var(--fg)] block mb-1">
-                Department <span className="text-destructive">*</span>
+              <label className={labelCls}>
+                Department <span className="text-rose-500">*</span>
               </label>
               <select
                 value={department}
                 onChange={(e) => setDepartment(e.target.value)}
-                className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--fg)] focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-colors"
+                className={fieldCls}
               >
                 {DEPARTMENTS.map((d) => (
                   <option key={d} value={d}>
@@ -555,8 +574,8 @@ export function UploadNoteModal({
               </select>
             </div>
             <div>
-              <label className="text-xs font-semibold text-[var(--fg)] block mb-1">
-                Course Code <span className="text-destructive">*</span>
+              <label className={labelCls}>
+                Course Code <span className="text-rose-500">*</span>
               </label>
               <input
                 type="text"
@@ -564,74 +583,72 @@ export function UploadNoteModal({
                 placeholder="e.g. MAT101 or SWE112"
                 value={courseCode}
                 onChange={(e) => setCourseCode(e.target.value)}
-                className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-colors"
+                className={fieldCls}
               />
             </div>
           </div>
 
           {/* Course Name & Semester */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold text-[var(--fg)] block mb-1">
-                Course Name <span className="text-[var(--muted)] font-normal">(Optional)</span>
+              <label className={labelCls}>
+                Course Name <span className="text-[var(--mut)] font-normal">(Optional)</span>
               </label>
               <input
                 type="text"
                 placeholder="e.g. Mathematics I"
                 value={courseTitle}
                 onChange={(e) => setCourseTitle(e.target.value)}
-                className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-colors"
+                className={fieldCls}
               />
             </div>
             <div>
-              <label className="text-xs font-semibold text-[var(--fg)] block mb-1">
-                Semester <span className="text-[var(--muted)] font-normal">(Optional)</span>
+              <label className={labelCls}>
+                Semester <span className="text-[var(--mut)] font-normal">(Optional)</span>
               </label>
               <input
                 type="text"
                 placeholder="e.g. Fall 2026"
                 value={semester}
                 onChange={(e) => setSemester(e.target.value)}
-                className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-colors"
+                className={fieldCls}
               />
             </div>
           </div>
 
           {/* Uploader Name & Student ID */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold text-[var(--fg)] block mb-1">
-                Your Display Name
-              </label>
+              <label className={labelCls}>Your Display Name</label>
               <input
                 type="text"
                 placeholder="e.g. Mustakim Nur Salin"
                 value={uploaderName}
                 onChange={(e) => setUploaderName(e.target.value)}
-                className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-colors"
+                className={fieldCls}
               />
             </div>
             <div>
-              <label className="text-xs font-semibold text-[var(--fg)] block mb-1">
-                Student ID <span className="text-[var(--muted)] font-normal">(Optional)</span>
+              <label className={labelCls}>
+                Student ID <span className="text-[var(--mut)] font-normal">(Optional)</span>
               </label>
               <input
                 type="text"
                 placeholder="e.g. 262-35-588"
                 value={uploaderStudentId}
                 onChange={(e) => setUploaderStudentId(e.target.value)}
-                className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-colors"
+                className={fieldCls}
               />
             </div>
           </div>
 
           {/* Academic Material Confirmation */}
-          <label className="flex items-start gap-2 pt-1 text-[11px] text-[var(--muted)] cursor-pointer select-none">
+          <label className="flex items-start gap-2.5 pt-1 text-[12.5px] text-[var(--mut)] cursor-pointer select-none">
             <input
               type="checkbox"
               checked={academicConfirmed}
               onChange={(e) => setAcademicConfirmed(e.target.checked)}
-              className="mt-0.5 rounded border-[var(--border)] text-primary focus:ring-primary"
+              className="mt-0.5 w-4 h-4 rounded border-[var(--fbd)] accent-[var(--pri)]"
             />
             <span>
               I confirm that this document is genuine academic course material for DIU students.
@@ -640,26 +657,26 @@ export function UploadNoteModal({
 
           {/* Upload Progress Indicator */}
           {isUploading && (
-            <div className="p-3 rounded-xl bg-primary/10 border border-primary/20 space-y-2">
-              <div className="flex items-center justify-between text-xs font-semibold text-primary">
+            <div className="p-3.5 rounded-[14px] bg-[var(--sub)] border border-[var(--bd)] space-y-2">
+              <div className="flex items-center justify-between text-[13px] font-semibold text-[var(--fg)]">
                 <span className="flex items-center gap-2">
                   <Loader2 className="h-4 w-4 animate-spin" />
                   {uploadStatus || "Uploading to Google Drive cloud..."}
                 </span>
               </div>
-              <div className="w-full bg-primary/20 rounded-full h-1.5 overflow-hidden">
-                <div className="bg-primary h-full w-full animate-pulse" />
+              <div className="w-full bg-[var(--bd)] rounded-full h-1.5 overflow-hidden">
+                <div className="bg-[var(--pri)] h-full w-full animate-pulse" />
               </div>
             </div>
           )}
 
           {/* Actions */}
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[var(--border)]">
+          <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-[var(--bd)]">
             <button
               type="button"
               onClick={onClose}
               disabled={isUploading}
-              className="px-4 py-2 text-xs font-bold rounded-xl border border-[var(--border)] hover:bg-[var(--sub)] text-[var(--muted)] hover:text-[var(--fg)] transition-colors"
+              className="h-[44px] px-5 text-[14px] font-semibold rounded-[12px] border border-[var(--bd)] bg-[var(--card)] hover:border-[var(--mut)] text-[var(--fg)] transition-colors cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>
@@ -672,7 +689,7 @@ export function UploadNoteModal({
                 !isVerified ||
                 !academicConfirmed
               }
-              className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-all disabled:opacity-50 shadow-md hover:shadow-lg active:scale-95"
+              className="inline-flex items-center justify-center gap-2 h-[44px] px-6 text-[14px] font-semibold rounded-[12px] bg-[var(--pri)] text-[var(--onpri)] hover:opacity-90 transition-all disabled:opacity-45 cursor-pointer"
             >
               {isUploading ? (
                 <>
