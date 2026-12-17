@@ -53,7 +53,7 @@ export async function GET(
       ...SECURITY_HEADERS,
     };
 
-    const cacheKey = `${cleanCode}_v19_studio_pixel_wm`;
+    const cacheKey = `${cleanCode}_v20_studio_upscaled_wm`;
     if (req.nextUrl.searchParams.get("fresh") === "1") {
       pdfBufferCache.delete(cacheKey);
     }

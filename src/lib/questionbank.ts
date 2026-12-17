@@ -338,6 +338,158 @@ if (typeof (Math as any).sumPrecise !== 'function') {
   };
 }
 
+function cleanQuestionPaperCanvas(
+  ctx: any,
+  imgWidth: number,
+  imgHeight: number,
+  scale: number,
+  options: { trimDeskMargins?: boolean } = {}
+): void {
+  const { trimDeskMargins = true } = options;
+  const imgData = ctx.getImageData(0, 0, imgWidth, imgHeight);
+  const data = imgData.data;
+
+  // 1. Universal Adaptive Document Background Whitening
+  const blockSize = Math.max(16, Math.round(32 * (scale / 2.0)));
+  const dsW = Math.ceil(imgWidth / blockSize);
+  const dsH = Math.ceil(imgHeight / blockSize);
+  const bgGrid = new Float32Array(dsW * dsH);
+
+  for (let dy = 0; dy < dsH; dy++) {
+    for (let dx = 0; dx < dsW; dx++) {
+      let maxLum = 0;
+      const startY = dy * blockSize;
+      const endY = Math.min(imgHeight, (dy + 1) * blockSize);
+      const startX = dx * blockSize;
+      const endX = Math.min(imgWidth, (dx + 1) * blockSize);
+      for (let y = startY; y < endY; y += 2) {
+        for (let x = startX; x < endX; x += 2) {
+          const idx = (y * imgWidth + x) * 4;
+          const lum = 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
+          if (lum > maxLum) maxLum = lum;
+        }
+      }
+      bgGrid[dy * dsW + dx] = Math.max(140, maxLum);
+    }
+  }
+
+  const smoothBg = new Float32Array(dsW * dsH);
+  for (let dy = 0; dy < dsH; dy++) {
+    for (let dx = 0; dx < dsW; dx++) {
+      let sum = 0;
+      let count = 0;
+      for (let sy = -2; sy <= 2; sy++) {
+        for (let sx = -2; sx <= 2; sx++) {
+          const ny = dy + sy;
+          const nx = dx + sx;
+          if (nx >= 0 && nx < dsW && ny >= 0 && ny < dsH) {
+            sum += bgGrid[ny * dsW + nx];
+            count++;
+          }
+        }
+      }
+      smoothBg[dy * dsW + dx] = sum / count;
+    }
+  }
+
+  for (let y = 0; y < imgHeight; y++) {
+    const fy = y / blockSize;
+    const y0 = Math.max(0, Math.min(dsH - 1, Math.floor(fy)));
+    const y1 = Math.max(0, Math.min(dsH - 1, y0 + 1));
+    const ty = fy - y0;
+
+    for (let x = 0; x < imgWidth; x++) {
+      const idx = (y * imgWidth + x) * 4;
+
+      if (trimDeskMargins) {
+        const isDesk =
+          x < imgWidth * 0.065 ||
+          x > imgWidth * 0.955 ||
+          y < imgHeight * 0.045 ||
+          y > imgHeight * 0.938 ||
+          (y > imgHeight * 0.915 && (x < imgWidth * 0.35 || x > imgWidth * 0.65)) ||
+          (y < imgHeight * 0.33 && (x < imgWidth * 0.085 || x > imgWidth * 0.915));
+
+        if (isDesk) {
+          data[idx] = 255;
+          data[idx + 1] = 255;
+          data[idx + 2] = 255;
+          continue;
+        }
+      }
+
+      const fx = x / blockSize;
+      const x0 = Math.max(0, Math.min(dsW - 1, Math.floor(fx)));
+      const x1 = Math.max(0, Math.min(dsW - 1, x0 + 1));
+      const tx = fx - x0;
+
+      const b00 = smoothBg[y0 * dsW + x0];
+      const b10 = smoothBg[y0 * dsW + x1];
+      const b01 = smoothBg[y1 * dsW + x0];
+      const b11 = smoothBg[y1 * dsW + x1];
+      const localPaper =
+        (b00 * (1 - tx) + b10 * tx) * (1 - ty) + (b01 * (1 - tx) + b11 * tx) * ty;
+
+      let r = data[idx];
+      let g = data[idx + 1];
+      let b = data[idx + 2];
+
+      if (b > r + 3 || g > r + 5) {
+        const maxC = Math.max(r, g, b);
+        r = maxC;
+        g = maxC;
+        b = maxC;
+      }
+
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      const ratio = lum / Math.max(1, localPaper);
+
+      let val: number;
+      const low = 0.56;
+      const high = 0.66;
+
+      if (ratio >= high) {
+        val = 255;
+      } else if (ratio <= low) {
+        val = 0;
+      } else {
+        const t = (ratio - low) / (high - low);
+        const smoothT = t * t * t * (t * (t * 6 - 15) + 10);
+        val = Math.round(smoothT * 255);
+      }
+
+      data[idx] = val;
+      data[idx + 1] = val;
+      data[idx + 2] = val;
+    }
+  }
+
+  // Single-pass despeckle to eliminate isolated scanner dust specks
+  for (let y = 1; y < imgHeight - 1; y++) {
+    for (let x = 1; x < imgWidth - 1; x++) {
+      const idx = (y * imgWidth + x) * 4;
+      if (data[idx] < 128) {
+        let darkNeighbors = 0;
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            if (dx === 0 && dy === 0) continue;
+            if (data[((y + dy) * imgWidth + (x + dx)) * 4] < 160) {
+              darkNeighbors++;
+            }
+          }
+        }
+        if (darkNeighbors <= 1) {
+          data[idx] = 255;
+          data[idx + 1] = 255;
+          data[idx + 2] = 255;
+        }
+      }
+    }
+  }
+
+  ctx.putImageData(imgData, 0, 0);
+}
+
 export async function processAndWatermarkPdf(rawBytes: Uint8Array | Buffer): Promise<Uint8Array> {
   try {
     const [pdfjs, sharpModule, { pathToFileURL }, { createRequire }] = await Promise.all([
@@ -419,158 +571,7 @@ export async function processAndWatermarkPdf(rawBytes: Uint8Array | Buffer): Pro
 
       const imgWidth = Math.round(viewport.width);
       const imgHeight = Math.round(viewport.height);
-      const imgData = ctx.getImageData(0, 0, imgWidth, imgHeight);
-      const data = imgData.data; // RGBA buffer
-
-      // 1. Universal Adaptive Document Background Whitening:
-      // Dynamically estimates local paper background illumination across the sheet,
-      // transforming all paper shadows, dark lighting gradients, yellowing, and watermarks to 100% pure white (#FFFFFF),
-      // while keeping the exact foreground text, math formulas, Greek symbols, and lines intact and laser-crisp.
-      const blockSize = Math.round(32 * (scale / 2.0));
-      const dsW = Math.ceil(imgWidth / blockSize);
-      const dsH = Math.ceil(imgHeight / blockSize);
-      const bgGrid = new Float32Array(dsW * dsH);
-
-      // A. Sample local maximum illumination in each block to isolate paper tone from text ink
-      for (let dy = 0; dy < dsH; dy++) {
-        for (let dx = 0; dx < dsW; dx++) {
-          let maxLum = 0;
-          const startY = dy * blockSize;
-          const endY = Math.min(imgHeight, (dy + 1) * blockSize);
-          const startX = dx * blockSize;
-          const endX = Math.min(imgWidth, (dx + 1) * blockSize);
-          for (let y = startY; y < endY; y += 2) {
-            for (let x = startX; x < endX; x += 2) {
-              const idx = (y * imgWidth + x) * 4;
-              const lum = 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
-              if (lum > maxLum) maxLum = lum;
-            }
-          }
-          // Clamp minimum background to avoid treating dark tables/desks outside paper as paper
-          bgGrid[dy * dsW + dx] = Math.max(140, maxLum);
-        }
-      }
-
-      // B. Smooth the background grid using a 5x5 moving average to eliminate block seams
-      const smoothBg = new Float32Array(dsW * dsH);
-      for (let dy = 0; dy < dsH; dy++) {
-        for (let dx = 0; dx < dsW; dx++) {
-          let sum = 0, count = 0;
-          for (let sy = -2; sy <= 2; sy++) {
-            for (let sx = -2; sx <= 2; sx++) {
-              const ny = dy + sy, nx = dx + sx;
-              if (nx >= 0 && nx < dsW && ny >= 0 && ny < dsH) {
-                sum += bgGrid[ny * dsW + nx];
-                count++;
-              }
-            }
-          }
-          smoothBg[dy * dsW + dx] = sum / count;
-        }
-      }
-
-      // C. Pixel-wise adaptive normalization & desk margin cleaning
-      for (let y = 0; y < imgHeight; y++) {
-        const fy = y / blockSize;
-        const y0 = Math.max(0, Math.min(dsH - 1, Math.floor(fy)));
-        const y1 = Math.max(0, Math.min(dsH - 1, y0 + 1));
-        const ty = fy - y0;
-
-        for (let x = 0; x < imgWidth; x++) {
-          const idx = (y * imgWidth + x) * 4;
-
-          // Clean outer desk/table margins
-          // - Left margin: 6.5% (erases photocopy desk borders cleanly)
-          // - Right margin: 4.5%
-          // - Top margin: 4.5%
-          // - Bottom margin: below 93.8% (preserve center 35%-65% between 90%-93.8% for 'Page X of Y')
-          // - Top margin header area (y < 33%): widen margin to 8.5% to clear any stray scanner marks
-          const isDesk = (x < imgWidth * 0.065 || x > imgWidth * 0.955) ||
-                         (y < imgHeight * 0.045) ||
-                         (y > imgHeight * 0.938) || 
-                         (y > imgHeight * 0.915 && (x < imgWidth * 0.35 || x > imgWidth * 0.65)) ||
-                         (y < imgHeight * 0.33 && (x < imgWidth * 0.085 || x > imgWidth * 0.915));
-
-          if (isDesk) {
-            data[idx] = 255;
-            data[idx + 1] = 255;
-            data[idx + 2] = 255;
-            continue;
-          }
-
-          const fx = x / blockSize;
-          const x0 = Math.max(0, Math.min(dsW - 1, Math.floor(fx)));
-          const x1 = Math.max(0, Math.min(dsW - 1, x0 + 1));
-          const tx = fx - x0;
-
-          const b00 = smoothBg[y0 * dsW + x0];
-          const b10 = smoothBg[y0 * dsW + x1];
-          const b01 = smoothBg[y1 * dsW + x0];
-          const b11 = smoothBg[y1 * dsW + x1];
-          const localPaper = (b00 * (1 - tx) + b10 * tx) * (1 - ty) + (b01 * (1 - tx) + b11 * tx) * ty;
-
-          let r = data[idx];
-          let g = data[idx + 1];
-          let b = data[idx + 2];
-
-          // Eradicate any cyan / green / blue watermark tint completely
-          if (b > r + 3 || g > r + 5) {
-            const maxC = Math.max(r, g, b);
-            r = maxC;
-            g = maxC;
-            b = maxC;
-          }
-
-          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          const ratio = lum / Math.max(1, localPaper);
-
-          let val: number;
-          const low = 0.56;
-          const high = 0.66;
-
-          // Pure white background above 0.66, pure bold black below 0.56,
-          // and smootherstep S-curve for ultra-smooth anti-aliased font edges.
-          if (ratio >= high) {
-            val = 255;
-          } else if (ratio <= low) {
-            val = 0;
-          } else {
-            const t = (ratio - low) / (high - low);
-            const smoothT = t * t * t * (t * (t * 6 - 15) + 10);
-            val = Math.round(smoothT * 255);
-          }
-
-          data[idx] = val;
-          data[idx + 1] = val;
-          data[idx + 2] = val;
-        }
-      }
-
-      // D. Single-pass despeckle to eliminate isolated scanner dust specks on white paper
-      for (let y = 1; y < imgHeight - 1; y++) {
-        for (let x = 1; x < imgWidth - 1; x++) {
-          const idx = (y * imgWidth + x) * 4;
-          if (data[idx] < 128) {
-            let darkNeighbors = 0;
-            for (let dy = -1; dy <= 1; dy++) {
-              for (let dx = -1; dx <= 1; dx++) {
-                if (dx === 0 && dy === 0) continue;
-                if (data[((y + dy) * imgWidth + (x + dx)) * 4] < 160) {
-                  darkNeighbors++;
-                }
-              }
-            }
-            if (darkNeighbors <= 1) {
-              data[idx] = 255;
-              data[idx + 1] = 255;
-              data[idx + 2] = 255;
-            }
-          }
-        }
-      }
-
-      // Put processed image back into canvas
-      ctx.putImageData(imgData, 0, 0);
+      cleanQuestionPaperCanvas(ctx, imgWidth, imgHeight, scale, { trimDeskMargins: true });
 
       // 1. DIUSync Studio Top Header Bar (permanently baked into raster pixels)
       ctx.fillStyle = '#ffffff';
@@ -813,7 +814,8 @@ export async function processImagesToWatermarkedPdf(imageBuffers: Buffer[]): Pro
   for (const imgBuf of imageBuffers) {
     const pngBuf = await sharp(imgBuf)
       .rotate()
-      .resize({ width: 1400, withoutEnlargement: true })
+      .resize({ width: 1650, kernel: sharp.kernel.lanczos3 })
+      .sharpen()
       .png()
       .toBuffer();
 
@@ -829,6 +831,8 @@ export async function processImagesToWatermarkedPdf(imageBuffers: Buffer[]): Pro
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, imgWidth, imgHeight);
     ctx.drawImage(img, 0, 0, imgWidth, imgHeight);
+
+    cleanQuestionPaperCanvas(ctx, imgWidth, imgHeight, scale, { trimDeskMargins: false });
 
     // Top DIUSync Header Bar
     ctx.fillStyle = '#ffffff';
