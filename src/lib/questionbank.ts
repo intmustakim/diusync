@@ -1337,6 +1337,99 @@ export interface SuggestedQuestionsResult {
   questions: QuestionSummary[];
 }
 
+let cachedAllQuestions: { items: QuestionSummary[]; timestamp: number } | null = null;
+let allQuestionsPromise: Promise<QuestionSummary[]> | null = null;
+const ALL_QUESTIONS_TTL = 15 * 60 * 1000;
+
+/**
+ * Fetches every published question paper across all pages of the upstream Question Bank API
+ * so no question is ever missed in browse, department filtering, or search.
+ */
+export async function fetchAllQuestionBankQuestions(): Promise<QuestionSummary[]> {
+  const now = Date.now();
+  if (cachedAllQuestions && now - cachedAllQuestions.timestamp < ALL_QUESTIONS_TTL) {
+    return cachedAllQuestions.items;
+  }
+  if (allQuestionsPromise) {
+    return allQuestionsPromise;
+  }
+
+  allQuestionsPromise = (async () => {
+    try {
+      const firstRes = await fetch(
+        'https://ourdiu.com/api/v1/questions?page=1&pageSize=100',
+        {
+          headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' },
+          cache: 'no-store',
+        }
+      );
+      if (!firstRes.ok) {
+        return cachedAllQuestions?.items || [];
+      }
+      const firstJson = await firstRes.json();
+      const firstItems: QuestionSummary[] = Array.isArray(firstJson?.items)
+        ? firstJson.items
+        : [];
+      const total = Number(firstJson?.total || firstItems.length);
+      const pageSize = Number(firstJson?.pageSize || 100);
+      const totalPages = Math.max(1, Math.min(100, Math.ceil(total / pageSize)));
+
+      const allItems: QuestionSummary[] = [...firstItems];
+      const remainingPages: number[] = [];
+      for (let p = 2; p <= totalPages; p++) {
+        remainingPages.push(p);
+      }
+
+      // Fetch remaining pages in parallel batches of 6
+      for (let i = 0; i < remainingPages.length; i += 6) {
+        const batch = remainingPages.slice(i, i + 6);
+        const batchResults = await Promise.all(
+          batch.map(async (p) => {
+            try {
+              const res = await fetch(
+                `https://ourdiu.com/api/v1/questions?page=${p}&pageSize=100`,
+                {
+                  headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' },
+                  cache: 'no-store',
+                }
+              );
+              if (!res.ok) return [] as QuestionSummary[];
+              const json = await res.json();
+              return Array.isArray(json?.items) ? (json.items as QuestionSummary[]) : [];
+            } catch {
+              return [] as QuestionSummary[];
+            }
+          })
+        );
+        for (const items of batchResults) {
+          allItems.push(...items);
+        }
+      }
+
+      const seen = new Set<number>();
+      const deduped: QuestionSummary[] = [];
+      for (const q of allItems) {
+        if (!q?.id || seen.has(q.id)) continue;
+        seen.add(q.id);
+        deduped.push(q);
+      }
+      deduped.sort(compareQuestionsByRecency);
+
+      if (deduped.length > 0) {
+        cachedAllQuestions = { items: deduped, timestamp: Date.now() };
+      }
+      return deduped;
+    } catch (err) {
+      console.error('Error fetching all question bank questions:', err);
+      return cachedAllQuestions?.items || [];
+    } finally {
+      allQuestionsPromise = null;
+    }
+  })();
+
+  return allQuestionsPromise;
+}
+
 /**
  * Intelligent Question Bank matching engine:
  * Finds sample exam questions that match a hand note's course code, title, and department.

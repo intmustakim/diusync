@@ -91,15 +91,36 @@ export default function HandNotesPage() {
   const [searchedQuestions, setSearchedQuestions] = useState<HandNoteQuestionItem[]>([]);
   const [isSearchingQuestions, setIsSearchingQuestions] = useState(false);
   const [resourceFilter, setResourceFilter] = useState<"all" | "notes" | "questions">("all");
+  const [visibleCount, setVisibleCount] = useState(60);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const prewarmedSet = useRef<Set<string>>(new Set());
+  const loadMoreRef = useRef<HTMLDivElement>(null);
 
   const handlePrewarm = (id: string) => {
     if (!id || prewarmedSet.current.has(id)) return;
     prewarmedSet.current.add(id);
     fetch(`/api/notes/stream/${id}?prewarm=1`).catch(() => {});
   };
+
+  useEffect(() => {
+    setVisibleCount(60);
+  }, [search, selectedDept, resourceFilter, sortOrder]);
+
+  useEffect(() => {
+    const el = loadMoreRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((prev) => prev + 60);
+        }
+      },
+      { rootMargin: "400px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [visibleCount, selectedDept, resourceFilter, search]);
 
   // Fetch Notes
   const fetchNotes = async (isManual = false) => {
@@ -625,7 +646,7 @@ export default function HandNotesPage() {
               </button>
             </div>
           ) : (
-            displayItems.map((item) => {
+            displayItems.slice(0, visibleCount).map((item) => {
               if (item.kind === "question") {
                 const q = item.data;
                 const deptColor = DEPT_COLORS[q.department] || "#0891b2";
@@ -846,6 +867,22 @@ export default function HandNotesPage() {
             })
           )}
         </div>
+
+        {displayItems.length > visibleCount && (
+          <div
+            ref={loadMoreRef}
+            className="flex flex-col items-center justify-center gap-3 py-8"
+          >
+            <button
+              type="button"
+              onClick={() => setVisibleCount((prev) => prev + 60)}
+              className="btn-rd"
+              style={{ maxWidth: 260 }}
+            >
+              Show more ({displayItems.length - visibleCount} remaining)
+            </button>
+          </div>
+        )}
       </main>
 
       {/* Floating Toast Notification */}
