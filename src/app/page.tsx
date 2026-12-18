@@ -122,16 +122,28 @@ export default function Home({
     directory: bbaClassDir,
     classes: bbaClassList,
   } = useBbaClassDirectory();
-  const { directory: nfeClassDir } = useDeptRoutineDirectory("nfe");
-  const { directory: engClassDir } = useDeptRoutineDirectory("eng");
-  const { directory: agsClassDir } = useDeptRoutineDirectory("ags");
-  const { directory: bphClassDir } = useDeptRoutineDirectory("bph");
-  const { directory: mctClassDir } = useDeptRoutineDirectory("mct");
-  const { directory: jmcClassDir } = useDeptRoutineDirectory("jmc");
-  const { directory: cisClassDir } = useDeptRoutineDirectory("cis", {
-    enabled: department.id.toLowerCase() === "cis",
-  });
   const deptLower = department.id.toLowerCase();
+  const { directory: nfeClassDir } = useDeptRoutineDirectory("nfe", {
+    enabled: deptLower === "nfe",
+  });
+  const { directory: engClassDir } = useDeptRoutineDirectory("eng", {
+    enabled: deptLower === "eng" || deptLower === "english",
+  });
+  const { directory: agsClassDir } = useDeptRoutineDirectory("ags", {
+    enabled: deptLower === "ags",
+  });
+  const { directory: bphClassDir } = useDeptRoutineDirectory("bph", {
+    enabled: deptLower === "bph",
+  });
+  const { directory: mctClassDir } = useDeptRoutineDirectory("mct", {
+    enabled: deptLower === "mct",
+  });
+  const { directory: jmcClassDir } = useDeptRoutineDirectory("jmc", {
+    enabled: deptLower === "jmc",
+  });
+  const { directory: cisClassDir } = useDeptRoutineDirectory("cis", {
+    enabled: deptLower === "cis",
+  });
   const classDirectory = isBbaDept
     ? bbaClassDir
     : deptLower === "nfe"

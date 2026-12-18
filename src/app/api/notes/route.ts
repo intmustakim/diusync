@@ -38,7 +38,7 @@ export async function GET(req: NextRequest) {
         count: notes.length,
         notes,
       },
-      { headers: { 'Cache-Control': 'no-store' } }
+      { headers: { 'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=600' } }
     );
   } catch (err: any) {
     console.error('Failed to list notes:', err);

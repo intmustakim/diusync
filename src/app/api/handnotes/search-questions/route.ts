@@ -106,11 +106,18 @@ export async function GET(req: NextRequest) {
       }
 
       questions.sort(compareQuestionsByRecency);
-      return NextResponse.json({
-        success: true,
-        total: questions.length,
-        questions,
-      });
+      return NextResponse.json(
+        {
+          success: true,
+          total: questions.length,
+          questions,
+        },
+        {
+          headers: {
+            "Cache-Control": "public, s-maxage=900, stale-while-revalidate=3600",
+          },
+        }
+      );
     }
 
     const normCode = normalizeCourseCode(rawQ);
@@ -184,13 +191,20 @@ export async function GET(req: NextRequest) {
 
     questions.sort(compareQuestionsByRecency);
 
-    return NextResponse.json({
-      success: true,
-      query: rawQ,
-      total: questions.length,
-      matchedCourses: matchedCourseNames,
-      questions,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        query: rawQ,
+        total: questions.length,
+        matchedCourses: matchedCourseNames,
+        questions,
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=600, stale-while-revalidate=1800",
+        },
+      }
+    );
   } catch (err: any) {
     console.error("Error in search-questions API:", err);
     return NextResponse.json(

@@ -92,13 +92,20 @@ export async function GET() {
       directory[b] = Array.from(directoryMap.get(b)!).sort((a, b2) => a.localeCompare(b2));
     }
 
-    return NextResponse.json({
-      success: true,
-      meta: json?.meta || null,
-      batches: sortedBatches,
-      directory,
-      classes,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        meta: json?.meta || null,
+        batches: sortedBatches,
+        directory,
+        classes,
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=900, stale-while-revalidate=3600",
+        },
+      }
+    );
   } catch (err: any) {
     return NextResponse.json(
       { success: false, error: err?.message || "Failed to load BBA class routine" },

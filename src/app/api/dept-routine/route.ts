@@ -239,14 +239,21 @@ export async function GET(req: NextRequest) {
 
     // Directory-only mode
     if (!batchParam || !sectionParam) {
-      return NextResponse.json({
-        success: true,
-        dept: meta.code.toUpperCase(),
-        version: meta.routineVersion,
-        totalEntries: meta.entryCount,
-        batches: Object.keys(meta.directory),
-        directory: meta.directory,
-      });
+      return NextResponse.json(
+        {
+          success: true,
+          dept: meta.code.toUpperCase(),
+          version: meta.routineVersion,
+          totalEntries: meta.entryCount,
+          batches: Object.keys(meta.directory),
+          directory: meta.directory,
+        },
+        {
+          headers: {
+            "Cache-Control": "public, s-maxage=900, stale-while-revalidate=3600",
+          },
+        }
+      );
     }
 
     const batchId = meta.batchIdByName[batchParam];
@@ -393,14 +400,21 @@ export async function GET(req: NextRequest) {
       timestamp: Date.now(),
     });
 
-    return NextResponse.json({
-      success: true,
-      dept: meta.code.toUpperCase(),
-      version: meta.routineVersion,
-      availableSections,
-      classes,
-      faculty,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        dept: meta.code.toUpperCase(),
+        version: meta.routineVersion,
+        availableSections,
+        classes,
+        faculty,
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=900, stale-while-revalidate=3600",
+        },
+      }
+    );
   } catch {
     return NextResponse.json(
       { success: false, error: "Failed to load routine data" },

@@ -45,10 +45,13 @@ export async function GET(
       return NextResponse.json({ error: "Invalid file code" }, { status: 400 });
     }
 
+    const isFresh = req.nextUrl.searchParams.get("fresh") === "1";
     const responseHeaders: Record<string, string> = {
       "Content-Type": "application/pdf",
       "Content-Disposition": `inline; filename="${cleanCode}.pdf"`,
-      "Cache-Control": "public, max-age=900, stale-while-revalidate=3600",
+      "Cache-Control": isFresh
+        ? "no-cache, no-store, must-revalidate"
+        : "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
       "Access-Control-Allow-Origin": "*",
       "X-Robots-Tag": "index, follow",
       Link: `<https://www.diusync.com/questionbank/file/${encodeURIComponent(dept)}/${encodeURIComponent(file)}>; rel="canonical"`,

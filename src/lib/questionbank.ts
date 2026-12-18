@@ -556,7 +556,7 @@ export async function processAndWatermarkPdf(rawBytes: Uint8Array | Buffer): Pro
 
     for (let pageNum = 1; pageNum <= doc.numPages; pageNum++) {
       const page = await doc.getPage(pageNum);
-      const scale = 2.4; // High fidelity 172.8 DPI crystal clear render
+      const scale = 2.0; // Crisp 144 DPI render with ~40% lower CPU cost
       const viewport = page.getViewport({ scale });
       const { width: ptWidth, height: ptHeight } = page.getViewport({ scale: 1.0 });
 
@@ -814,7 +814,7 @@ export async function processImagesToWatermarkedPdf(imageBuffers: Buffer[]): Pro
   for (const imgBuf of imageBuffers) {
     const pngBuf = await sharp(imgBuf)
       .rotate()
-      .resize({ width: 1650, kernel: sharp.kernel.lanczos3 })
+      .resize({ width: 1400, kernel: sharp.kernel.lanczos3 })
       .sharpen()
       .png()
       .toBuffer();

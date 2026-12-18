@@ -37,12 +37,13 @@ export async function GET(
       return NextResponse.json({ error: 'Invalid file ID format' }, { status: 400 });
     }
 
+    const isFresh = req.nextUrl.searchParams.get('fresh') === '1';
     const responseHeaders: Record<string, string> = {
       'Content-Type': 'application/pdf',
       'Content-Disposition': `inline; filename="${cleanId}.pdf"`,
-      'Cache-Control': 'no-cache, no-store, must-revalidate',
-      'Pragma': 'no-cache',
-      'Expires': '0',
+      'Cache-Control': isFresh
+        ? 'no-cache, no-store, must-revalidate'
+        : 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800',
       'Access-Control-Allow-Origin': '*',
       'X-Robots-Tag': 'index, follow',
       ...SECURITY_HEADERS,
