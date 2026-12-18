@@ -229,6 +229,31 @@ export async function GET(req: NextRequest) {
     }
 
     const metaMap = await getDepartmentsMeta();
+
+    // Summary mode: combined batch & section counts for all live extra departments
+    if (deptParam === "summary") {
+      const targetDepts = ["nfe", "eng", "ags", "bph", "mct", "jmc"];
+      let batches = 0;
+      let sections = 0;
+      for (const code of targetDepts) {
+        const m = metaMap[code];
+        if (!m) continue;
+        const bKeys = Object.keys(m.directory);
+        batches += bKeys.length;
+        for (const bk of bKeys) {
+          sections += (m.directory[bk] || []).length;
+        }
+      }
+      return NextResponse.json(
+        { success: true, batches, sections },
+        {
+          headers: {
+            "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+          },
+        }
+      );
+    }
+
     const meta = metaMap[deptParam];
     if (!meta) {
       return NextResponse.json(

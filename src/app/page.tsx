@@ -32,7 +32,11 @@ import { usePreferences } from "@/lib/preferences";
 import type { RoutineVersionMeta } from "@/lib/types";
 import { useSweExamDirectory } from "@/hooks/use-swe-exam";
 import { useBbaClassDirectory, useBbaExamDirectory } from "@/hooks/use-bba-routine";
-import { useDeptRoutineDirectory, isLiveDeptId } from "@/hooks/use-dept-routine";
+import {
+  useDeptRoutineDirectory,
+  isLiveDeptId,
+  useLiveDeptsSummaryStats,
+} from "@/hooks/use-dept-routine";
 import { HomeSkeleton } from "@/components/home/HomeSkeleton";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 
@@ -214,16 +218,7 @@ export default function Home({
     () => Object.values(bbaClassDir).reduce((sum, secs) => sum + secs.length, 0),
     [bbaClassDir]
   );
-  const extraLiveDirs = [nfeClassDir, engClassDir, agsClassDir, bphClassDir, mctClassDir, jmcClassDir];
-  const extraLiveBatches = extraLiveDirs.reduce((sum, d) => sum + Object.keys(d).length, 0);
-  const extraLiveSections = useMemo(
-    () =>
-      extraLiveDirs.reduce(
-        (sum, d) => sum + Object.values(d).reduce((s2, secs) => s2 + secs.length, 0),
-        0
-      ),
-    [nfeClassDir, engClassDir, agsClassDir, bphClassDir, mctClassDir, jmcClassDir]
-  );
+  const { batches: extraLiveBatches, sections: extraLiveSections } = useLiveDeptsSummaryStats();
   const displayTotalBatches = (totalBatches || 50) + bbaBatchesCount + extraLiveBatches;
   const displayTotalSections = (totalSections || 355) + bbaSectionsCount + extraLiveSections;
 

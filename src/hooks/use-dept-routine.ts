@@ -190,3 +190,73 @@ export function useDeptRoutine(
     loading,
   };
 }
+
+const STATS_COOKIE_NAME = "diusync_live_stats";
+const SITE_BUILD_ID = process.env.NEXT_PUBLIC_SITE_BUILD_ID || "v1";
+
+function readStatsCookie(): { v: string; batches: number; sections: number } | null {
+  if (typeof document === "undefined") return null;
+  try {
+    const match = document.cookie
+      .split("; ")
+      .find((row) => row.startsWith(`${STATS_COOKIE_NAME}=`));
+    if (!match) return null;
+    const raw = decodeURIComponent(match.split("=").slice(1).join("="));
+    const parsed = JSON.parse(raw);
+    if (
+      parsed &&
+      typeof parsed.batches === "number" &&
+      typeof parsed.sections === "number"
+    ) {
+      return parsed;
+    }
+  } catch {
+    // ignore malformed cookie
+  }
+  return null;
+}
+
+function writeStatsCookie(batches: number, sections: number) {
+  if (typeof document === "undefined") return;
+  try {
+    const payload = encodeURIComponent(
+      JSON.stringify({ v: SITE_BUILD_ID, batches, sections })
+    );
+    document.cookie = `${STATS_COOKIE_NAME}=${payload}; path=/; max-age=2592000; SameSite=Lax`;
+  } catch {
+    // ignore
+  }
+}
+
+export function useLiveDeptsSummaryStats() {
+  const [stats, setStats] = useState<{ batches: number; sections: number }>({
+    batches: 0,
+    sections: 0,
+  });
+
+  useEffect(() => {
+    const cached = readStatsCookie();
+    if (cached && cached.v === SITE_BUILD_ID) {
+      setStats({ batches: cached.batches, sections: cached.sections });
+      return;
+    }
+
+    let active = true;
+    fetch("/api/dept-routine?dept=summary")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (!active || !json?.success) return;
+        const batches = Number(json.batches || 0);
+        const sections = Number(json.sections || 0);
+        setStats({ batches, sections });
+        writeStatsCookie(batches, sections);
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return stats;
+}

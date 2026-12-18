@@ -69,6 +69,12 @@ const withPWA = require("@ducanh2912/next-pwa").default({
 const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   poweredByHeader: false,
+  env: {
+    NEXT_PUBLIC_SITE_BUILD_ID:
+      process.env.VERCEL_GIT_COMMIT_SHA ||
+      process.env.GITHUB_SHA ||
+      new Date().toISOString().slice(0, 16),
+  },
   typescript: {
     ignoreBuildErrors: false,
   },
