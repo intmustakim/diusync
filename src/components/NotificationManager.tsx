@@ -14,11 +14,6 @@ export function NotificationManager() {
   const { savedRoutine } = usePersonalization();
   
   useEffect(() => {
-    if (typeof window !== "undefined" && "serviceWorker" in navigator) {
-      navigator.serviceWorker
-        .register("/firebase-messaging-sw.js", { scope: "/" })
-        .catch(() => {});
-    }
     if (typeof window !== "undefined" && "Notification" in window) {
       setPermission(Notification.permission);
       
