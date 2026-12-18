@@ -1,0 +1,717 @@
+/* Marks Target & Retake Simulator — exact match to diu-sync-marks-target.html */
+.mt-page {
+  --ok: #1f9d55;
+  --mt-shade: var(--sub);
+  --mt-shade-bd: transparent;
+  --mt-card-shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) .mt-page {
+    --mt-shade: #222220;
+    --mt-shade-bd: rgba(255, 255, 255, 0.06);
+    --mt-card-shadow: 0 20px 44px -26px rgba(0, 0, 0, 0.75);
+  }
+}
+
+.dark .mt-page,
+:root[data-theme="dark"] .mt-page {
+  --mt-shade: #222220;
+  --mt-shade-bd: rgba(255, 255, 255, 0.06);
+  --mt-card-shadow: 0 20px 44px -26px rgba(0, 0, 0, 0.75);
+}
+
+.mt-page .w {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.mt-h {
+  padding-top: 44px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.mt-ey {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #6366f1;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mt-ey .i {
+  width: 18px;
+  height: 18px;
+}
+
+.mt-h h1 {
+  font: 800 clamp(38px, 7.8vw, 84px) / 0.96 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.06em;
+  margin: 16px 0 0;
+}
+
+.mt-h h1 mark {
+  display: inline-block;
+  background: var(--pri);
+  color: var(--onpri);
+  padding: 0.01em 0.16em 0.06em;
+  border-radius: 0.16em;
+  transform: rotate(-1.2deg);
+}
+
+.mt-ld {
+  margin-top: 18px;
+  color: var(--mut);
+  font-size: clamp(16px, 2.1vw, 19px);
+  line-height: 1.55;
+  max-width: 54ch;
+}
+
+.mt-tb {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 18px;
+  background: var(--mt-shade);
+  border: 1px solid var(--mt-shade-bd);
+  width: 100%;
+  max-width: 440px;
+}
+
+.mt-tb button {
+  flex: 1;
+  height: 50px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--mut);
+  font: 800 14.5px Geist, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.mt-tb button[aria-pressed="true"] {
+  background: var(--pri);
+  color: var(--onpri);
+}
+
+.mt-lay {
+  display: grid;
+  gap: 14px;
+  margin-top: 30px;
+  padding-top: 28px;
+  border-top: 1px solid var(--bd);
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.mt-p[hidden] {
+  display: none;
+}
+
+.mt-c {
+  padding: 24px;
+  border: 1px solid var(--bd);
+  border-radius: 30px;
+  background: var(--card);
+  box-shadow: var(--mt-card-shadow);
+}
+
+.mt-ch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mt-ch h2 {
+  font: 800 clamp(21px, 3.2vw, 26px) / 1.15 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.045em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mt-ch h2 .i {
+  width: 24px;
+  height: 24px;
+  color: #6366f1;
+  flex: none;
+}
+
+.mt-sub {
+  color: var(--mut);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.mt-rs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: var(--mut);
+  font: 700 13.5px Geist, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.mt-rs:hover {
+  background: var(--mt-shade);
+  color: var(--fg);
+}
+
+.mt-rs .i {
+  width: 15px;
+  height: 15px;
+}
+
+.mt-ty {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-top: 18px;
+  border-radius: 16px;
+  background: var(--mt-shade);
+  border: 1px solid var(--mt-shade-bd);
+}
+
+.mt-ty button {
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--mut);
+  font: 800 14.5px Geist, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.mt-ty button[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--fg);
+  box-shadow: 0 0 0 1px var(--bd);
+}
+
+.mt-q {
+  margin-top: 18px;
+}
+
+.mt-q label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.mt-q label span {
+  color: var(--mut);
+  font-weight: 600;
+  font-size: 12.5px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+}
+
+.mt-in {
+  width: 100%;
+  height: 58px;
+  padding: 0 18px;
+  border: 2px solid var(--mt-shade-bd);
+  border-radius: 16px;
+  background: var(--mt-shade);
+  color: var(--fg);
+  font: 600 18px Geist, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.12s, background-color 0.12s;
+}
+
+.mt-in:focus {
+  outline: none;
+  border-color: var(--fg);
+}
+
+.mt-in[aria-invalid="true"] {
+  border-color: #ef4444;
+}
+
+.mt-pb {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bd);
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.mt-pb i {
+  display: block;
+  height: 100%;
+  background: #6366f1;
+  border-radius: 2px;
+  transition: width 0.2s;
+}
+
+.mt-tt {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--bd);
+}
+
+.mt-tt small {
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mt-tt b {
+  font: 800 clamp(40px, 6vw, 54px) / 1 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mt-tt b span {
+  font-size: 0.42em;
+  color: var(--mut);
+  letter-spacing: 0;
+  margin-left: 4px;
+}
+
+.mt-bn {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0 4px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: var(--pri);
+  color: var(--onpri);
+}
+
+.mt-bn small {
+  opacity: 0.7;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mt-bn b {
+  display: block;
+  font: 800 22px / 1.2 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.04em;
+  margin-top: 4px;
+}
+
+.mt-bn .bx {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+
+.mt-gr {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mt-g {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 18px;
+  border: 1.5px solid var(--bd);
+  border-radius: 22px;
+  background: none;
+  transition: border-color 0.15s;
+}
+
+.mt-gt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mt-gt b {
+  font: 800 30px "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.05em;
+}
+
+.mt-gt span {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 9px;
+  background: var(--mt-shade);
+  font: 700 12px "Geist Mono", ui-monospace, monospace;
+  white-space: nowrap;
+}
+
+.mt-nd {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--mut);
+}
+
+.mt-nd b {
+  color: #6366f1;
+  font-size: 19px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.mt-nd em {
+  font-style: normal;
+}
+
+.mt-g.ok {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #fff;
+}
+
+.mt-g.ok .mt-gt span {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.mt-g.ok .mt-nd {
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 800;
+}
+
+.mt-g.ok .i {
+  width: 18px;
+  height: 18px;
+}
+
+.mt-g.no {
+  opacity: 0.5;
+  border-style: dashed;
+}
+
+.mt-g.no .mt-nd b {
+  color: var(--mut);
+  font-size: 15px;
+}
+
+.mt-g.hit {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 1px #6366f1;
+}
+
+.mt-nt {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--mt-shade);
+  border: 1px solid var(--mt-shade-bd);
+  color: var(--mut);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.mt-nt .i {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 2px;
+}
+
+.mt-nt b {
+  color: var(--fg);
+}
+
+.mt-rw {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--mt-shade);
+  border: 1px solid var(--mt-shade-bd);
+  margin-top: 14px;
+  position: relative;
+}
+
+.mt-rw .g3 {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.mt-rw .full {
+  grid-column: 1 / -1;
+}
+
+.mt-sl {
+  width: 100%;
+  height: 50px;
+  padding: 0 38px 0 14px;
+  border: 2px solid var(--mt-shade-bd);
+  border-radius: 13px;
+  background: var(--card);
+  color: var(--fg);
+  font: 700 15px Geist, system-ui, sans-serif;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.mt-sl:focus {
+  outline: none;
+  border-color: var(--fg);
+}
+
+.mt-sw {
+  position: relative;
+}
+
+.mt-sw svg {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  margin-top: -8px;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  color: var(--mut);
+}
+
+.mt-rw label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mut);
+  margin-bottom: 6px;
+}
+
+.mt-rw .nm {
+  height: 50px;
+  font-size: 15px;
+  background: var(--card);
+}
+
+.mt-rm {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--mut);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.mt-rm:hover {
+  color: #ef4444;
+}
+
+.mt-rm .i {
+  width: 15px;
+  height: 15px;
+}
+
+.mt-rh {
+  font: 800 13px "Geist Mono", ui-monospace, monospace;
+  color: var(--mut);
+  letter-spacing: 0.08em;
+}
+
+.mt-ad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  height: 52px;
+  margin-top: 12px;
+  border: 1.5px dashed var(--bd);
+  border-radius: 16px;
+  background: none;
+  color: var(--fg);
+  font: 800 14px Geist, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.mt-ad:hover {
+  border-color: var(--fg);
+}
+
+.mt-ad .i {
+  width: 16px;
+  height: 16px;
+}
+
+.mt-ad[disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.mt-res {
+  display: grid;
+  gap: 16px;
+}
+
+.mt-big {
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--pri);
+  color: var(--onpri);
+}
+
+.mt-big small {
+  opacity: 0.7;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.mt-big b {
+  display: block;
+  font: 800 clamp(52px, 9vw, 76px) / 1 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.07em;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mt-dl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 13px;
+  margin-top: 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 800;
+  background: #16a34a;
+  color: #fff;
+}
+
+.mt-dl.dn {
+  background: #ef4444;
+}
+
+.mt-dl.eq {
+  background: var(--onpri);
+  color: var(--pri);
+  opacity: 0.8;
+}
+
+.mt-dl .i {
+  width: 15px;
+  height: 15px;
+}
+
+.mt-cp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mt-cp div {
+  padding: 18px;
+  border: 1px solid var(--bd);
+  border-radius: 20px;
+}
+
+.mt-cp small {
+  display: block;
+  color: var(--mut);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.mt-cp b {
+  display: block;
+  font: 800 28px "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.05em;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mt-ts {
+  position: fixed;
+  left: 50%;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  transform: translate(-50%, 12px);
+  background: var(--fg);
+  color: var(--bg);
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.mt-ts.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (min-width: 700px) {
+  .mt-h {
+    padding-top: 70px;
+  }
+  .mt-gr {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .mt-c {
+    padding: 30px;
+  }
+  .mt-rw .g3 {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .mt-bn {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .mt-ts {
+    bottom: 32px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .mt-lay {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr);
+    gap: 20px;
+  }
+  #pc.mt-lay {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+  .mt-lay > .mt-c:last-child {
+    position: sticky;
+    top: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-page * {
+    transition: none !important;
+  }
+}
