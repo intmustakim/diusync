@@ -21,6 +21,9 @@ const MENU_GROUPS: MenuGroup[] = [
       { label: "Cover page studio", href: "/coverpage" },
       { label: "Faculty directory", href: "/faculty" },
       { label: "Empty classrooms", href: "/empty-rooms" },
+      { label: "Tuition & waiver calculator", href: "/tuition-calculator" },
+      { label: "Marks & retake simulator", href: "/grade-predictor" },
+      { label: "DSC campus map & rooms", href: "/campus-map" },
       { label: "Custom routine maker", href: "/custom-routine" },
       { label: "Routine matcher", href: "/routine-matcher" },
       { label: "Promotion & advertise", href: "/promotion" },
@@ -41,7 +44,7 @@ const MENU_GROUPS: MenuGroup[] = [
     title: "Community",
     links: [
       { label: "About DIUSync", href: "/about" },
-      { label: "Privacy policy", href: "/privacy-policy" },
+      { label: "Privacy policy", href: "/privacy" },
       { label: "Report a problem", href: "/bug" },
       { label: "Terms of service", href: "/terms" },
       { label: "Cookie policy", href: "/cookies" },

@@ -545,6 +545,15 @@ export function MyRoutineView({
               <Users size={18} className="i" strokeWidth={1.7} />
               <span className="lb">Section</span>
             </Link>
+            <Link
+              href="/campus-map"
+              className="btn"
+              aria-label="Room finder"
+              title="Decode classroom or exam room (KT, AB1–AB4)"
+            >
+              <MapPin size={18} className="i" strokeWidth={1.7} />
+              <span className="lb">Rooms</span>
+            </Link>
             <button
               className="btn"
               type="button"

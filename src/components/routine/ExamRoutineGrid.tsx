@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
-import { Calendar, Clock, Armchair, ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { Calendar, Clock, Armchair, ChevronRight, MapPin, Target } from "lucide-react";
 import type { ClassEntry } from "@/lib/types";
 import { formatTime, timeToMinutes } from "@/lib/normalize";
 import { RoutineEmptyState } from "./RoutineEmptyState";
@@ -470,6 +471,29 @@ export function ExamRoutineGrid({
               );
             })
           )}
+        </div>
+      </div>
+
+      {/* Exam Prep Quick Tools Strip */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--bd)] bg-[var(--sub)]/60 px-4 py-3 text-xs">
+        <span className="font-medium text-[var(--mu)]">
+          Need to find your exam building or calculate target marks?
+        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/campus-map"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--bd)] bg-[var(--bg)] px-3 py-1.5 font-semibold text-[var(--fg)] transition hover:border-sky-500/50"
+          >
+            <MapPin className="h-3.5 w-3.5 text-sky-500" />
+            DSC Room Decoder
+          </Link>
+          <Link
+            href="/grade-predictor"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--bd)] bg-[var(--bg)] px-3 py-1.5 font-semibold text-[var(--fg)] transition hover:border-indigo-500/50"
+          >
+            <Target className="h-3.5 w-3.5 text-indigo-500" />
+            Marks Target Simulator
+          </Link>
         </div>
       </div>
 
