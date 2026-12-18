@@ -333,8 +333,8 @@ export default function CampusMapPage() {
   }, [category, dirSearch]);
 
   return (
-    <div className="min-h-screen bg-neutral-50 text-neutral-900 dark:bg-[#070707] dark:text-neutral-100">
-      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="min-h-screen w-full flex flex-col bg-[var(--bg)] text-[var(--fg)]">
+      <main className="mx-auto w-full max-w-[1120px] flex-1 px-5 py-10">
         {/* Header */}
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -353,14 +353,14 @@ export default function CampusMapPage() {
           <div className="flex flex-wrap gap-2">
             <Link
               href="/empty-rooms"
-              className="inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-2 text-xs font-semibold text-neutral-700 transition hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200"
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--bd)] bg-[var(--card)] px-4 py-2 text-xs font-semibold text-[var(--fg)] transition hover:border-sky-500/40"
             >
               <DoorOpen className="h-3.5 w-3.5 text-emerald-500" />
               Empty Rooms
             </Link>
             <Link
               href="/transport"
-              className="inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-2 text-xs font-semibold text-neutral-700 transition hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200"
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--bd)] bg-[var(--card)] px-4 py-2 text-xs font-semibold text-[var(--fg)] transition hover:border-sky-500/40"
             >
               <Bus className="h-3.5 w-3.5 text-sky-500" />
               Bus Schedule
@@ -369,24 +369,24 @@ export default function CampusMapPage() {
         </div>
 
         {/* Interactive Room Decoder */}
-        <section className="mb-8 rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-[#111]">
+        <section className="mb-8 rounded-2xl border border-[var(--bd)] bg-[var(--card)] p-5 shadow-sm">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex-1">
-              <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-neutral-500">
+              <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[var(--mut)]">
                 Enter Room / Exam Hall Code
               </label>
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--mut)]" />
                 <input
                   type="text"
                   value={roomInput}
                   onChange={(e) => setRoomInput(e.target.value)}
                   placeholder="e.g. KT-508, AB4-302, AB1-206, G1-104"
-                  className="w-full rounded-xl border border-neutral-200 bg-neutral-50 py-3 pl-10 pr-4 text-base font-semibold uppercase tracking-wide outline-none focus:border-sky-500 dark:border-neutral-700 dark:bg-neutral-900"
+                  className="w-full rounded-xl border border-[var(--bd)] bg-[var(--sub)] py-3 pl-10 pr-4 text-base font-semibold uppercase tracking-wide text-[var(--fg)] outline-none focus:border-sky-500"
                 />
               </div>
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-medium text-neutral-500">Try:</span>
+                <span className="text-[11px] font-medium text-[var(--mut)]">Try:</span>
                 {SAMPLE_CODES.map((code) => (
                   <button
                     key={code}
@@ -395,7 +395,7 @@ export default function CampusMapPage() {
                     className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
                       roomInput.trim().toUpperCase() === code
                         ? "border-sky-500 bg-sky-500/10 text-sky-600 dark:text-sky-400"
-                        : "border-neutral-200 bg-neutral-50 text-neutral-600 hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400"
+                        : "border-[var(--bd)] bg-[var(--sub)] text-[var(--mut)] hover:border-sky-500/40"
                     }`}
                   >
                     {code}
@@ -414,7 +414,7 @@ export default function CampusMapPage() {
                     </span>
                     <span className="text-lg font-bold">{decoded.buildingName}</span>
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-bold text-sky-700 shadow-sm dark:bg-neutral-900 dark:text-sky-300">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[var(--bd)] bg-[var(--card)] px-3 py-1 text-xs font-bold text-sky-600 shadow-sm dark:text-sky-300">
                     <Layers className="h-3.5 w-3.5" />
                     {decoded.floorLabel}
                   </span>
@@ -450,8 +450,8 @@ export default function CampusMapPage() {
                   onClick={() => setCategory(cat)}
                   className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                     category === cat
-                      ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
-                      : "border border-neutral-200 bg-white text-neutral-600 hover:border-neutral-300 dark:border-neutral-800 dark:bg-[#111] dark:text-neutral-300"
+                      ? "bg-[var(--fg)] text-[var(--bg)]"
+                      : "border border-[var(--bd)] bg-[var(--card)] text-[var(--mut)] hover:border-sky-500/40"
                   }`}
                 >
                   {cat}
@@ -461,13 +461,13 @@ export default function CampusMapPage() {
           </div>
 
           <div className="relative w-full sm:w-64">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-neutral-400" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--mut)]" />
             <input
               type="text"
               value={dirSearch}
               onChange={(e) => setDirSearch(e.target.value)}
               placeholder="Filter buildings or facilities..."
-              className="w-full rounded-xl border border-neutral-200 bg-white py-2 pl-9 pr-3 text-xs outline-none focus:border-sky-500 dark:border-neutral-800 dark:bg-[#111]"
+              className="w-full rounded-xl border border-[var(--bd)] bg-[var(--card)] py-2 pl-9 pr-3 text-xs text-[var(--fg)] outline-none focus:border-sky-500"
             />
           </div>
         </div>
@@ -481,13 +481,13 @@ export default function CampusMapPage() {
                 key={b.id}
                 className={`flex flex-col justify-between rounded-2xl border p-5 transition ${
                   isHighlighted
-                    ? "border-sky-500 bg-sky-50/50 shadow-sm dark:bg-sky-950/20"
-                    : "border-neutral-200 bg-white dark:border-neutral-800 dark:bg-[#111]"
+                    ? "border-sky-500 bg-sky-500/10 shadow-sm"
+                    : "border-[var(--bd)] bg-[var(--card)]"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-100 px-2.5 py-1 text-xs font-bold text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--sub)] px-2.5 py-1 text-xs font-bold text-[var(--fg)]">
                       <Building2 className="h-3.5 w-3.5 text-sky-500" />
                       {b.code}
                     </span>
@@ -521,7 +521,7 @@ export default function CampusMapPage() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           <Link
             href="/exams"
-            className="flex items-center justify-between rounded-2xl border border-neutral-200 bg-white p-5 transition hover:border-sky-500/40 dark:border-neutral-800 dark:bg-[#111]"
+            className="flex items-center justify-between rounded-2xl border border-[var(--bd)] bg-[var(--card)] p-5 transition hover:border-sky-500/40"
           >
             <div>
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 dark:text-sky-400">
@@ -529,11 +529,11 @@ export default function CampusMapPage() {
               </span>
               <p className="mt-1 text-sm font-bold">Check Your Exam Routine &amp; 3D Seat Map</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-neutral-400" />
+            <ArrowRight className="h-4 w-4 text-[var(--mut)]" />
           </Link>
           <Link
             href="/grade-predictor"
-            className="flex items-center justify-between rounded-2xl border border-neutral-200 bg-white p-5 transition hover:border-indigo-500/40 dark:border-neutral-800 dark:bg-[#111]"
+            className="flex items-center justify-between rounded-2xl border border-[var(--bd)] bg-[var(--card)] p-5 transition hover:border-indigo-500/40"
           >
             <div>
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
@@ -541,7 +541,7 @@ export default function CampusMapPage() {
               </span>
               <p className="mt-1 text-sm font-bold">Marks Target &amp; Retake CGPA Simulator</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-neutral-400" />
+            <ArrowRight className="h-4 w-4 text-[var(--mut)]" />
           </Link>
         </div>
       </main>
