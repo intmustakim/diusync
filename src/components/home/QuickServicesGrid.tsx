@@ -12,6 +12,10 @@ import {
   Users,
   DoorClosed,
   ArrowRight,
+  Wallet,
+  Target,
+  MapPin,
+  BookOpen,
 } from "lucide-react";
 import "@/components/home/home-v2.css";
 
@@ -98,6 +102,42 @@ const SERVICE_CARDS: ServiceCard[] = [
     description:
       "Locate free classrooms and labs right now for quiet self-study or group discussion.",
     tags: ["Real-time free slots", "Campus wide"],
+  },
+  {
+    href: "/tuition-calculator",
+    color: "#16a34a",
+    icon: Wallet,
+    title: "Tuition & waiver",
+    description:
+      "Estimate DIU semester fees by department, per-credit rates, merit/SGPA waivers and 40/30/30 splits.",
+    tags: ["16 departments", "Waiver 10%–100%", "Installments"],
+  },
+  {
+    href: "/grade-predictor",
+    color: "#4f46e5",
+    icon: Target,
+    title: "Marks & retake simulator",
+    description:
+      "Calculate required Final Exam marks (Theory & Lab) and simulate retake CGPA improvements.",
+    tags: ["Final target", "Theory & Lab", "Retake CGPA"],
+  },
+  {
+    href: "/campus-map",
+    color: "#0ea5e9",
+    icon: MapPin,
+    title: "DSC campus map & rooms",
+    description:
+      "Decode any Smart City room code (KT, AB1–AB4, G1) and get walking directions from Gate or Bus Stand.",
+    tags: ["Room decoder", "Floor finder", "Ashulia DSC"],
+  },
+  {
+    href: "/questionbank",
+    color: "#e11d48",
+    icon: BookOpen,
+    title: "Question bank",
+    description:
+      "Browse verified previous semester Midterm, Final and Quiz question papers across DIU departments.",
+    tags: ["Midterm & Final", "Verified PDFs", "All batches"],
   },
 ];
 
