@@ -46,7 +46,11 @@ export async function GET(req: NextRequest) {
       pageSize,
     });
 
-    return NextResponse.json(data);
+    return NextResponse.json(data, {
+      headers: {
+        'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+      },
+    });
   } catch (err: any) {
     return NextResponse.json(
       { error: err.message || 'Failed to fetch filtered questions' },

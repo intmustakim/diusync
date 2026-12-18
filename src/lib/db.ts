@@ -54,7 +54,7 @@ const DB_CACHE_PREFIX = "diusync_db_v1:";
 const memoryDbCache = new Map<string, unknown>();
 const memoryDbFetchedAt = new Map<string, number>();
 const inFlightPublicFetches = new Map<string, Promise<unknown>>();
-const PUBLIC_CACHE_TTL_MS = 120_000; // 2 minutes local freshness before hitting Edge CDN
+const PUBLIC_CACHE_TTL_MS = 600_000; // 10 minutes local freshness before hitting Edge CDN
 
 const PUBLIC_EDGE_CACHEABLE_PREFIXES = [
   "siteConfig",
@@ -64,11 +64,14 @@ const PUBLIC_EDGE_CACHEABLE_PREFIXES = [
   "routines/versions",
   "teachers",
   "courses",
+  "courseMappings",
   "contributors",
   "documents",
   "menuSections",
   "broadcasts",
   "crSettings",
+  "notices",
+  "transport",
 ] as const;
 
 function isPublicEdgeCacheablePath(path: string): boolean {

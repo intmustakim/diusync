@@ -12,8 +12,8 @@ import { db } from "./firebase";
 import { useDbValue } from "./db";
 
 const ANALYTICS_SUMMARY_CACHE_KEY = "diusync_analytics_summary_v1";
-const SUMMARY_CACHE_TTL_MS = 60_000;
-const HEARTBEAT_INTERVAL_MS = 90_000;
+const SUMMARY_CACHE_TTL_MS = 180_000;
+const HEARTBEAT_INTERVAL_MS = 180_000;
 
 /** Local calendar date, e.g. 2026-09-10. */
 export function dayKey(date: Date = new Date()): string {
@@ -62,8 +62,22 @@ export function useTrackVisit() {
 
     const date = dayKey();
 
-    void bump("analytics/totals/views");
-    void bump(`analytics/daily/${date}/views`);
+    // Count view once per browser session per day to avoid excessive RTDB write transactions
+    let alreadyCountedSession = false;
+    try {
+      const sessionKey = `diu-visit-session-${date}`;
+      alreadyCountedSession = window.sessionStorage.getItem(sessionKey) === "1";
+      if (!alreadyCountedSession) {
+        window.sessionStorage.setItem(sessionKey, "1");
+      }
+    } catch {
+      // sessionStorage unavailable
+    }
+
+    if (!alreadyCountedSession) {
+      void bump("analytics/totals/views");
+      void bump(`analytics/daily/${date}/views`);
+    }
 
     if (!readLocal(`diu-visit-${date}`)) {
       writeLocal(`diu-visit-${date}`, "1");

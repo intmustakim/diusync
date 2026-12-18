@@ -72,7 +72,7 @@ export async function GET() {
     }
 
     return NextResponse.json(transportData, {
-      headers: { "Cache-Control": "no-store" },
+      headers: { "Cache-Control": "public, s-maxage=180, stale-while-revalidate=600" },
     });
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : "Unable to fetch transport schedule";

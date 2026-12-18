@@ -40,7 +40,11 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    return NextResponse.json(courses);
+    return NextResponse.json(courses, {
+      headers: {
+        'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+      },
+    });
   } catch (err: any) {
     return NextResponse.json(
       { error: err.message || 'Failed to fetch courses' },
