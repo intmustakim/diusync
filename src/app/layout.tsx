@@ -225,7 +225,7 @@ export default function RootLayout({
                   if ('caches' in window) {
                     caches.keys().then(function(names) {
                       names.forEach(function(name) {
-                        if (name.indexOf('offlineCache') !== -1 || name.indexOf('next-static') !== -1 || name === 'pages' || name === 'start-url') {
+                        if (name.indexOf('offlineCache') !== -1 || name.indexOf('next-static') !== -1 || name.indexOf('diusync-safe-fallback') !== -1 || name === 'pages' || name === 'start-url') {
                           caches.delete(name);
                         }
                       });
@@ -233,9 +233,23 @@ export default function RootLayout({
                   }
                   if ('serviceWorker' in navigator) {
                     window.addEventListener('load', function() {
-                      navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(function() {});
+                      navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(function(reg) {
+                        reg.update();
+                      }).catch(function() {});
                     });
                   }
+                  // Auto-recover once if a stale JS/CSS chunk ever fails to load
+                  window.addEventListener('error', function(ev) {
+                    var target = ev && ev.target;
+                    var isAssetErr = target && (target.tagName === 'SCRIPT' || target.tagName === 'LINK');
+                    var msg = (ev && ev.message) || '';
+                    if (isAssetErr || msg.indexOf('ChunkLoadError') !== -1 || msg.indexOf('Loading chunk') !== -1) {
+                      if (!sessionStorage.getItem('diu_chunk_reload')) {
+                        sessionStorage.setItem('diu_chunk_reload', '1');
+                        window.location.reload();
+                      }
+                    }
+                  }, true);
                 } catch (e) {}
               })();
             `

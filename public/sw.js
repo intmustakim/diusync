@@ -1,15 +1,21 @@
-// DIU Sync Resilient PWA Service Worker
-// 1. Cleans up legacy broken offlineCache / next-static caches on activation
-// 2. Always prefers fresh network responses (no stale HTML white-screen)
-// 3. Instantly retries failed/5xx/402 requests to hit backup origin, with safe offline fallback
+// DIU Sync Resilient PWA Service Worker (v2)
+// - Never caches HTML pages for online navigations (prevents stale chunk white-screen on cold PWA launch)
+// - Instantly retries failed/5xx/402 requests to hit backup Vercel origin via Cloudflare Worker
+// - Falls back to /~offline only when truly offline / both origins unreachable
 
-const SAFE_CACHE = "diusync-safe-fallback-v1";
-const LEGACY_CACHE_PREFIXES = ["offlineCache", "next-static", "pages", "start-url"];
+const OFFLINE_CACHE = "diusync-offline-only-v2";
+const LEGACY_CACHE_PREFIXES = [
+  "diusync-safe-fallback",
+  "offlineCache",
+  "next-static",
+  "pages",
+  "start-url",
+];
 
 self.addEventListener("install", function (event) {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(SAFE_CACHE).then(function (cache) {
+    caches.open(OFFLINE_CACHE).then(function (cache) {
       return cache.add("/~offline").catch(function () {});
     })
   );
@@ -25,7 +31,7 @@ self.addEventListener("activate", function (event) {
             const isLegacy = LEGACY_CACHE_PREFIXES.some(function (p) {
               return name === p || name.indexOf(p) === 0;
             });
-            if (isLegacy && name !== SAFE_CACHE) {
+            if (isLegacy && name !== OFFLINE_CACHE) {
               return caches.delete(name);
             }
             return Promise.resolve(false);
@@ -68,7 +74,15 @@ self.addEventListener("fetch", function (event) {
     (async function () {
       var res = null;
       try {
-        res = await fetch(event.request);
+        // Always bypass browser HTTP cache for HTML navigations so chunks never mismatch
+        var netReq =
+          event.request.mode === "navigate"
+            ? new Request(event.request.url, {
+                cache: "no-store",
+                credentials: event.request.credentials,
+              })
+            : event.request;
+        res = await fetch(netReq);
       } catch (e) {
         res = null;
       }
@@ -78,7 +92,10 @@ self.addEventListener("fetch", function (event) {
         try {
           var retryReq =
             event.request.mode === "navigate"
-              ? new Request(event.request.url, { cache: "no-store", credentials: event.request.credentials })
+              ? new Request(event.request.url, {
+                  cache: "no-store",
+                  credentials: event.request.credentials,
+                })
               : new Request(event.request, { cache: "no-store" });
           var retryRes = await fetch(retryReq);
           if (retryRes && !isBadUpstream(retryRes)) {
@@ -88,29 +105,16 @@ self.addEventListener("fetch", function (event) {
       }
 
       if (res && res.ok) {
-        // Save a copy of navigations in safe fallback cache for full outage/offline only
-        if (event.request.mode === "navigate") {
-          try {
-            var clone = res.clone();
-            event.waitUntil(
-              caches.open(SAFE_CACHE).then(function (cache) {
-                return cache.put(event.request, clone);
-              })
-            );
-          } catch (e3) {}
-        }
         return res;
       }
 
-      // Full outage / offline fallback
-      try {
-        var cached = await caches.match(event.request);
-        if (cached) return cached;
-        if (event.request.mode === "navigate") {
+      // Only if both network attempts failed, serve /~offline for navigations
+      if (event.request.mode === "navigate") {
+        try {
           var offlinePage = await caches.match("/~offline");
           if (offlinePage) return offlinePage;
-        }
-      } catch (e4) {}
+        } catch (e3) {}
+      }
 
       if (res) return res;
       return new Response("Offline or temporarily unavailable.", {
