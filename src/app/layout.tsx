@@ -222,16 +222,6 @@ export default function RootLayout({
             __html: `
               (function() {
                 try {
-                  if ('serviceWorker' in navigator) {
-                    navigator.serviceWorker.getRegistrations().then(function(regs) {
-                      regs.forEach(function(r) {
-                        var url = (r.active && r.active.scriptURL) || '';
-                        if (url && url.indexOf('firebase-messaging-sw.js') === -1) {
-                          r.unregister();
-                        }
-                      });
-                    });
-                  }
                   if ('caches' in window) {
                     caches.keys().then(function(names) {
                       names.forEach(function(name) {
@@ -239,6 +229,11 @@ export default function RootLayout({
                           caches.delete(name);
                         }
                       });
+                    });
+                  }
+                  if ('serviceWorker' in navigator) {
+                    window.addEventListener('load', function() {
+                      navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(function() {});
                     });
                   }
                 } catch (e) {}
