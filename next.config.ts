@@ -16,6 +16,7 @@ const withPWA = require("@ducanh2912/next-pwa").default({
   },
   workboxOptions: {
     disableDevLogs: true,
+    cleanupOutdatedCaches: true,
     runtimeCaching: [
       {
         urlPattern: /\/_next\/static\/.*/i,
@@ -54,11 +55,11 @@ const withPWA = require("@ducanh2912/next-pwa").default({
         urlPattern: /^https?.*/,
         handler: 'NetworkFirst',
         options: {
-          cacheName: 'offlineCache',
-          networkTimeoutSeconds: 3,
+          cacheName: 'offlineCache-v2',
+          networkTimeoutSeconds: 10,
           expiration: {
             maxEntries: 200,
-            maxAgeSeconds: 7 * 24 * 60 * 60,
+            maxAgeSeconds: 2 * 24 * 60 * 60,
           },
         },
       },
