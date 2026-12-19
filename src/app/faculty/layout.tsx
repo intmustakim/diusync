@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Faculty Directory & Teacher Routines | DIU Sync',
+  title: 'Faculty Directory & Teacher Routines',
   description: 'Search faculty members, teacher profiles, counselling hours, room locations, email, and class routines across all departments at Daffodil International University (DIU).',
   keywords: [
     'DIU Faculty', 'DIU Teachers Directory', 'DIU Faculty Routine', 'DIU Counselling Hours',

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Offline Mode | DIU Sync",
+  title: "Offline Mode",
   description: "You are currently offline. Access cached DIU class routines and recently visited study materials.",
   robots: {
     index: false,

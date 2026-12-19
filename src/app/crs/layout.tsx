@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Get CR Access & Verification | DIU Sync",
+  title: "Get CR Access & Verification",
   description:
     "Apply for Class Representative (CR) verification on DIU Sync to manage class updates, post exam deadlines, and broadcast section announcements.",
   keywords: [

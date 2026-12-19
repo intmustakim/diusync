@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "DIU Tuition Fee & Waiver Calculator | DIU Sync",
+  title: "DIU Tuition Fee & Waiver Calculator",
   description:
     "Calculate your Daffodil International University (DIU) semester tuition fees, per-credit cost by department, merit/SGPA waiver savings (10%–100%), retake fees, and installment schedule.",
   keywords: [

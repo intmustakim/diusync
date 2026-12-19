@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'DIU Exam Routine | Midterm & Final Examination Schedule | DIU Sync',
+  title: 'DIU Exam Routine | Midterm & Final Examination Schedule',
   description: 'Check official midterm and final examination routines, time slots, shift schedules, and room allocations across all departments at Daffodil International University (DIU).',
   keywords: [
     'DIU Exam Routine', 'DIU Midterm Routine', 'DIU Final Routine', 'DIU Exam Schedule',

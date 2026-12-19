@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Custom Routine Builder | DIU Sync',
+  title: 'Custom Routine Builder',
   description: 'Create and customize a merged class routine for retake courses, improvement courses, and cross-batch classes at Daffodil International University (DIU).',
   keywords: [
     'DIU Custom Routine', 'DIU Retake Routine', 'DIU Combined Routine', 'DIU Routine Builder',

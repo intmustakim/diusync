@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Security & Authentication | DIU Sync",
+  title: "Security & Authentication",
   robots: {
     index: false,
     follow: false,

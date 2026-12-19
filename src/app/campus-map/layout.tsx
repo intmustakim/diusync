@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "DIU Smart City (DSC) Room Decoder & Campus Map | DIU Sync",
+  title: "DIU Smart City (DSC) Room Decoder & Campus Map",
   description:
     "Decode any Daffodil Smart City (DSC) classroom or exam room code (KT, AB1, AB2, AB3, AB4, G1, LAB) to find building, floor, and walking directions from DSC Main Gate.",
   keywords: [

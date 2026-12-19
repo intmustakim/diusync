@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Attendance Tracker & Calculator | DIU Sync',
+  title: 'Attendance Tracker & Calculator',
   description: 'Track your class attendance percentage, calculate needed attendances, and avoid exam eligibility shortfalls at Daffodil International University (DIU).',
   keywords: [
     'DIU Attendance Calculator', 'DIU Class Attendance', 'DIU Attendance Tracker',

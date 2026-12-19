@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Contributors & Hall of Fame | DIU Sync',
+  title: 'Contributors & Hall of Fame',
   description: 'Meet the passionate developers, contributors, and student ambassadors behind DIU Sync who empower students across Daffodil International University.',
   keywords: [
     'DIU Sync Contributors', 'DIU Sync Team', 'DIU Developers', 'DIU Open Source',

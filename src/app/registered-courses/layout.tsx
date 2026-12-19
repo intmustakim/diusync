@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Registered Courses & Routine | DIU Sync',
+  title: 'Registered Courses & Routine',
   description: 'View schedule and room numbers for all your registered courses for the current semester at Daffodil International University (DIU).',
   keywords: [
     'DIU Registered Courses', 'DIU Enrolled Courses', 'DIU Course Routine',

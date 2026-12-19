@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'CR Directory & Contacts | DIU Sync',
+  title: 'CR Directory & Contacts',
   description: 'Find contact details and information for Class Representatives (CRs) across all departments, batches, and sections at Daffodil International University (DIU).',
   keywords: [
     'DIU CR Info', 'DIU Class Representative', 'DIU CR Contact', 'DIU CR Directory',

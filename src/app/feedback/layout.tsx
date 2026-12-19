@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Support & Feedback | DIU Sync',
+  title: 'Support & Feedback',
   description: 'Submit feedback, report routine bugs, request new academic features, or contact the DIU Sync team for help and improvements.',
   keywords: [
     'DIU Feedback', 'DIU Sync Help Desk', 'DIU Routine Bug Report',

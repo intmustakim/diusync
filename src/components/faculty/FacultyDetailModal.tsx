@@ -150,15 +150,21 @@ export function FacultyDetailModal({
               <span>Initial {teacher.initial.toUpperCase()}</span>
             )}
 
-            {teacher.number && (
-              <a
-                href={`tel:${teacher.number}`}
-                aria-label={`Call ${teacher.number}`}
-              >
-                <Phone className="w-3.5 h-3.5 text-[var(--mut)] shrink-0" strokeWidth={1.8} />
-                Call {teacher.number}
-              </a>
-            )}
+            {teacher.number && (() => {
+              const rawNum = String(teacher.number).trim();
+              const formattedNum = /^\d+(\.\d+)?[eE]\+\d+$/.test(rawNum)
+                ? `+${Number(rawNum).toFixed(0)}`
+                : rawNum;
+              return (
+                <a
+                  href={`tel:${formattedNum}`}
+                  aria-label={`Call ${formattedNum}`}
+                >
+                  <Phone className="w-3.5 h-3.5 text-[var(--mut)] shrink-0" strokeWidth={1.8} />
+                  Call {formattedNum}
+                </a>
+              );
+            })()}
           </div>
 
           {/* Action Buttons */}

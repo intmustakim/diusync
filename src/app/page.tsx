@@ -225,9 +225,11 @@ export default function Home({
   const isEffectiveExam = isExamEnabled && activeTab === "exam";
   const batchCount = (isEffectiveExam ? examBatches : classBatches).length || 11;
 
-  // Data Loading with Skeleton State
+  // Data Loading with Skeleton State (skip extra min-delay if SplashScreen is already covering initial load)
   const isCoreDataLoading = deptsLoading || configLoading;
-  const isDataLoading = useMinLoadingTime(isCoreDataLoading, 500);
+  const splashActive =
+    typeof window !== "undefined" && !sessionStorage.getItem("hasSeenSplash");
+  const isDataLoading = useMinLoadingTime(isCoreDataLoading, splashActive ? 0 : 500);
 
   if (!mounted || isDataLoading) {
     return (

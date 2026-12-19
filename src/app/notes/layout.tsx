@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Student Notes & Study Pad | DIU Sync',
+  title: 'Student Notes & Study Pad',
   description: 'Quickly take and organize course notes, assignment reminders, exam topics, and lecture summaries on DIU Sync.',
   keywords: [
     'DIU Student Notes', 'DIU Study Pad', 'DIU Lecture Notes',

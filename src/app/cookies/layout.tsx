@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy | DIU Sync",
+  title: "Cookie Policy",
   description: "Learn how DIUSync uses cookies and HTML5 LocalStorage to remember your batch, theme, and routine preferences without tracking your personal identity.",
   keywords: [
     "DIUSync Cookies", "DIU Sync Cookie Policy", "DIUSync Preferences", "DIU Cookie Usage"

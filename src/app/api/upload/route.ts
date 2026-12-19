@@ -5,7 +5,6 @@ import { normalizeMediaUrl } from "@/lib/utils";
 export const maxDuration = 30;
 
 const DEFAULT_DB_URL = "https://diusyncs-default-rtdb.firebaseio.com";
-const DEFAULT_IMGBB_KEY = "d16f9e2279ed67d44e6531987b56a995";
 
 function getAllowedOrigin(request: Request): string {
   const origin = request.headers.get("origin");
@@ -168,52 +167,51 @@ export async function POST(request: NextRequest) {
     const base64Data = buffer.toString("base64");
     const safeFilename = (fileBlob.name || "image.jpg").replace(/[^a-zA-Z0-9._-]/g, "_");
 
-    // 4. Resolve ImgBB API Key:
-    const apiKey =
-      process.env.IMGBB_API_KEY ||
-      process.env.NEXT_PUBLIC_IMGBB_API_KEY ||
-      DEFAULT_IMGBB_KEY;
+    // 4. Resolve ImgBB API Key (server-side env only; never hardcode secrets)
+    const apiKey = process.env.IMGBB_API_KEY || "";
 
-    try {
-      const uploadData = new FormData();
-      const blob = new Blob([buffer], { type: mimeType });
-      uploadData.append("image", blob, safeFilename);
-
-      const res = await fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
-        method: "POST",
-        body: uploadData,
-        signal: AbortSignal.timeout(12000),
-      });
-
-      const text = await res.text();
-      let data: any = null;
+    if (apiKey) {
       try {
-        data = JSON.parse(text);
-      } catch {
-        data = null;
-      }
+        const uploadData = new FormData();
+        const blob = new Blob([buffer], { type: mimeType });
+        uploadData.append("image", blob, safeFilename);
 
-      if (res.ok && data?.status === 200 && data.data?.url) {
-        const rawUrl = data.data.url;
-        const cleanUrl = normalizeMediaUrl(rawUrl);
-        return NextResponse.json(
-          {
-            success: true,
-            data: {
-              url: cleanUrl,
-              display_url: cleanUrl,
-              raw_url: rawUrl,
-              thumb_url: data.data.thumb?.url ? normalizeMediaUrl(data.data.thumb.url) : cleanUrl,
-              delete_url: data.data.delete_url,
+        const res = await fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
+          method: "POST",
+          body: uploadData,
+          signal: AbortSignal.timeout(12000),
+        });
+
+        const text = await res.text();
+        let data: any = null;
+        try {
+          data = JSON.parse(text);
+        } catch {
+          data = null;
+        }
+
+        if (res.ok && data?.status === 200 && data.data?.url) {
+          const rawUrl = data.data.url;
+          const cleanUrl = normalizeMediaUrl(rawUrl);
+          return NextResponse.json(
+            {
+              success: true,
+              data: {
+                url: cleanUrl,
+                display_url: cleanUrl,
+                raw_url: rawUrl,
+                thumb_url: data.data.thumb?.url ? normalizeMediaUrl(data.data.thumb.url) : cleanUrl,
+                delete_url: data.data.delete_url,
+              },
             },
-          },
-          { headers: corsHeaders }
-        );
-      } else {
-        console.warn("ImgBB upload failed, falling back to Firebase RTDB:", data?.error?.message || text);
+            { headers: corsHeaders }
+          );
+        } else {
+          console.warn("ImgBB upload failed, falling back to Firebase RTDB:", data?.error?.message || text);
+        }
+      } catch (imgbbErr) {
+        console.warn("ImgBB request exception, falling back to Firebase RTDB:", imgbbErr);
       }
-    } catch (imgbbErr) {
-      console.warn("ImgBB request exception, falling back to Firebase RTDB:", imgbbErr);
     }
 
     // 5. High-Reliability Fallback: Save directly to Firebase Database via REST API

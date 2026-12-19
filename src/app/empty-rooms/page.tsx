@@ -169,7 +169,7 @@ function EmptyRoomsContent() {
 
     classes.forEach((c) => {
       if (c.department) uniqueDepts.add(c.department);
-      const r = (c.room || "").trim();
+      const r = (c.room || "").trim().replace(/\.0+$/, "");
       if (
         r &&
         r.toLowerCase() !== "tba" &&

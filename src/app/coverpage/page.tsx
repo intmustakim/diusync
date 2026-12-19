@@ -980,7 +980,7 @@ export default function CoverPageStudio() {
           <div>
             <span className="cp-ey">
               <FileText className="i" />
-              Official academic utility
+              DIU academic utility
             </span>
             <h1>
               Cover page <mark>studio</mark>

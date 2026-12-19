@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'DIU Transport & Bus Schedule | DIU Sync',
+  title: 'DIU Transport & Bus Schedule',
   description: 'Check updated DIU student bus schedules, routes, departure times, and pickup points across Dhaka (DSC Ashulia, Uttara, Dhanmondi, Mirpur) for Daffodil International University.',
   keywords: [
     'DIU Bus Schedule', 'DIU Transport', 'DIU Bus Route', 'Daffodil University Bus Schedule',

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Note Editor | DIU Sync",
+  title: "Note Editor",
   description: "Personal note editor for DIU Sync.",
   robots: {
     index: false,

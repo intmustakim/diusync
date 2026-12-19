@@ -74,7 +74,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/contact", priority: 0.75, changeFrequency: "monthly" },
     { path: "/feedback", priority: 0.7, changeFrequency: "monthly" },
     { path: "/bug", priority: 0.7, changeFrequency: "monthly" },
-    { path: "/faculty/login", priority: 0.6, changeFrequency: "monthly" },
     { path: "/crs", priority: 0.7, changeFrequency: "monthly" },
     { path: "/terms", priority: 0.5, changeFrequency: "monthly" },
     { path: "/privacy", priority: 0.5, changeFrequency: "monthly" },

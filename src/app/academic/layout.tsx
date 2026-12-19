@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Academic Portal & Notices | DIU Sync',
+  title: 'Academic Portal & Notices',
   description: 'Access the latest DIU academic notices, examination schedules, assignment deadlines, and campus announcements for Daffodil International University students.',
   keywords: [
     'DIU Academic Portal', 'DIU Academic Notice', 'DIU Exam Routine', 'DIU Midterm Schedule',

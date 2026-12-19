@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | DIU Sync',
+  title: 'Contact Us',
   description: 'Get in touch with the DIU Sync team. Connect for queries, student support, bug reports, feature requests, or collaborations for Daffodil International University.',
   keywords: [
     'DIU Sync Contact', 'DIU Sync Support', 'DIU Helpline', 'DIU Student Support',

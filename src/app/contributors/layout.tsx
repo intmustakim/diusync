@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Contributors | DIU Sync',
+  title: 'Contributors',
   description: 'Meet the contributors and developers of DIU Sync.',
   alternates: {
     canonical: 'https://www.diusync.com/contributor',

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "DIU Hand Notes & Lecture Sheets | Free Study Materials | DIU Sync",
+  title: "DIU Hand Notes & Lecture Sheets | Free Study Materials",
   description:
     "Browse and read verified handwritten lecture notes, exam preparation sheets, lab reports, and course summaries shared by Daffodil International University (DIU) students. Free PDF viewer and commute audio revision.",
   keywords: [

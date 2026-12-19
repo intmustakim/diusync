@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Faculty Portal Login | DIU Sync',
+  title: 'Faculty Portal Login',
   description: 'Secure login portal for Daffodil International University (DIU) faculty members to manage schedules, counselling hours, and routine updates.',
   keywords: [
     'DIU Faculty Login', 'DIU Teacher Login', 'Daffodil University Faculty Login',

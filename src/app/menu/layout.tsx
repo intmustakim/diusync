@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'All Tools & Navigation Menu | DIU Sync',
+  title: 'All Tools & Navigation Menu',
   description: 'Explore all tools and features on DIU Sync: Routine, Batch List, Empty Rooms, CGPA Calculator, Bus Schedule, Faculty Directory, Blood Donors, and more.',
   keywords: [
     'DIU Tools', 'DIU Student Tools', 'DIU Services', 'DIU Menu',

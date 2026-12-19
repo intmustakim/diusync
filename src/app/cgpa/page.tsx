@@ -115,10 +115,10 @@ export default function CGPACalculator() {
               <Calculator className="i w-[18px] h-[18px]" />
               Academic utilities
             </span>
-            <h1>CGPA / SGPA Calculator</h1>
+            <h1>SGPA Calculator</h1>
             <p>
-              Calculate your semester grade point average based on the official Daffodil International
-              University grading scale.
+              Calculate your semester grade point average (SGPA) based on the official Daffodil
+              International University grading scale.
             </p>
           </div>
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | DIU Sync",
+  title: "Terms of Service",
   description: "Please read these Terms carefully before using DIUSync. By accessing our routine search engine, question bank, or student utilities, you agree to comply with these terms.",
   keywords: [
     "DIUSync Terms", "DIU Sync Terms of Service", "DIUSync Usage Policy", "Daffodil University Portal Terms"

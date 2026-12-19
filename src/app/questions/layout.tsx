@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Question Bank & Handnotes | DIU Sync",
+  title: "Question Bank & Handnotes",
   description: "Browse DIU question papers, midterm questions, final exam questions, and lecture hand notes.",
   alternates: {
     canonical: "https://www.diusync.com/handnotes",

@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Routine Matcher & Friend Schedule Comparison | DIU Sync',
+  title: 'Routine Matcher & Friend Schedule Comparison',
   description: 'Compare class routines with campus friends to find common free slots, hanging out time, and study group hours at Daffodil International University (DIU).',
   keywords: [
     'DIU Routine Matcher', 'DIU Compare Routines', 'DIU Friend Schedule',

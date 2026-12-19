@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Report a Bug & Issue Tracker | DIU Sync',
+  title: 'Report a Bug & Issue Tracker',
   description: 'Report an issue, routine discrepancy, or website bug to help improve DIU Sync for all Daffodil International University students.',
   keywords: [
     'DIU Sync Bug Report', 'Report Issue DIU Sync', 'DIU Routine Error',

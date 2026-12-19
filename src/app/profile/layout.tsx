@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Student Profile & Preferences | DIU Sync',
+  title: 'Student Profile & Preferences',
   description: 'Manage your student profile, routine batch selections, campus notifications, and device preferences on DIU Sync.',
   keywords: [
     'DIU Student Profile', 'DIU Routine Preferences', 'DIU Student Settings',

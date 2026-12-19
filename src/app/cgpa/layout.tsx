@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'CGPA & SGPA Calculator | DIU Sync',
+  title: 'CGPA & SGPA Calculator',
   description: 'Accurately calculate your Semester Grade Point Average (SGPA) and Cumulative GPA (CGPA) according to the official Daffodil International University (DIU) grading system.',
   keywords: [
     'DIU CGPA Calculator', 'DIU SGPA Calculator', 'DIU Grading System',

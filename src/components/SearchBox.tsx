@@ -62,6 +62,7 @@ export function SearchBox({
   const [open, setOpen] = useState(false);
   const [highlight, setHighlight] = useState(0);
   const [emptyError, setEmptyError] = useState(false);
+  const [invalidError, setInvalidError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLFormElement>(null);
   const metaRef = useRef<HTMLDivElement>(null);
@@ -248,11 +249,13 @@ export function SearchBox({
   const go = (suggestion?: Suggestion) => {
     if (!suggestion && !value.trim()) {
       setEmptyError(true);
+      setInvalidError(null);
       setOpen(false);
       inputRef.current?.focus();
       return;
     }
     setEmptyError(false);
+    setInvalidError(null);
 
     const picked = suggestion ?? suggestions[highlight] ?? suggestions[0];
 
@@ -286,7 +289,14 @@ export function SearchBox({
 
     const parsed = parseSearchQuery(value);
     const batch = picked?.batch ?? parsed.batch;
-    if (!batch) return;
+    if (!batch || (!picked && Object.keys(directory).length > 0 && !directory[batch])) {
+      setInvalidError(
+        `No matching batch or teacher found for "${value.trim()}". Try e.g. ${dynamicChips[0] || "48"}_A or teacher initials.`
+      );
+      setOpen(false);
+      inputRef.current?.focus();
+      return;
+    }
     const section = picked?.section ?? parsed.section;
 
     if (effectiveIsExam) {
@@ -510,8 +520,10 @@ export function SearchBox({
         )}
       </div>
 
-      <p className="hm-er" hidden={!emptyError}>
-        {effectiveIsExam
+      <p className="hm-er" hidden={!emptyError && !invalidError}>
+        {invalidError
+          ? invalidError
+          : effectiveIsExam
           ? "Type a batch or section to search."
           : "Type a batch, section or teacher to search."}
       </p>

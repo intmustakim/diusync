@@ -81,7 +81,7 @@ export default function ContactPage() {
   const recipientEmail = contactData.receiveEmail || contactData.email || "contact@diusync.com";
 
   const rawWhatsapp = contactData.whatsapp?.trim();
-  let whatsappUrl = "https://wa.me/diusync";
+  let whatsappUrl = "";
   if (rawWhatsapp) {
     const cleaned = rawWhatsapp.replace(/^h+ttp/i, "http").trim();
     if (cleaned.startsWith("http://") || cleaned.startsWith("https://")) {
@@ -293,32 +293,34 @@ export default function ContactPage() {
 
               <div className="ct-ls">
                 {/* WhatsApp */}
-                <div className="ct-c">
-                  <span className="ct-ic">
-                    <MessageSquare className="i" />
-                  </span>
-                  <div className="ct-b">
-                    <div className="ct-t">
-                      <b>WhatsApp</b>
-                      <span className="ct-bg">Fast response</span>
-                    </div>
-                    <p>Chat directly with our maintainers</p>
-                    <div className="ct-v">
-                      <a className="l" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                        {whatsappUrl.replace(/^https?:\/\//, "")}
-                      </a>
-                      <a
-                        className="ct-ib"
-                        href={whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Open WhatsApp"
-                      >
-                        <ExternalLink className="i" />
-                      </a>
+                {whatsappUrl && (
+                  <div className="ct-c">
+                    <span className="ct-ic">
+                      <MessageSquare className="i" />
+                    </span>
+                    <div className="ct-b">
+                      <div className="ct-t">
+                        <b>WhatsApp</b>
+                        <span className="ct-bg">Fast response</span>
+                      </div>
+                      <p>Chat directly with our maintainers</p>
+                      <div className="ct-v">
+                        <a className="l" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                          {whatsappUrl.replace(/^https?:\/\//, "")}
+                        </a>
+                        <a
+                          className="ct-ib"
+                          href={whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Open WhatsApp"
+                        >
+                          <ExternalLink className="i" />
+                        </a>
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
 
                 {/* Telegram */}
                 <div className="ct-c">

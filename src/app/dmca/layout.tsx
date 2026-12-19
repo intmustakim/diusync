@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "DMCA & Copyright Policy | DIU Sync",
+  title: "DMCA & Copyright Policy",
   description: "DIUSync respects intellectual property rights and adheres to the Digital Millennium Copyright Act (DMCA). Learn how copyright claims and content takedowns are handled.",
   keywords: [
     "DIUSync DMCA", "DIU Sync Copyright", "DIUSync Copyright Policy", "DIU Content Removal"

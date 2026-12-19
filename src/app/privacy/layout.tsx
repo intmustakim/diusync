@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | DIU Sync',
+  title: 'Privacy Policy',
   description: 'At DIUSync, we believe in privacy by design. We do not require accounts to view class routines, we do not sell personal data, and your schedule preferences remain on your device.',
   keywords: [
     'DIUSync Privacy', 'DIU Sync Privacy Policy', 'DIU Student Data Security', 'Daffodil University Portal Privacy'

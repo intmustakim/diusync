@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -177,7 +178,6 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://diusyncs.firebaseapp.com" />
         <link rel="dns-prefetch" href="https://diusyncs-default-rtdb.firebaseio.com" />
         <link rel="dns-prefetch" href="https://apis.google.com" />
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9069769214349936" crossOrigin="anonymous"></script>
         <meta name="google-adsense-account" content="ca-pub-9069769214349936" />
         <script
           type="application/ld+json"
@@ -260,6 +260,12 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-screen bg-[var(--bg)] font-sans antialiased text-[var(--fg)]"
       >
+        <Script
+          id="google-adsense"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9069769214349936"
+          strategy="afterInteractive"
+          crossOrigin="anonymous"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `

@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'DIU Question Bank | Past Exam Papers, Midterms & Finals | DIU Sync',
+  title: 'DIU Question Bank | Past Exam Papers, Midterms & Finals',
   description: 'Search and download past midterm, final, and quiz question papers across all 14 departments at Daffodil International University (DIU). Free PDF archives and solved questions.',
   keywords: [
     'DIU Question Bank', 'DIU past questions', 'DIU exam questions', 'DIU midterm questions',

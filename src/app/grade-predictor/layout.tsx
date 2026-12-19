@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "DIU Final Marks Target & Retake CGPA Simulator | DIU Sync",
+  title: "DIU Final Marks Target & Retake CGPA Simulator",
   description:
     "Calculate exact Final Exam marks needed out of 40 for A+, A, A-, B+ at Daffodil International University (DIU), and simulate how retaking a course boosts your CGPA.",
   keywords: [

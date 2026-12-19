@@ -213,8 +213,9 @@ export function GlobalMaintenanceGuard({
       ? Object.values(rawLocked)
       : [];
 
-    // Check if current route matches any selected page
+    // Check if current route matches any selected page (keep /transport unlocked while API is healthy)
     const isCurrentPageLocked = MAINTENANCE_PAGE_LIST.some((page) => {
+      if (page.id === "transport") return false;
       if (!lockedPages.includes(page.id)) return false;
       return page.match(pathname);
     });

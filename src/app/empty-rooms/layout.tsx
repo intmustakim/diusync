@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Empty Rooms & Room Schedule Finder | DIU Sync',
+  title: 'Empty Rooms & Room Schedule Finder',
   description: 'Find currently empty classrooms, check full daily class schedules, and track real-time room occupancy across DIU campuses (Ashulia, DSC, Dhanmondi).',
   keywords: [
     'DIU Empty Rooms', 'DIU Room Status', 'DIU Room Schedule', 'DIU Free Classrooms', 'DIU Vacant Rooms', 'DIU Study Space',
