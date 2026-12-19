@@ -1199,3 +1199,76 @@ html.dark .rt-lab,
     border: 1px solid rgba(59, 130, 246, 0.35);
   }
 }
+
+/* Save to my routine button: light red when unsaved, light green when saved */
+.rt-b.p.rt-b-save[aria-pressed="false"] {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+.rt-b.p.rt-b-save[aria-pressed="false"]:hover {
+  background: #fecaca;
+  opacity: 1;
+}
+
+.rt-b.p.rt-b-save[aria-pressed="true"] {
+  background: #dcfce7;
+  color: #15803d;
+  border-color: #86efac;
+}
+
+.rt-b.p.rt-b-save[aria-pressed="true"]:hover {
+  background: #bbf7d0;
+  opacity: 1;
+}
+
+html.dark .rt-b.p.rt-b-save[aria-pressed="false"],
+.dark .rt-b.p.rt-b-save[aria-pressed="false"],
+:root[data-theme="dark"] .rt-b.p.rt-b-save[aria-pressed="false"] {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.42);
+}
+
+html.dark .rt-b.p.rt-b-save[aria-pressed="false"]:hover,
+.dark .rt-b.p.rt-b-save[aria-pressed="false"]:hover,
+:root[data-theme="dark"] .rt-b.p.rt-b-save[aria-pressed="false"]:hover {
+  background: rgba(239, 68, 68, 0.24);
+}
+
+html.dark .rt-b.p.rt-b-save[aria-pressed="true"],
+.dark .rt-b.p.rt-b-save[aria-pressed="true"],
+:root[data-theme="dark"] .rt-b.p.rt-b-save[aria-pressed="true"] {
+  background: rgba(34, 197, 94, 0.16);
+  color: #86efac;
+  border-color: rgba(74, 222, 128, 0.42);
+}
+
+html.dark .rt-b.p.rt-b-save[aria-pressed="true"]:hover,
+.dark .rt-b.p.rt-b-save[aria-pressed="true"]:hover,
+:root[data-theme="dark"] .rt-b.p.rt-b-save[aria-pressed="true"]:hover {
+  background: rgba(34, 197, 94, 0.24);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(.light) .rt-b.p.rt-b-save[aria-pressed="false"] {
+    background: rgba(239, 68, 68, 0.16);
+    color: #fca5a5;
+    border-color: rgba(248, 113, 113, 0.42);
+  }
+
+  html:not(.light) .rt-b.p.rt-b-save[aria-pressed="false"]:hover {
+    background: rgba(239, 68, 68, 0.24);
+  }
+
+  html:not(.light) .rt-b.p.rt-b-save[aria-pressed="true"] {
+    background: rgba(34, 197, 94, 0.16);
+    color: #86efac;
+    border-color: rgba(74, 222, 128, 0.42);
+  }
+
+  html:not(.light) .rt-b.p.rt-b-save[aria-pressed="true"]:hover {
+    background: rgba(34, 197, 94, 0.24);
+  }
+}
