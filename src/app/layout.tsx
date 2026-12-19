@@ -217,6 +217,35 @@ export default function RootLayout({
             })
           }}
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  if ('serviceWorker' in navigator) {
+                    navigator.serviceWorker.getRegistrations().then(function(regs) {
+                      regs.forEach(function(r) {
+                        var url = (r.active && r.active.scriptURL) || '';
+                        if (url && url.indexOf('firebase-messaging-sw.js') === -1) {
+                          r.unregister();
+                        }
+                      });
+                    });
+                  }
+                  if ('caches' in window) {
+                    caches.keys().then(function(names) {
+                      names.forEach(function(name) {
+                        if (name.indexOf('offlineCache') !== -1 || name.indexOf('next-static') !== -1 || name === 'pages' || name === 'start-url') {
+                          caches.delete(name);
+                        }
+                      });
+                    });
+                  }
+                } catch (e) {}
+              })();
+            `
+          }}
+        />
       </head>
       <body
         suppressHydrationWarning
