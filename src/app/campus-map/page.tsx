@@ -1,402 +1,381 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   MapPin,
+  DoorOpen,
+  Bus,
   Search,
-  Building2,
+  X,
   Compass,
   Layers,
-  Bus,
-  ArrowRight,
-  DoorOpen,
+  Building2,
+  Copy,
   Sparkles,
+  ArrowRight,
 } from "lucide-react";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useTrackVisit } from "@/lib/analytics";
+import "./campus-map.css";
 
-type FacilityCategory = "All" | "Academic" | "Labs" | "Services" | "Campus Life";
-
-interface CampusBuilding {
+interface BuildingInfo {
   id: string;
-  code: string;
+  cat: string;
   name: string;
-  category: Exclude<FacilityCategory, "All">;
-  floors: string;
-  highlights: string;
-  fromGate: string;
-  fromBus: string;
+  fl: string;
+  codes: string[];
+  ds: string;
+  gate: string;
+  bus: string;
+  short?: string;
+  shortBus?: string;
 }
 
-const BUILDINGS: CampusBuilding[] = [
+const BUILDINGS: BuildingInfo[] = [
   {
-    id: "kt",
-    code: "KT",
+    id: "KT",
+    cat: "Academic",
     name: "Knowledge Tower",
-    category: "Academic",
-    floors: "Ground + 10+ Floors",
-    highlights: "Central Library, FSIT / SWE / CSE classrooms, Computer Labs, Registrar & Accounts counters.",
-    fromGate: "Walk straight 180m past the Main Plaza fountain — the tall glass-and-brick tower on the right.",
-    fromBus: "2 min walk north from DSC Bus Stand along the central walkway.",
+    fl: "Ground + 10+ Floors",
+    codes: ["KT"],
+    ds: "Central Library, FSIT / SWE / CSE classrooms, Computer Labs, Registrar & Accounts counters.",
+    gate: "Walk straight 180m past the Main Plaza fountain — the tall glass-and-brick tower on the right.",
+    bus: "2 min walk north from DSC Bus Stand along the central walkway.",
+    short: "Walk straight 180m from Main Gate to Knowledge Tower, then take the lift/stairs.",
+    shortBus: "2 min walk north from Bus Terminal.",
   },
   {
-    id: "ab1",
-    code: "AB1",
+    id: "AB1",
+    cat: "Academic",
     name: "Academic Building 1",
-    category: "Academic",
-    floors: "Ground + 6 Floors",
-    highlights: "Core undergraduate lecture halls, BBA / General Education rooms, faculty offices.",
-    fromGate: "Enter Main Gate and turn left past the Green Garden; first academic block.",
-    fromBus: "3 min walk west from Bus Terminal toward the inner academic quad.",
+    fl: "Ground + 6 Floors",
+    codes: ["AB1"],
+    ds: "Core undergraduate lecture halls, BBA / General Education rooms, faculty offices.",
+    gate: "Enter Main Gate and turn left past the Green Garden; first academic block.",
+    bus: "3 min walk west from Bus Terminal toward the inner academic quad.",
   },
   {
-    id: "ab2",
-    code: "AB2",
+    id: "AB2",
+    cat: "Academic",
     name: "Academic Building 2",
-    category: "Academic",
-    floors: "Ground + 6 Floors",
-    highlights: "Lecture classrooms, English & Humanities rooms, seminar halls.",
-    fromGate: "Behind AB1 along the academic corridor; 3–4 min walk from Main Gate.",
-    fromBus: "4 min walk via the covered walkway behind Knowledge Tower.",
+    fl: "Ground + 6 Floors",
+    codes: ["AB2"],
+    ds: "Lecture classrooms, English & Humanities rooms, seminar halls.",
+    gate: "Behind AB1 along the academic corridor; 3–4 min walk from Main Gate.",
+    bus: "4 min walk via the covered walkway behind Knowledge Tower.",
   },
   {
-    id: "ab3",
-    code: "AB3",
+    id: "AB3",
+    cat: "Academic",
     name: "Academic Building 3",
-    category: "Academic",
-    floors: "Ground + 6 Floors",
-    highlights: "Engineering & Science classrooms, EEE / TE / CE labs and lecture rooms.",
-    fromGate: "Continue past AB2 toward the eastern academic wing (approx. 5 min walk).",
-    fromBus: "4 min walk straight along the eastern road past the Food Court.",
+    fl: "Ground + 6 Floors",
+    codes: ["AB3"],
+    ds: "Engineering & Science classrooms, EEE / TE / CE labs and lecture halls.",
+    gate: "Continue past AB2 toward the eastern academic wing (approx. 5 min walk).",
+    bus: "4 min walk straight along the eastern road past the Food Court.",
   },
   {
-    id: "ab4",
-    code: "AB4",
+    id: "AB4",
+    cat: "Academic",
     name: "Academic Building 4",
-    category: "Academic",
-    floors: "Ground + 8 Floors",
-    highlights: "New academic block with smart classrooms, CSE/SWE/MCT labs, exam halls, and faculty rooms.",
-    fromGate: "Walk past Knowledge Tower and turn right toward the newer academic zone (5–6 min).",
-    fromBus: "3 min walk east from the DSC Transport Stand.",
+    fl: "Ground + 8 Floors",
+    codes: ["AB4"],
+    ds: "New academic block with smart classrooms, CSE/SWE/MCT labs, exam halls, and faculty rooms.",
+    gate: "Walk past Knowledge Tower and turn right toward the newer academic zone (5–6 min).",
+    bus: "3 min walk east from the DSC Transport Stand.",
   },
   {
-    id: "labs",
-    code: "LAB / G1",
+    id: "LAB / G1",
+    cat: "Labs",
     name: "Innovation, Computer Labs & Galleries",
-    category: "Labs",
-    floors: "Multiple Wings (KT / AB4 / G-Block)",
-    highlights: "Software Engineering Labs, Robotics & IoT Lab, Multimedia Studio, Gallery Lecture Halls (G1/G2).",
-    fromGate: "Check building prefix (e.g. KT-LAB vs AB4-LAB). Gallery rooms are on Ground/1st floor.",
-    fromBus: "2–4 min walk depending on KT or AB4 wing.",
+    fl: "Multiple Wings (KT / AB4 / G-Block)",
+    codes: ["LAB", "G1", "G2", "G"],
+    ds: "Software Engineering Labs, Robotics & IoT Lab, Multimedia Studio, Gallery Lecture Halls (G1/G2).",
+    gate: "Check building prefix (e.g. KT-LAB vs AB4-LAB). Gallery rooms are on Ground/1st floor.",
+    bus: "2–4 min walk depending on KT or AB4 wing.",
   },
   {
-    id: "ssk",
-    code: "SSK",
+    id: "SSK",
+    cat: "Services",
     name: "Shadhinota Sommelon Kendro (Auditorium)",
-    category: "Services",
-    floors: "Grand Hall",
-    highlights: "Convocation, orientation, tech fests, large seminars, and cultural programs.",
-    fromGate: "Prominent circular/dome hall visible near the central campus lawn (3 min walk).",
-    fromBus: "3 min walk northwest from Bus Terminal.",
+    fl: "Grand Hall",
+    codes: ["SSK"],
+    ds: "Convocation, orientation, tech fests, large seminars, and cultural programs.",
+    gate: "Prominent circular/dome hall visible near the central campus lawn (3 min walk).",
+    bus: "3 min walk northwest from Bus Terminal.",
   },
   {
-    id: "transport",
-    code: "BUS",
+    id: "BUS",
+    cat: "Services",
     name: "DSC Transport Stand & Bus Terminal",
-    category: "Services",
-    floors: "Ground Terminal",
-    highlights: "All Dhaka, Mirpur, Uttara, Dhanmondi, Narayanganj, and Savar shuttle buses depart here.",
-    fromGate: "Located near the southern/side transport entry gate.",
-    fromBus: "You are already at the Bus Terminal!",
+    fl: "Ground Terminal",
+    codes: ["BUS"],
+    ds: "All Dhaka, Mirpur, Uttara, Dhanmondi, Narayanganj, and Savar shuttle buses depart here.",
+    gate: "Located near the southern/side transport entry gate.",
+    bus: "You are already at the Bus Terminal!",
   },
   {
-    id: "medical",
-    code: "MED",
+    id: "MED",
+    cat: "Services",
     name: "DIU Medical Center",
-    category: "Services",
-    floors: "Ground Floor",
-    highlights: "First aid, doctor consultation, emergency ambulance access for students.",
-    fromGate: "Near the administrative & student welfare wing (3 min walk).",
-    fromBus: "3 min walk toward the central plaza.",
+    fl: "Ground Floor",
+    codes: ["MED"],
+    ds: "First aid, doctor consultation, emergency ambulance access for students.",
+    gate: "Near the administrative & student welfare wing (3 min walk).",
+    bus: "3 min walk toward the central plaza.",
   },
   {
-    id: "food",
-    code: "FOOD",
+    id: "FOOD",
+    cat: "Campus Life",
     name: "Central Food Court & Cafeteria",
-    category: "Campus Life",
-    floors: "Ground + Seating Deck",
-    highlights: "Affordable student meals, tea stalls, snacks, and group hangout tables.",
-    fromGate: "Central campus area between Knowledge Tower and the academic blocks.",
-    fromBus: "2 min walk from the Bus Terminal.",
+    fl: "Ground + Seating Deck",
+    codes: ["FOOD"],
+    ds: "Affordable student meals, tea stalls, snacks, and group hangout tables.",
+    gate: "Central campus area between Knowledge Tower and the academic blocks.",
+    bus: "2 min walk from the Bus Terminal.",
   },
   {
-    id: "mosque",
-    code: "MOSQUE",
+    id: "MOSQUE",
+    cat: "Campus Life",
     name: "Central Mosque & Prayer Hall",
-    category: "Campus Life",
-    floors: "Main Prayer Hall",
-    highlights: "Daily prayers and Jummah congregation; separate ablution area.",
-    fromGate: "Quiet zone near the campus lake/garden side (4 min walk).",
-    fromBus: "4 min walk toward the garden perimeter.",
+    fl: "Main Prayer Hall",
+    codes: ["MOSQUE"],
+    ds: "Daily prayers and Jummah congregation; separate ablution area.",
+    gate: "Quiet zone near the campus lake/garden side (4 min walk).",
+    bus: "4 min walk toward the garden perimeter.",
   },
   {
-    id: "sports",
-    code: "FIELD",
+    id: "FIELD",
+    cat: "Campus Life",
     name: "Central Playgrounds & Sports Complex",
-    category: "Campus Life",
-    floors: "Outdoor & Indoor",
-    highlights: "Cricket & football field, basketball court, gymnasium, and indoor games.",
-    fromGate: "Open green sports zone visible along the southern/western campus edge.",
-    fromBus: "2–3 min walk alongside the terminal road.",
+    fl: "Outdoor & Indoor",
+    codes: ["FIELD"],
+    ds: "Cricket & football field, basketball court, gymnasium, and indoor games.",
+    gate: "Open green sports zone visible along the southern/western campus edge.",
+    bus: "2–3 min walk alongside the terminal road.",
   },
 ];
 
-const SAMPLE_CODES = ["KT-508", "AB4-302", "AB1-206", "AB2-401", "G1-104", "LAB-305"];
+const TRY_CODES = ["KT-508", "AB4-302", "AB1-206", "AB2-401", "G1-104", "LAB-305"];
 
-interface DecodedRoom {
-  raw: string;
-  buildingCode: string;
-  buildingName: string;
-  floorLabel: string;
-  roomNum: string;
-  fromGate: string;
-  fromBus: string;
-  matchedBuildingId?: string;
+function isDigit(c: string): boolean {
+  return c >= "0" && c <= "9";
 }
 
-function getFloorOrdinal(digit: string): string {
-  switch (digit) {
-    case "0":
-    case "G":
-      return "Ground Floor";
-    case "1":
-      return "1st Floor";
-    case "2":
-      return "2nd Floor";
-    case "3":
-      return "3rd Floor";
-    default: {
-      const n = Number(digit);
-      if (Number.isFinite(n) && n >= 4 && n <= 15) return `${n}th Floor`;
-      return "Check Building Directory";
+function ordinal(n: number): string {
+  const m = n % 100;
+  const s = ["th", "st", "nd", "rd"];
+  return n + (s[(m - 20) % 10] || s[m] || s[0]);
+}
+
+function floorTxt(f: number | null): string {
+  if (f === null) return "";
+  return f === 0 ? "Ground floor" : `${ordinal(f)} floor`;
+}
+
+type DecodedResult =
+  | null
+  | { err: string }
+  | { b: BuildingInfo; floor: number | null; room: string; raw: string };
+
+function decodeRoom(v: string): DecodedResult {
+  const raw = v.trim().toUpperCase().split(" ").join("-").split("_").join("-");
+  if (!raw) return null;
+
+  const tk = raw.split("-").filter(Boolean);
+  const pre: string[] = [];
+  let num = "";
+
+  tk.forEach((t) => {
+    let l = 0;
+    while (l < t.length && !isDigit(t.charAt(l))) l++;
+    const rest = t.slice(l);
+    if (
+      l > 0 &&
+      rest &&
+      l <= 4 &&
+      rest.split("").every(isDigit) &&
+      rest.length >= 3 &&
+      t.slice(0, l) !== "AB" &&
+      t.slice(0, l) !== "G"
+    ) {
+      pre.push(t.slice(0, l));
+      num = rest;
+    } else if (!isDigit(t.charAt(0)) || t === "G1" || t === "G2" || /^AB[1-9]$/.test(t)) {
+      pre.push(t);
+    } else if (t.split("").every(isDigit)) {
+      num = t;
+    }
+  });
+
+  let b: BuildingInfo | null = null;
+  for (let i = 0; i < pre.length && !b; i++) {
+    for (const x of BUILDINGS) {
+      if (x.codes.includes(pre[i])) {
+        b = x;
+        break;
+      }
     }
   }
-}
 
-function decodeRoomCode(input: string): DecodedRoom | null {
-  const clean = input.trim().toUpperCase().replace(/\s+/g, "");
-  if (!clean) return null;
-
-  // Match patterns like KT-508, AB4-302, AB1206, G1-104, LAB-305, 508KT
-  const match = clean.match(/^([A-Z]+\d?)[-_]?(\d{2,4}[A-Z]?)$/);
-  if (!match) {
+  if (!b) {
     return {
-      raw: clean,
-      buildingCode: "DSC",
-      buildingName: "Daffodil Smart City Room",
-      floorLabel: "Unknown format (try e.g. KT-508 or AB4-302)",
-      roomNum: clean,
-      fromGate: "Check the building prefix on your routine or admit card (KT, AB1, AB2, AB3, AB4, G1).",
-      fromBus: "Ask the security desk at Knowledge Tower or AB1 entrance.",
+      err: `We could not match “${raw}” to a building. Try a code like KT-508, AB4-302 or G1-104.`,
     };
   }
 
-  const prefix = match[1];
-  const numPart = match[2];
-  const floorDigit = numPart.length >= 3 ? numPart[0] : "0";
-  const floorLabel = getFloorOrdinal(floorDigit);
-
-  const mapPrefix: Record<
-    string,
-    { id: string; name: string; fromGate: string; fromBus: string }
-  > = {
-    KT: {
-      id: "kt",
-      name: "Knowledge Tower (KT)",
-      fromGate: "Walk straight 180m from Main Gate to Knowledge Tower, then take the lift/stairs.",
-      fromBus: "2 min walk north from Bus Terminal.",
-    },
-    AB1: {
-      id: "ab1",
-      name: "Academic Building 1 (AB1)",
-      fromGate: "Enter Main Gate and turn left past the Green Garden to AB1.",
-      fromBus: "3 min walk west from Bus Terminal.",
-    },
-    B1: {
-      id: "ab1",
-      name: "Academic Building 1 (AB1)",
-      fromGate: "Enter Main Gate and turn left past the Green Garden to AB1.",
-      fromBus: "3 min walk west from Bus Terminal.",
-    },
-    AB2: {
-      id: "ab2",
-      name: "Academic Building 2 (AB2)",
-      fromGate: "Walk behind AB1 along the academic corridor to AB2.",
-      fromBus: "4 min walk via covered walkway behind Knowledge Tower.",
-    },
-    B2: {
-      id: "ab2",
-      name: "Academic Building 2 (AB2)",
-      fromGate: "Walk behind AB1 along the academic corridor to AB2.",
-      fromBus: "4 min walk via covered walkway behind Knowledge Tower.",
-    },
-    AB3: {
-      id: "ab3",
-      name: "Academic Building 3 (AB3)",
-      fromGate: "Continue past AB2 toward the eastern academic wing (AB3).",
-      fromBus: "4 min walk east past the Food Court.",
-    },
-    B3: {
-      id: "ab3",
-      name: "Academic Building 3 (AB3)",
-      fromGate: "Continue past AB2 toward the eastern academic wing (AB3).",
-      fromBus: "4 min walk east past the Food Court.",
-    },
-    AB4: {
-      id: "ab4",
-      name: "Academic Building 4 (AB4)",
-      fromGate: "Walk past Knowledge Tower and turn right toward Academic Building 4.",
-      fromBus: "3 min walk east from the DSC Transport Stand.",
-    },
-    B4: {
-      id: "ab4",
-      name: "Academic Building 4 (AB4)",
-      fromGate: "Walk past Knowledge Tower and turn right toward Academic Building 4.",
-      fromBus: "3 min walk east from the DSC Transport Stand.",
-    },
-    G1: {
-      id: "labs",
-      name: "Gallery / Lecture Hall G1",
-      fromGate: "Located in the Ground/1st floor gallery wing near Knowledge Tower.",
-      fromBus: "2 min walk from Bus Terminal.",
-    },
-    G2: {
-      id: "labs",
-      name: "Gallery / Lecture Hall G2",
-      fromGate: "Located in the gallery wing near Knowledge Tower.",
-      fromBus: "2 min walk from Bus Terminal.",
-    },
-    LAB: {
-      id: "labs",
-      name: "Computer / Engineering Lab Wing",
-      fromGate: "Check your department floor inside Knowledge Tower or AB4.",
-      fromBus: "2–3 min walk from Bus Terminal.",
-    },
-  };
-
-  const info = mapPrefix[prefix];
-  if (!info) {
-    return {
-      raw: clean,
-      buildingCode: prefix,
-      buildingName: `Building ${prefix}`,
-      floorLabel,
-      roomNum: numPart,
-      fromGate: `Follow campus signboards for ${prefix} from the Main Plaza.`,
-      fromBus: "Ask at the central campus help desk near Knowledge Tower.",
-    };
+  let fl: number | null = null;
+  if (num) {
+    const n = parseInt(num, 10);
+    fl = num.length >= 3 ? Math.floor(n / 100) : 0;
   }
 
-  return {
-    raw: clean,
-    buildingCode: prefix,
-    buildingName: info.name,
-    floorLabel,
-    roomNum: numPart,
-    fromGate: info.fromGate,
-    fromBus: info.fromBus,
-    matchedBuildingId: info.id,
-  };
+  return { b, floor: fl, room: num, raw };
 }
 
 export default function CampusMapPage() {
   useTrackVisit();
 
-  const [roomInput, setRoomInput] = useState("KT-508");
-  const [category, setCategory] = useState<FacilityCategory>("All");
-  const [dirSearch, setDirSearch] = useState("");
+  const [query, setQuery] = useState("KT-508");
+  const [cat, setCat] = useState("All");
+  const [filterText, setFilterText] = useState("");
+  const [toastMsg, setToastMsg] = useState("");
+  const [toastOn, setToastOn] = useState(false);
 
-  const decoded = useMemo(() => decodeRoomCode(roomInput), [roomInput]);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const showToast = (msg: string) => {
+    setToastMsg(msg);
+    setToastOn(true);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToastOn(false), 2200);
+  };
+
+  const decoded = useMemo(() => decodeRoom(query), [query]);
+  const hitId = decoded && "b" in decoded ? decoded.b.id : null;
+
+  const categories = useMemo(() => {
+    const cs = ["All"];
+    const counts: Record<string, number> = { All: BUILDINGS.length };
+    BUILDINGS.forEach((b) => {
+      if (!cs.includes(b.cat)) cs.push(b.cat);
+      counts[b.cat] = (counts[b.cat] || 0) + 1;
+    });
+    return cs.map((c) => ({ name: c, count: counts[c] }));
+  }, []);
 
   const filteredBuildings = useMemo(() => {
-    const q = dirSearch.trim().toLowerCase();
-    return BUILDINGS.filter((b) => {
-      if (category !== "All" && b.category !== category) return false;
-      if (!q) return true;
-      return (
-        b.code.toLowerCase().includes(q) ||
-        b.name.toLowerCase().includes(q) ||
-        b.highlights.toLowerCase().includes(q)
-      );
-    });
-  }, [category, dirSearch]);
+    const s = filterText.trim().toLowerCase();
+    return BUILDINGS.filter(
+      (b) =>
+        (cat === "All" || b.cat === cat) &&
+        (!s || `${b.id} ${b.name} ${b.ds} ${b.fl}`.toLowerCase().includes(s))
+    );
+  }, [cat, filterText]);
+
+  const handleCopyDirections = () => {
+    if (!decoded || !("b" in decoded)) return;
+    const b = decoded.b;
+    const gate = b.short || b.gate;
+    const bus = b.shortBus || b.bus;
+    const text =
+      `${decoded.raw} → ${b.name}${decoded.floor !== null ? `, ${floorTxt(decoded.floor)}` : ""}\n` +
+      `From Main Gate: ${gate}\n` +
+      `From Bus Stand: ${bus}`;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard
+        .writeText(text)
+        .then(() => showToast("Directions copied"))
+        .catch(() => showToast("Could not copy"));
+    } else {
+      showToast("Could not copy");
+    }
+  };
+
+  const handleShowBuilding = () => {
+    if (!hitId) return;
+    setCat("All");
+    setFilterText("");
+    setTimeout(() => {
+      const el = document.querySelector<HTMLElement>(`.cm-c[data-id="${hitId}"]`);
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 30);
+  };
 
   return (
-    <div className="min-h-screen w-full flex flex-col bg-[var(--bg)] text-[var(--fg)]">
-      <main className="mx-auto w-full max-w-[1120px] flex-1 px-5 py-10">
-        {/* Header */}
-        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-700 dark:text-sky-400">
-              <MapPin className="h-3.5 w-3.5" />
-              Daffodil Smart City (DSC), Ashulia
-            </span>
-            <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              DSC Room Decoder &amp; Campus Map
-            </h1>
-            <p className="mt-2 max-w-2xl text-sm text-neutral-600 dark:text-neutral-400">
-              Instantly decode any DIU classroom or exam hall code (like KT-508 or AB4-302) to see
-              which building, floor, and direction to walk from Main Gate or Bus Terminal.
-            </p>
+    <div className="cm-page w-full min-h-screen bg-[var(--bg)] text-[var(--fg)]">
+      <main id="top">
+        <div className="w">
+          {/* Header */}
+          <div className="cm-h">
+            <div>
+              <span className="cm-pl">
+                <MapPin className="i" />
+                Daffodil Smart City (DSC), Ashulia
+              </span>
+              <h1>
+                DSC room decoder &amp; <mark>campus map</mark>
+              </h1>
+              <p className="cm-ld">
+                Instantly decode any DIU classroom or exam hall code (like KT-508 or AB4-302) to
+                see which building, floor, and direction to walk from Main Gate or Bus Terminal.
+              </p>
+            </div>
+            <div className="cm-ln">
+              <Link href="/empty-rooms">
+                <DoorOpen className="i" />
+                Empty rooms
+              </Link>
+              <Link href="/transport">
+                <Bus className="i" />
+                Bus schedule
+              </Link>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href="/empty-rooms"
-              className="inline-flex items-center gap-2 rounded-xl border border-[var(--bd)] bg-[var(--card)] px-4 py-2 text-xs font-semibold text-[var(--fg)] transition hover:border-sky-500/40"
-            >
-              <DoorOpen className="h-3.5 w-3.5 text-emerald-500" />
-              Empty Rooms
-            </Link>
-            <Link
-              href="/transport"
-              className="inline-flex items-center gap-2 rounded-xl border border-[var(--bd)] bg-[var(--card)] px-4 py-2 text-xs font-semibold text-[var(--fg)] transition hover:border-sky-500/40"
-            >
-              <Bus className="h-3.5 w-3.5 text-sky-500" />
-              Bus Schedule
-            </Link>
-          </div>
-        </div>
 
-        {/* Interactive Room Decoder */}
-        <section className="mb-8 rounded-2xl border border-[var(--bd)] bg-[var(--card)] p-5 shadow-sm">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex-1">
-              <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[var(--mut)]">
-                Enter Room / Exam Hall Code
+          {/* Room Decoder Card */}
+          <div className="cm-dc">
+            <div className="cm-in">
+              <label className="l" htmlFor="cmq">
+                Enter room / exam hall code
               </label>
-              <div className="relative">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--mut)]" />
+              <label className={`cm-sf ${query ? "has" : ""}`} id="sf">
+                <Search className="i" />
                 <input
-                  type="text"
-                  value={roomInput}
-                  onChange={(e) => setRoomInput(e.target.value)}
-                  placeholder="e.g. KT-508, AB4-302, AB1-206, G1-104"
-                  className="w-full rounded-xl border border-[var(--bd)] bg-[var(--sub)] py-3 pl-10 pr-4 text-base font-semibold uppercase tracking-wide text-[var(--fg)] outline-none focus:border-sky-500"
+                  ref={inputRef}
+                  id="cmq"
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  placeholder="e.g. KT-508"
+                  aria-label="Room code"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
                 />
-              </div>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-medium text-[var(--mut)]">Try:</span>
-                {SAMPLE_CODES.map((code) => (
+                <button
+                  type="button"
+                  id="cx"
+                  aria-label="Clear"
+                  onClick={() => {
+                    setQuery("");
+                    inputRef.current?.focus();
+                  }}
+                >
+                  <X className="i" />
+                </button>
+              </label>
+
+              <div className="cm-try">
+                <span>Try:</span>
+                {TRY_CODES.map((code) => (
                   <button
                     key={code}
                     type="button"
-                    onClick={() => setRoomInput(code)}
-                    className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
-                      roomInput.trim().toUpperCase() === code
-                        ? "border-sky-500 bg-sky-500/10 text-sky-600 dark:text-sky-400"
-                        : "border-[var(--bd)] bg-[var(--sub)] text-[var(--mut)] hover:border-sky-500/40"
-                    }`}
+                    className={query.trim().toUpperCase() === code ? "on" : ""}
+                    onClick={() => setQuery(code)}
                   >
                     {code}
                   </button>
@@ -404,147 +383,174 @@ export default function CampusMapPage() {
               </div>
             </div>
 
-            {/* Decoded Output Card */}
-            {decoded && (
-              <div className="flex-1 rounded-2xl border border-sky-500/30 bg-gradient-to-br from-sky-50 to-white p-5 dark:from-sky-950/30 dark:to-neutral-950">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-lg bg-sky-600 px-2.5 py-1 text-xs font-bold text-white">
-                      {decoded.buildingCode}
-                    </span>
-                    <span className="text-lg font-bold">{decoded.buildingName}</span>
-                  </div>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[var(--bd)] bg-[var(--card)] px-3 py-1 text-xs font-bold text-sky-600 shadow-sm dark:text-sky-300">
-                    <Layers className="h-3.5 w-3.5" />
-                    {decoded.floorLabel}
+            {/* Decoded Output */}
+            <div
+              className={`cm-rs ${decoded && "b" in decoded ? "ok" : ""}`}
+              aria-live="polite"
+            >
+              {!decoded ? (
+                <div className="cm-em">
+                  <span className="ic">
+                    <Compass className="i" />
                   </span>
-                </div>
-
-                <div className="mt-4 space-y-2 text-xs text-neutral-700 dark:text-neutral-300">
-                  <p className="flex items-start gap-2">
-                    <Compass className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-500" />
-                    <span>
-                      <strong>From Main Gate:</strong> {decoded.fromGate}
-                    </span>
-                  </p>
-                  <p className="flex items-start gap-2">
-                    <Bus className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
-                    <span>
-                      <strong>From Bus Stand:</strong> {decoded.fromBus}
-                    </span>
-                  </p>
-                </div>
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* Campus Directory Filter */}
-        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap gap-2">
-            {(["All", "Academic", "Labs", "Services", "Campus Life"] as FacilityCategory[]).map(
-              (cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setCategory(cat)}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
-                    category === cat
-                      ? "bg-[var(--fg)] text-[var(--bg)]"
-                      : "border border-[var(--bd)] bg-[var(--card)] text-[var(--mut)] hover:border-sky-500/40"
-                  }`}
-                >
-                  {cat}
-                </button>
-              )
-            )}
-          </div>
-
-          <div className="relative w-full sm:w-64">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--mut)]" />
-            <input
-              type="text"
-              value={dirSearch}
-              onChange={(e) => setDirSearch(e.target.value)}
-              placeholder="Filter buildings or facilities..."
-              className="w-full rounded-xl border border-[var(--bd)] bg-[var(--card)] py-2 pl-9 pr-3 text-xs text-[var(--fg)] outline-none focus:border-sky-500"
-            />
-          </div>
-        </div>
-
-        {/* Building Cards Grid */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredBuildings.map((b) => {
-            const isHighlighted = decoded?.matchedBuildingId === b.id;
-            return (
-              <div
-                key={b.id}
-                className={`flex flex-col justify-between rounded-2xl border p-5 transition ${
-                  isHighlighted
-                    ? "border-sky-500 bg-sky-500/10 shadow-sm"
-                    : "border-[var(--bd)] bg-[var(--card)]"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--sub)] px-2.5 py-1 text-xs font-bold text-[var(--fg)]">
-                      <Building2 className="h-3.5 w-3.5 text-sky-500" />
-                      {b.code}
-                    </span>
-                    <span className="text-[11px] font-medium text-neutral-500">{b.category}</span>
+                  <div>
+                    <b>Where is that room?</b>
+                    <p>
+                      Type a room or exam hall code and we will show the building, floor and the
+                      walking direction.
+                    </p>
                   </div>
-                  <h2 className="mt-3 text-base font-bold">{b.name}</h2>
-                  <p className="mt-1 text-xs font-medium text-sky-600 dark:text-sky-400">
-                    {b.floors}
-                  </p>
-                  <p className="mt-2.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-                    {b.highlights}
-                  </p>
                 </div>
+              ) : "err" in decoded ? (
+                <div className="cm-em cm-er">
+                  <span className="ic">
+                    <X className="i" />
+                  </span>
+                  <div>
+                    <b>No match found</b>
+                    <p>{decoded.err}</p>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <div className="cm-rt">
+                    <span className="cm-bc">{decoded.b.id.split(" ")[0]}</span>
+                    <h2>
+                      {decoded.b.name}
+                      {decoded.b.codes[0] && decoded.b.id.length <= 4
+                        ? ` (${decoded.b.id})`
+                        : ""}
+                    </h2>
+                    {decoded.floor !== null && (
+                      <span className="cm-fl">
+                        <Layers className="i" />
+                        {floorTxt(decoded.floor)}
+                      </span>
+                    )}
+                  </div>
 
-                <div className="mt-4 space-y-1.5 border-t border-neutral-100 pt-3 text-[11px] text-neutral-500 dark:border-neutral-800/80 dark:text-neutral-400">
-                  <p>
-                    <strong className="text-neutral-700 dark:text-neutral-300">Main Gate:</strong>{" "}
-                    {b.fromGate}
-                  </p>
-                  <p>
-                    <strong className="text-neutral-700 dark:text-neutral-300">Bus Stand:</strong>{" "}
-                    {b.fromBus}
-                  </p>
-                </div>
+                  <div className="cm-dr">
+                    <div>
+                      <Compass className="i" />
+                      <span>
+                        <b>From Main Gate:</b> {decoded.b.short || decoded.b.gate}
+                      </span>
+                    </div>
+                    <div>
+                      <Bus className="i" />
+                      <span>
+                        <b>From Bus Stand:</b> {decoded.b.shortBus || decoded.b.bus}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="cm-ra">
+                    <button type="button" onClick={handleShowBuilding}>
+                      <Building2 className="i" />
+                      Show building
+                    </button>
+                    <button type="button" onClick={handleCopyDirections}>
+                      <Copy className="i" />
+                      Copy directions
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* Category Filter + Search */}
+          <div className="cm-ft">
+            <div className="cm-cat" role="group" aria-label="Category">
+              {categories.map((c) => (
+                <button
+                  key={c.name}
+                  type="button"
+                  aria-pressed={cat === c.name}
+                  onClick={() => setCat(c.name)}
+                >
+                  {c.name}
+                  <em>{c.count}</em>
+                </button>
+              ))}
+            </div>
+
+            <label className="cm-fs">
+              <Search className="i" />
+              <input
+                autoComplete="off"
+                placeholder="Filter buildings or facilities"
+                aria-label="Filter buildings"
+                value={filterText}
+                onChange={(e) => setFilterText(e.target.value)}
+              />
+            </label>
+          </div>
+
+          {/* Building Cards Grid */}
+          <div className="cm-gr">
+            {filteredBuildings.length > 0 ? (
+              filteredBuildings.map((b) => (
+                <article
+                  key={b.id}
+                  className={`cm-c ${b.id === hitId ? "hit" : ""}`}
+                  data-id={b.id}
+                >
+                  <div className="t">
+                    <span className="code">
+                      <Building2 className="i" />
+                      {b.id}
+                    </span>
+                    <span>{b.cat}</span>
+                  </div>
+                  <h3>{b.name}</h3>
+                  <p className="fl">{b.fl}</p>
+                  <p className="ds">{b.ds}</p>
+                  <div className="wy">
+                    <p>
+                      <b>Main Gate:</b> {b.gate}
+                    </p>
+                    <p>
+                      <b>Bus Stand:</b> {b.bus}
+                    </p>
+                  </div>
+                </article>
+              ))
+            ) : (
+              <div className="cm-ne">
+                <b>No buildings found</b>
+                Try a different word or category.
               </div>
-            );
-          })}
-        </div>
+            )}
+          </div>
 
-        {/* Helpful Cross-Links */}
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          <Link
-            href="/exams"
-            className="flex items-center justify-between rounded-2xl border border-[var(--bd)] bg-[var(--card)] p-5 transition hover:border-sky-500/40"
-          >
-            <div>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 dark:text-sky-400">
-                <Sparkles className="h-3.5 w-3.5" /> Exam Seat &amp; Room Finder
-              </span>
-              <p className="mt-1 text-sm font-bold">Check Your Exam Routine &amp; 3D Seat Map</p>
-            </div>
-            <ArrowRight className="h-4 w-4 text-[var(--mut)]" />
-          </Link>
-          <Link
-            href="/grade-predictor"
-            className="flex items-center justify-between rounded-2xl border border-[var(--bd)] bg-[var(--card)] p-5 transition hover:border-indigo-500/40"
-          >
-            <div>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-                <Sparkles className="h-3.5 w-3.5" /> Academic Planner
-              </span>
-              <p className="mt-1 text-sm font-bold">Marks Target &amp; Retake CGPA Simulator</p>
-            </div>
-            <ArrowRight className="h-4 w-4 text-[var(--mut)]" />
-          </Link>
+          {/* Bottom Cross-Links */}
+          <div className="cm-lk">
+            <Link href="/exams">
+              <b>
+                <Sparkles className="i" />
+                Exam seat &amp; room finder
+                <ArrowRight className="i ar" />
+              </b>
+              <p>Find your exam room and seat layout for upcoming exams.</p>
+            </Link>
+            <Link href="/grade-predictor">
+              <b>
+                <Sparkles className="i" />
+                Academic planner
+                <ArrowRight className="i ar" />
+              </b>
+              <p>Plan your courses, credits and exam dates for the semester.</p>
+            </Link>
+          </div>
         </div>
       </main>
+
+      {/* Toast */}
+      <div className={`cm-ts ${toastOn ? "on" : ""}`} role="status" aria-live="polite">
+        {toastMsg}
+      </div>
+
       <SiteFooter />
     </div>
   );
